@@ -106,6 +106,7 @@ MINDMAPS_FILE = CONFIG_DIR / "mindmaps.txt"
 INFOGRAPHICS_FILE = CONFIG_DIR / "infographics.txt"
 VIDEOS_FILE = CONFIG_DIR / "videos.txt"
 NOTEBOOK_ID_FILE = CONFIG_DIR / "notebook_id.txt"
+NOTEBOOK_NAME_FILE = CONFIG_DIR / "notebook_name.json"
 BIEN_TAP_STYLE_FILE = CONFIG_DIR / "bien_tap_style.md"
 MEDICAL_TERMS_FILE = CONFIG_DIR / "medical_terms.txt"
 
@@ -627,28 +628,78 @@ def read_notebook_id(cli_value=None):
 _NOTEBOOK_NAME_CACHE: dict[str, str | None] = {}
 
 
-async def _fetch_notebook_name(notebook_id: str) -> str:
-    if notebook_id not in _NOTEBOOK_NAME_CACHE:
+def _read_notebook_name(notebook_id: str) -> str | None:
+    """Đọc tên đã lưu trong config; chỉ trả về khi đúng ID hiện tại."""
+    try:
+        data = json.loads(NOTEBOOK_NAME_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("notebook_id") != notebook_id:
+        return None
+    name = data.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return None
+    return unicodedata.normalize("NFC", name.strip())
+
+
+def _save_notebook_name(notebook_id: str, name: str) -> None:
+    """Lưu tên notebook cạnh ID trong config bằng thao tác ghi nguyên tử."""
+    NOTEBOOK_NAME_FILE.parent.mkdir(parents=True, exist_ok=True)
+    temp = NOTEBOOK_NAME_FILE.with_name(f".{NOTEBOOK_NAME_FILE.name}.tmp")
+    payload = {
+        "notebook_id": notebook_id,
+        "name": unicodedata.normalize("NFC", name.strip()),
+    }
+    temp.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    os.replace(temp, NOTEBOOK_NAME_FILE)
+
+
+async def _fetch_notebook_name(notebook_id: str, *, force: bool = False) -> str:
+    if force or notebook_id not in _NOTEBOOK_NAME_CACHE:
         try:
             async with notebooklm_client() as client:
                 notebook = await client.notebooks.get(notebook_id)
-            _NOTEBOOK_NAME_CACHE[notebook_id] = getattr(notebook, "title", None)
+            title = getattr(notebook, "title", None)
+            if isinstance(title, str) and title.strip():
+                title = unicodedata.normalize("NFC", title.strip())
+                _NOTEBOOK_NAME_CACHE[notebook_id] = title
+                _save_notebook_name(notebook_id, title)
+            else:
+                _NOTEBOOK_NAME_CACHE.setdefault(notebook_id, None)
         except (Exception, SystemExit):  # lỗi auth/API không được làm sập menu hoặc luồng gọi
-            _NOTEBOOK_NAME_CACHE[notebook_id] = None
-    return _NOTEBOOK_NAME_CACHE[notebook_id] or "(không xác định)"
+            _NOTEBOOK_NAME_CACHE.setdefault(notebook_id, None)
+    return _NOTEBOOK_NAME_CACHE.get(notebook_id) or "(chưa lấy được tên)"
 
 
 def get_notebook_name(notebook_id=None) -> str:
-    """Lấy tên notebook một lần mỗi ID trong phiên; trả nhãn dự phòng nếu không lấy được."""
+    """Đọc tên notebook đã lưu trong config; không gọi mạng khi vẽ lại menu."""
     try:
         notebook_id = read_notebook_id(notebook_id)
     except (Exception, SystemExit):
-        return "(chưa chọn)"
+        return "(chưa đặt)"
+    cached = _NOTEBOOK_NAME_CACHE.get(notebook_id)
+    if cached:
+        return cached
+    name = _read_notebook_name(notebook_id)
+    if name:
+        _NOTEBOOK_NAME_CACHE[notebook_id] = name
+        return name
+    return "(chưa lấy được tên)"
+
+
+def refresh_notebook_name(notebook_id=None) -> str:
+    """Tra cứu tên từ NotebookLM một lần rồi lưu cache (khi đặt ID hoặc làm mới)."""
+    try:
+        notebook_id = read_notebook_id(notebook_id)
+    except (Exception, SystemExit):
+        return "(chưa đặt)"
     try:
         asyncio.get_running_loop()
     except RuntimeError:
-        return asyncio.run(_fetch_notebook_name(notebook_id))
-    return _NOTEBOOK_NAME_CACHE.get(notebook_id) or "(không xác định)"
+        return asyncio.run(_fetch_notebook_name(notebook_id, force=True))
+    return _NOTEBOOK_NAME_CACHE.get(notebook_id) or "(chưa lấy được tên)"
 
 
 async def log_active_notebook(notebook_id=None) -> None:
@@ -656,7 +707,7 @@ async def log_active_notebook(notebook_id=None) -> None:
     try:
         active_id = read_notebook_id(notebook_id)
     except (Exception, SystemExit):
-        print("Notebook: (chưa chọn) (ID: (chưa chọn))")
+        print("Notebook: (chưa đặt) (ID: (chưa đặt))")
         return
     name = await _fetch_notebook_name(active_id)
     print(f"Notebook: {name} (ID: {active_id})")

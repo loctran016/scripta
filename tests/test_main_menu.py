@@ -33,6 +33,7 @@ def _show_menu(monkeypatch, *, full=False, choices=("0",), sections_seen=None):
             f"{item.key}|{item.label}"
             + (f"|{item.note}" if item.note else "")
             for section in sections
+            if isinstance(section, menu.ui.Section)
             for item in section.items
         )
 
@@ -70,7 +71,7 @@ def test_main_menu_full_moves_developing_items_to_highest_numbers(monkeypatch):
         items.index("21|Biên tập văn phong (lớp viết lại bài giảng)|Developing") + 1
         == items.index("22|Tạo bộ câu hỏi theo chủ đề|Developing")
     )
-    assert len(sections) == 4
+    assert len([s for s in sections if isinstance(s, menu.ui.Section)]) == 5
     assert items[-2:] == [
         "21|Biên tập văn phong (lớp viết lại bài giảng)|Developing",
         "22|Tạo bộ câu hỏi theo chủ đề|Developing",
@@ -707,3 +708,173 @@ def test_run_nested_tty_command_restores_outer_terminal():
                 nested_pgid = int(pgid_match.group(1)) if pgid_match else None
             _kill_test_group(nested_pgid)
         os.close(master_fd)
+
+
+# ------------------------------------------------------------------ bậc bố cục T0..T3
+MENU_SIZES = [
+    (100, 24),
+    (100, 30),
+    (100, 36),
+    (100, 44),
+    (120, 24),
+    (120, 30),
+    (120, 36),
+    (120, 44),
+]
+
+
+def _render_menu_screen(monkeypatch, render, width, height, *, full=False):
+    """Vẽ menu thật vào Console giả cố định kích thước; trả về (bản in, bậc đã chọn)."""
+    from io import StringIO
+
+    from rich.console import Console
+
+    output = StringIO()
+    monkeypatch.setattr(
+        ui,
+        "console",
+        Console(
+            theme=ui.THEME,
+            width=width,
+            height=height,
+            file=output,
+            color_system=None,
+            force_terminal=False,
+            legacy_windows=False,
+        ),
+    )
+    monkeypatch.setattr(ui, "choice", lambda *_args, **_kwargs: "0")
+    monkeypatch.setattr(menu, "clear", lambda: None)
+    monkeypatch.setattr(menu.common, "get_notebook_name", lambda: "notebook")
+    tiers = []
+    real_render_menu = ui.render_menu
+
+    def spy(*args, **kwargs):
+        tier = real_render_menu(*args, **kwargs)
+        tiers.append(tier)
+        return tier
+
+    monkeypatch.setattr(ui, "render_menu", spy)
+    argv = sys.argv
+    sys.argv = ["menu.py"] + (["--full"] if full else [])
+    try:
+        render()
+    finally:
+        sys.argv = argv
+    assert tiers, "menu không vẽ lần nào"
+    return output.getvalue(), tiers[0]
+
+
+def _interior_bar_rows(lines):
+    rows = {}
+    for y, line in enumerate(lines):
+        bars = [x for x, char in enumerate(line) if char == "│"]
+        for x in bars[1:-1]:
+            rows.setdefault(x, []).append(y)
+    return rows
+
+
+def _divider_x(lines):
+    candidates = {x: ys for x, ys in _interior_bar_rows(lines).items() if len(ys) >= 5}
+    assert candidates, "không thấy vạch dọc giữa hai cột"
+    x = max(candidates, key=lambda column: len(candidates[column]))
+    ys = candidates[x]
+    assert ys == list(range(ys[0], ys[-1] + 1)), "vạch dọc bị đứt"
+    return x
+
+
+def _number_ends(lines, x, start, end, *, right):
+    ends = []
+    for row in range(start, end + 1):
+        line = lines[row]
+        text = line[x + 1 : -1] if right else line[1:x]
+        match = re.match(r" *(\d+) +[^ ]", text)
+        if match:
+            ends.append(match.end(1))
+    return ends
+
+def _assert_menu_frame(output):
+    lines = output.splitlines()
+    assert output.count("╭") == 1
+    assert output.count("╮") == 1
+    assert output.count("╰") == 1
+    assert output.count("╯") == 1
+    x = _divider_x(lines)
+    rows = _interior_bar_rows(lines)[x]
+    left_ends = _number_ends(lines, x, rows[0], rows[-1], right=False)
+    right_ends = _number_ends(lines, x, rows[0], rows[-1], right=True)
+    assert left_ends and right_ends
+    assert len(set(left_ends)) == 1, left_ends
+    assert len(set(right_ends)) == 1, right_ends
+    return lines, x
+
+
+def _column_end_gap(lines, x):
+    rows = _interior_bar_rows(lines)[x]
+    last_left = max(row for row in rows if lines[row][1:x].strip())
+    last_right = max(row for row in rows if lines[row][x + 1 : -1].strip())
+    return abs(last_left - last_right)
+
+
+def test_choose_tier_picks_airest_fitting_layout():
+    heights = {"T0": 40, "T1": 34, "T2": 28, "T3": 24}
+
+    assert ui.choose_tier(heights, 42) == "T0"
+    assert ui.choose_tier(heights, 40) == "T1"
+    assert ui.choose_tier(heights, 35) == "T2"
+    assert ui.choose_tier(heights, 29) == "T3"
+    assert ui.choose_tier(heights, 25) == "T3"  # không bậc nào vừa -> gọn nhất
+    assert ui.choose_tier(heights, None) == "T1"  # không có chiều cao
+    assert ui.choose_tier(heights, 0) == "T1"
+
+
+def test_compact_logo_rows_share_one_width():
+    assert [len(line) for line in ui.LOGO_COMPACT_LINES] == [19, 19, 19]
+
+
+@pytest.mark.parametrize("width,height", MENU_SIZES)
+@pytest.mark.parametrize("full", [False, True], ids=["menu", "full"])
+def test_main_menu_layout_adapts_to_terminal_height(monkeypatch, width, height, full):
+    output, tier = _render_menu_screen(monkeypatch, menu.main_menu, width, height, full=full)
+    lines, divider = _assert_menu_frame(output)
+
+    assert "Tổng quan" not in output
+    if height == 44 and not full:
+        assert tier == "T0"
+    if tier != ui.TIERS[-1].name:
+        assert len(lines) + 2 <= height
+    if width >= 120 and not full:
+        assert _column_end_gap(lines, divider) <= 2
+
+
+@pytest.mark.parametrize("width", [100, 120])
+@pytest.mark.parametrize("full", [False, True], ids=["menu", "full"])
+def test_main_menu_gets_airier_as_terminal_grows(monkeypatch, width, full):
+    names = [tier.name for tier in ui.TIERS]
+    ranks = []
+    for height in (24, 30, 36, 44):
+        _, tier = _render_menu_screen(monkeypatch, menu.main_menu, width, height, full=full)
+        ranks.append(names.index(tier))
+
+    assert ranks == sorted(ranks, reverse=True)
+    if not full:
+        assert ranks[-1] == 0
+
+
+@pytest.mark.parametrize("width,height", MENU_SIZES)
+@pytest.mark.parametrize("screen", ["md", "nguon_gv"])
+def test_submenu_layout_adapts_to_terminal_height(monkeypatch, width, height, screen):
+    if screen == "md":
+        render = menu.md_menu
+    else:
+        from src.menus import menu_nguon_gv
+
+        render = menu_nguon_gv.main_menu
+
+    output, tier = _render_menu_screen(monkeypatch, render, width, height)
+    lines, _ = _assert_menu_frame(output)
+
+    assert "Tổng quan" not in output
+    assert "✦ SCRIPTA › " in output
+    if tier != ui.TIERS[-1].name:
+        assert len(lines) + 2 <= height

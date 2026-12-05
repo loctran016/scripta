@@ -1,4 +1,4 @@
-# Cấu hình thư mục Input/Output cho các lệnh trong Docmint.
+# Cấu hình thư mục Input/Output cho các lệnh trong Scripta.
 # Để trống giá trị sau dấu "=" để dùng thư mục mặc định trong workspace/.
 # Có thể dùng đường dẫn tuyệt đối, đường dẫn tương đối tính từ thư mục toolkit,
 # hoặc đường dẫn Windows dạng C:\Users\...\ (dùng được cả trên WSL).

@@ -1,9 +1,9 @@
 ---
 mode: "agent"
-description: "Đánh giá và nâng cấp các file prompt y khoa của docmint theo chuẩn Prompt Engineering mà không làm hỏng code Python."
+description: "Đánh giá và nâng cấp các file prompt y khoa của scripta theo chuẩn Prompt Engineering mà không làm hỏng code Python."
 ---
 
-@workspace Hãy đóng vai Kỹ sư Prompt (Prompt Engineer) chuyên về hệ thống xử lý tài liệu y khoa và chấm/giải đề chuẩn hóa cho dự án `docmint`.
+@workspace Hãy đóng vai Kỹ sư Prompt (Prompt Engineer) chuyên về hệ thống xử lý tài liệu y khoa và chấm/giải đề chuẩn hóa cho dự án `scripta`.
 
 Nhiệm vụ của bạn là **nhận xét và nâng cấp (nếu thực sự cần thiết)** file prompt mà tôi đang mở hoặc chỉ định (ví dụ: `#file:config/prompts/notebook_note_check.md`).
 

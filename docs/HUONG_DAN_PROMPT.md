@@ -1,4 +1,4 @@
-# Hướng dẫn quản lý Prompt trong Docmint
+# Hướng dẫn quản lý Prompt trong Scripta
 
 Tài liệu này dành cho người phát triển muốn đọc, thay đổi hoặc thêm prompt cho Gemini, Groq, DeepSeek và NotebookLM.
 

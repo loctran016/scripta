@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from src.core import common
 
 
-def test_notebook_name_is_cached_by_id(monkeypatch):
+def test_notebook_name_is_cached_by_id(monkeypatch, tmp_path):
     calls = []
 
     class FakeNotebooks:
@@ -21,33 +21,41 @@ def test_notebook_name_is_cached_by_id(monkeypatch):
         yield FakeClient()
 
     monkeypatch.setattr(common, "_NOTEBOOK_NAME_CACHE", {})
+    monkeypatch.setattr(common, "NOTEBOOK_NAME_FILE", tmp_path / "notebook_name.json")
     monkeypatch.setattr(common, "notebooklm_client", fake_client)
 
+    assert common.refresh_notebook_name("notebook-1") == "Sinh lý học"
     assert common.get_notebook_name("notebook-1") == "Sinh lý học"
     assert common.get_notebook_name("notebook-1") == "Sinh lý học"
     assert calls == ["notebook-1"]
 
 
-def test_log_active_notebook_keeps_id_when_title_lookup_fails(monkeypatch, capsys):
+def test_log_active_notebook_keeps_id_when_title_lookup_fails(
+    monkeypatch, capsys, tmp_path
+):
     @asynccontextmanager
     async def failing_client(**kwargs):
         raise RuntimeError("offline")
         yield
 
     monkeypatch.setattr(common, "_NOTEBOOK_NAME_CACHE", {})
+    monkeypatch.setattr(common, "NOTEBOOK_NAME_FILE", tmp_path / "notebook_name.json")
     monkeypatch.setattr(common, "notebooklm_client", failing_client)
 
-    assert common.get_notebook_name("notebook-2") == "(không xác định)"
+    assert common.get_notebook_name("notebook-2") == "(chưa lấy được tên)"
+    assert common.refresh_notebook_name("notebook-2") == "(chưa lấy được tên)"
     asyncio.run(common.log_active_notebook("notebook-2"))
 
-    assert capsys.readouterr().out.strip() == "Notebook: (không xác định) (ID: notebook-2)"
+    assert capsys.readouterr().out.strip() == (
+        "Notebook: (chưa lấy được tên) (ID: notebook-2)"
+    )
 
 
 def test_notebook_name_without_selected_id(monkeypatch):
     monkeypatch.setattr(common, "_NOTEBOOK_NAME_CACHE", {})
     monkeypatch.setattr(common, "read_notebook_id", lambda value=None: (_ for _ in ()).throw(SystemExit()))
 
-    assert common.get_notebook_name() == "(chưa chọn)"
+    assert common.get_notebook_name() == "(chưa đặt)"
 
 
 def test_read_notebook_id_uses_notebooklm_environment(monkeypatch):

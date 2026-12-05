@@ -1,8 +1,8 @@
-# Docmint - Hướng dẫn dành cho Copilot Agent
+# Scripta - Hướng dẫn dành cho Copilot Agent
 
 ## Nhận diện dự án
 
-- `docmint` (tên cũ: `notebooklm-toolkit`) là bộ công cụ CLI bằng Python 3.11+ và GitHub Actions cho quy trình nghiên cứu y khoa.
+- `scripta` (tên cũ: `notebooklm-toolkit`) là bộ công cụ CLI bằng Python 3.11+ và GitHub Actions cho quy trình nghiên cứu y khoa.
 - Chạy Python bằng `uv` từ thư mục gốc của repository: `uv run <lệnh>`.
 - Dùng `pathlib.Path` và giữ tương thích với WSL/Linux và Windows.
 - Menu phải giữ nguyên bố cục 22 mục trong 4 nhóm.

@@ -1248,6 +1248,7 @@ def set_id():
                     [
                         Item("1", "Liệt kê notebook của tôi (để xem ID)"),
                         Item("2", "Nhập ID hoặc URL notebook"),
+                        Item("3", "Làm mới tên notebook từ ID hiện tại"),
                     ],
                 )
             ],
@@ -1270,6 +1271,28 @@ def set_id():
                     raw + "\n", encoding="utf-8"
                 )
                 ui.ok(f"Đã lưu. ID hiện tại: {id_short()}")
+                name = common.refresh_notebook_name()
+                if name.startswith("(chưa"):
+                    ui.warn(
+                        "Chưa lấy được tên notebook.",
+                        "ID đã lưu. Kiểm tra đăng nhập rồi chọn [3] để làm mới.",
+                        lead=True,
+                    )
+                pause()
+        elif ch == "3":
+            if not get_id():
+                ui.warn("Chưa có ID notebook.", "Đặt ID ở mục 2 trước.", lead=True)
+            else:
+                name = common.refresh_notebook_name()
+                if name.startswith("(chưa"):
+                    ui.warn(
+                        "Chưa lấy được tên notebook.",
+                        "Kiểm tra đăng nhập NotebookLM rồi thử lại.",
+                        lead=True,
+                    )
+                else:
+                    ui.ok(f"Đã cập nhật tên notebook: {name}")
+            pause()
         elif ch in ("0", "q"):
             return
 
@@ -1785,8 +1808,10 @@ def main_menu():
             ],
         ),
     ]
+    dev_section = None
     if full_menu:
-        sections[-1].items.extend(
+        dev_section = Section(
+            "Developing",
             [
                 Item(
                     "21",
@@ -1804,30 +1829,40 @@ def main_menu():
                         child_env={"DOCMINT_MENU_PARENT": "1"},
                     ),
                 ),
-            ]
+            ],
         )
-    handlers = ui.menu_actions(sections)
+    all_sections = sections + ([dev_section] if dev_section else [])
+    handlers = ui.menu_actions(all_sections)
     submenu_keys = {
-        item.key for section in sections for item in section.items if item.submenu
+        item.key for section in all_sections for item in section.items if item.submenu
     }
     last_key = max(int(key) for key in handlers)
 
     while True:
         clear()
         has_login = (Path.home() / ".notebooklm").exists()
+        blocks = [
+            *sections,
+            ui.StatusBlock(
+                "Trạng thái",
+                [
+                    ("Obsidian", onoff(S["obs"])),
+                    ("uv", yn(UV)),
+                    ("OCR", yn(ocr_ready())),
+                    ("Đăng nhập", yn(has_login)),
+                    ("Gemini", yn(has_key())),
+                ],
+            ),
+            *([dev_section] if dev_section else []),
+        ]
         ui.render_menu(
             "BỘ CÔNG CỤ NOTEBOOKLM",
-            sections,
+            blocks,
             hero=True,
             env=pretty,
-            status=[
-                ("Notebook ID", id_short()),
-                ("Obsidian", onoff(S["obs"])),
+            side_info=[
+                ("Notebook ID", get_id() or "(chưa đặt)"),
                 ("Notebook", common.get_notebook_name()),
-                ("uv", yn(UV)),
-                ("OCR", yn(ocr_ready())),
-                ("Đăng nhập", yn(has_login)),
-                ("Gemini", yn(has_key())),
             ],
             back="Thoát",
             quit_word="thoát",

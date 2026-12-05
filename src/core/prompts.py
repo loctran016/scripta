@@ -1,4 +1,4 @@
-"""Centralized loading and rendering for Docmint prompt templates."""
+"""Centralized loading and rendering for Scripta prompt templates."""
 
 from __future__ import annotations
 

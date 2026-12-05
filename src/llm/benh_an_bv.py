@@ -1,6 +1,6 @@
 """benh_an_sv — lõi chạy bộ skill bệnh án sinh viên (phần I–VI) bằng DeepSeek.
 
-Vị trí đề xuất trong docmint: src/llm/benh_an_sv.py
+Vị trí đề xuất trong scripta: src/llm/benh_an_sv.py
 Gói skill/checklist (giải nén benh-an-skills.zip) đề xuất đặt ở: config/benh_an_sv/
     config/benh_an_sv/skills/<ten-skill>/SKILL.md
     config/benh_an_sv/checklists/{INDEX,CAUSES,dau-nguc,kho-tho,...}.md
@@ -15,7 +15,7 @@ Luồng:
     -> ghi file kết quả + 04_gui_claude.md (gói dán thẳng sang Claude để kiểm tra chéo)
 
 Module này KHÔNG có menu/hỏi đáp tương tác; phần đó do lớp menu gọi run_pipeline().
-Hai chỗ có thể thay bằng code sẵn có của docmint (xem tham số của run_pipeline):
+Hai chỗ có thể thay bằng code sẵn có của scripta (xem tham số của run_pipeline):
     pdf_pages_fn : (Path) -> list[str]   # text từng trang của PDF
     llm          : (system, user, *, effort) -> str
 """
@@ -132,7 +132,7 @@ def _load_dotenv() -> None:
 
 
 def make_deepseek_llm(cfg: Config) -> LLMFn:
-    """Client DeepSeek mặc định (API tương thích OpenAI). Thay bằng client sẵn có nếu docmint đã có."""
+    """Client DeepSeek mặc định (API tương thích OpenAI). Thay bằng client sẵn có nếu scripta đã có."""
     _load_dotenv()
     api_key = os.getenv("DEEPSEEK_API_KEY")
     if not api_key:
