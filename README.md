@@ -1,4 +1,10 @@
-# Bộ công cụ NotebookLM: OCR sách, đọc mục lục, giảng bài, câu hỏi, mindmap, infographic, video, Obsidian
+# SCRIPTA: bộ công cụ Gemini Notebook
+
+> OCR sách, đọc mục lục, giảng bài, câu hỏi, mindmap, infographic, video, Obsidian
+
+![SCRIPTA](readme.png)
+
+![SCRIPTA-menu-nguon-gv](image.png)
 
 Chạy được trên **WSL Ubuntu** và **Windows** (và macOS ở mức cơ bản). Mọi thứ điều khiển từ một menu đánh số, hoặc chạy từng script riêng.
 
