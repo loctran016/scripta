@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -25,6 +26,22 @@ from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED,
 from .storage import write_json
 
 _ACTIVE = {"submitting", "validating", "in_progress", "finalizing", "cancelling"}
+
+
+def _wait_seconds() -> float:
+    try:
+        value = float(os.getenv("EXAM_GPT_BATCH_WAIT", "600"))
+    except ValueError:
+        return 600.0
+    return value if math.isfinite(value) and value > 0 else 600.0
+
+
+def _sent_time(state: dict) -> str:
+    raw = str(state.get("created_at") or "")
+    try:
+        return datetime.fromisoformat(raw).astimezone().strftime("%H:%M %d/%m")
+    except ValueError:
+        return raw or "không rõ"
 
 
 def _read_state(path: Path) -> dict:
@@ -376,10 +393,12 @@ def _read_outputs(output_rows: list[dict], error_rows: list[dict], request_by_id
 
 def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, formula_mode: str,
               books: list[BookStore], state_path: Path, file_key: str, *,
-              metrics: dict | None = None, max_wait_seconds: float = 60.0,
+              metrics: dict | None = None, max_wait_seconds: float | None = None,
               context: dict | None = None, allow_resubmit: bool = False) -> BatchOutcome | None:
     if not requests:
         return BatchOutcome({}, [], {"requests": 0})
+    if max_wait_seconds is None:
+        max_wait_seconds = _wait_seconds()
     lines = _make_lines(file_key, requests)
     fingerprint = _fingerprint(lines)
     request_by_id = {line["custom_id"]: request for line, request in zip(lines, requests)}
@@ -387,9 +406,19 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
         state = _read_state(state_path)
         if state.get("status") in _ACTIVE:
             if state.get("fingerprint") != fingerprint:
-                raise ValueError("Dữ liệu batch đang chạy đã khác; dừng để tránh gửi trùng.")
+                raise ValueError(
+                    "Nội dung câu hỏi khác batch đang chạy; dừng để tránh gửi trùng. "
+                    "Theo dõi batch cũ bằng --no-ai-review (chỉ đúng khi batch cũ gửi từ bản chưa rà soát), "
+                    "hoặc --cancel-batch rồi chạy lại để gửi bản hiện tại.")
             if not state.get("batch_id"):
                 raise ValueError("Batch có thể đã được gửi nhưng chưa lưu được ID; kiểm tra trên OpenAI trước khi tiếp tục.")
+            print(f"Đã tìm thấy batch {state['batch_id']} đang chạy (gửi lúc {_sent_time(state)}); "
+                  f"tiếp tục theo dõi, không gửi lại.")
+        elif (state.get("status") == "finished" and state.get("custom_ids")
+              and state.get("fingerprint") != fingerprint and not allow_resubmit):
+            raise ValueError(
+                "Đề đã giải bằng nội dung câu khác (thường do rà soát Gemini vừa sửa câu); "
+                "dừng để tránh gửi batch mới tốn token. Gửi lại bằng --rebatch.")
         elif state.get("status") == "finished_unresolved" and not allow_resubmit:
             if state.get("fingerprint") != fingerprint:
                 previous_ids = {qid for values in (state.get("custom_ids") or {}).values()
@@ -429,16 +458,23 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             state.update(batch_id=batch_id, status="validating")
             write_json(state_path, state, reason="lưu ID batch sau khi gửi")
             log_event(file_key, "batch", "start", custom_id=batch_id, counts={"requests": len(lines)})
+            print(f"Đã gửi batch {batch_id} ({len(lines)} yêu cầu); lần chạy sau sẽ theo dõi tiếp, không gửi lại.")
         deadline = time.monotonic() + max_wait_seconds
         question_ids = [item.question.id for request in requests for item in request.questions]
+        last_status = None
         while True:
             batch = _call_with_retry(lambda: client.batches.retrieve(state["batch_id"]), settings,
                                      metrics, file_key, question_ids, "batches.retrieve")
             status = _field(batch, "status")
             if status not in _ACTIVE:
                 break
+            if status != last_status:
+                print(f"Batch {state['batch_id']}: {status}; chờ tối đa {max_wait_seconds:g}s…")
+                last_status = status
             if time.monotonic() >= deadline:
-                print(f"Batch {state['batch_id']} đang {status}; chạy lại để tiếp tục theo dõi.")
+                print(f"CHƯA XONG: batch {state['batch_id']} vẫn {status} — batch chưa có kết quả, chưa xuất file. "
+                      f"Chạy lại lệnh này để tiếp tục theo dõi "
+                      f"(đặt EXAM_GPT_BATCH_WAIT=<giây> để chờ lâu hơn, mặc định {max_wait_seconds:g}s).")
                 return None
             time.sleep(min(5.0, max(0.0, deadline - time.monotonic())))
         if status not in {"completed", "failed", "expired", "cancelled"}:
@@ -486,3 +522,31 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
                   counts={"completed": len(valid), "candidates": len(candidates),
                           "corrupted": len(output_corrupted) + len(error_corrupted)})
         return BatchOutcome(valid, candidates, report)
+
+
+def cancel_batch(client: Any, state_path: Path, file_key: str) -> str:
+    """Hủy batch đang chạy và đánh dấu state để lần chạy sau không bị chặn.
+
+    Trả về trạng thái batch do API trả về; chuỗi rỗng nghĩa là không có batch đang chạy.
+    """
+    with _batch_lock(state_path):
+        state = _read_state(state_path)
+        if state.get("status") not in _ACTIVE:
+            return ""
+        batch_id = state.get("batch_id")
+        if not batch_id:
+            raise ValueError("Batch có thể đã được gửi nhưng chưa lưu ID; kiểm tra trên OpenAI trước khi hủy.")
+        try:
+            batch = client.batches.cancel(batch_id)
+        except Exception as exc:
+            raise RuntimeError(f"Không hủy được batch {batch_id}: {redact(str(exc))}") from exc
+        status = str(_field(batch, "status") or "cancelling")
+        if status in {"completed", "failed", "expired"}:
+            raise ValueError(f"Batch {batch_id} đã kết thúc ({status}); không cần hủy. "
+                             "Chạy lại kèm --rebatch nếu muốn gửi nội dung hiện tại.")
+        state.update(status="cancelled", batch_status=status,
+                     cancelled_at=datetime.now(timezone.utc).isoformat())
+        write_json(state_path, state, reason="hủy batch theo yêu cầu")
+        log_event(file_key, "batch", "skip", custom_id=batch_id,
+                  message=f"người dùng hủy batch (status={status})")
+    return status

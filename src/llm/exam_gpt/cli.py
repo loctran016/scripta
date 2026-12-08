@@ -25,6 +25,8 @@ def _parser() -> argparse.ArgumentParser:
                         help="Đồng ý chạy Sync cho câu Batch chưa có kết quả hợp lệ")
     parser.add_argument("--rebatch", action="store_true",
                         help="Gửi Batch mới kể cả khi batch trước còn câu chưa xử lý")
+    parser.add_argument("--cancel-batch", action="store_true",
+                        help="Hủy batch đang chạy rồi dừng, để chạy lại với nội dung hiện tại")
     parser.add_argument("--dry-classify", action="store_true", help="Chỉ phân loại, không gọi API")
     parser.add_argument("--dry-run", action="store_true", help="Dừng sau bước truy xuất sách")
     parser.add_argument("--selftest", action="store_true", help="Kiểm tra API bằng dữ liệu mẫu")

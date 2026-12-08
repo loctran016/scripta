@@ -471,6 +471,21 @@ def test_run_prints_redacted_error(monkeypatch, context, capsys):
     assert capsys.readouterr().out.strip() == "ValueError: failed [đã ẩn]"
 
 
+def test_run_returns_waiting_status_when_batch_is_still_running(monkeypatch, context):
+    root, _, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *a: ([pdf], None))
+    monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *a: (root / "out", None))
+    monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, root)])
+    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: [])
+    monkeypatch.setattr(pipeline, "_run_file", lambda *a: True)
+    args = SimpleNamespace(inputs=[str(pdf)], out=str(root / "out"), book=None, yes=True)
+
+    assert pipeline.run(args, settings) == 3
+
+
 def test_run_selects_books_once_per_source(monkeypatch, context):
     root, book, settings = context
     source = root / "exams"

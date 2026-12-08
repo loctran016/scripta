@@ -61,6 +61,39 @@ def test_batch_resume_does_not_resubmit_and_reversed_output_matches_ids(monkeypa
     assert batch.pending_ids(path) == set()
 
 
+def test_timeout_says_not_done_and_resume_says_found(monkeypatch, tmp_path, capsys):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+
+    class Files:
+        def create(self, **kwargs):
+            return SimpleNamespace(id="input-file")
+
+    class Batches:
+        def create(self, **kwargs):
+            return SimpleNamespace(id="batch-1", status="validating")
+
+        def retrieve(self, batch_id):
+            return SimpleNamespace(status="in_progress", output_file_id=None, error_file_id=None)
+
+    client = SimpleNamespace(files=Files(), batches=Batches())
+    path = tmp_path / ".cache" / "exam_gpt" / "exam" / "hash" / "batch_state.json"
+    assert batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam",
+                           max_wait_seconds=0) is None
+    first = capsys.readouterr().out
+    assert "Đã gửi batch batch-1" in first
+    assert "CHƯA XONG" in first and "chưa xuất file" in first
+    assert batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam",
+                           max_wait_seconds=0) is None
+    second = capsys.readouterr().out
+    assert "Đã tìm thấy batch batch-1" in second and "không gửi lại" in second
+
+
+@pytest.mark.parametrize("value", ["-1", "0", "not-a-number", "inf", "1e999"])
+def test_invalid_batch_wait_uses_default(monkeypatch, value):
+    monkeypatch.setenv("EXAM_GPT_BATCH_WAIT", value)
+    assert batch._wait_seconds() == 600.0
+
+
 def test_expired_batch_returns_candidates_without_auto_sync(monkeypatch, tmp_path):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     lines = batch._make_lines("exam", requests)
@@ -339,6 +372,25 @@ def test_finished_unresolved_stale_state_requires_rebatch(monkeypatch, tmp_path)
     assert diagnostics[0][1]["changed_question_count"] == 2
 
 
+def test_finished_state_with_different_questions_requires_rebatch(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "finished", "batch_id": "batch-1",
+                                "fingerprint": "old-fingerprint",
+                                "custom_ids": {line["custom_id"]: [item.question.id for item in request.questions]
+                                               for line, request in zip(lines, requests)}}), encoding="utf-8")
+
+    class Forbidden:
+        def __getattr__(self, name):
+            raise AssertionError("không được gửi batch mới khi chưa --rebatch")
+
+    client = SimpleNamespace(files=Forbidden(), batches=Forbidden(), responses=Forbidden())
+    with pytest.raises(ValueError, match="--rebatch"):
+        batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam",
+                        max_wait_seconds=0)
+
+
 def test_finished_unresolved_matching_fingerprint_returns_old_candidates(monkeypatch, tmp_path):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     lines = batch._make_lines("exam", requests)
@@ -405,3 +457,53 @@ def test_batch_status_and_content_retry_temporary_errors(monkeypatch, tmp_path):
     assert metrics["retries"] == 2
     assert [entry[1]["event"] for entry in diagnostics] == ["retry", "retry"]
     assert [entry[1]["attempt"] for entry in diagnostics] == [1, 1]
+
+
+def test_cancel_batch_marks_state_and_unblocks_next_run(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "in_progress", "batch_id": "batch-1",
+                                "fingerprint": "old",
+                                "custom_ids": {"exam__g4__short__0": ["Q1"]}}), encoding="utf-8")
+    cancelled = []
+
+    class Batches:
+        def cancel(self, batch_id):
+            cancelled.append(batch_id)
+            return SimpleNamespace(status="cancelling")
+
+    client = SimpleNamespace(batches=Batches())
+    assert batch.cancel_batch(client, path, "exam") == "cancelling"
+    assert cancelled == ["batch-1"]
+    assert json.loads(path.read_text(encoding="utf-8"))["status"] == "cancelled"
+    assert batch.pending_ids(path) == set()
+    assert batch.cancel_batch(client, path, "exam") == ""
+
+
+def test_cancel_batch_without_saved_id_refuses(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "validating", "batch_id": None,
+                                "custom_ids": {"exam__g4__short__0": ["Q1"]}}), encoding="utf-8")
+
+    class Forbidden:
+        def __getattr__(self, name):
+            raise AssertionError("không được gọi API khi chưa có batch_id")
+
+    with pytest.raises(ValueError, match="chưa lưu ID"):
+        batch.cancel_batch(SimpleNamespace(batches=Forbidden()), path, "exam")
+
+
+def test_cancel_batch_on_finished_batch_refuses_and_keeps_state(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "in_progress", "batch_id": "batch-1",
+                                "custom_ids": {"exam__g4__short__0": ["Q1"]}}), encoding="utf-8")
+
+    class Batches:
+        def cancel(self, batch_id):
+            return SimpleNamespace(status="completed")
+
+    with pytest.raises(ValueError, match="đã kết thúc"):
+        batch.cancel_batch(SimpleNamespace(batches=Batches()), path, "exam")
+    assert json.loads(path.read_text(encoding="utf-8"))["status"] == "in_progress"

@@ -161,6 +161,86 @@ def test_invalid_review_keeps_original_without_fallback(monkeypatch):
     assert not result[0].reviewed
 
 
+def test_review_matches_bare_qnum_when_source_id_is_not_question_id(monkeypatch):
+    import json
+    q = _question(id="Q7_6", q_num="7", hint_group=1)
+    def call(prompt, user, files, model, keys, **kwargs):
+        return json.dumps({"fixes": [{"source_id": "7", "items": [
+            {"stem": q.stem, "options": q.options, "group_id": 6}]}]})
+    monkeypatch.setattr(p, "_call_review_model", call)
+    result = p._review_one_chunk([q], [], "first", "fallback", ["test"])
+    assert result[0].reviewed and result[0].hint_group == 6
+
+
+def test_review_without_change_is_cached_and_not_called_again(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    calls = []
+    q = _question()
+    def call(prompt, user, files, model, keys, **kwargs):
+        calls.append(1)
+        return json.dumps({"fixes": [{"source_id": q.id, "items": [
+            {"q_num": q.q_num, "stem": q.stem, "options": q.options,
+             "student_note": q.student_note, "group_id": q.hint_group}]}]})
+    monkeypatch.setattr(p, "_call_review_model", call)
+    class Doc:
+        def __len__(self):
+            return 1
+    first = p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc")
+    assert first == [p.replace(q, reviewed=True)]
+    cache = json.loads(p._review_cache_path(pdf, "abc").read_text(encoding="utf-8"))
+    assert cache["questions"][q.id]["items"] == []
+    second = p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc")
+    assert second == first
+    assert len(calls) == 1
+
+
+def test_review_with_no_usable_fixes_is_not_cached(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    calls = []
+    def call(prompt, user, files, model, keys, **kwargs):
+        calls.append(1)
+        return json.dumps({"fixes": []})
+    monkeypatch.setattr(p, "_call_review_model", call)
+    class Doc:
+        def __len__(self):
+            return 1
+    q = _question(reviewed=True)
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert len(calls) == 2
+    cache_path = p._review_cache_path(pdf, "abc")
+    assert not cache_path.exists()
+
+
+def test_review_failure_is_not_cached_so_next_run_retries(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    calls = []
+    def review(*args, **kwargs):
+        calls.append(1)
+        raise p._ReviewBudgetExceeded("hết ngân sách")
+    monkeypatch.setattr(p, "_review_one_chunk", review)
+    class Doc:
+        def __len__(self):
+            return 1
+    q = _question()
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert len(calls) == 2
+
+
 def test_exhausted_primary_uses_fallback_model(monkeypatch):
     import json
     q = _question()
@@ -240,6 +320,7 @@ def test_cross_page_overlap_and_resume_cache(monkeypatch, tmp_path):
     calls = []
     def review(chunk, files, *args, **kwargs):
         calls.append(files)
+        kwargs["successful_ids"].update(item.id for item in chunk)
         return [p.replace(chunk[0], reviewed=True)] if chunk else chunk
     monkeypatch.setattr(p, "_review_one_chunk", review)
     q = _question(start_page_idx=3, end_page_idx=4)
@@ -367,6 +448,7 @@ def test_review_cache_keeps_split_question(monkeypatch, tmp_path):
 
     def review(chunk, files, *args, **kwargs):
         calls.append(1)
+        kwargs["successful_ids"].update(item.id for item in chunk)
         return [p.replace(q, reviewed=True), split]
 
     monkeypatch.setattr(p, "_review_one_chunk", review)

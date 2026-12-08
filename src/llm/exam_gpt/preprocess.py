@@ -295,7 +295,7 @@ def parse_questions(
 
 
 # ---------------------------------------------------------------------------
-REVIEW_PROMPT_VERSION = "exam-gpt-review-v1"
+REVIEW_PROMPT_VERSION = "exam-gpt-review-v2"
 REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0)
 REVIEW_MIN_SIMILARITY = 0.6
 EMPTY_ANSWER_TEXT = "đáp án trống"
@@ -849,7 +849,8 @@ def _review_question_error(file_key: str | None, question_id: str, code: str, re
 
 
 def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]], model: str,
-                      fallback: str, keys: list[str], *, file_key: str | None = None) -> list[QuestionItem]:
+                      fallback: str, keys: list[str], *, file_key: str | None = None,
+                      successful_ids: set[str] | None = None) -> list[QuestionItem]:
   nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
   payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
               "student_note": q.student_note, "colored_fragments": q.colored_fragments,
@@ -872,8 +873,12 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
         fixes = _parse_review_json(raw)
       except (ValueError, TypeError) as exc:
         raise ValueError(f"JSON rà soát hỏng: {exc}") from exc
-      counts: Counter[str] = Counter()
-      by_id: dict[str, dict[str, Any]] = {}
+      qnum_ids: dict[str, list[str]] = {}
+      for q in chunk:
+        qnum_ids.setdefault(q.q_num.strip(), []).append(q.id)
+      expected = {q.id for q in chunk}
+      by_id: dict[str, list[dict[str, Any]]] = {}
+      unknown: list[str] = []
       for item in fixes:
         if not isinstance(item, dict):
           if file_key:
@@ -888,38 +893,52 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
                            code="REVIEW_INVALID_SOURCE_ID", raw_id=source_id,
                            action="bỏ qua ID không phải chuỗi; giữ câu gốc tương ứng")
           continue
-        counts[source_id] += 1
-        by_id[source_id] = item
-      expected = {q.id for q in chunk}
-      for extra in set(by_id) - expected:
-        if file_key:
-          log_diagnostic(file_key, "preprocess", event="review_extra_id", source_id=str(extra),
+        target = source_id if source_id in expected else None
+        if target is None:
+          qnum_match = qnum_ids.get(source_id.strip()) or []
+          target = qnum_match[0] if len(qnum_match) == 1 else None
+        if target is None:
+          unknown.append(source_id)
+          continue
+        by_id.setdefault(target, []).append(item)
+      if file_key:
+        for raw_id in dict.fromkeys(unknown):
+          log_diagnostic(file_key, "preprocess", event="review_extra_id", source_id=str(raw_id),
                          action="bỏ qua kết quả ID thừa")
       result: list[QuestionItem] = []
+      accepted = 0
       for q in chunk:
-        if counts.get(q.id, 0) == 0:
+        fixes_for_q = by_id.get(q.id) or []
+        if not fixes_for_q:
           _review_question_error(file_key, q.id, "REVIEW_MISSING_ID", "Thiếu kết quả cho câu")
           result.append(q)
           continue
-        if counts[q.id] > 1:
+        if len(fixes_for_q) > 1:
           _review_question_error(file_key, q.id, "REVIEW_DUPLICATE_ID",
-                                 "Có nhiều kết quả cùng ID", by_id[q.id])
+                                 "Có nhiều kết quả cùng ID", fixes_for_q[0])
           result.append(q)
           continue
         try:
-          clean, reason = _validate_review_items(q, by_id[q.id].get("items"))
+          clean, reason = _validate_review_items(q, fixes_for_q[0].get("items"))
         except (ValueError, TypeError, KeyError) as exc:
           clean, reason = None, str(exc)
         if clean is None:
           _review_question_error(file_key, q.id, "REVIEW_VALIDATION_ERROR",
-                                 reason or "không qua validator", by_id[q.id].get("items"))
+                                 reason or "không qua validator", fixes_for_q[0].get("items"))
           result.append(q)
           continue
         try:
           result.extend(_build_reviewed(q, clean))
+          accepted += 1
+          if successful_ids is not None:
+            successful_ids.add(q.id)
         except (KeyError, TypeError, ValueError) as exc:
           _review_question_error(file_key, q.id, "REVIEW_BUILD_ERROR", str(exc), clean)
           result.append(q)
+      if chunk and accepted == 0:
+        detail = (f"{len(unknown)} ID lạ, vd {', '.join(map(str, unknown[:3]))}"
+                  if unknown else "kết quả không qua kiểm tra")
+        print(f"[Gemini] Rà soát không dùng được câu nào ({detail}); giữ nguyên bản gốc.")
       return result
     except _ReviewBudgetExceeded:
       budget_exceeded = True
@@ -959,6 +978,8 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
       saved = {}
   usage_base = dict(_REVIEW_USAGE)
   result: list[QuestionItem] = []
+  accepted_total = 0
+  attempted_total = 0
   with tempfile.TemporaryDirectory(prefix="exam-gpt-review-") as temp_dir:
     paths = ([pdf_path] if len(doc) <= 7 else
              split_pdf_chunks(pdf_path, pages_per_chunk=4, out_dir=temp_dir))
@@ -970,27 +991,38 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
         entry = saved.get(q.id)
         expected = _review_fingerprint([q], source_hash, model, fallback)
         if (not force and isinstance(entry, dict) and entry.get("fingerprint") == expected
-                and isinstance(entry.get("items"), list) and entry["items"]):
+                and isinstance(entry.get("items"), list)):
           try:
             cached_items = [QuestionItem(**row) for row in entry["items"]]
-            chunk_results[q.id] = cached_items[0]
-            extras[q.id] = cached_items[1:]
-            continue
           except (TypeError, ValueError):
             saved.pop(q.id, None)
+          else:
+            if cached_items:
+              chunk_results[q.id] = cached_items[0]
+              extras[q.id] = cached_items[1:]
+            else:
+              chunk_results[q.id] = replace(q, reviewed=True)
+            continue
         pending.append(q)
       if pending:
+        attempted_total += len(pending)
         files = [(paths[0 if len(doc) <= 7 else start // 4].read_bytes(), "application/pdf")]
         if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
           files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
+        chunk_failed = False
+        successful_ids: set[str] = set()
         try:
-          reviewed = _review_one_chunk(pending, files, model, fallback, keys, file_key=file_key)
+          reviewed = _review_one_chunk(pending, files, model, fallback, keys,
+                                       file_key=file_key, successful_ids=successful_ids)
         except _ReviewBudgetExceeded:
           print(f"[Gemini] Nhóm trang {start + 1}-{end} hết ngân sách thời gian; giữ bản gốc.")
           reviewed = pending
+          chunk_failed = True
         except (OSError, ValueError, RuntimeError) as exc:
           print(f"[Gemini] Nhóm trang {start + 1}-{end} lỗi {type(exc).__name__}; giữ bản gốc.")
           reviewed = pending
+          chunk_failed = True
+        accepted_total += len(successful_ids)
         by_base: dict[str, list[QuestionItem]] = {}
         for item in reviewed:
           by_base.setdefault(item.id.split("_s", 1)[0], []).append(item)
@@ -999,15 +1031,23 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
           items = by_base.get(q.id, [q])
           chunk_results[q.id] = items[0]
           extras[q.id] = items[1:]
-          if items[0].reviewed:
-            saved[q.id] = {"fingerprint": _review_fingerprint([q], source_hash, model, fallback),
-                           "items": [asdict(item) for item in items]}
-            changed = True
+          if chunk_failed or q.id not in successful_ids:
+            continue
+          original = asdict(q)
+          reviewed_item = asdict(items[0])
+          reviewed_item["reviewed"] = original["reviewed"]
+          unchanged = len(items) == 1 and reviewed_item == original
+          saved[q.id] = {"fingerprint": _review_fingerprint([q], source_hash, model, fallback),
+                         "items": [] if unchanged else [asdict(item) for item in items]}
+          changed = True
         if changed:
           _atomic_json(cache_path, {"questions": saved})
       for q in chunk:
         result.append(chunk_results.get(q.id, q))
         result.extend(extras.get(q.id, []))
+  if attempted_total and not accepted_total:
+    print(f"[Gemini] Rà soát {attempted_total} câu nhưng không nhận được câu sửa nào; "
+          "đề sẽ được giải bằng bản phân tích gốc (dùng --force để rà soát lại).")
   if metrics is not None:
     metrics["review_input_tokens"] = metrics.get("review_input_tokens", 0) + (_REVIEW_USAGE["input"] - usage_base["input"])
     metrics["review_output_tokens"] = metrics.get("review_output_tokens", 0) + (_REVIEW_USAGE["output"] - usage_base["output"])

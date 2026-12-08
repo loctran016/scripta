@@ -18,7 +18,7 @@ from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
 from src.llm.exam_logging import ExamFileLogger, activate_logger, log_prompt, restore_logger
 from src.llm.exam_logging import log_print as print
-from .batch import NOT_RECOMMENDED, _read_state, pending_ids, run_batch
+from .batch import NOT_RECOMMENDED, _read_state, cancel_batch, pending_ids, run_batch
 from .books import ensure_store, save_pending_selection, save_selection, select_books
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
@@ -256,13 +256,77 @@ def _new_openai_client() -> OpenAI:
     return OpenAI(timeout=180.0, max_retries=0)
 
 
+def _batch_questions(state: dict) -> dict[str, dict]:
+    """Đọc nội dung câu hỏi của batch đã gửi từ file jsonl đã lưu."""
+    try:
+        lines = Path(str(state.get("input_path") or "")).read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError):
+        return {}
+    questions: dict[str, dict] = {}
+    for line in lines:
+        try:
+            payload = json.loads(json.loads(line)["body"]["input"][1]["content"][0]["text"])
+        except (ValueError, TypeError, KeyError, IndexError):
+            continue
+        for item in payload.get("questions") or []:
+            if isinstance(item, dict) and item.get("id"):
+                questions[str(item["id"])] = item
+    return questions
+
+
+def _batch_content_diff(state: dict, questions: list, settings: Settings) -> str:
+    """Mô tả phần đã đổi so với nội dung batch đang chạy; chuỗi rỗng nghĩa là khớp."""
+    sent = _batch_questions(state)
+    if not sent:
+        return ""
+    sent_groups: dict[str, int] = {}
+    for custom_id, ids in (state.get("custom_ids") or {}).items():
+        match = re.search(r"__g(\d+)__", str(custom_id))
+        if not match or not isinstance(ids, list):
+            continue
+        for question_id in ids:
+            sent_groups[str(question_id)] = int(match.group(1))
+    changed: list[str] = []
+    moved: list[str] = []
+    for question in questions:
+        previous = sent.get(question.id)
+        if previous is None:
+            continue
+        same_text = (unicodedata.normalize("NFC", str(previous.get("stem") or ""))
+                     == unicodedata.normalize("NFC", question.stem)
+                     and [unicodedata.normalize("NFC", str(option)) for option in previous.get("options") or []]
+                     == [unicodedata.normalize("NFC", option) for option in question.options])
+        group = classify_question(question, settings.long_stem_words, settings.long_option_words)[0]
+        if not same_text:
+            changed.append(question.id)
+        if sent_groups.get(question.id) not in (None, group):
+            moved.append(question.id)
+    if not changed and not moved:
+        return ""
+    parts = [f"{len(changed)} câu đổi nội dung"] if changed else []
+    if moved:
+        parts.append(f"{len(moved)} câu đổi nhóm")
+    ids = list(dict.fromkeys(changed + moved))
+    preview = ", ".join(ids[:5]) + ("…" if len(ids) > 5 else "")
+    return f"Đề đã khác batch đang chạy ({', '.join(parts)}: {preview})."
+
+
+def _cancel_running_batch(client: Any, state_path: Path, file_key: str) -> None:
+    status = cancel_batch(client, state_path, file_key)
+    if not status:
+        print("Không có batch đang chạy để hủy.")
+        return
+    print(f"Đã hủy batch ({status}); chưa xuất file và không gửi batch mới. "
+          "Chạy lại lệnh này để gửi batch với nội dung hiện tại.")
+
 def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any,
-              selected: list[Path]) -> None:
+              selected: list[Path]) -> bool:
     file_key = common.make_file_key(pdf)
     logger = ExamFileLogger(pdf)
     logger_token = activate_logger(logger)
     succeeded = False
     failure: Exception | None = None
+    waiting_batch = False
     try:
         log_event(file_key, "exam", "start")
         log_diagnostic(file_key, "pipeline", event="run_start", pdf=str(pdf), source=str(source),
@@ -282,6 +346,11 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
         save_selection(source, stores)
         ensure_ocr(pdf)
+        state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
+        if getattr(args, "cancel_batch", False):
+            _cancel_running_batch(client, state_path, file_key)
+            succeeded = True
+            return False
         subject, label = _subject(pdf, args.subject)
         metrics: dict[str, Any] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0,
                                   "warning_questions": 0, "question_errors": 0, "request_errors": 0,
@@ -304,8 +373,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             if not failures:
                 print(f"{pdf.name}: không có câu lỗi cần chạy lại.")
                 succeeded = True
-                return
-        state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
+                return False
         pending = pending_ids(state_path)
         finished_unresolved = _read_state(state_path).get("status") == "finished_unresolved"
         if pending and args.mode != "batch" and not args.dry_run:
@@ -314,6 +382,13 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                          "settings": asdict(settings), "formula_mode": args.formula_mode}
         if pending and _read_state(state_path).get("context") != batch_context:
             raise ValueError("Sách hoặc cấu hình khác batch đang chạy; dừng để tránh gửi trùng.")
+        if pending and not args.dry_run:
+            difference = _batch_content_diff(_read_state(state_path), questions, settings)
+            if difference:
+                raise ValueError(
+                    difference + " Dừng để tránh gửi trùng. Muốn lấy kết quả batch cũ: chạy lại với "
+                    "--no-ai-review (chỉ đúng khi batch cũ gửi từ bản chưa rà soát). "
+                    "Muốn gửi bản hiện tại: --cancel-batch rồi chạy lại.")
         for store in stores:
             print(f"Sách: {store.path.name} | store: …{store.vector_store_id[-8:]} | chunk {store.chunk}/{store.overlap} | {len(questions)} câu")
         results: dict[str, dict] = {}
@@ -355,17 +430,23 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         request_ids = {item.question.id for request in requests for item in request.questions}
         if pending and pending != request_ids:
             raise ValueError("Các câu của batch đang chạy không còn khớp; dừng để tránh gửi trùng.")
-        print(f"Dự kiến {len(requests)} yêu cầu; dùng lại {metrics['reused']} câu từ cache.")
+        if pending:
+            print(f"Đang theo dõi batch cũ: {len(pending)} câu chưa có kết quả, "
+                  f"dùng lại {metrics['reused']} câu từ cache; không gửi yêu cầu mới.")
+        else:
+            print(f"Dự kiến {len(requests)} yêu cầu; dùng lại {metrics['reused']} câu từ cache.")
         if args.dry_run:
             succeeded = True
-            return
+            return False
         if args.mode == "batch":
             outcome = run_batch(client, requests, settings, args.formula_mode, stores, state_path, file_key,
                                 metrics=metrics, context=batch_context,
                                 allow_resubmit=bool(getattr(args, "rebatch", False)))
             if outcome is None:
+                waiting_batch = True
                 succeeded = True
-                return
+                print("Chưa xuất file kết quả: batch còn chạy. Đây chưa phải là đề đã giải xong.")
+                return True
             report = outcome.report or {}
             metrics["batch_requests"] = int(report.get("requests") or 0)
             metrics["batch_pass"] = int(report.get("pass_requests") or 0)
@@ -407,6 +488,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                   tokens={"input": metrics["input_tokens"], "output": metrics["output_tokens"]})
         logger.write(f"Đã xuất {path}\n")
         succeeded = True
+        return False
     except Exception as exc:
         failure = exc
         log_diagnostic(file_key, "pipeline", event="run_error", error_class=type(exc).__name__,
@@ -417,7 +499,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         log_event(file_key, "exam", "error", error_class=type(exc).__name__, message=redact(str(exc)))
         raise
     finally:
-        logger.finish(succeeded, failure)
+        logger.finish(succeeded, failure, waiting_batch)
         restore_logger(logger_token)
 
 
@@ -429,6 +511,7 @@ def run(args: Any, settings: Settings) -> int:
         return 1
     out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
     failed = False
+    waiting = False
     if not os.getenv("OPENAI_API_KEY"):
         common.load_project_env()
     selections: dict[Path, list[Path] | Exception] = {}
@@ -446,8 +529,8 @@ def run(args: Any, settings: Settings) -> int:
             selected = selections[source_key]
             if isinstance(selected, Exception):
                 raise selected
-            _run_file(pdf, source, out_root, args, settings, None, selected)
+            waiting = _run_file(pdf, source, out_root, args, settings, None, selected) or waiting
         except Exception as exc:
             print(f"{type(exc).__name__}: {redact(str(exc))}")
             failed = True
-    return int(failed)
+    return 1 if failed else 3 if waiting else 0

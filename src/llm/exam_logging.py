@@ -189,13 +189,14 @@ class ExamFileLogger:
         self.write(f"❌ {type(error).__name__}: {error}\n")
         self.write(traceback.format_exc(), update_status=False)
 
-    def finish(self, success: bool, error: Exception | None = None) -> None:
+    def finish(self, success: bool, error: Exception | None = None, waiting: bool = False) -> None:
         if self._finished:
             return
         if error is not None:
             self.exception(error)
         duration = time.monotonic() - self._started
-        outcome = "thành công" if success else "thất bại"
+        outcome = ("CHƯA XONG — đang chờ batch" if waiting
+                   else "thành công" if success else "thất bại")
         summary = (
             f"Tổng kết: {outcome} | Thời gian: {duration:.1f}s | "
             f"Log: {self.log_path}\n"
