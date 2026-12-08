@@ -17,6 +17,8 @@ class Settings:
     long_per_request: int
     out_tokens_per_q: int
     file_search_results: int
+    chunk_size: int
+    chunk_overlap: int
     mode: str
     review_model: str
     review_fallback_model: str
@@ -41,6 +43,8 @@ def load_settings() -> Settings:
         long_per_request=_positive_int("EXAM_GPT_LONG_PER_REQUEST", 10),
         out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
         file_search_results=_positive_int("EXAM_GPT_FILE_SEARCH_RESULTS", 5),
+        chunk_size=_positive_int("EXAM_GPT_CHUNK_SIZE", 500),
+        chunk_overlap=int(os.getenv("EXAM_GPT_CHUNK_OVERLAP") or 100),
         mode=os.getenv("EXAM_GPT_MODE") or "sync",
         review_model=os.getenv("EXAM_GPT_REVIEW_MODEL") or "gemini-3.1-flash-lite",
         review_fallback_model=os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or "gemini-3.8-flash",

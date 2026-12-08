@@ -24,6 +24,7 @@ from src.core.ai_client import classify_gemini_error, extract_clean_json, parse_
 from src.core.pdf_utils import PDFError, inspect_pdf, open_pdf, split_pdf_chunks
 from src.core.prompts import render_prompt
 from src.core.quality_check import clean_exam_text, normalize_nfc as _normalize_nfc
+from .storage import write_json
 
 DEFAULT_IMG_DIR = common.ROOT_DIR / ".cache" / "exam_gpt" / "images"
 
@@ -741,14 +742,7 @@ def _review_cache_path(pdf_path: Path, source_hash: str) -> Path:
 
 
 def _atomic_json(path: Path, payload: Any) -> None:
-  path.parent.mkdir(parents=True, exist_ok=True)
-  fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
-  try:
-    with os.fdopen(fd, "w", encoding="utf-8") as stream:
-      json.dump(payload, stream, ensure_ascii=False, indent=2)
-    os.replace(name, path)
-  finally:
-    Path(name).unlink(missing_ok=True)
+  write_json(path, payload, reason="lưu tiến độ rà soát Gemini")
 
 
 def _review_fingerprint(questions: list[QuestionItem], source_hash: str, model: str, fallback: str) -> str:
