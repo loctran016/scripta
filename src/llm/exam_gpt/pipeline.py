@@ -343,7 +343,8 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 continue
             item.passages = search_question(client, q, stores, settings.file_search_results,
                                             force=args.force and q.id not in pending,
-                                            metrics=metrics, file_key=file_key)
+                                            metrics=metrics, file_key=file_key,
+                                            max_retries=settings.max_retries)
             log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
             items.append(item)
             if args.dry_run:

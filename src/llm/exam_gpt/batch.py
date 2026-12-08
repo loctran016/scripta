@@ -18,9 +18,10 @@ from typing import Any, Iterator
 from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .config import Settings
-from .events import log_diagnostic, log_event
+from .events import log_diagnostic, log_event, redact
 from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED, SolveRequest,
-                    add_usage, parse_response, result_cache_path)
+                    _is_retryable_error, _labels, _retry_delay, add_usage, parse_response,
+                    result_cache_path)
 from .storage import write_json
 
 _ACTIVE = {"submitting", "validating", "in_progress", "finalizing", "cancelling"}
@@ -85,11 +86,32 @@ def _fingerprint(lines: list[dict]) -> str:
     return hashlib.sha256(json.dumps(lines, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-def _jsonl_output(client: Any, file_id: str | None) -> tuple[list[dict], list[dict]]:
+def _call_with_retry(operation: Any, settings: Settings, metrics: dict | None, file_key: str,
+                     question_ids: list[str], operation_name: str) -> Any:
+    for attempt in range(settings.max_retries):
+        try:
+            return operation()
+        except Exception as exc:
+            message = redact(str(exc))
+            if not _is_retryable_error(exc) or attempt + 1 >= settings.max_retries:
+                raise RuntimeError(
+                    f"Lỗi Batch API {operation_name} {type(exc).__name__}: {message}") from exc
+            log_diagnostic(file_key, "batch", event="retry",
+                           question_id=question_ids[0] if len(question_ids) == 1 else question_ids,
+                           attempt=attempt + 1, error_class=type(exc).__name__, message=message)
+            if metrics is not None:
+                metrics["retries"] = metrics.get("retries", 0) + 1
+            time.sleep(_retry_delay(attempt))
+    raise RuntimeError(f"Không thể thực hiện Batch API {operation_name}.")
+
+
+def _jsonl_output(client: Any, file_id: str | None, settings: Settings, metrics: dict | None,
+                  file_key: str, question_ids: list[str]) -> tuple[list[dict], list[dict]]:
     """Đọc JSONL; trả các dòng hợp lệ và các dòng hỏng kèm vị trí/nội dung xem trước."""
     if not file_id:
         return [], []
-    response = client.files.content(file_id)
+    response = _call_with_retry(lambda: client.files.content(file_id), settings, metrics,
+                                file_key, question_ids, "files.content")
     text = _field(response, "text", "")
     if callable(text):
         text = text()
@@ -287,14 +309,16 @@ def _read_outputs(output_rows: list[dict], error_rows: list[dict], request_by_id
                       error_class=str(error["code"]), message=f"{qid}: {error['reason']}")
         for qid, result in outcome.results.items():
             if result.get("status") == "error":
-                candidates[qid] = SyncCandidate(qid, "FIELD_ANSWER_NULL", RECOMMENDED,
+                retry = (NOT_RECOMMENDED if len(_labels(items_by_id[qid].question)) < 2 else UNCERTAIN)
+                candidates[qid] = SyncCandidate(qid, "FIELD_ANSWER_NULL", retry,
                                                 "Model trả answer=null; chưa có kết quả hợp lệ")
                 log_diagnostic(file_key, "batch", event="question_error", **batch_info,
                               custom_id=custom_id, http_status=200, question_id=qid,
                               code="FIELD_ANSWER_NULL", message="Model trả answer=null",
                               parse_status="ok", validation_status="error",
-                              retry_class=RECOMMENDED, sync_candidate=True,
-                              action="đưa vào Sync candidates; giữ answer-null warning")
+                              retry_class=retry, sync_candidate=retry != NOT_RECOMMENDED,
+                              action=("ghi nhận, không Sync" if retry == NOT_RECOMMENDED
+                                      else "đưa vào Sync candidates; giữ answer-null warning"))
                 log_event(file_key, "batch", "error", custom_id=custom_id,
                           error_class="FIELD_ANSWER_NULL", message=f"{qid}: answer=null")
         for qid, messages in outcome.warnings.items():
@@ -367,6 +391,17 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             if not state.get("batch_id"):
                 raise ValueError("Batch có thể đã được gửi nhưng chưa lưu được ID; kiểm tra trên OpenAI trước khi tiếp tục.")
         elif state.get("status") == "finished_unresolved" and not allow_resubmit:
+            if state.get("fingerprint") != fingerprint:
+                previous_ids = {qid for values in (state.get("custom_ids") or {}).values()
+                                if isinstance(values, list) for qid in values}
+                current_ids = {item.question.id for request in requests for item in request.questions}
+                log_diagnostic(file_key, "batch", code="BATCH_STATE_STALE",
+                               new_question_count=len(current_ids - previous_ids),
+                               changed_question_count=len(current_ids & previous_ids),
+                               question_count=len(current_ids))
+                raise ValueError(
+                    "Nội dung câu hỏi đã khác batch trước (finished_unresolved); "
+                    "chạy lại với --rebatch để gửi batch mới.")
             print("Batch trước còn câu chưa xử lý; không gửi batch mới (dùng --rebatch nếu muốn gửi lại).")
             return _outcome_from_state(state, requests)
         else:
@@ -395,8 +430,10 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             write_json(state_path, state, reason="lưu ID batch sau khi gửi")
             log_event(file_key, "batch", "start", custom_id=batch_id, counts={"requests": len(lines)})
         deadline = time.monotonic() + max_wait_seconds
+        question_ids = [item.question.id for request in requests for item in request.questions]
         while True:
-            batch = client.batches.retrieve(state["batch_id"])
+            batch = _call_with_retry(lambda: client.batches.retrieve(state["batch_id"]), settings,
+                                     metrics, file_key, question_ids, "batches.retrieve")
             status = _field(batch, "status")
             if status not in _ACTIVE:
                 break
@@ -406,8 +443,10 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             time.sleep(min(5.0, max(0.0, deadline - time.monotonic())))
         if status not in {"completed", "failed", "expired", "cancelled"}:
             raise RuntimeError(f"Trạng thái batch không nhận diện: {status}")
-        output_rows, output_corrupted = _jsonl_output(client, _field(batch, "output_file_id"))
-        error_rows, error_corrupted = _jsonl_output(client, _field(batch, "error_file_id"))
+        output_rows, output_corrupted = _jsonl_output(
+            client, _field(batch, "output_file_id"), settings, metrics, file_key, question_ids)
+        error_rows, error_corrupted = _jsonl_output(
+            client, _field(batch, "error_file_id"), settings, metrics, file_key, question_ids)
         batch_info = {"batch_id": state.get("batch_id"), "batch_status": status,
                       "output_file_id": _field(batch, "output_file_id"),
                       "error_file_id": _field(batch, "error_file_id")}

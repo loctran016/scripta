@@ -259,6 +259,9 @@ def test_question_start_regex_does_not_split_decimals():
     assert p.Q_START_RE.match("Câu 1:Bệnh nhân nam")
     assert p.Q_START_RE.match("12. Viêm phổi")
     assert p.Q_START_RE.match("12.Viêm phổi")
+    assert p.Q_START_RE.match("12, Viêm phổi")
+    assert p.Q_START_RE.match("Câu 3,Bệnh nhân")
+    assert not p.Q_START_RE.match("2,5 ml mỗi 8 giờ")
     assert p.Q_START_RE.match("1:Bệnh nhân nam")
 
 

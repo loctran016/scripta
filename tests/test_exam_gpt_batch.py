@@ -226,9 +226,16 @@ def test_duplicate_custom_id_across_output_and_error_is_not_selected(monkeypatch
     assert "Q1" not in outcome.results
 
 
-def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(monkeypatch, tmp_path):
+@pytest.mark.parametrize(
+    "options,retry",
+    [(["A. aspirin"], batch.NOT_RECOMMENDED),
+     (["A. aspirin", "B. insulin", "C. heparin", "D. saline"], batch.UNCERTAIN)],
+)
+def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(
+        monkeypatch, tmp_path, options, retry):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     requests = requests[:1]
+    requests[0].questions[0].question.options = options
     lines = batch._make_lines("exam", requests)
     row = _row(lines[0]["custom_id"], requests[0])
     body = row["response"]["body"]
@@ -240,6 +247,7 @@ def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(monkeypatch,
                               "exam", max_wait_seconds=0)
     assert outcome.results == {}
     assert outcome.candidates[0].code == "FIELD_ANSWER_NULL"
+    assert outcome.candidates[0].retry == retry
     assert outcome.report["pass_requests"] == 0
     assert outcome.report["error_questions"] == 1
 
@@ -304,11 +312,14 @@ def test_question_validation_error_keeps_other_questions(monkeypatch, tmp_path):
         ("Q1", "BATCH_QUESTION_VALIDATION_ERROR")]
 
 
-def test_finished_unresolved_does_not_submit_without_rebatch(monkeypatch, tmp_path):
+def test_finished_unresolved_stale_state_requires_rebatch(monkeypatch, tmp_path):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     lines = batch._make_lines("exam", requests)
     path = tmp_path / "batch_state.json"
     path.write_text(json.dumps({"status": "finished_unresolved", "batch_id": "batch-1",
+                                "fingerprint": "old-fingerprint",
+                                "custom_ids": {line["custom_id"]: [item.question.id for item in request.questions]
+                                               for line, request in zip(lines, requests)},
                                 "candidates": [{"question_id": "Q2", "code": "BATCH_OUTPUT_MISSING",
                                                 "retry": "RECOMMENDED", "detail": "thiếu"}],
                                 "report": {"requests": 2}}), encoding="utf-8")
@@ -318,7 +329,79 @@ def test_finished_unresolved_does_not_submit_without_rebatch(monkeypatch, tmp_pa
             raise AssertionError("không được gọi API khi chưa --rebatch")
 
     client = SimpleNamespace(files=Forbidden(), batches=Forbidden(), responses=Forbidden())
-    outcome = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam", max_wait_seconds=0)
+    diagnostics = []
+    monkeypatch.setattr(batch, "log_diagnostic",
+                        lambda *args, **kwargs: diagnostics.append((args, kwargs)))
+    with pytest.raises(ValueError, match="Nội dung câu hỏi đã khác batch trước"):
+        batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam",
+                        max_wait_seconds=0)
+    assert diagnostics[0][1]["code"] == "BATCH_STATE_STALE"
+    assert diagnostics[0][1]["changed_question_count"] == 2
+
+
+def test_finished_unresolved_matching_fingerprint_returns_old_candidates(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "finished_unresolved", "batch_id": "batch-1",
+                                "fingerprint": batch._fingerprint(lines),
+                                "custom_ids": {line["custom_id"]: [item.question.id for item in request.questions]
+                                               for line, request in zip(lines, requests)},
+                                "candidates": [{"question_id": "Q2", "code": "BATCH_OUTPUT_MISSING",
+                                                "retry": "RECOMMENDED", "detail": "thiếu"}],
+                                "report": {"requests": 2}}), encoding="utf-8")
+
+    class Forbidden:
+        def __getattr__(self, name):
+            raise AssertionError("không được gọi API khi chưa --rebatch")
+
+    client = SimpleNamespace(files=Forbidden(), batches=Forbidden(), responses=Forbidden())
+    outcome = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam",
+                              max_wait_seconds=0)
     assert outcome.results == {}
     assert [c.question_id for c in outcome.candidates] == ["Q2"]
     assert outcome.report["requests"] == 2
+
+
+def test_batch_status_and_content_retry_temporary_errors(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    settings = replace(settings, max_retries=2)
+    lines = batch._make_lines("exam", requests)
+    output = "\n".join(json.dumps(_row(line["custom_id"], request), ensure_ascii=False)
+                       for line, request in zip(lines, requests))
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    monkeypatch.setattr(batch, "_retry_delay", lambda _: 0)
+    monkeypatch.setattr(batch.time, "sleep", lambda _: None)
+    metrics, diagnostics = {}, []
+    monkeypatch.setattr(batch, "log_diagnostic",
+                        lambda *args, **kwargs: diagnostics.append((args, kwargs)))
+
+    class ServiceUnavailable(Exception):
+        status_code = 503
+
+    class Files:
+        calls = 0
+
+        def content(self, file_id):
+            self.calls += 1
+            if self.calls == 1:
+                raise ServiceUnavailable("content temporarily unavailable")
+            return SimpleNamespace(text=output)
+
+    class Batches:
+        calls = 0
+
+        def retrieve(self, batch_id):
+            self.calls += 1
+            if self.calls == 1:
+                raise ServiceUnavailable("retrieve temporarily unavailable")
+            return SimpleNamespace(status="completed", output_file_id="output", error_file_id=None)
+
+    files, batches = Files(), Batches()
+    outcome = batch.run_batch(
+        SimpleNamespace(files=files, batches=batches), requests, settings, "calc_only",
+        [store], path, "exam", max_wait_seconds=0, metrics=metrics)
+    assert set(outcome.results) == {"Q1", "Q2"}
+    assert metrics["retries"] == 2
+    assert [entry[1]["event"] for entry in diagnostics] == ["retry", "retry"]
+    assert [entry[1]["attempt"] for entry in diagnostics] == [1, 1]

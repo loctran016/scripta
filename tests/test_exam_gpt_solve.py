@@ -161,6 +161,58 @@ def test_search_is_per_question_cached_and_uses_store_settings(context):
     assert calls[0][1]["rewrite_query"] is False and calls[0][1]["max_num_results"] == 10
 
 
+def test_search_retries_transient_error_and_counts_diagnostic(monkeypatch, context):
+    root, book, _ = context
+    monkeypatch.setattr(retrieval.common, "ROOT_DIR", root)
+    monkeypatch.setattr(solve, "_retry_delay", lambda _: 0)
+    monkeypatch.setattr(solve.time, "sleep", lambda _: None)
+    diagnostics, calls = [], []
+
+    class ServiceUnavailable(Exception):
+        status_code = 503
+
+    def search(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise ServiceUnavailable("temporarily unavailable")
+        return SimpleNamespace(data=[SimpleNamespace(
+            score=0.9, content=[SimpleNamespace(text="Tim bơm máu")])])
+
+    monkeypatch.setattr(retrieval, "log_diagnostic",
+                        lambda *args, **kwargs: diagnostics.append((args, kwargs)))
+    metrics = {}
+    question = _item("Q1").question
+    result = retrieval.search_question(
+        SimpleNamespace(vector_stores=SimpleNamespace(search=search)), question,
+        [book], 5, force=True, metrics=metrics, file_key="exam", max_retries=2)
+
+    assert [passage.text for passage in result] == ["Tim bơm máu"]
+    assert len(calls) == 2
+    assert metrics["retries"] == 1
+    assert diagnostics[0][1]["event"] == "retry"
+    assert diagnostics[0][1]["question_id"] == "Q1"
+    assert diagnostics[0][1]["attempt"] == 1
+
+
+def test_search_does_not_retry_bad_request(monkeypatch, context):
+    from openai import BadRequestError
+
+    _, book, _ = context
+    error = BadRequestError.__new__(BadRequestError)
+    Exception.__init__(error, "invalid request")
+    calls = []
+
+    def search(*args, **kwargs):
+        calls.append(1)
+        raise error
+
+    with pytest.raises(RuntimeError, match="BadRequestError"):
+        retrieval.search_question(
+            SimpleNamespace(vector_stores=SimpleNamespace(search=search)),
+            _item("Q1").question, [book], 5, force=True, max_retries=3)
+    assert calls == [1]
+
+
 def test_search_cleans_query_filters_garbage_and_oversamples(context):
     _, book, _ = context
     calls = []

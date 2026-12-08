@@ -47,7 +47,10 @@ SHARED_IMG_RE = re.compile(
 )
 # Số thứ tự được phép sát dấu câu; dấu chấm không được theo sau bởi chữ số
 # (có hoặc không có khoảng trắng), để không nhận nhầm số thập phân.
-Q_START_RE = re.compile(r"^(?:Câu\s*)?(\d+)\s*(?::\s*|\)\s*|\.(?!\s*\d)\s*)(.+)$", re.IGNORECASE)
+Q_START_RE = re.compile(
+    r"^(?:Câu\s*)?(\d+)\s*(?::\s*|\)\s*|\.(?!\s*\d)\s*|,(?!\s*\d)\s*)(.+)$",
+    re.IGNORECASE,
+)
 OPT_START_RE = re.compile(r"^([A-D])\s*[.)]\s*(.*)", re.IGNORECASE)
 
 HEADER_FOOTER_RE = re.compile(

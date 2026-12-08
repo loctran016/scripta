@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import time
 import unicodedata
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -11,7 +12,7 @@ from typing import Any
 
 from src.core import common
 from .books import BookStore, _field
-from .events import log_diagnostic
+from .events import log_diagnostic, redact
 from .preprocess import QuestionItem
 from .storage import write_json
 
@@ -145,7 +146,7 @@ def _cache_entries(path: Path) -> list[dict[str, Any]] | None:
 
 def search_question(client: Any, question: QuestionItem, books: list[BookStore], top_k: int,
                     *, force: bool = False, metrics: dict | None = None,
-                    file_key: str | None = None) -> list[Passage]:
+                    file_key: str | None = None, max_retries: int = 3) -> list[Passage]:
     options = []
     for option in question.options:
         clean_option = re.sub(r"^\s*[A-D]\s*[.)]\s*", "", option, flags=re.I)
@@ -160,8 +161,25 @@ def search_question(client: Any, question: QuestionItem, books: list[BookStore],
         if entries is None:
             if metrics is not None:
                 metrics["search_calls"] = metrics.get("search_calls", 0) + 1
-            response = client.vector_stores.search(book.vector_store_id, query=query,
-                                                   max_num_results=top_k * 2, rewrite_query=False)
+            from .solve import _is_retryable_error, _retry_delay
+
+            for attempt in range(max_retries):
+                try:
+                    response = client.vector_stores.search(
+                        book.vector_store_id, query=query, max_num_results=top_k * 2,
+                        rewrite_query=False)
+                    break
+                except Exception as exc:
+                    message = redact(str(exc))
+                    if not _is_retryable_error(exc) or attempt + 1 >= max_retries:
+                        raise RuntimeError(
+                            f"Lỗi truy xuất sách {type(exc).__name__}: {message}") from exc
+                    log_diagnostic(file_key, "retrieval", event="retry", question_id=question.id,
+                                   attempt=attempt + 1, error_class=type(exc).__name__,
+                                   message=message)
+                    if metrics is not None:
+                        metrics["retries"] = metrics.get("retries", 0) + 1
+                    time.sleep(_retry_delay(attempt))
             entries = []
             for item in _field(response, "data", []):
                 score = float(_field(item, "score", 0) or 0)
