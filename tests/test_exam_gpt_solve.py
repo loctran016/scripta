@@ -154,7 +154,55 @@ def test_search_is_per_question_cached_and_uses_store_settings(context):
     q = _item("Q1").question
     assert retrieval.search_question(client, q, [book], 5) == retrieval.search_question(client, q, [book], 5)
     assert len(calls) == 1
-    assert calls[0][1]["rewrite_query"] is False and calls[0][1]["max_num_results"] == 5
+    assert calls[0][1]["rewrite_query"] is False and calls[0][1]["max_num_results"] == 10
+
+
+def test_search_cleans_query_filters_garbage_and_oversamples(context):
+    _, book, _ = context
+    calls = []
+    chunks = [
+        "CÂU HỎI TỰ LƯỢNG GIÁ\nA. một\nB. hai\nC. ba",
+        "TÀI LIỆU THAM KHẢO",
+        "Nguyen et al. (2020)\nNhà xuất bản Y khoa",
+        "| WHO | Tổ chức Y tế Thế giới |\n| ABC | Ví dụ |\n| XYZ | Mẫu |",
+        "Chọn một câu đúng",
+        "Đoạn sách phù hợp.",
+    ]
+
+    def search(store_id, **kwargs):
+        calls.append((store_id, kwargs))
+        return SimpleNamespace(data=[
+            SimpleNamespace(score=0.9, content=[SimpleNamespace(text=chunk)])
+            for chunk in chunks
+        ])
+
+    client = SimpleNamespace(vector_stores=SimpleNamespace(search=search))
+    question = _item("Q1").question
+    question.options = ["A. Tâm thất trái", "B. Tâm thất phải",
+                        "C. đáp án trống", "D. Đáp án trùng với phương án A"]
+    passages = retrieval.search_question(client, question, [book], 1, force=True)
+    assert calls[0][1]["query"] == "Tim bơm máu ở đâu? Tâm thất trái Tâm thất phải"
+    assert calls[0][1]["max_num_results"] == 2
+    assert [passage.text for passage in passages] == ["Đoạn sách phù hợp."]
+
+
+def test_quote_normalization_matches_math_markdown_and_keeps_model_quote(context):
+    _, book, _ = context
+    book.path.write_text("# Chỉ số\nBMI 18 $\\text{kg/m}^2$\n", encoding="utf-8")
+    quote = "BMI 18 kg/m2"
+    passage = retrieval.Passage("BMI 18 $\\text{kg/m}^2$", str(book.path), 0.9)
+    result, heading = retrieval.verify_quote(quote, ["S1"], {"S1": passage}, {"S1"}, True)
+    assert result == quote
+    assert heading == "sách.md > Chỉ số"
+    assert retrieval.heading_for_quote(book.path, quote) == heading
+
+
+def test_result_cache_identity_includes_retrieval_version(monkeypatch, context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    original = solve.result_cache_path(item, [book], settings, "calc_only")
+    monkeypatch.setattr(retrieval, "RETRIEVAL_VERSION", "test-version")
+    assert solve.result_cache_path(item, [book], settings, "calc_only") != original
 
 
 def test_export_golden_keys_status_manifest_and_backup(context):

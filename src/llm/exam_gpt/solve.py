@@ -14,6 +14,7 @@ from openai import AuthenticationError, BadRequestError, NotFoundError, Permissi
 from src.core import common
 from src.core.prompts import render_prompt
 from src.llm.exam_logging import log_print as print
+from . import retrieval
 from .books import BookStore, _field
 from .config import Settings
 from .events import log_event, redact
@@ -158,7 +159,8 @@ def result_cache_path(item: PreparedQuestion, books: list[BookStore], settings: 
                 "group": item.group_id, "books": [(b.sha256, b.chunk, b.overlap) for b in books],
                 "top_k": settings.file_search_results, "model": settings.model,
                 "effort": settings.reasoning_long if item.kind == "long" else settings.reasoning_short,
-                "prompt": PROMPT_VERSION, "formula": formula_mode}
+                "prompt": PROMPT_VERSION, "retrieval": retrieval.RETRIEVAL_VERSION,
+                "formula": formula_mode}
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
     return common.ROOT_DIR / ".cache" / "exam_gpt" / "results" / f"{digest}.json"
 
