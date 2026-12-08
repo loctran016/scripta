@@ -1,0 +1,238 @@
+"""Điều phối đầu vào, chọn sách, truy xuất và giải đề."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from openai import OpenAI
+from src.core import common
+from src.core.pdf_utils import open_pdf
+from src.core.quality_check import slugify_vi
+from src.llm.exam_logging import ExamFileLogger
+from .books import ensure_store, save_selection, select_books
+from .config import Settings
+from .events import log_event
+from .export import _export_exam
+from .preprocess import classify_question, ensure_ocr, preprocess_pdf
+from .retrieval import search_question
+from .solve import PreparedQuestion, load_result, make_requests, solve_sync
+
+
+def _scan_inputs(inputs: list[Path]) -> list[tuple[Path, Path]]:
+    result = []
+    seen: set[Path] = set()
+    for source in inputs:
+        if source.is_dir():
+            candidates = (p for p in sorted(source.rglob("*")) if p.is_file()
+                          and p.suffix.lower() == ".pdf"
+                          and not any(part.startswith(".") for part in p.relative_to(source).parts))
+        elif source.is_file() and source.suffix.lower() == ".pdf" and not source.name.startswith("."):
+            candidates = [source]
+        else:
+            candidates = []
+        for path in candidates:
+            if path not in seen:
+                seen.add(path)
+                result.append((path, source))
+    return result
+
+
+def _subject(path: Path, explicit: str | None) -> tuple[str, str]:
+    raw = unicodedata.normalize("NFC", (explicit or "").strip())
+    if not raw:
+        try:
+            relative = path.resolve().relative_to(common.DE_THI_DIR.resolve())
+            if len(relative.parts) > 1:
+                raw = relative.parts[0]
+        except ValueError:
+            pass
+    if not raw:
+        with open_pdf(path) as doc:
+            for line in doc[0].get_text("text").splitlines():
+                value = unicodedata.normalize("NFC", re.sub(r"\s+", " ", line).strip())
+                if len(value) >= 3 and not re.search(r"\b(?:đề|thi|câu|lưu hành|copyright)\b", value, re.I):
+                    raw = value
+                    break
+    raw = raw or "Tổng hợp"
+    slug = slugify_vi(raw) or "tong-hop"
+    label = raw.replace("-", " ").title() if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", raw) else raw
+    return slug, label
+
+
+def _previous(path: Path, questions: list, exam_id: str) -> tuple[set[str], dict[str, dict]]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        rows = {q["id"]: q for q in payload["questions"]}
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ValueError("--retry-failed cần file đề JSON đã xuất trước đó.") from exc
+    used: set[str] = set()
+    failures: set[str] = set()
+    preserved: dict[str, dict] = {}
+    for q in questions:
+        base = f"{exam_id}_Q{q.q_num}"
+        unique, suffix = base, 1
+        while unique in used:
+            unique = f"{base}_{suffix}"
+            suffix += 1
+        used.add(unique)
+        if unique not in rows:
+            raise ValueError("Đề đã thay đổi số câu; không thể chỉ chạy lại câu lỗi.")
+        if rows[unique].get("status") == "error":
+            failures.add(q.id)
+        else:
+            preserved[unique] = rows[unique]
+    if used != set(rows):
+        raise ValueError("Đề đã thay đổi số câu; không thể chỉ chạy lại câu lỗi.")
+    return failures, preserved
+
+
+def _allows_slug_label(path: Path, explicit: str | None) -> bool:
+    raw = (explicit or "").strip()
+    if not raw:
+        try:
+            relative = path.resolve().relative_to(common.DE_THI_DIR.resolve())
+            raw = relative.parts[0] if len(relative.parts) > 1 else ""
+        except ValueError:
+            return False
+    return bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", raw))
+
+
+def _error(group: int, message: str) -> dict[str, Any]:
+    return {"group_id": group, "answer": None, "status": "error", "hint": None,
+            "formula_work": None, "explanation": message, "textbook_excerpt": None,
+            "note_ref": "Không có trích dẫn từ sách"}
+
+
+def _warn_duplicates(bank_path: Path, exam_id: str, questions: list) -> None:
+    if not bank_path.is_file():
+        return
+    try:
+        bank = json.loads(bank_path.read_text(encoding="utf-8"))
+        previous = bank.get("questions", [])
+        if not isinstance(previous, list):
+            return
+    except (OSError, ValueError, AttributeError):
+        return
+    def key(stem: str, options: list[str]) -> tuple[str, tuple[str, ...]]:
+        normalize = lambda text: re.sub(r"\s+", " ", unicodedata.normalize("NFC", str(text))).strip().casefold()
+        return normalize(stem), tuple(normalize(re.sub(r"^[A-D]\s*[.)]\s*", "", o)) for o in options)
+    old = {}
+    for q in previous:
+        if not isinstance(q, dict) or q.get("exam_id") == exam_id or not isinstance(q.get("options"), list):
+            continue
+        options = [str(o.get("text", "")) for o in q["options"] if isinstance(o, dict)]
+        old.setdefault(key(q.get("stem", ""), options), set()).add(str(q.get("exam_id", "")))
+    duplicates = {other for q in questions for other in old.get(key(q.stem, q.options), set()) if other}
+    if duplicates:
+        print("Cảnh báo: có câu trùng nội dung với đề " + ", ".join(sorted(duplicates)) + ".")
+
+
+def _cost(metrics: dict, model: str) -> str:
+    if model != "gpt-6-luna":
+        return "chưa có bảng giá cho model này"
+    amount = (metrics.get("input_tokens", 0) * 0.10 + metrics.get("output_tokens", 0) * 0.50) / 1_000_000
+    return f"~${amount:.6f} tiền token chuẩn, chưa tính lưu trữ và chiết khấu cache"
+
+
+def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any) -> None:
+    file_key = common.make_file_key(pdf)
+    logger = ExamFileLogger(pdf)
+    succeeded = False
+    try:
+        log_event(file_key, "exam", "start")
+        ensure_ocr(pdf)
+        subject, label = _subject(pdf, args.subject)
+        questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True)
+        if not questions:
+            raise ValueError("Không tìm thấy câu hỏi trong đề.")
+        _warn_duplicates(out_root / subject / "bank.json", pdf.stem, questions)
+        failures, preserved = (set(q.id for q in questions), {})
+        if args.retry_failed:
+            failures, preserved = _previous(out_root / subject / f"{pdf.stem}.json", questions, pdf.stem)
+            if not failures:
+                print(f"{pdf.name}: không có câu lỗi cần chạy lại.")
+                succeeded = True
+                return
+        selected = select_books(source, args.book, yes=args.yes, interactive=sys.stdin.isatty())
+        if client is None:
+            client = OpenAI(timeout=180.0, max_retries=2)
+        stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
+        save_selection(source, stores)
+        for store in stores:
+            print(f"Sách: {store.path.name} | store: …{store.vector_store_id[-8:]} | chunk {store.chunk}/{store.overlap} | {len(questions)} câu")
+        metrics: dict[str, int] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0}
+        results: dict[str, dict] = {}
+        items: list[PreparedQuestion] = []
+        for q in questions:
+            if q.id not in failures:
+                continue
+            group, kind, _, _ = classify_question(q, settings.long_stem_words, settings.long_option_words)
+            if kind == "image":
+                results[q.id] = _error(group, "Câu có hình: vui lòng tự giải.")
+                print(f"{q.id}: câu có hình, cần tự giải.")
+                continue
+            item = PreparedQuestion(q, group, kind, [])
+            cached = None if args.force or args.dry_run else load_result(item, stores, settings, args.formula_mode)
+            if cached:
+                results[q.id] = cached
+                metrics["reused"] += 1
+                log_event(file_key, "cache", "ok", cache="HIT")
+                continue
+            item.passages = search_question(client, q, stores, settings.file_search_results, force=args.force, metrics=metrics)
+            log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
+            items.append(item)
+            if args.dry_run:
+                best = max((p.score for p in item.passages), default=0.0)
+                snippet = item.passages[0].text[:120] if item.passages else "không tìm thấy"
+                print(f"{q.id}: nhóm {group}, {kind}, điểm {best:.3f}, đoạn: {snippet}")
+        requests = make_requests(items, settings, args.formula_mode)
+        print(f"Dự kiến {len(requests)} yêu cầu; dùng lại {metrics['reused']} câu từ cache.")
+        if args.dry_run:
+            succeeded = True
+            return
+        if args.mode == "batch":
+            raise ValueError("Chế độ batch đang được xây dựng.")
+        results.update(solve_sync(client, requests, settings, args.formula_mode, stores, metrics=metrics, file_key=file_key))
+        path = _export_exam(pdf, out_root, subject, label, questions, results, preserved=preserved,
+                            allow_slug_label=_allows_slug_label(pdf, args.subject))
+        reviewed = [(q.id, results[q.id]) for q in questions if q.id in results and
+                    (results[q.id]["status"] in {"error", "conflict"} or not results[q.id]["textbook_excerpt"])]
+        if reviewed:
+            print("Cần soát: " + ", ".join(qid for qid, _ in reviewed))
+        missing = sum(not row["textbook_excerpt"] for row in results.values())
+        if results and missing / len(results) > 0.3:
+            print("Cảnh báo: trên 30% câu không có nguồn; có thể đã chọn nhầm sách.")
+        print(f"Đã xuất: {path} | token vào/ra: {metrics['input_tokens']}/{metrics['output_tokens']} | "
+              f"lượt search: {metrics['search_calls']} | USD {_cost(metrics, settings.model)}")
+        log_event(file_key, "exam", "ok", model=settings.model, counts={"questions": len(questions), "search_calls": metrics["search_calls"]},
+                  tokens={"input": metrics["input_tokens"], "output": metrics["output_tokens"]})
+        logger.write(f"Đã xuất {path}\n")
+        succeeded = True
+    finally:
+        logger.finish(succeeded)
+
+
+def run(args: Any, settings: Settings) -> int:
+    inputs, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, args.inputs)
+    files = _scan_inputs(inputs)
+    if not files:
+        print("Không tìm thấy file đề PDF.")
+        return 1
+    out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
+    failed = False
+    for pdf, source in files:
+        try:
+            _run_file(pdf, source, out_root, args, settings, None)
+        except (ValueError, OSError) as exc:
+            print(f"Không xử lý được {pdf.name}: {exc}")
+            failed = True
+        except Exception as exc:
+            print(f"Không xử lý được {pdf.name}: {type(exc).__name__}")
+            failed = True
+    return int(failed)

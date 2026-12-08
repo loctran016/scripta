@@ -33,3 +33,29 @@ def write_json(path: Path, data: Any, *, reason: str) -> None:
         os.replace(name, path)
     finally:
         Path(name).unlink(missing_ok=True)
+
+
+def copy_asset(source: Path, destination: Path) -> None:
+    """Sao lưu ảnh đích trước khi thay thế nguyên tử."""
+    source, destination = Path(source), Path(destination)
+    if destination.is_file() and source.read_bytes() == destination.read_bytes():
+        return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
+    os.close(fd)
+    try:
+        shutil.copy2(source, name)
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        backup = None
+        if destination.exists():
+            folder = common.ROOT_DIR / ".cache" / "exam_gpt" / "backups" / common.make_file_key(destination)
+            folder.mkdir(parents=True, exist_ok=True)
+            backup = folder / f"{timestamp}{destination.suffix}"
+            shutil.copy2(destination, backup)
+        journal = common.ROOT_DIR / "docs" / "DATA_CHANGES.md"
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        with journal.open("a", encoding="utf-8") as handle:
+            handle.write(f"{timestamp} | {destination} | sao chép ảnh nguyên tử | xuất ảnh đề | {backup or 'không có bản gốc'}\n")
+        os.replace(name, destination)
+    finally:
+        Path(name).unlink(missing_ok=True)

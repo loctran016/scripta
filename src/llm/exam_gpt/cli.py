@@ -60,5 +60,7 @@ def main(argv: list[str] | None = None) -> int:
                 expected = 0 if kind == "image" else ceil(count / limit)
                 print(f"Nhóm {group}, {kind}: {count} câu, dự kiến {expected} yêu cầu")
         return 0
-    print("Hệ giải đề mới đang được xây dựng; chưa thể chạy pipeline.")
-    return 1
+    from .pipeline import run
+
+    args.mode = args.mode or settings.mode
+    return run(args, settings)

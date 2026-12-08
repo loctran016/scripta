@@ -831,8 +831,9 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
   return result
 
 
-def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False) -> list[QuestionItem]:
-  source = ensure_ocr(pdf_path)
+def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,
+                   ocr_done: bool = False) -> list[QuestionItem]:
+  source = Path(pdf_path) if ocr_done else ensure_ocr(pdf_path)
   source_hash = _pdf_digest(source)
   with open_pdf(source) as doc:
     questions = parse_questions(_extract_clean_lines(doc), doc=doc)
