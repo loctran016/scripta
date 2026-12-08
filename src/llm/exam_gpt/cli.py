@@ -1,7 +1,11 @@
 """Giao diện dòng lệnh của hệ giải đề mới."""
 
 import argparse
+from collections import Counter
+from math import ceil
+from pathlib import Path
 
+from src.core import common
 from .config import load_settings
 
 
@@ -25,7 +29,36 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    _parser().parse_args(argv)
-    load_settings()
+    args = _parser().parse_args(argv)
+    settings = load_settings()
+    if args.dry_classify:
+        from .preprocess import classify_question, preprocess_pdf
+
+        inputs, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, args.inputs)
+        files: list[Path] = []
+        for path in inputs:
+            if path.is_dir():
+                files.extend(p for p in sorted(path.rglob("*")) if p.is_file()
+                             and p.suffix.lower() == ".pdf"
+                             and not any(part.startswith(".") for part in p.relative_to(path).parts))
+            elif path.is_file() and path.suffix.lower() == ".pdf" and not path.name.startswith("."):
+                files.append(path)
+        if not files:
+            print("Không tìm thấy file đề PDF.")
+            return 1
+        for path in files:
+            print(f"Đề: {path}")
+            counts: Counter[tuple[int, str]] = Counter()
+            for question in preprocess_pdf(path, ai_review=False):
+                group, kind, words, average = classify_question(
+                    question, settings.long_stem_words, settings.long_option_words
+                )
+                counts[(group, kind)] += 1
+                print(f"{question.id}: nhóm {group}, {kind}, đề {words} chữ, đáp án trung bình {average:.1f} chữ")
+            for (group, kind), count in sorted(counts.items()):
+                limit = settings.long_per_request if kind == "long" else settings.short_per_request
+                expected = 0 if kind == "image" else ceil(count / limit)
+                print(f"Nhóm {group}, {kind}: {count} câu, dự kiến {expected} yêu cầu")
+        return 0
     print("Hệ giải đề mới đang được xây dựng; chưa thể chạy pipeline.")
     return 1

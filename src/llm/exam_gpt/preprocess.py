@@ -1,0 +1,850 @@
+"""Sao chép và điều chỉnh parser, validator rà soát đề độc lập với legacy."""
+from __future__ import annotations
+
+import difflib
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+import unicodedata
+from collections import Counter
+from datetime import datetime, timezone
+from dataclasses import asdict, dataclass, field, replace
+from pathlib import Path
+from typing import Any, Optional
+
+import pymupdf as fitz
+from src.core import common
+from src.core.ai_client import classify_gemini_error, extract_clean_json, parse_list
+from src.core.pdf_utils import PDFError, inspect_pdf, open_pdf, split_pdf_chunks
+from src.core.prompts import render_prompt
+from src.core.quality_check import clean_exam_text, normalize_nfc as _normalize_nfc
+
+DEFAULT_IMG_DIR = common.ROOT_DIR / ".cache" / "exam_gpt" / "images"
+
+SECTION_MAP = {
+    r"giải\s+phẫu": 1,
+    r"giải\s+phẫu\s*bệnh": 2,
+    r"(?:mô\s*)?phôi": 3,
+    r"sinh\s+lý(?!\s*bệnh)": 4,
+    r"sinh\s+lý\s*bệnh": 5,
+    r"dược\s+lý|thuốc": 6,
+}
+
+SHARED_CTX_RE = re.compile(
+    r"^(\d+)\s*câu\s*tiếp\s*theo\s*[:\-]\s*(.+)", re.IGNORECASE
+)
+SHARED_IMG_RE = re.compile(
+    r"^Hình\s*chung\s*câu\s*([\d,\s\-và]+)\s*[:\-]?", re.IGNORECASE
+)
+Q_START_RE = re.compile(r"^(?:Câu\s*)?(\d+)\s*[:.,]\s*(.+)", re.IGNORECASE)
+OPT_START_RE = re.compile(r"^([A-D])\s*[.)]\s*(.*)", re.IGNORECASE)
+
+HEADER_FOOTER_RE = re.compile(
+    r"^(?:Lưu hành nội bộ|Câu lạc bộ Bồ Câu Xanh.*|Tủ Sách Khoa Y|"
+    r"S\.E\.E\. CLUB.*|Tổng hợp.*|From\s*:.*)$",
+    re.IGNORECASE,
+)
+NOISE_SPLIT_RE = re.compile(
+    r"(https?://|Giới thiệu về đoạn trích|Lưu hành nội bộ)",
+    re.IGNORECASE,
+)
+ENGLISH_SNIPPET_RE = re.compile(r"^(?:[A-Za-z0-9(),.;:'\"/\-]+\s+){12,}")
+
+IMAGE_HINT_RE = re.compile(
+    r"(hình\s*(?:dưới|bên|sau|trên|\d)|siêu âm|sơ đồ|biểu đồ|"
+    r"x[\s\-]?quang|\bct\b|\bmri\b|tiêu bản|mũi tên)",
+    re.IGNORECASE,
+)
+
+# Bắt ý định tính toán thực sự (kể cả cặp cân nặng + chiều cao để tính BMI)
+MATH_INTENT_RE = re.compile(
+    r"(tính\b|bao nhiêu\s*(?:g|gam|kg|kcal|ml|lít|%|nhịp|lần|tuần|tháng)|"
+    r"chuyển hóa cơ bản|\bbmi\b|nhịp tim tối đa|tổng năng lượng|"
+    r"chiếm bao nhiêu|tỷ lệ|xác suất|kiểu gen|tần số alen|"
+    r"(?:cân nặng|nặng)\s*\d+(?:[.,]\d+)?\s*kg.*(?:chiều cao|cao)\s*\d|"
+    r"(?:chiều cao|cao)\s*\d+(?:[.,]\d+)?\s*m.*(?:cân nặng|nặng)\s*\d)",
+    re.IGNORECASE,
+)
+
+@dataclass
+class QuestionItem:
+  id: str
+  q_num: str
+  stem: str
+  options: list[str] = field(default_factory=list)
+  raw_key: Optional[str] = None
+  student_note: str = ""
+  hint_group: Optional[int] = None
+  has_image: bool = False
+  image_path: Optional[str] = None
+  bucket: str = "direct_recall"
+  page_idx: int = 0
+  start_page_idx: int = 0
+  end_page_idx: int = 0
+  page_has_img: bool = False
+  # Dùng cho bước rà soát trích xuất (không đi vào payload giải đề)
+  colored_fragments: list[str] = field(default_factory=list)
+  colored_opt_idx: list[int] = field(default_factory=list)
+  # True khi nội dung đã được rà soát/sửa -> cache NotebookLM cũ (theo id) không còn tin được
+  reviewed: bool = False
+
+
+def save_page_snapshot(
+    doc: fitz.Document, page_idx: int, out_dir: str | Path, q_id: str
+) -> str:
+  """Render ảnh trang PDF cho câu hỏi có hình ảnh (image_pipeline)."""
+  out_path = Path(out_dir)
+  out_path.mkdir(parents=True, exist_ok=True)
+  img_file = out_path / f"{q_id}_p{page_idx + 1}.png"
+  if not img_file.exists():
+    pix = doc[page_idx].get_pixmap(dpi=150)
+    pix.save(str(img_file))
+  return str(img_file)
+
+
+def _is_watermark(span: dict) -> bool:
+  size = span.get("size", 11)
+  color = span.get("color", 0)
+  r, g, b = (color >> 16) & 255, (color >> 8) & 255, color & 255
+  is_faint_gray = (r > 175 and g > 175 and b > 175) and not (
+      r == 255 and g == 255 and b == 255
+  )
+  return size > 22 or is_faint_gray
+
+
+def _is_highlighted_color(color_int: int) -> bool:
+  r, g, b = (color_int >> 16) & 255, (color_int >> 8) & 255, color_int & 255
+  return max(r, g, b) - min(r, g, b) > 45 and max(r, g, b) > 100
+
+
+def _extract_clean_lines(doc: fitz.Document) -> list[dict]:
+  extracted = []
+  for page_idx, page in enumerate(doc):
+    has_page_img = len(page.get_images(full=True)) > 0
+    blocks = page.get_text("dict")["blocks"]
+    positioned_blocks = sorted(
+        (b for b in blocks if b["type"] == 0),
+        key=lambda b: (round(b["bbox"][1] / 8), b["bbox"][0]),
+    )
+    for b in positioned_blocks:
+      for line in sorted(b["lines"], key=lambda ln: (ln["bbox"][1], ln["bbox"][0])):
+        parts, has_color = [], False
+        for span in sorted(line["spans"], key=lambda sp: sp["bbox"][0]):
+          if _is_watermark(span):
+            continue
+          txt = span["text"]
+          if txt.strip():
+            parts.append(txt)
+            if _is_highlighted_color(span.get("color", 0)):
+              has_color = True
+        full_line = clean_exam_text("".join(parts).strip())
+        if full_line:
+          extracted.append({
+              "text": full_line,
+              "colored": has_color,
+              "page": page_idx,
+              "page_has_img": has_page_img,
+          })
+  return extracted
+
+
+def _finalize_question(
+    q: QuestionItem,
+    doc: Optional[fitz.Document],
+    img_out_dir: str | Path,
+    shared_img_map: dict[str, int],
+) -> None:
+  """Chốt nhận diện hình ảnh trên toàn bộ stem đã ghép đủ và xuất ảnh trang PDF."""
+  q.stem = clean_exam_text(re.sub(r"\s+", " ", q.stem).strip())
+  q.options = [clean_exam_text(re.sub(r"\s+", " ", opt).strip()) for opt in q.options]
+  q.student_note = clean_exam_text(q.student_note)
+  q.id = _normalize_nfc(q.id)
+
+  if q.q_num in shared_img_map:
+    q.has_image = True
+    q.page_idx = shared_img_map[q.q_num]
+  elif q.page_has_img and IMAGE_HINT_RE.search(q.stem):
+    q.has_image = True
+
+  if q.has_image and doc is not None and not q.image_path:
+    q.image_path = save_page_snapshot(doc, q.page_idx, img_out_dir, q.id)
+
+
+def parse_questions(
+    lines: list[dict],
+    doc: Optional[fitz.Document] = None,
+    img_out_dir: str | Path = DEFAULT_IMG_DIR,
+) -> list[QuestionItem]:
+  questions: list[QuestionItem] = []
+  curr_q: Optional[QuestionItem] = None
+  curr_group: Optional[int] = None
+  shared_ctx: str = ""
+  shared_remaining: int = 0
+  shared_img_map: dict[str, int] = {}
+
+  for row in lines:
+    text = NOISE_SPLIT_RE.split(row["text"])[0].strip()
+    if (
+        not text
+        or text.isdigit()
+        or HEADER_FOOTER_RE.match(text)
+        or ENGLISH_SNIPPET_RE.match(text)
+    ):
+      continue
+
+    # 1. Tiêu đề phân môn (GIẢI PHẪU, SINH LÝ, DƯỢC LÝ...)
+    clean_sec = text.rstrip(":").strip()
+    if len(clean_sec.split()) <= 6:
+      matched_sec = False
+      for pat, grp_id in SECTION_MAP.items():
+        if re.fullmatch(pat, clean_sec, re.IGNORECASE):
+          curr_group = grp_id
+          matched_sec = True
+          break
+      if matched_sec:
+        continue
+
+    # 2. Dòng dẫn hình chung ("Hình chung câu 102, 103:")
+    m_simg = SHARED_IMG_RE.match(text)
+    if m_simg:
+      for num in re.findall(r"\d+", m_simg.group(1)):
+        shared_img_map[num] = row["page"]
+      continue
+
+    # 3. Chùm câu hỏi ("4 câu tiếp theo: ...")
+    m_shared = SHARED_CTX_RE.match(text)
+    if m_shared:
+      shared_remaining = int(m_shared.group(1))
+      shared_ctx = m_shared.group(2).strip()
+      continue
+
+    # 4. Bắt đầu câu hỏi mới
+    m_q = Q_START_RE.match(text)
+    if m_q:
+      if curr_q:
+        _finalize_question(curr_q, doc, img_out_dir, shared_img_map)
+        questions.append(curr_q)
+      q_num, stem_part = m_q.group(1), m_q.group(2).strip()
+      if shared_remaining > 0:
+        stem_part = f"[{shared_ctx}] {stem_part}"
+        shared_remaining -= 1
+      curr_q = QuestionItem(
+          id=f"Q{q_num}_{len(questions) + 1}",
+          q_num=q_num,
+          stem=stem_part,
+          hint_group=curr_group,
+          page_idx=row["page"],
+          start_page_idx=row["page"],
+          end_page_idx=row["page"],
+          page_has_img=row["page_has_img"],
+      )
+      continue
+
+    if not curr_q:
+      continue
+
+    curr_q.end_page_idx = row["page"]
+
+    # 5. Bắt đầu đáp án A/B/C/D
+    m_opt = OPT_START_RE.match(text)
+    if m_opt:
+      letter, opt_body = m_opt.group(1).upper(), m_opt.group(2).strip()
+      # Không tách phần đề/lựa chọn thành student_note; chỉ ghi chú thực tế mới nằm ở đây.
+      curr_q.options.append(f"{letter}. {opt_body}")
+      if row["colored"]:
+        curr_q.colored_opt_idx.append(len(curr_q.options) - 1)
+        if not curr_q.raw_key:
+          curr_q.raw_key = letter
+    else:
+      if curr_q.options:
+        curr_q.options[-1] = f"{curr_q.options[-1]} {text}".strip()
+        if row["colored"]:
+          last_idx = len(curr_q.options) - 1
+          if last_idx in curr_q.colored_opt_idx:
+            # Dòng mở đầu option cũng có màu -> cả option là đáp án (xuống dòng).
+            if not curr_q.raw_key:
+              curr_q.raw_key = curr_q.options[-1][0]
+          else:
+            # Chỉ dòng nối có màu -> nhiều khả năng là ghi chú, KHÔNG coi là đáp án.
+            curr_q.colored_fragments.append(text)
+      else:
+        curr_q.stem = f"{curr_q.stem} {text}".strip()
+        if row["colored"]:
+          curr_q.colored_fragments.append(text)
+
+  if curr_q:
+    _finalize_question(curr_q, doc, img_out_dir, shared_img_map)
+    questions.append(curr_q)
+  return questions
+
+
+# ---------------------------------------------------------------------------
+REVIEW_PROMPT_VERSION = "exam-gpt-review-v1"
+REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0, 90.0, 180.0)
+REVIEW_MIN_SIMILARITY = 0.6
+EMPTY_ANSWER_TEXT = "đáp án trống"
+
+_REVIEW_OPT_RE = re.compile(r"^\s*([A-D])\s*[.)]\s*(.*)$", re.S)
+_NUM_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)?")
+_UNIT_TOKEN_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|μg|kg|g|ml|dl|l|mmhg|mmol|mol|meq|iu|ui|"
+    r"cm|mm|m|%|kcal|gam|lít|giờ|phút|ngày|tuần|tháng|tuổi|năm)(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def _cmp_norm(text: str) -> str:
+  """Khóa so sánh: bỏ dấu tiếng Việt, hoa/thường, ký tự không phải chữ/số."""
+  text = unicodedata.normalize("NFD", text or "").replace("đ", "d").replace("Đ", "D")
+  text = "".join(ch for ch in text if not unicodedata.combining(ch))
+  return re.sub(r"\W+", "", text.casefold())
+
+
+def _coverage(new: str, old: str) -> float:
+  """Tỉ lệ ký tự của `new` có mặt (đúng thứ tự) trong `old`."""
+  a, b = _cmp_norm(new), _cmp_norm(old)
+  if not a:
+    return 1.0
+  if not b:
+    return 0.0
+  matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
+  return sum(block.size for block in matcher.get_matching_blocks()) / len(a)
+
+
+def _numeric_signature(parts: list[str]) -> tuple[Counter, Counter]:
+  """Đa tập các số, và các cặp (số, đơn vị y khoa) xuất hiện trong văn bản."""
+  nums: Counter = Counter()
+  pairs: Counter = Counter()
+  for part in parts:
+    nums.update(n.replace(",", ".") for n in _NUM_TOKEN_RE.findall(part))
+    for number, unit in _UNIT_TOKEN_RE.findall(part):
+      pairs[(number.replace(",", "."), unit.casefold())] += 1
+  return nums, pairs
+
+
+def _tidy(text: Any) -> str:
+  text = re.sub(r"\s+", " ", str(text or "")).strip()
+  return (clean_exam_text(text) or "").strip()
+
+
+def _merge_notes(old: str, new: str) -> str:
+  parts = [p for p in (old.strip(), new.strip()) if p]
+  if len(parts) == 2 and _cmp_norm(parts[1]) in _cmp_norm(parts[0]):
+    parts = parts[:1]
+  return " | ".join(parts)
+
+
+def _detect_anomalies(
+    q: QuestionItem, prev_num: Optional[int], next_num: Optional[int]
+) -> list[str]:
+  """Gợi ý cơ học (không phải kết luận) để AI chú ý."""
+  out: list[str] = []
+  try:
+    n: Optional[int] = int(q.q_num)
+  except ValueError:
+    n = None
+  if n is not None:
+    if prev_num is not None and prev_num != n - 1:
+      out.append(f"số thứ tự nhảy: câu trước là {prev_num}, câu này là {n}")
+    if next_num is not None and next_num != n + 1:
+      out.append(f"số thứ tự nhảy: câu này là {n}, câu sau là {next_num}")
+    blob = " ".join([q.stem, *q.options])
+    if re.search(rf"(?:^|\s)(?:Câu\s*)?{n + 1}\s*[:.,]\s+\S", blob, re.I):
+      out.append(f"nội dung có dấu hiệu chứa câu {n + 1} (nghi câu bị ghép)")
+  if len(q.options) != 4:
+    out.append(f"có {len(q.options)} lựa chọn (thường là 4)")
+  letters = [o[:1] for o in q.options]
+  if letters != list("ABCD")[: len(letters)]:
+    out.append(f"thứ tự lựa chọn bất thường: {''.join(letters)}")
+  for opt in q.options:
+    if not opt[3:].strip():
+      out.append(f"lựa chọn {opt[:1]} trống")
+  if q.colored_fragments:
+    out.append("có đoạn chữ màu nghi là ghi chú (trong đề hoặc dòng nối của option)")
+  return out
+
+
+def _request_review_model(
+    system: str, user_text: str, files: list[tuple[bytes, str]], model: str, key: str
+) -> str:
+  from google import genai
+  from google.genai import types
+
+  client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=240_000))
+  contents: list[Any] = [
+      types.Part.from_bytes(data=data, mime_type=mime) for data, mime in files
+  ]
+  contents.append(user_text)
+  resp = client.models.generate_content(
+      model=model,
+      contents=contents,
+      config=types.GenerateContentConfig(
+          system_instruction=system,
+          response_mime_type="application/json",
+          temperature=0.1,
+      ),
+  )
+  return resp.text or ""
+
+
+def _gemini_error_code(exc: Exception) -> str:
+  if isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.casefold():
+    return "timeout"
+  for attr in ("code", "status_code"):
+    value = getattr(exc, attr, None)
+    if value is not None:
+      return str(value)
+  match = re.search(
+      r"\b(?:HTTP\s*)?([45]\d{2})\b", str(exc), re.IGNORECASE
+  )
+  if match:
+    return match.group(1)
+  text = str(exc).upper()
+  if "UNAVAILABLE" in text:
+    return "503"
+  if "INTERNAL" in text or "INTERNAL SERVER ERROR" in text:
+    return "500"
+  return classify_gemini_error(exc)
+
+
+def _is_quota_error(exc: Exception) -> bool:
+  return bool(re.search(
+      r"\bquota\b|daily limit|per[- ]day|quota exceeded",
+      str(exc),
+      re.IGNORECASE,
+  ))
+
+
+def _call_review_model(
+    system: str,
+    user_text: str,
+  files: list[tuple[bytes, str]],
+    model: str,
+    keys: list[str],
+    fallback_model: Optional[str] = None,
+) -> str:
+  """Retry lỗi máy chủ và chỉ đổi key khi lỗi xác thực hoặc quota."""
+  if not keys:
+    raise ValueError("Chưa cấu hình Gemini API key cho bước rà soát.")
+
+  backup = fallback_model or ""
+  models = [model]
+  if backup and backup != model:
+    models.append(backup)
+  retries = len(REVIEW_RETRY_DELAYS) + 1
+  last_exc: Optional[Exception] = None
+
+  for model_index, current_model in enumerate(models):
+    key_index = 0
+    rotated_keys: set[int] = set()
+    for attempt in range(1, retries + 1):
+      key = keys[key_index]
+      try:
+        response = _request_review_model(
+            system, user_text, files, current_model, key
+        )
+        print(
+            f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
+            f"thành công | mã lỗi=không | chờ 0s | model={current_model}",
+            flush=True,
+        )
+        return response
+      except Exception as exc:  # noqa: BLE001
+        last_exc = exc
+        error_code = _gemini_error_code(exc)
+        key_error = error_code in {"401", "403"} or (
+            error_code == "429" and _is_quota_error(exc)
+        )
+        retry_same_key = error_code in {"429", "500", "503", "504", "timeout"}
+        if error_code == "429" and not key_error:
+          retry_same_key = True
+        if error_code == "UNAVAILABLE":
+          retry_same_key = True
+
+        if key_error:
+          rotated_keys.add(key_index)
+          next_key = next(
+              (
+                  index for index in range(len(keys))
+                  if index not in rotated_keys
+              ),
+              None,
+          )
+          if next_key is not None and attempt < retries:
+            key_index = next_key
+            print(
+                f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
+                f"thất bại | mã lỗi={error_code} | chờ 0s, xoay key | "
+                f"model={current_model}",
+                flush=True,
+            )
+            continue
+        elif retry_same_key and attempt < retries:
+          delay = random.uniform(
+              REVIEW_RETRY_DELAYS[attempt - 1] * 0.8,
+              REVIEW_RETRY_DELAYS[attempt - 1] * 1.2,
+          )
+          print(
+              f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
+              f"thất bại | mã lỗi={error_code} | chờ {delay:.1f}s | "
+              f"model={current_model}",
+              flush=True,
+          )
+          time.sleep(delay)
+          continue
+
+        print(
+            f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
+          f"thất bại | mã lỗi={error_code} | chờ 0s | "
+          f"{'hết số lần thử/key' if key_error or retry_same_key else 'không retry lỗi này'} | "
+            f"model={current_model}",
+            flush=True,
+        )
+        break
+
+    if model_index + 1 < len(models):
+      print(
+          f"[Gemini Flash - Rà soát PDF] chuyển sang model dự phòng "
+        f"{models[model_index + 1]} sau lần thử {attempt}/{retries} với "
+          f"model={current_model}",
+          flush=True,
+      )
+
+  raise RuntimeError(
+      f"Gemini review lỗi sau khi thử các model {', '.join(models)}: {type(last_exc).__name__}"
+  ) from last_exc
+
+
+def _parse_review_json(raw: str) -> list[dict[str, Any]]:
+  data: Any = None
+  try:
+    data = extract_clean_json(raw)
+  except Exception:  # noqa: BLE001
+    data = None
+  if not isinstance(data, dict):
+    try:
+      data = json.loads(raw)
+    except Exception as exc:  # noqa: BLE001
+      raise ValueError("Flash không trả về JSON hợp lệ") from exc
+  fixes = data.get("fixes", []) if isinstance(data, dict) else None
+  if not isinstance(fixes, list):
+    raise ValueError("JSON thiếu trường fixes dạng list")
+  if not all(isinstance(f, dict) for f in fixes):
+    raise ValueError("fixes chứa phần tử không phải object")
+  return fixes
+
+
+def _validate_review_items(
+    q: QuestionItem, items: Any
+) -> tuple[Optional[list[dict[str, Any]]], str]:
+  """Chặn các sửa đổi nghi bịa: trả (items sạch, '') hoặc (None, lý do)."""
+  if not isinstance(items, list) or not items or len(items) > 3:
+    return None, "items không hợp lệ (cần 1-3 phần tử)"
+  clean: list[dict[str, Any]] = []
+  for it in items:
+    if not isinstance(it, dict):
+      return None, "item không phải object"
+    stem = _tidy(it.get("stem"))
+    if not stem:
+      return None, "stem rỗng"
+    raw_opts = it.get("options")
+    if not isinstance(raw_opts, list) or not raw_opts:
+      return None, "options không hợp lệ"
+    opts: list[str] = []
+    for raw in raw_opts:
+      m = _REVIEW_OPT_RE.match(str(raw))
+      if not m:
+        return None, f"lựa chọn sai định dạng: {str(raw)[:30]!r}"
+      body = _tidy(m.group(2)) or EMPTY_ANSWER_TEXT
+      opts.append(f"{m.group(1).upper()}. {body}")
+    letters = [o[0] for o in opts]
+    if len(letters) > 4 or letters != list("ABCD")[: len(letters)]:
+      return None, f"thứ tự/số lượng lựa chọn sai: {''.join(letters)}"
+    q_num = str(it.get("q_num") or q.q_num).strip()
+    if not q_num.isdigit():
+      return None, f"q_num không hợp lệ: {q_num!r}"
+    group_id = it.get("group_id")
+    if group_id is not None and (type(group_id) is not int or group_id not in range(1, 7)):
+      return None, "group_id phải thuộc 1..6 hoặc null"
+    clean.append({
+        "q_num": q_num,
+        "stem": stem,
+        "options": opts,
+        "student_note": _tidy(it.get("student_note")),
+        "group_id": group_id,
+    })
+
+  nums = [c["q_num"] for c in clean]
+  if nums[0] != str(q.q_num):
+    return None, "phần tử đầu phải giữ q_num gốc"
+  if len(set(nums)) != len(nums) or (
+      len(nums) > 1 and [int(n) for n in nums] != sorted(int(n) for n in nums)
+  ):
+    return None, "q_num của các câu tách bị trùng/sai thứ tự"
+
+  old_text = " ".join([q.stem, *q.options, q.student_note])
+  new_text = " ".join(
+      " ".join([c["stem"], *c["options"], c["student_note"]]) for c in clean
+  )
+  old_parts = [q.stem, *q.options, q.student_note]
+  new_parts = [
+      part for c in clean for part in (c["stem"], *c["options"], c["student_note"])
+  ]
+  old_nums, old_pairs = _numeric_signature(old_parts)
+  new_nums, new_pairs = _numeric_signature(new_parts)
+  extra_nums, extra_pairs = new_nums - old_nums, new_pairs - old_pairs
+  if extra_nums or extra_pairs:
+    return None, (
+        "số liệu/đơn vị mới hoặc bị đổi so với bản gốc: "
+        f"{sorted(extra_nums)} {sorted(extra_pairs)}"
+    )
+  empty_key = _cmp_norm(EMPTY_ANSWER_TEXT)
+  old_bodies = [o[3:] for o in q.options]
+  old_sources = [s for s in (q.stem, *old_bodies, q.student_note) if s]
+  combined_source = " ".join(old_sources)
+  for c in clean:
+    for part in (c["stem"], c["student_note"]):
+      if part and _coverage(part, combined_source) < 0.8:
+        return None, "stem hoặc ghi chú chứa nội dung không có trong bản gốc"
+  unused = list(old_bodies)
+  for c in clean:
+    for opt in c["options"]:
+      body = opt[3:]
+      if _cmp_norm(body) == empty_key:
+        continue
+      matches = [(i, _coverage(body, src)) for i, src in enumerate(unused)]
+      matches.sort(key=lambda pair: pair[1], reverse=True)
+      if matches and matches[0][1] >= 0.8:
+        unused.pop(matches[0][0])
+      elif max((_coverage(body, src) for src in (q.stem, q.student_note)), default=0.0) < 0.8:
+        return None, f"lựa chọn {opt[0]} của câu {c['q_num']} không có trong bản gốc"
+  old_n, new_n = _cmp_norm(old_text), _cmp_norm(new_text)
+  if len(new_n) > len(old_n) * 1.25 + 40:
+    return None, "nội dung sau sửa dài bất thường (nghi thêm thông tin)"
+  ratio = difflib.SequenceMatcher(None, old_n, new_n).ratio()
+  if ratio < REVIEW_MIN_SIMILARITY:
+    return None, f"khác bản gốc quá nhiều (similarity={ratio:.2f})"
+  return clean, ""
+
+
+def _infer_key(new_opts: list[str], old_colored: list[str]) -> Optional[str]:
+  for opt in new_opts:
+    body = _cmp_norm(opt[3:])
+    if not body or body == _cmp_norm(EMPTY_ANSWER_TEXT):
+      continue
+    for old in old_colored:
+      if difflib.SequenceMatcher(None, body, _cmp_norm(old[3:])).ratio() >= 0.8:
+        return opt[0]
+  return None
+
+
+def _build_reviewed(
+    q: QuestionItem, clean: list[dict[str, Any]]
+) -> list[QuestionItem]:
+  old_colored = [q.options[i] for i in q.colored_opt_idx if i < len(q.options)]
+  result: list[QuestionItem] = []
+  for k, it in enumerate(clean):
+    if len(clean) == 1:
+      key = _infer_key(it["options"], old_colored) if old_colored else (
+          q.raw_key if q.raw_key in [o[0] for o in it["options"]] else None
+      )
+      keep_image = q.has_image
+    else:
+      key = _infer_key(it["options"], old_colored)
+      keep_image = q.has_image and bool(IMAGE_HINT_RE.search(it["stem"]))
+    result.append(replace(
+        q,
+        id=q.id if k == 0 else f"{q.id}_s{k + 1}",
+        q_num=it["q_num"],
+        stem=it["stem"],
+        options=it["options"],
+        student_note=_merge_notes(q.student_note if k == 0 else "", it["student_note"]),
+        hint_group=it.get("group_id") or q.hint_group,
+        raw_key=key,
+        has_image=keep_image,
+        image_path=q.image_path if keep_image else None,
+        colored_fragments=[],
+        colored_opt_idx=[],
+        reviewed=True,
+    ))
+  return result
+
+
+def classify_question(q: QuestionItem, stem_limit: int, option_limit: int) -> tuple[int, str, int, float]:
+  """Phân loại theo hình ảnh và độ dài, không dựa vào từ khóa lâm sàng."""
+  stem_words = len(q.stem.split())
+  option_words = [len(re.sub(r"^[A-D]\s*[.)]\s*", "", o).split()) for o in q.options]
+  average = sum(option_words) / len(option_words) if option_words else 0.0
+  if q.has_image:
+    return 8, "image", stem_words, average
+  if stem_words >= stem_limit and average >= option_limit:
+    return 7, "long", stem_words, average
+  return q.hint_group if q.hint_group in range(1, 7) else 4, "short", stem_words, average
+
+
+def _review_chunks(questions: list[QuestionItem], page_count: int) -> list[tuple[int, int, list[QuestionItem]]]:
+  size = page_count if page_count <= 7 else 4
+  if size <= 0:
+    return []
+  return [(start, min(start + size, page_count), chunk)
+          for start in range(0, page_count, size)
+          if (chunk := [q for q in questions if start <= q.start_page_idx < min(start + size, page_count)])]
+
+
+def _pdf_digest(pdf_path: str | Path) -> str:
+  return common.file_sha256(pdf_path)
+
+
+def ensure_ocr(pdf_path: str | Path) -> Path:
+  """OCR PDF chưa có chữ; sao lưu và ghi nhật ký trước khi thay nguyên tử."""
+  source = Path(pdf_path)
+  info = inspect_pdf(source)
+  if info.error or info.pages_with_text:
+    return source
+  from src.ingest.ocr_pdfs import ocr_command
+
+  fd, tmp_name = tempfile.mkstemp(prefix=f".{source.stem}-ocr-", suffix=".pdf", dir=source.parent)
+  os.close(fd)
+  temporary = Path(tmp_name)
+  temporary.unlink()
+  try:
+    command = ocr_command() + ["-l", "vie+eng", "--skip-text", "--output-type", "pdf", str(source), str(temporary)]
+    completed = subprocess.run(command, env=common.tesseract_env(), check=False)
+    if completed.returncode or not temporary.is_file() or inspect_pdf(temporary).error:
+      print(f"[OCR] Không OCR được {source.name}; dùng PDF gốc.")
+      return source
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup_dir = common.ROOT_DIR / ".cache" / "exam_gpt" / "ocr_backups" / common.make_file_key(source)
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backup = backup_dir / f"{stamp}.pdf"
+    shutil.copy2(source, backup)
+    journal = common.ROOT_DIR / "docs" / "DATA_CHANGES.md"
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    with journal.open("a", encoding="utf-8") as handle:
+      handle.write(f"{stamp} | {source} | OCR thay nguyên tử | PDF chưa có chữ | {backup}\n")
+    os.replace(temporary, source)
+  except (OSError, subprocess.SubprocessError, SystemExit) as exc:
+    print(f"[OCR] Lỗi {type(exc).__name__}; dùng PDF gốc.")
+  finally:
+    temporary.unlink(missing_ok=True)
+  return source
+
+
+def _review_cache_path(pdf_path: Path, source_hash: str) -> Path:
+  return common.ROOT_DIR / ".cache" / "exam_gpt" / common.make_file_key(pdf_path) / source_hash / "review.json"
+
+
+def _atomic_json(path: Path, payload: Any) -> None:
+  path.parent.mkdir(parents=True, exist_ok=True)
+  fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+  try:
+    with os.fdopen(fd, "w", encoding="utf-8") as stream:
+      json.dump(payload, stream, ensure_ascii=False, indent=2)
+    os.replace(name, path)
+  finally:
+    Path(name).unlink(missing_ok=True)
+
+
+def _review_fingerprint(questions: list[QuestionItem], source_hash: str, model: str, fallback: str) -> str:
+  data = {"questions": [asdict(q) for q in questions], "source": source_hash,
+          "model": model, "fallback": fallback, "prompt": REVIEW_PROMPT_VERSION}
+  return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]], model: str,
+                      fallback: str, keys: list[str]) -> list[QuestionItem]:
+  nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
+  payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
+              "student_note": q.student_note, "colored_fragments": q.colored_fragments,
+              "hint_group": q.hint_group,
+              "anomalies": _detect_anomalies(q, nums[i - 1] if i else None,
+                                             nums[i + 1] if i + 1 < len(nums) else None)}
+             for i, q in enumerate(chunk)]
+  prompt = render_prompt("exam_gpt_review")
+  user_text = json.dumps({"questions": payload}, ensure_ascii=False)
+  for current_model in dict.fromkeys((model, fallback)):
+    if not current_model:
+      continue
+    try:
+      raw = _call_review_model(prompt, user_text, files, current_model, keys, fallback_model="")
+      fixes = _parse_review_json(raw)
+      by_id = {item.get("source_id"): item for item in fixes}
+      if len(by_id) != len(fixes) or set(by_id) != {q.id for q in chunk}:
+        raise ValueError("Danh sách câu rà soát thiếu, trùng hoặc sai ID")
+      result: list[QuestionItem] = []
+      for q in chunk:
+        clean, reason = _validate_review_items(q, by_id[q.id].get("items"))
+        if clean is None:
+          raise ValueError(reason)
+        result.extend(_build_reviewed(q, clean))
+      return result
+    except (ValueError, RuntimeError, TypeError, KeyError) as exc:
+      print(f"[Gemini] Nhóm chưa hợp lệ ({type(exc).__name__}); thử model dự phòng nếu có.")
+  raise ValueError("Không rà soát được nhóm bằng Gemini")
+
+
+def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, pdf_path: str | Path,
+                             force: bool = False, source_hash: Optional[str] = None) -> list[QuestionItem]:
+  pdf_path = Path(pdf_path)
+  source_hash = source_hash or _pdf_digest(pdf_path)
+  model = os.getenv("EXAM_GPT_REVIEW_MODEL") or "gemini-3.1-flash-lite"
+  fallback = os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or "gemini-3.8-flash"
+  keys = parse_list(os.getenv("GEMINI_API_KEYS", "") + "," + os.getenv("GEMINI_API_KEY", ""))
+  if not keys:
+    print("[Gemini] Chưa có khóa rà soát; giữ kết quả phân tích ban đầu.")
+    return questions
+  chunks = _review_chunks(questions, len(doc))
+  fingerprint = _review_fingerprint(questions, source_hash, model, fallback)
+  cache_path = _review_cache_path(pdf_path, source_hash)
+  saved: dict[str, Any] = {}
+  if not force and cache_path.is_file():
+    try:
+      cached = json.loads(cache_path.read_text(encoding="utf-8"))
+      if cached.get("fingerprint") == fingerprint and isinstance(cached.get("chunks"), dict):
+        saved = cached["chunks"]
+    except (OSError, ValueError, AttributeError):
+      pass
+  result: list[QuestionItem] = []
+  with tempfile.TemporaryDirectory(prefix="exam-gpt-review-") as temp_dir:
+    paths = ([pdf_path] if len(doc) <= 7 else
+             split_pdf_chunks(pdf_path, pages_per_chunk=4, out_dir=temp_dir))
+    for start, end, chunk in chunks:
+      index = str(start)
+      if index in saved:
+        try:
+          result.extend(QuestionItem(**item) for item in saved[index])
+          continue
+        except (TypeError, ValueError):
+          saved.pop(index, None)
+      files = [(paths[0 if len(doc) <= 7 else start // 4].read_bytes(), "application/pdf")]
+      if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
+        files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
+      try:
+        reviewed = _review_one_chunk(chunk, files, model, fallback, keys)
+      except (OSError, ValueError, RuntimeError) as exc:
+        print(f"[Gemini] Nhóm trang {start + 1}-{end} lỗi {type(exc).__name__}; giữ bản gốc.")
+        result.extend(chunk)
+        continue
+      result.extend(reviewed)
+      saved[index] = [asdict(q) for q in reviewed]
+      _atomic_json(cache_path, {"fingerprint": fingerprint, "chunks": saved})
+  return result
+
+
+def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False) -> list[QuestionItem]:
+  source = ensure_ocr(pdf_path)
+  source_hash = _pdf_digest(source)
+  with open_pdf(source) as doc:
+    questions = parse_questions(_extract_clean_lines(doc), doc=doc)
+    if questions and ai_review:
+      questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash)
+  return questions
+
+
+

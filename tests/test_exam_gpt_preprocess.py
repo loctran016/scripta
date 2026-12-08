@@ -1,0 +1,151 @@
+from contextlib import nullcontext
+from types import SimpleNamespace
+
+import pytest
+
+from src.llm.exam_gpt import preprocess as p
+
+
+def _question(**kwargs):
+    fields = {"id": "Q1", "q_num": "1", "stem": "Bệnh nhân cần chọn thuốc", "options": ["A. aspirin", "B. insulin"], "hint_group": 6}
+    fields.update(kwargs)
+    return p.QuestionItem(**fields)
+
+
+def test_clinical_vignette_with_short_drug_options_remains_short():
+    q = _question(stem="Bệnh nhân " * 40)
+    assert p.classify_question(q, 60, 12)[:2] == (6, "short")
+    q.options = ["A. " + "thuốc " * 12, "B. " + "điều trị " * 12]
+    assert p.classify_question(q, 60, 12)[:2] == (7, "long")
+    q.has_image = True
+    assert p.classify_question(q, 60, 12)[:2] == (8, "image")
+
+
+@pytest.mark.parametrize("pages,expected", [(4, [(0, 4)]), (7, [(0, 7)]), (8, [(0, 4), (4, 8)]), (9, [(0, 4), (4, 8), (8, 9)]), (13, [(0, 4), (4, 8), (8, 12), (12, 13)])])
+def test_review_page_groups(pages, expected):
+    questions = [_question(id=f"Q{i}", start_page_idx=i, end_page_idx=i) for i in range(pages)]
+    assert [(a, b) for a, b, _ in p._review_chunks(questions, pages)] == expected
+
+
+def test_cross_page_question_assigned_to_group_where_it_begins():
+    q = _question(start_page_idx=3, end_page_idx=4)
+    assert p._review_chunks([q], 8) == [(0, 4, [q])]
+
+
+@pytest.mark.parametrize("labels", ["ABCC", "ABC", "ABDCD"])
+def test_validator_preserves_duplicate_label_content(labels):
+    bodies = ["đỏ", "xanh", "vàng", "trắng", "tím"][:len(labels)]
+    q = _question(stem="Chọn màu", options=[f"{letter}. {body}" for letter, body in zip(labels, bodies)])
+    keep = bodies[:4]
+    moved = bodies[4:]
+    items = [{"q_num": "1", "stem": "Chọn màu", "options": [f"{letter}. {body}" for letter, body in zip("ABCD", keep)], "student_note": " ".join(moved), "group_id": 6}]
+    clean, reason = p._validate_review_items(q, items)
+    assert clean is not None, reason
+
+
+def test_validator_rejects_invented_numbers_and_options():
+    q = _question()
+    for changed in (["A. thuốc thần kỳ", "B. insulin"], ["A. aspirin 123 mg", "B. insulin"]):
+        clean, _ = p._validate_review_items(q, [{"q_num": "1", "stem": q.stem, "options": changed}])
+        assert clean is None
+
+
+def test_corrected_option_labels_preserve_highlighted_answer():
+    q = _question(options=["A. đỏ", "B. xanh", "C. vàng", "C. trắng"], raw_key="C", colored_opt_idx=[3])
+    clean, reason = p._validate_review_items(q, [{"stem": q.stem, "options": ["A. đỏ", "B. xanh", "C. vàng", "D. trắng"]}])
+    assert clean is not None, reason
+    assert p._build_reviewed(q, clean)[0].raw_key == "D"
+
+
+def test_review_client_sets_http_timeout(monkeypatch):
+    from google import genai
+    seen = {}
+    class FakeClient:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+            self.models = self
+        def generate_content(self, **kwargs):
+            return SimpleNamespace(text="{}")
+    monkeypatch.setattr(genai, "Client", FakeClient)
+    assert p._request_review_model("prompt", "câu hỏi", [], "model", "secret") == "{}"
+    assert seen["http_options"].timeout == 240_000
+    assert p._gemini_error_code(TimeoutError()) == "timeout"
+
+
+def test_timeout_is_retryable(monkeypatch, capsys):
+    attempts = []
+    def request(*args):
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise TimeoutError()
+        return "{}"
+    monkeypatch.setattr(p, "_request_review_model", request)
+    monkeypatch.setattr(p.time, "sleep", lambda _: None)
+    assert p._call_review_model("p", "u", [], "model", ["secret"], "") == "{}"
+    assert len(attempts) == 2
+    assert "mã lỗi=timeout" in capsys.readouterr().out
+
+
+def test_ocr_does_not_rewrite_pdf_with_text(monkeypatch, tmp_path):
+    path = tmp_path / "đề.pdf"
+    path.write_bytes(b"original")
+    monkeypatch.setattr(p, "inspect_pdf", lambda _: SimpleNamespace(error="", pages_with_text=1))
+    monkeypatch.setattr(p.subprocess, "run", lambda *args, **kwargs: pytest.fail("OCR không được chạy"))
+    assert p.ensure_ocr(path) == path
+    assert path.read_bytes() == b"original"
+
+
+def test_preprocess_hashes_after_ocr(monkeypatch, tmp_path):
+    path = tmp_path / "exam.pdf"
+    calls = []
+    monkeypatch.setattr(p, "ensure_ocr", lambda source: calls.append("ocr") or path)
+    monkeypatch.setattr(p, "_pdf_digest", lambda source: calls.append("hash") or "abc")
+    monkeypatch.setattr(p, "open_pdf", lambda source: nullcontext(object()))
+    monkeypatch.setattr(p, "_extract_clean_lines", lambda doc: [])
+    monkeypatch.setattr(p, "parse_questions", lambda *args, **kwargs: [])
+    assert p.preprocess_pdf(path, ai_review=False) == []
+    assert calls == ["ocr", "hash"]
+
+
+def test_invalid_review_uses_fallback_and_validates_group(monkeypatch):
+    import json
+    q = _question()
+    calls = []
+    def call(prompt, user, files, model, keys, fallback_model):
+        calls.append(model)
+        group = 7 if model == "first" else 6
+        return json.dumps({"fixes": [{"source_id": q.id, "items": [{"stem": q.stem, "options": q.options, "group_id": group}]}]})
+    monkeypatch.setattr(p, "_call_review_model", call)
+    result = p._review_one_chunk([q], [], "first", "fallback", ["test"])
+    assert calls == ["first", "fallback"]
+    assert result[0].hint_group == 6
+
+
+def test_cross_page_overlap_and_resume_cache(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    parts = [tmp_path / "first.pdf", tmp_path / "second.pdf"]
+    for part in parts:
+        part.write_bytes(b"part")
+    monkeypatch.setattr(p, "split_pdf_chunks", lambda *args, **kwargs: parts)
+    class Page:
+        def get_pixmap(self, **kwargs):
+            return SimpleNamespace(tobytes=lambda fmt: b"overlap")
+    class Doc:
+        def __len__(self):
+            return 8
+        def __getitem__(self, index):
+            assert index == 4
+            return Page()
+    calls = []
+    def review(chunk, files, *args):
+        calls.append(files)
+        return chunk
+    monkeypatch.setattr(p, "_review_one_chunk", review)
+    q = _question(start_page_idx=3, end_page_idx=4)
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert [mime for _, mime in calls[0]] == ["application/pdf", "image/png"]
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    assert len(calls) == 1
