@@ -166,4 +166,13 @@ def save_selection(source: Path, books: list[BookStore]) -> None:
     payload = dict(entries[0])
     if len(entries) > 1:
         payload["books"] = entries
-    write_json(_config_path(Path(source).resolve()), payload, reason="lưu lựa chọn sách cho đề")
+    path = _config_path(Path(source).resolve())
+    existing = _read_json(path)
+    old_entries = existing.get("books") if isinstance(existing.get("books"), list) else [existing]
+    fields = ("vector_store_id", "file_id", "book_path", "book_sha256", "chunk", "overlap")
+    if len(old_entries) == len(entries) and all(
+        isinstance(old, dict) and all(old.get(field) == new.get(field) for field in fields)
+        for old, new in zip(old_entries, entries)
+    ):
+        return
+    write_json(path, payload, reason="lưu lựa chọn sách cho đề")

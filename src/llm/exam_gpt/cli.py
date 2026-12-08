@@ -31,6 +31,10 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     settings = load_settings()
+    if args.selftest:
+        from .selftest import run_selftest
+
+        return run_selftest(settings)
     if args.dry_classify:
         from .preprocess import classify_question, preprocess_pdf
 

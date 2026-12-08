@@ -7,6 +7,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ from src.core import common
 from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
 from src.llm.exam_logging import ExamFileLogger
+from .batch import _read_state, pending_ids, run_batch
 from .books import ensure_store, save_selection, select_books
 from .config import Settings
 from .events import log_event
@@ -136,7 +138,9 @@ def _warn_duplicates(bank_path: Path, exam_id: str, questions: list) -> None:
 def _cost(metrics: dict, model: str) -> str:
     if model != "gpt-6-luna":
         return "chưa có bảng giá cho model này"
-    amount = (metrics.get("input_tokens", 0) * 0.10 + metrics.get("output_tokens", 0) * 0.50) / 1_000_000
+    input_tokens = metrics.get("input_tokens", 0) - 0.5 * metrics.get("batch_input_tokens", 0)
+    output_tokens = metrics.get("output_tokens", 0) - 0.5 * metrics.get("batch_output_tokens", 0)
+    amount = (input_tokens * 0.10 + output_tokens * 0.50) / 1_000_000
     return f"~${amount:.6f} tiền token chuẩn, chưa tính lưu trữ và chiết khấu cache"
 
 
@@ -159,7 +163,15 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 print(f"{pdf.name}: không có câu lỗi cần chạy lại.")
                 succeeded = True
                 return
+        state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
+        pending = pending_ids(state_path)
+        if pending and args.mode != "batch" and not args.dry_run:
+            raise ValueError("Có batch đang chạy; dùng --mode batch để tiếp tục theo dõi, tránh gửi trùng.")
         selected = select_books(source, args.book, yes=args.yes, interactive=sys.stdin.isatty())
+        batch_context = {"books": [common.file_sha256(path) for path in selected],
+                         "settings": asdict(settings), "formula_mode": args.formula_mode}
+        if pending and _read_state(state_path).get("context") != batch_context:
+            raise ValueError("Sách hoặc cấu hình khác batch đang chạy; dừng để tránh gửi trùng.")
         if client is None:
             client = OpenAI(timeout=180.0, max_retries=2)
         stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
@@ -178,13 +190,13 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 print(f"{q.id}: câu có hình, cần tự giải.")
                 continue
             item = PreparedQuestion(q, group, kind, [])
-            cached = None if args.force or args.dry_run else load_result(item, stores, settings, args.formula_mode)
+            cached = None if args.force or args.dry_run or q.id in pending else load_result(item, stores, settings, args.formula_mode)
             if cached:
                 results[q.id] = cached
                 metrics["reused"] += 1
                 log_event(file_key, "cache", "ok", cache="HIT")
                 continue
-            item.passages = search_question(client, q, stores, settings.file_search_results, force=args.force, metrics=metrics)
+            item.passages = search_question(client, q, stores, settings.file_search_results, force=args.force and q.id not in pending, metrics=metrics)
             log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
             items.append(item)
             if args.dry_run:
@@ -192,13 +204,22 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 snippet = item.passages[0].text[:120] if item.passages else "không tìm thấy"
                 print(f"{q.id}: nhóm {group}, {kind}, điểm {best:.3f}, đoạn: {snippet}")
         requests = make_requests(items, settings, args.formula_mode)
+        request_ids = {item.question.id for request in requests for item in request.questions}
+        if pending and pending != request_ids:
+            raise ValueError("Các câu của batch đang chạy không còn khớp; dừng để tránh gửi trùng.")
         print(f"Dự kiến {len(requests)} yêu cầu; dùng lại {metrics['reused']} câu từ cache.")
         if args.dry_run:
             succeeded = True
             return
         if args.mode == "batch":
-            raise ValueError("Chế độ batch đang được xây dựng.")
-        results.update(solve_sync(client, requests, settings, args.formula_mode, stores, metrics=metrics, file_key=file_key))
+            batch_results = run_batch(client, requests, settings, args.formula_mode, stores, state_path, file_key,
+                                      metrics=metrics, context=batch_context)
+            if batch_results is None:
+                succeeded = True
+                return
+            results.update(batch_results)
+        else:
+            results.update(solve_sync(client, requests, settings, args.formula_mode, stores, metrics=metrics, file_key=file_key))
         path = _export_exam(pdf, out_root, subject, label, questions, results, preserved=preserved,
                             allow_slug_label=_allows_slug_label(pdf, args.subject))
         reviewed = [(q.id, results[q.id]) for q in questions if q.id in results and

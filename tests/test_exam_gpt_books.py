@@ -110,6 +110,7 @@ def test_save_selection_backups_and_logs(layout):
     books.save_selection(group, [store])
     config = group / ".vectorstore.json"
     assert json.loads(config.read_text(encoding="utf-8"))["book_sha256"] == "hash"
-    books.save_selection(group, [store])
+    changed = books.BookStore(first, "hash-2", "vs-456", "file-456", 500, 100)
+    books.save_selection(group, [changed])
     assert len(list((root / ".cache" / "exam_gpt" / "backups").rglob("*.json"))) == 1
     assert len((root / "docs" / "DATA_CHANGES.md").read_text(encoding="utf-8").splitlines()) == 2
