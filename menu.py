@@ -1686,7 +1686,7 @@ def _can_prompt_for_exam_input() -> bool:
 
 def run_exam_solver():
     clear()
-    ui.heading("Giải đề y khoa — 5 bước (NotebookLM + LLM)")
+    ui.heading("Giải đề y khoa — OpenAI")
     supported = (".pdf", ".md", ".txt", ".docx")
     defaults, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, None)
     already_validated = False
@@ -1740,7 +1740,7 @@ def run_exam_solver():
         print("  Hãy kiểm tra giai_de_input trong config/dir.txt hoặc chọn lại đường dẫn.")
         print(f"  Thư mục mặc định: {common.DE_THI_DIR.resolve()}")
         return 1
-    args = ["-m", "src.llm.exam_solver", "--in", *(str(path) for path in valid_paths)]
+    args = ["-m", "src.llm.exam_gpt", "--in", *(str(path) for path in valid_paths)]
     return exec_uv(*args)
 
 
@@ -1788,7 +1788,7 @@ def main_menu():
         Section(
             "Gemini Notebook + LLM",
             [
-                Item("13", "Giải đề y khoa — 5 bước (NotebookLM + LLM)", action=run_exam_solver),
+                Item("13", "Giải đề y khoa — OpenAI", action=run_exam_solver),
                 Item(
                     "14",
                     "Promt chatGPT chỉnh văn phong",

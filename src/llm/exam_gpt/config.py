@@ -1,0 +1,47 @@
+"""Đọc cấu hình cho hệ giải đề mới."""
+
+import os
+from dataclasses import dataclass
+
+from src.core import common  # Nạp .env theo cấu hình chung của dự án.
+
+
+@dataclass(frozen=True)
+class Settings:
+    model: str
+    reasoning_short: str
+    reasoning_long: str
+    long_stem_words: int
+    long_option_words: int
+    short_per_request: int
+    long_per_request: int
+    out_tokens_per_q: int
+    file_search_results: int
+    mode: str
+    review_model: str
+    review_fallback_model: str
+
+
+def _positive_int(name: str, default: int) -> int:
+    value = int(os.getenv(name) or default)
+    if value < 1:
+        raise ValueError(f"{name} phải là số nguyên dương")
+    return value
+
+
+def load_settings() -> Settings:
+    """Lấy cấu hình hiện tại từ môi trường."""
+    return Settings(
+        model=os.getenv("EXAM_GPT_MODEL") or "gpt-6-luna",
+        reasoning_short=os.getenv("EXAM_GPT_REASONING_SHORT") or "low",
+        reasoning_long=os.getenv("EXAM_GPT_REASONING_LONG") or "medium",
+        long_stem_words=_positive_int("EXAM_GPT_LONG_STEM_WORDS", 60),
+        long_option_words=_positive_int("EXAM_GPT_LONG_OPTION_WORDS", 12),
+        short_per_request=_positive_int("EXAM_GPT_SHORT_PER_REQUEST", 15),
+        long_per_request=_positive_int("EXAM_GPT_LONG_PER_REQUEST", 10),
+        out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
+        file_search_results=_positive_int("EXAM_GPT_FILE_SEARCH_RESULTS", 5),
+        mode=os.getenv("EXAM_GPT_MODE") or "sync",
+        review_model=os.getenv("EXAM_GPT_REVIEW_MODEL") or "gemini-3.1-flash-lite",
+        review_fallback_model=os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or "gemini-3.8-flash",
+    )

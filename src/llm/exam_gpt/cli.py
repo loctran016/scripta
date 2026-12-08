@@ -1,0 +1,31 @@
+"""Giao diện dòng lệnh của hệ giải đề mới."""
+
+import argparse
+
+from .config import load_settings
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Giải đề bằng OpenAI và sách Markdown.")
+    parser.add_argument("--in", dest="inputs", nargs="+", help="File hoặc thư mục đề")
+    parser.add_argument("--out", help="Thư mục kết quả")
+    parser.add_argument("--subject", help="Tên môn học")
+    parser.add_argument("--yes", action="store_true", help="Chạy không hỏi xác nhận")
+    parser.add_argument("--formula-mode", choices=("calc_only", "all", "off"), default="calc_only", help="Chế độ lời giải phép tính")
+    parser.add_argument("--force", action="store_true", help="Bỏ qua bộ nhớ đệm")
+    parser.add_argument("--no-ai-review", action="store_true", help="Bỏ rà soát Gemini")
+    parser.add_argument("--book", nargs="+", help="File sách Markdown")
+    parser.add_argument("--mode", choices=("sync", "batch"), help="Chế độ gửi yêu cầu")
+    parser.add_argument("--retry-failed", action="store_true", help="Chỉ chạy lại câu lỗi")
+    parser.add_argument("--dry-classify", action="store_true", help="Chỉ phân loại, không gọi API")
+    parser.add_argument("--dry-run", action="store_true", help="Dừng sau bước truy xuất sách")
+    parser.add_argument("--selftest", action="store_true", help="Kiểm tra API bằng dữ liệu mẫu")
+    parser.add_argument("--legacy", action="store_true", help="Dùng hệ giải đề cũ")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    _parser().parse_args(argv)
+    load_settings()
+    print("Hệ giải đề mới đang được xây dựng; chưa thể chạy pipeline.")
+    return 1

@@ -53,7 +53,7 @@ def _show_menu(monkeypatch, *, full=False, choices=("0",), sections_seen=None):
 def test_main_menu_hides_developing_and_renumbers_regular_items(monkeypatch):
     items = _show_menu(monkeypatch)
 
-    assert "13|Giải đề y khoa — 5 bước (NotebookLM + LLM)" in items
+    assert "13|Giải đề y khoa — OpenAI" in items
     assert "14|Promt chatGPT chỉnh văn phong" in items
     assert "20|Sửa thư mục Input/Output" in items
     assert not any("Developing" in item for item in items)
@@ -104,7 +104,7 @@ def test_run_exam_solver_uses_configured_default_and_passes_in(monkeypatch, tmp_
 
     assert menu.run_exam_solver() == 0
     assert str(exam_dir) in prompt_calls[0][-1]
-    assert calls == [("-m", "src.llm.exam_solver", "--in", str(exam_dir))]
+    assert calls == [("-m", "src.llm.exam_gpt", "--in", str(exam_dir))]
     assert sleep_calls == [0.15]
 
 
@@ -123,7 +123,7 @@ def test_run_exam_solver_passes_selected_paths_and_stops_on_all_invalid(monkeypa
 
     assert menu.run_exam_solver() == 0
     assert calls.pop() == (
-        "-m", "src.llm.exam_solver", "--in", str(first), str(second)
+        "-m", "src.llm.exam_gpt", "--in", str(first), str(second)
     )
     assert menu.run_exam_solver() == 1
     assert calls == []
