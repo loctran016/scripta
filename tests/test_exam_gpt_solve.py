@@ -45,6 +45,55 @@ def test_grouping_and_reasoning(context):
     assert requests[0].body["text"]["format"]["strict"] is True
 
 
+def test_long_questions_use_long_output_token_budget(context):
+    _, book, settings = context
+    settings = replace(settings, long_per_request=2)
+    items = [_item("Q1", kind="long", group=7, path=book.path),
+             _item("Q2", kind="long", group=7, path=book.path)]
+    request = solve.make_requests(items, settings, "calc_only")[0]
+    assert request.body["max_output_tokens"] == 2 * 2000
+
+
+def test_bad_request_is_not_retried_or_split(monkeypatch, context):
+    from openai import BadRequestError
+
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path), _item("Q2", path=book.path)],
+                              settings, "calc_only")[0]
+    exc = BadRequestError.__new__(BadRequestError)
+    Exception.__init__(exc, "bad sk-secret")
+    calls = []
+
+    def create(**_):
+        calls.append(1)
+        raise exc
+
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-secret")
+    events = []
+    monkeypatch.setattr(solve, "log_event", lambda *args, **kwargs: events.append(kwargs))
+    with pytest.raises(RuntimeError, match=r"Lỗi OpenAI không thể thử lại: BadRequestError: bad \[đã ẩn\]"):
+        solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
+                         "calc_only", [book], file_key="exam")
+    assert calls == [1]
+    assert events[0]["message"] == "bad [đã ẩn]"
+
+
+def test_single_incomplete_response_retries_once_with_double_tokens(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    token_limits = []
+
+    def create(**body):
+        token_limits.append(body["max_output_tokens"])
+        return SimpleNamespace(status="incomplete", output_text="")
+
+    result = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
+                              "calc_only", [book])
+    assert token_limits == [settings.out_tokens_per_q, settings.out_tokens_per_q * 2]
+    assert result["Q1"]["status"] == "error"
+
+
 def test_response_ids_and_quote_grounding(context):
     _, book, settings = context
     req = solve.make_requests([_item("Q1", raw_key="A", path=book.path), _item("Q2", raw_key="B", path=book.path)], settings, "calc_only")[0]
@@ -217,7 +266,7 @@ def test_retry_failed_sends_only_failed_question(monkeypatch, context):
     client = SimpleNamespace(responses=SimpleNamespace(create=respond))
     args = SimpleNamespace(subject="Tim mạch", no_ai_review=True, force=False, retry_failed=True,
                            book=[str(book.path)], yes=True, formula_mode="calc_only", dry_run=False, mode="sync")
-    pipeline._run_file(exam, exam, root / "output", args, settings, client)
+    pipeline._run_file(exam, exam, root / "output", args, settings, client, [book.path])
     assert calls == ["Q2"]
     assert set(captured["results"]) == {"Q2"}
     assert list(captured["preserved"]) == ["exam_Q1"]
@@ -237,7 +286,7 @@ def test_missing_openai_key_fails_before_book_or_ocr(monkeypatch, context):
     args = SimpleNamespace(book=None, yes=True, subject=None, no_ai_review=False, force=False,
                            retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
     with pytest.raises(ValueError) as exc:
-        pipeline._run_file(pdf, pdf, root / "output", args, settings, None)
+        pipeline._run_file(pdf, pdf, root / "output", args, settings, None, [])
     assert str(exc.value) == f"Chưa có OPENAI_API_KEY trong .env (đã nạp: {loaded[0]})"
     assert events[-1][1]["message"] == str(exc.value)
     assert events[-1][1]["error_class"] == "ValueError"
@@ -252,7 +301,6 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     calls = []
     store = books.BookStore(book.path, book.sha256, "vs-test", "file-test", 500, 100)
-    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: calls.append("select_books") or [book.path])
     monkeypatch.setattr(pipeline, "save_pending_selection", lambda *a: calls.append("pending"))
     monkeypatch.setattr(pipeline, "ensure_store", lambda *a: calls.append("ensure_store") or store)
     monkeypatch.setattr(pipeline, "save_selection", lambda *a: calls.append("save_selection"))
@@ -271,8 +319,8 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
     args = SimpleNamespace(book=[str(book.path)], yes=True, subject="Tim mạch", no_ai_review=True,
                            force=False, retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
     with pytest.raises(ValueError, match="Không tìm thấy câu hỏi"):
-        pipeline._run_file(pdf, pdf, root / "output", args, settings, object())
-    assert calls == ["select_books", "pending", "ensure_store", "save_selection",
+        pipeline._run_file(pdf, pdf, root / "output", args, settings, object(), [book.path])
+    assert calls == ["pending", "ensure_store", "save_selection",
                      "ensure_ocr", "preprocess_pdf"]
 
 
@@ -295,7 +343,7 @@ def test_openai_client_error_is_clear_and_stops_before_ocr(monkeypatch, context)
     args = SimpleNamespace(book=None, yes=True, subject=None, no_ai_review=False, force=False,
                            retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
     with pytest.raises(RuntimeError, match="Không thể khởi tạo OpenAI client"):
-        pipeline._run_file(pdf, pdf, root / "out", args, settings, None)
+        pipeline._run_file(pdf, pdf, root / "out", args, settings, None, [book.path])
 
 
 def test_run_prints_redacted_error(monkeypatch, context, capsys):
@@ -306,10 +354,56 @@ def test_run_prints_redacted_error(monkeypatch, context, capsys):
     monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *a: ([pdf], None))
     monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *a: (root / "out", None))
     monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, root)])
+    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: [])
     monkeypatch.setattr(pipeline, "_run_file", lambda *a: (_ for _ in ()).throw(ValueError("failed sk-private")))
-    args = SimpleNamespace(inputs=[str(pdf)], out=str(root / "out"))
+    args = SimpleNamespace(inputs=[str(pdf)], out=str(root / "out"), book=None, yes=True)
     assert pipeline.run(args, settings) == 1
     assert capsys.readouterr().out.strip() == "ValueError: failed [đã ẩn]"
+
+
+def test_run_selects_books_once_per_source(monkeypatch, context):
+    root, book, settings = context
+    source = root / "exams"
+    source.mkdir()
+    pdfs = [source / "first.pdf", source / "second.pdf"]
+    for pdf in pdfs:
+        pdf.write_bytes(b"pdf")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *a: ([source], None))
+    monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *a: (root / "out", None))
+    monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, source) for pdf in pdfs])
+    selections = []
+    monkeypatch.setattr(pipeline, "select_books",
+                        lambda *a, **k: selections.append(a[0]) or [book.path])
+    runs = []
+    monkeypatch.setattr(pipeline, "_run_file",
+                        lambda *args: runs.append((args[0], args[-1])))
+    args = SimpleNamespace(inputs=[str(source)], out=str(root / "out"), book=[str(book.path)],
+                           yes=True)
+
+    assert pipeline.run(args, settings) == 0
+    assert selections == [source.resolve()]
+    assert runs == [(pdf, [book.path]) for pdf in pdfs]
+
+
+def test_pending_book_selection_does_not_rewrite_unchanged_config(context):
+    root, book, _ = context
+    source = root / "exams"
+    source.mkdir()
+    config_path = source / ".vectorstore.json"
+    payload = {"book_path": str(book.path.resolve()),
+               "book_sha256": books.common.file_sha256(book.path),
+               "vector_store_id": "vs-existing", "file_id": "file-existing",
+               "chunk": 500, "overlap": 100}
+    config_path.write_text(json.dumps(payload), encoding="utf-8")
+    before = config_path.read_text(encoding="utf-8")
+
+    books.save_pending_selection(source, [book.path])
+    books.save_selection(source, [books.BookStore(
+        book.path, payload["book_sha256"], "vs-existing", "file-existing", 500, 100,
+    )])
+
+    assert config_path.read_text(encoding="utf-8") == before
 
 
 def test_retry_failed_preserves_image_error_without_retry(context):

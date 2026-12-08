@@ -10,12 +10,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from openai import AuthenticationError, BadRequestError, NotFoundError, PermissionDeniedError
 from src.core import common
 from src.core.prompts import render_prompt
 from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .config import Settings
-from .events import log_event
+from .events import log_event, redact
 from .preprocess import MATH_INTENT_RE, QuestionItem
 from .retrieval import Passage, heading_for_quote, verify_quote
 from .storage import write_json
@@ -86,7 +87,9 @@ def make_requests(items: list[PreparedQuestion], settings: Settings, formula_mod
                     "input": [{"role": "developer", "content": [{"type": "input_text", "text": render_prompt("exam_gpt_solver", formula_mode=formula_mode)}]},
                               {"role": "user", "content": [{"type": "input_text", "text": json.dumps(payload, ensure_ascii=False)}]}],
                     "text": {"format": {"type": "json_schema", "name": "exam_results", "strict": True, "schema": SCHEMA}},
-                    "max_output_tokens": len(chunk) * settings.out_tokens_per_q}
+                    "max_output_tokens": len(chunk) * (
+                        settings.long_out_tokens_per_q if kind == "long" else settings.out_tokens_per_q
+                    )}
             requests.append(SolveRequest(chunk, body, sources, allowed))
     return requests
 
@@ -186,6 +189,7 @@ def solve_sync(client: Any, requests: list[SolveRequest], settings: Settings, fo
     for request in requests:
         result = None
         split = False
+        incomplete_retried = False
         for attempt in range(3):
             started = time.monotonic()
             try:
@@ -194,8 +198,17 @@ def solve_sync(client: Any, requests: list[SolveRequest], settings: Settings, fo
                 if metrics is not None:
                     metrics["input_tokens"] = metrics.get("input_tokens", 0) + int(_field(usage, "input_tokens", 0) or 0)
                     metrics["output_tokens"] = metrics.get("output_tokens", 0) + int(_field(usage, "output_tokens", 0) or 0)
-                if _field(response, "status") == "incomplete" and len(request.questions) > 1:
-                    break
+                if _field(response, "status") == "incomplete":
+                    if len(request.questions) > 1 or incomplete_retried:
+                        break
+                    request = SolveRequest(
+                        request.questions,
+                        {**request.body, "max_output_tokens": request.body["max_output_tokens"] * 2},
+                        request.sources,
+                        request.allowed,
+                    )
+                    incomplete_retried = True
+                    continue
                 result = parse_response(request, response, formula_mode)
                 if file_key:
                     log_event(file_key, "solve", "ok", duration=time.monotonic() - started,
@@ -203,10 +216,16 @@ def solve_sync(client: Any, requests: list[SolveRequest], settings: Settings, fo
                               response_id=_field(response, "id"), counts={"questions": len(request.questions)},
                               tokens={"input": _field(usage, "input_tokens", 0), "output": _field(usage, "output_tokens", 0)})
                 break
-            except Exception as exc:  # Lỗi provider hoặc JSON đều được thử lại mà không ghi nội dung lỗi có thể chứa khóa.
+            except (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError) as exc:
+                message = f"Lỗi OpenAI không thể thử lại: {type(exc).__name__}: {redact(str(exc))}"
+                if file_key:
+                    log_event(file_key, "solve", "error", duration=time.monotonic() - started,
+                              model=settings.model, error_class=type(exc).__name__, message=redact(str(exc)))
+                raise RuntimeError(message) from exc
+            except Exception as exc:  # Lỗi provider hoặc JSON được thử lại; nhật ký chỉ nhận nội dung đã khử bí mật.
                 if file_key:
                     log_event(file_key, "solve", "retry" if attempt < 2 else "error", duration=time.monotonic() - started,
-                              model=settings.model, error_class=type(exc).__name__)
+                              model=settings.model, error_class=type(exc).__name__, message=redact(str(exc)))
                 continue
         if result is None and len(request.questions) > 1:
             split = True

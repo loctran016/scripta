@@ -148,7 +148,8 @@ def _cost(metrics: dict, model: str) -> str:
     return f"~${amount:.6f} tiền token chuẩn, chưa tính lưu trữ và chiết khấu cache"
 
 
-def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any) -> None:
+def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any,
+              selected: list[Path]) -> None:
     file_key = common.make_file_key(pdf)
     logger = ExamFileLogger(pdf)
     logger_token = activate_logger(logger)
@@ -161,7 +162,6 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             if not os.getenv("OPENAI_API_KEY"):
                 loaded_files = ", ".join(str(path) for path in loaded) or "không có"
                 raise ValueError(f"Chưa có OPENAI_API_KEY trong .env (đã nạp: {loaded_files})")
-        selected = select_books(source, args.book, yes=args.yes, interactive=sys.stdin.isatty())
         save_pending_selection(source, selected)
         if client is None:
             try:
@@ -267,9 +267,24 @@ def run(args: Any, settings: Settings) -> int:
         return 1
     out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
     failed = False
+    if not os.getenv("OPENAI_API_KEY"):
+        common.load_project_env()
+    selections: dict[Path, list[Path] | Exception] = {}
     for pdf, source in files:
         try:
-            _run_file(pdf, source, out_root, args, settings, None)
+            source_key = source.resolve()
+            if source_key not in selections:
+                try:
+                    selections[source_key] = (
+                        select_books(source_key, args.book, yes=args.yes, interactive=sys.stdin.isatty())
+                        if os.getenv("OPENAI_API_KEY") else []
+                    )
+                except Exception as exc:
+                    selections[source_key] = exc
+            selected = selections[source_key]
+            if isinstance(selected, Exception):
+                raise selected
+            _run_file(pdf, source, out_root, args, settings, None, selected)
         except Exception as exc:
             print(f"{type(exc).__name__}: {redact(str(exc))}")
             failed = True

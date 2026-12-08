@@ -59,10 +59,20 @@ def save_pending_selection(source: Path, paths: list[Path]) -> None:
     entries = [{"book_path": str(path.resolve()), "book_name": path.name,
                 "book_sha256": common.file_sha256(path), "vector_store_id": None,
                 "saved_at": now} for path in paths]
+    path = _config_path(Path(source).resolve())
+    existing = _read_json(path)
+    old_entries = existing.get("books") if isinstance(existing.get("books"), list) else [existing]
+    if len(old_entries) == len(entries) and all(
+        isinstance(old, dict) and
+        old.get("book_path") == new["book_path"] and
+        old.get("book_sha256") == new["book_sha256"]
+        for old, new in zip(old_entries, entries)
+    ):
+        return
     payload = dict(entries[0])
     if len(entries) > 1:
         payload["books"] = entries
-    write_json(_config_path(Path(source).resolve()), payload, reason="lưu tạm sách vừa xác nhận")
+    write_json(path, payload, reason="lưu tạm sách vừa xác nhận")
 
 
 def _saved_paths(config: dict) -> list[Path]:

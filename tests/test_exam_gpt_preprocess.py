@@ -92,6 +92,14 @@ def test_timeout_is_retryable(monkeypatch, capsys):
     assert "lỗi gọi API (timeout)" in capsys.readouterr().out
 
 
+def test_successful_review_is_kept_after_deadline(monkeypatch):
+    times = iter((0.0, 2.0))
+    monkeypatch.setattr(p.time, "monotonic", lambda: next(times))
+    monkeypatch.setattr(p, "_request_review_model", lambda *args: "{}")
+
+    assert p._call_review_model("p", "u", [], "model", ["key"], deadline=1.0) == "{}"
+
+
 def test_retry_limit_exhaustion_raises_api_error(monkeypatch):
     monkeypatch.setenv("EXAM_GPT_REVIEW_MAX_ATTEMPTS", "2")
     calls, sleeps = [], []
@@ -165,6 +173,31 @@ def test_exhausted_primary_uses_fallback_model(monkeypatch):
     monkeypatch.setattr(p, "_call_review_model", call)
     result = p._review_one_chunk([q], [], "primary", "fallback", ["test"])
     assert attempts == [("primary", "chính"), ("fallback", "dự phòng")]
+    assert result[0].hint_group == 6
+
+
+def test_fallback_model_gets_its_own_time_budget(monkeypatch):
+    import json
+    q = _question()
+    times = iter((100.0, 110.0))
+    deadlines = []
+
+    def call(prompt, user, files, model, keys, **kwargs):
+        deadlines.append((model, kwargs["deadline"]))
+        if model == "primary":
+            raise p._ReviewBudgetExceeded()
+        return json.dumps({"fixes": [{"source_id": q.id, "items": [
+            {"stem": q.stem, "options": q.options, "group_id": 6}]}]})
+
+    monkeypatch.setattr(p, "render_prompt", lambda *_: "prompt")
+    monkeypatch.setattr(p, "_review_chunk_budget", lambda: 1.0)
+    monkeypatch.setattr(p.time, "monotonic", lambda: next(times))
+    monkeypatch.setattr(p, "_call_review_model", call)
+
+    result = p._review_one_chunk([q], [], "primary", "fallback", ["test"])
+
+    assert [model for model, _ in deadlines] == ["primary", "fallback"]
+    assert [deadline for _, deadline in deadlines] == [101.0, 111.0]
     assert result[0].hint_group == 6
 
 

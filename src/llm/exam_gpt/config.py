@@ -17,6 +17,7 @@ class Settings:
     short_per_request: int
     long_per_request: int
     out_tokens_per_q: int
+    long_out_tokens_per_q: int
     file_search_results: int
     chunk_size: int
     chunk_overlap: int
@@ -44,6 +45,7 @@ def load_settings() -> Settings:
         short_per_request=_positive_int("EXAM_GPT_SHORT_PER_REQUEST", 15),
         long_per_request=_positive_int("EXAM_GPT_LONG_PER_REQUEST", 10),
         out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
+        long_out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q_LONG", 2000),
         file_search_results=_positive_int(top_k_name, 5),
         chunk_size=_positive_int("EXAM_GPT_CHUNK_SIZE", 500),
         chunk_overlap=int(os.getenv("EXAM_GPT_CHUNK_OVERLAP") or 100),

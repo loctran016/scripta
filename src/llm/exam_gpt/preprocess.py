@@ -503,7 +503,6 @@ def _call_review_model(
           f"{attempt}/{attempts} thành công | model={model}",
           flush=True,
       )
-      _check_review_budget(deadline)
       return response
     except _ReviewBudgetExceeded:
       raise
@@ -806,8 +805,7 @@ def _review_fingerprint(questions: list[QuestionItem], source_hash: str, model: 
 
 
 def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]], model: str,
-                      fallback: str, keys: list[str], *,
-                      deadline: float | None = None) -> list[QuestionItem]:
+                      fallback: str, keys: list[str]) -> list[QuestionItem]:
   nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
   payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
               "student_note": q.student_note, "colored_fragments": q.colored_fragments,
@@ -817,12 +815,13 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
              for i, q in enumerate(chunk)]
   prompt = render_prompt("exam_gpt_review")
   user_text = json.dumps({"questions": payload}, ensure_ascii=False)
+  budget_exceeded = False
   for model_index, current_model in enumerate(dict.fromkeys((model, fallback))):
     if not current_model:
       continue
     role = "chính" if model_index == 0 else "dự phòng"
+    deadline = time.monotonic() + _review_chunk_budget()
     try:
-      _check_review_budget(deadline)
       raw = _call_review_model(prompt, user_text, files, current_model, keys,
                                role=role, deadline=deadline)
       fixes = _parse_review_json(raw)
@@ -835,14 +834,16 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
         if clean is None:
           raise ValueError(f"không qua validator: {reason}")
         result.extend(_build_reviewed(q, clean))
-      _check_review_budget(deadline)
       return result
     except _ReviewBudgetExceeded:
-      raise
+      budget_exceeded = True
+      print(f"[Gemini] {role}: hết ngân sách thời gian; thử model dự phòng nếu có.")
     except _ReviewAPIError as exc:
       print(f"[Gemini] {role}: lỗi gọi API ({exc.code}); chuyển model dự phòng nếu có.")
     except (ValueError, RuntimeError, TypeError, KeyError) as exc:
       print(f"[Gemini] {role}: không qua validator: {exc}; thử model dự phòng nếu có.")
+  if budget_exceeded:
+    raise _ReviewBudgetExceeded("hết ngân sách thời gian rà soát")
   raise ValueError("Không rà soát được nhóm bằng Gemini")
 
 
@@ -883,8 +884,7 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
       if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
         files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
       try:
-        deadline = time.monotonic() + _review_chunk_budget()
-        reviewed = _review_one_chunk(chunk, files, model, fallback, keys, deadline=deadline)
+        reviewed = _review_one_chunk(chunk, files, model, fallback, keys)
       except _ReviewBudgetExceeded:
         print(f"[Gemini] Nhóm trang {start + 1}-{end} hết ngân sách thời gian; giữ bản gốc.")
         result.extend(chunk)
