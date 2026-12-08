@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -31,9 +32,11 @@ def _scan_inputs(inputs: list[Path]) -> list[tuple[Path, Path]]:
     seen: set[Path] = set()
     for source in inputs:
         if source.is_dir():
-            candidates = (p for p in sorted(source.rglob("*")) if p.is_file()
-                          and p.suffix.lower() == ".pdf"
-                          and not any(part.startswith(".") for part in p.relative_to(source).parts))
+            candidates = []
+            for directory, dirs, names in os.walk(source):
+                dirs[:] = sorted(name for name in dirs if not name.startswith("."))
+                candidates.extend(Path(directory) / name for name in sorted(names)
+                                  if not name.startswith(".") and Path(name).suffix.lower() == ".pdf")
         elif source.is_file() and source.suffix.lower() == ".pdf" and not source.name.startswith("."):
             candidates = [source]
         else:
@@ -41,7 +44,7 @@ def _scan_inputs(inputs: list[Path]) -> list[tuple[Path, Path]]:
         for path in candidates:
             if path not in seen:
                 seen.add(path)
-                result.append((path, source))
+                result.append((path, path.parent if source.is_dir() else source))
     return result
 
 

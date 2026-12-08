@@ -318,6 +318,27 @@ def _coverage(new: str, old: str) -> float:
   return sum(block.size for block in matcher.get_matching_blocks()) / len(a)
 
 
+def _content_multiset_supported(new_parts: list[str], old_parts: list[str]) -> bool:
+  """Mỗi từ mới phải khớp một lần với từ gốc, kể cả khi di chuyển phần văn bản."""
+  def tokens(parts: list[str]) -> list[str]:
+    text = unicodedata.normalize("NFD", " ".join(parts)).replace("đ", "d").replace("Đ", "D")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.findall(r"[^\W_]+", text.casefold())
+
+  available = Counter(tokens(old_parts))
+  for token in tokens(new_parts):
+    if available[token]:
+      available[token] -= 1
+      continue
+    candidates = [(difflib.SequenceMatcher(None, token, old).ratio(), old)
+                  for old, count in available.items() if count and len(token) >= 4 and len(old) >= 4]
+    score, nearest = max(candidates, default=(0.0, ""))
+    if score < 0.8:
+      return False
+    available[nearest] -= 1
+  return True
+
+
 def _numeric_signature(parts: list[str]) -> tuple[Counter, Counter]:
   """Đa tập các số, và các cặp (số, đơn vị y khoa) xuất hiện trong văn bản."""
   nums: Counter = Counter()
@@ -608,6 +629,10 @@ def _validate_review_items(
   empty_key = _cmp_norm(EMPTY_ANSWER_TEXT)
   old_bodies = [o[3:] for o in q.options]
   old_sources = [s for s in (q.stem, *old_bodies, q.student_note) if s]
+  new_content = [part for c in clean for part in
+                 (c["stem"], *(o[3:] for o in c["options"] if _cmp_norm(o[3:]) != empty_key), c["student_note"]) if part]
+  if not _content_multiset_supported(new_content, old_sources):
+    return None, "nội dung mới không khớp đa tập từ của bản gốc"
   combined_source = " ".join(old_sources)
   for c in clean:
     for part in (c["stem"], c["student_note"]):

@@ -82,12 +82,16 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
                          "image": image})
     payload = normalize_nfc(clean_exam_strings({"exam_id": exam_id, "cohort": cohort, "subject": subject,
               "subject_label": subject_label, "title": exam_id, "default_time_sec": 3600,
-              "question_count": len(exported), "questions": exported}))
-    for index, (question, source) in enumerate(zip(payload["questions"], exported)):
-        if question["id"] in preserved:
-            payload["questions"][index] = source
+              "question_count": len(exported)}))
+    cleaned = []
+    for source in exported:
+        if source["id"] in preserved:
+            cleaned.append(source)
         else:
+            question = normalize_nfc(clean_exam_strings(source))
             question["textbook_excerpt"] = normalize_nfc(source["textbook_excerpt"])
+            cleaned.append(question)
+    payload["questions"] = cleaned
     # Các câu cũ được giữ nguyên, không chạy lại kiểm định dữ liệu cũ.
     validation_payload = dict(payload, questions=[q for q in payload["questions"] if q["id"] in validation_ids])
     issues = validate_exam_data(validation_payload, allow_slug_label=allow_slug_label)
@@ -137,12 +141,12 @@ def _generate_exams_manifest(out_root: Path, payload: dict[str, Any]) -> dict:
     if not isinstance(subject.get("exams"), list):
         raise ValueError("Danh sách đề trong manifest không hợp lệ")
     questions = payload["questions"]
-    counts = Counter(str(q["group_id"]) for q in questions)
-    needs_review = [q["id"] for q in questions if q["status"] in {"error", "conflict"}
-                    or len(q["options"]) < 2 or not q["textbook_excerpt"]]
+    counts = Counter(str(q.get("group_id", "")) for q in questions)
+    needs_review = [q.get("id", "") for q in questions if q.get("status") in {"error", "conflict"}
+                    or len(q.get("options") or []) < 2 or not q.get("textbook_excerpt")]
     entry = {"exam_id": payload["exam_id"], "cohort": payload["cohort"], "title": payload["title"],
              "default_time_sec": payload["default_time_sec"], "question_count": len(questions),
-             "group_counts": dict(counts), "conflict_count": sum(q["status"] == "conflict" for q in questions),
+             "group_counts": dict(counts), "conflict_count": sum(q.get("status") == "conflict" for q in questions),
              "needs_review": needs_review}
     subject["exams"] = [e for e in subject["exams"] if not isinstance(e, dict) or e.get("exam_id") != payload["exam_id"]]
     subject["exams"].append(entry)

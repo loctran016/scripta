@@ -33,8 +33,9 @@ def _positive_int(name: str, default: int) -> int:
 
 def load_settings() -> Settings:
     """Lấy cấu hình hiện tại từ môi trường."""
+    top_k_name = "EXAM_GPT_RAG_TOP_K" if os.getenv("EXAM_GPT_RAG_TOP_K") else "EXAM_GPT_FILE_SEARCH_RESULTS"
     return Settings(
-        model=os.getenv("EXAM_GPT_MODEL") or "gpt-6-luna",
+        model=os.getenv("OPENAI_SOLVE_MODEL") or os.getenv("EXAM_GPT_MODEL") or "gpt-6-luna",
         reasoning_short=os.getenv("EXAM_GPT_REASONING_SHORT") or "low",
         reasoning_long=os.getenv("EXAM_GPT_REASONING_LONG") or "medium",
         long_stem_words=_positive_int("EXAM_GPT_LONG_STEM_WORDS", 60),
@@ -42,7 +43,7 @@ def load_settings() -> Settings:
         short_per_request=_positive_int("EXAM_GPT_SHORT_PER_REQUEST", 15),
         long_per_request=_positive_int("EXAM_GPT_LONG_PER_REQUEST", 10),
         out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
-        file_search_results=_positive_int("EXAM_GPT_FILE_SEARCH_RESULTS", 5),
+        file_search_results=_positive_int(top_k_name, 5),
         chunk_size=_positive_int("EXAM_GPT_CHUNK_SIZE", 500),
         chunk_overlap=int(os.getenv("EXAM_GPT_CHUNK_OVERLAP") or 100),
         mode=os.getenv("EXAM_GPT_MODE") or "sync",

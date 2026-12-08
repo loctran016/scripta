@@ -11,7 +11,33 @@ Chạy được trên **WSL Ubuntu** và **Windows** (và macOS ở mức cơ b�
 > **Đã kiểm tra gì, chưa kiểm tra gì.** Toàn bộ logic được chạy thử trên Linux bằng thư viện giả (không gọi NotebookLM thật, không chạy trên Windows thật). Vì vậy các bước đầu tiên của từng chức năng luôn nên chạy thử một bài trước.
 > `notebooklm-py` là thư viện **không chính thức**, dùng API nội bộ của Google nên có thể hỏng khi Google thay đổi. Theo trang PyPI của nó, NotebookLM đã được đổi tên thành **Gemini Notebook** (7/2026), cùng một dịch vụ và thư viện vẫn chạy như cũ.
 
-## Pipeline giải đề thi y khoa (5 bước)
+## Giải đề thi với OpenAI
+
+Mục giải đề trong menu dùng `src.llm.exam_gpt`. Đầu vào là file PDF hoặc thư mục PDF; file và thư mục ẩn được bỏ qua. Hệ mới cần `OPENAI_API_KEY` trong `.env` và sách giáo trình `.md`. Gemini dùng khóa `GEMINI_API_KEYS` để rà soát bản trích xuất; có thể bỏ bước đó bằng `--no-ai-review`.
+
+```bash
+uv run -m src.llm.exam_gpt --help
+uv run -m src.llm.exam_gpt --in workspace/de_thi --dry-classify
+uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --subject tim-mach --book workspace/sach.md --yes
+uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --book workspace/sach.md --dry-run --yes
+uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --mode batch --yes
+uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --retry-failed --yes
+uv run -m src.llm.exam_gpt --selftest
+```
+
+`--selftest` thực sự tạo store tạm và gửi một request sync cùng một batch hai request; lệnh có thể phát sinh chi phí. Sau khi kiểm tra, chương trình cố xóa tài nguyên tạm. Selftest thật chưa được chạy trong các kiểm thử của dự án. Chế độ mặc định vẫn là `sync`; chỉ đổi `EXAM_GPT_MODE=batch` sau khi tự kiểm tra thành công.
+
+`--dry-classify` chỉ in nhóm, độ dài và số request dự kiến; không gọi API. `--dry-run` có upload/truy xuất sách nếu cần nhưng dừng trước khi gọi model giải. Mỗi câu văn bản được truy xuất riêng qua vector store; câu có hình được đánh dấu cần tự giải. Đáp án và trích dẫn chỉ được xuất sau cổng kiểm định; đề thiếu bốn phương án hiện bị cổng này chặn xuất.
+
+Khi chạy tương tác, Enter giữ sách trước đó; `--book` nhận một hoặc nhiều file và được ưu tiên. Không có sách trong chế độ `--yes` hoặc không có terminal thì chương trình dừng và nhắc truyền `--book`. Sách được lưu theo nội dung và chunk/overlap, mặc định 500/100 token; kiểm tra sách đã lập chỉ mục trước khi dùng. Lựa chọn nằm trong `.vectorstore.json` của thư mục đề hoặc `.cache/exam_gpt/<file_key>/vectorstore.json` cho đề lẻ. Đổi sách hoặc chunk tạo store khác.
+
+Các cờ khác: `--out` chọn gốc kết quả, `--subject` chọn môn, `--formula-mode calc_only|all|off` điều khiển lời giải phép tính, `--force` bỏ qua cache, `--retry-failed` chỉ chạy lại câu lỗi, và `--mode sync|batch` chọn cách gửi. Với batch đang xử lý, chạy lại cùng lệnh để theo dõi; nếu trạng thái chỉ ghi nhận đang gửi mà chưa có ID, hãy kiểm tra trên OpenAI trước khi thao tác tiếp. `.env.example` liệt kê các ngưỡng, model, số câu mỗi request và cấu hình retrieval. `OPENAI_SOLVE_MODEL` và `EXAM_GPT_RAG_TOP_K`, khi được đặt, lần lượt ưu tiên hơn `EXAM_GPT_MODEL` và `EXAM_GPT_FILE_SEARCH_RESULTS`.
+
+Kết quả nằm tại `workspace/ket_qua/giai_de/<subject>/`, cache mới tại `.cache/exam_gpt/`, sự kiện tại `logs/<file_key>.events.jsonl`. PDF không có chữ có thể được OCR và thay thế nguyên tử; bản gốc được sao lưu và ghi vào `docs/DATA_CHANGES.md`. Kết quả cũ cũng được sao lưu trước khi thay. Chi phí token được ước tính theo giá GPT-6 Luna khi viết chức năng, chưa tính lưu trữ, cache hoặc ngữ cảnh dài; xem [giá OpenAI](https://developers.openai.com/api/docs/pricing) để đối chiếu.
+
+Để chạy hệ cũ, dùng `uv run -m src.llm.exam_gpt --legacy` với các cờ legacy tương ứng, hoặc gọi trực tiếp `uv run -m src.llm.exam_solver`. Hai hệ có cache riêng.
+
+## Pipeline giải đề cũ (legacy)
 
 Các module chính nằm trong `src/llm/exam_preprocessor.py` và `src/llm/exam_solver.py`. Cấu trúc repo:
 

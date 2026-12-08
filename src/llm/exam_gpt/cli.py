@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 from math import ceil
-from pathlib import Path
 
 from src.core import common
 from .config import load_settings
@@ -37,16 +36,10 @@ def main(argv: list[str] | None = None) -> int:
         return run_selftest(settings)
     if args.dry_classify:
         from .preprocess import classify_question, preprocess_pdf
+        from .pipeline import _scan_inputs
 
         inputs, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, args.inputs)
-        files: list[Path] = []
-        for path in inputs:
-            if path.is_dir():
-                files.extend(p for p in sorted(path.rglob("*")) if p.is_file()
-                             and p.suffix.lower() == ".pdf"
-                             and not any(part.startswith(".") for part in p.relative_to(path).parts))
-            elif path.is_file() and path.suffix.lower() == ".pdf" and not path.name.startswith("."):
-                files.append(path)
+        files = [path for path, _ in _scan_inputs(inputs)]
         if not files:
             print("Không tìm thấy file đề PDF.")
             return 1

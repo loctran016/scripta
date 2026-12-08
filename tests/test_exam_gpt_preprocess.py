@@ -50,6 +50,12 @@ def test_validator_rejects_invented_numbers_and_options():
         assert clean is None
 
 
+def test_validator_rejects_extra_words_in_long_stem():
+    q = _question(stem="Bệnh nhân được khám và theo dõi " * 12)
+    clean, _ = p._validate_review_items(q, [{"q_num": "1", "stem": q.stem + "kháng sinh", "options": q.options}])
+    assert clean is None
+
+
 def test_corrected_option_labels_preserve_highlighted_answer():
     q = _question(options=["A. đỏ", "B. xanh", "C. vàng", "C. trắng"], raw_key="C", colored_opt_idx=[3])
     clean, reason = p._validate_review_items(q, [{"stem": q.stem, "options": ["A. đỏ", "B. xanh", "C. vàng", "D. trắng"]}])

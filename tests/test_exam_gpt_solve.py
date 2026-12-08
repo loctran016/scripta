@@ -222,3 +222,33 @@ def test_warns_when_exam_contains_duplicate_question(context, capsys):
     path.write_text(json.dumps(bank, ensure_ascii=False), encoding="utf-8")
     pipeline._warn_duplicates(path, "Y22-90", [question])
     assert "Y22-70" in capsys.readouterr().out
+
+
+def test_scan_skips_dotfiles_and_hidden_directories(context):
+    root, _, _ = context
+    folder = root / "exams"
+    folder.mkdir()
+    (folder / "visible.PDF").write_bytes(b"")
+    (folder / ".hidden.pdf").write_bytes(b"")
+    (folder / ".private").mkdir()
+    (folder / ".private" / "hidden.pdf").write_bytes(b"")
+    (folder / "nested").mkdir()
+    (folder / "nested" / "exam.pdf").write_bytes(b"")
+    assert pipeline._scan_inputs([folder]) == [(folder / "visible.PDF", folder), (folder / "nested" / "exam.pdf", folder / "nested")]
+
+
+def test_retry_preserves_old_question_without_validating_it(monkeypatch, context):
+    root, book, settings = context
+    first, second = _item("Q1", path=book.path), _item("Q2", path=book.path)
+    old = {"id": "exam_Q1", "status": "verified", "stem": "  Nội dung cũ  ",
+           "options": [{"key": "A", "text": "x"}], "textbook_excerpt": None,
+           "group_id": 4, "custom_old_field": "giữ nguyên"}
+    req = solve.make_requests([second], settings, "calc_only")[0]
+    results = solve.parse_response(req, _response(req), "calc_only")
+    checked = []
+    monkeypatch.setattr(export, "validate_exam_data", lambda data, **kwargs: checked.extend(data["questions"]) or [])
+    path = export._export_exam(root / "exam.pdf", root / "out", "tim-mach", "Tim mạch",
+                               [first.question, second.question], results, preserved={"exam_Q1": old})
+    result = json.loads(path.read_text(encoding="utf-8"))
+    assert result["questions"][0] == old
+    assert [q["id"] for q in checked] == ["exam_Q2"]
