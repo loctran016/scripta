@@ -12,6 +12,7 @@ from typing import Any
 
 from src.core import common
 from src.core.prompts import render_prompt
+from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .config import Settings
 from .events import log_event

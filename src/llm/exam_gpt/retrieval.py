@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.core import common
+from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .preprocess import QuestionItem
 from .storage import write_json

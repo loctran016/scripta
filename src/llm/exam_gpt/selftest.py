@@ -8,6 +8,7 @@ from typing import Any
 
 from openai import OpenAI
 from src.core.prompts import render_prompt
+from src.llm.exam_logging import log_print as print
 from .books import _field, _verify_ready
 from .config import Settings
 from .solve import _response_text

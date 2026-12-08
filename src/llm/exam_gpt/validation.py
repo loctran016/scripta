@@ -2,6 +2,7 @@
 import re
 import unicodedata
 from typing import Any
+from src.llm.exam_logging import log_print as print
 from src.core.quality_check import clean_exam_text, contains_watermark
 
 def validate_exam_data(exam_data: dict[str, Any], *, allow_slug_label: bool = False) -> list[str]:
@@ -69,7 +70,5 @@ def validate_exam_data(exam_data: dict[str, Any], *, allow_slug_label: bool = Fa
                 if len(text) >= 8 and text in note_norm:
                     warnings.append(f"{qid}: student_note có dấu hiệu chứa nội dung đáp án")
 
-    for warning in warnings:
-        print(f"[VALIDATION] ⚠ {warning}", flush=True)
     return warnings
 

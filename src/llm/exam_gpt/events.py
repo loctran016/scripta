@@ -9,12 +9,13 @@ from pathlib import Path
 from typing import Any
 
 from src.core import common
+from src.llm.exam_logging import log_print as print
 
 _FIELDS = {"duration", "model", "reasoning", "request_id", "response_id", "vector_store_id",
            "custom_id", "cache", "counts", "tokens", "error_class", "message"}
 
 
-def _safe(value: Any) -> Any:
+def redact(value: Any) -> Any:
     if isinstance(value, str):
         for name in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEYS"):
             for secret in os.getenv(name, "").split(","):
@@ -22,10 +23,10 @@ def _safe(value: Any) -> Any:
                     value = value.replace(secret, "[đã ẩn]")
         return re.sub(r"\bsk-[A-Za-z0-9_-]+", "[đã ẩn]", value)[:300]
     if isinstance(value, dict):
-        return {k: _safe(v) for k, v in value.items() if "key" not in str(k).lower() and "secret" not in str(k).lower()}
+        return {k: redact(v) for k, v in value.items() if "key" not in str(k).lower() and "secret" not in str(k).lower()}
     if isinstance(value, (list, tuple)):
-        return [_safe(v) for v in value]
-    return value if value is None or isinstance(value, (int, float, bool)) else _safe(str(value))
+        return [redact(v) for v in value]
+    return value if value is None or isinstance(value, (int, float, bool)) else redact(str(value))
 
 
 def log_event(file_key: str, stage: str, status: str, **fields: Any) -> None:
@@ -47,8 +48,8 @@ def log_event(file_key: str, stage: str, status: str, **fields: Any) -> None:
             time.sleep(0.05)
     try:
         os.close(fd)
-        record = {"ts": datetime.now(timezone.utc).isoformat(), "stage": _safe(stage), "status": status}
-        record.update({key: _safe(value) for key, value in fields.items() if key in _FIELDS})
+        record = {"ts": datetime.now(timezone.utc).isoformat(), "stage": redact(stage), "status": status}
+        record.update({key: redact(value) for key, value in fields.items() if key in _FIELDS})
         with path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     finally:

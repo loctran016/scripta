@@ -5,7 +5,6 @@ import difflib
 import hashlib
 import json
 import os
-import random
 import re
 import shutil
 import subprocess
@@ -24,6 +23,7 @@ from src.core.ai_client import classify_gemini_error, extract_clean_json, parse_
 from src.core.pdf_utils import PDFError, inspect_pdf, open_pdf, split_pdf_chunks
 from src.core.prompts import render_prompt
 from src.core.quality_check import clean_exam_text, normalize_nfc as _normalize_nfc
+from src.llm.exam_logging import log_print as print
 from .storage import write_json
 
 DEFAULT_IMG_DIR = common.ROOT_DIR / ".cache" / "exam_gpt" / "images"
@@ -287,9 +287,10 @@ def parse_questions(
 
 # ---------------------------------------------------------------------------
 REVIEW_PROMPT_VERSION = "exam-gpt-review-v1"
-REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0, 90.0, 180.0)
+REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0)
 REVIEW_MIN_SIMILARITY = 0.6
 EMPTY_ANSWER_TEXT = "đáp án trống"
+DUPLICATE_ANSWER_TEXT = "đáp án trùng"
 
 _REVIEW_OPT_RE = re.compile(r"^\s*([A-D])\s*[.)]\s*(.*)$", re.S)
 _NUM_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -443,6 +444,37 @@ def _is_quota_error(exc: Exception) -> bool:
   ))
 
 
+class _ReviewAPIError(RuntimeError):
+  def __init__(self, code: str):
+    self.code = code
+    super().__init__(f"lỗi gọi API ({code})")
+
+
+class _ReviewBudgetExceeded(RuntimeError):
+  pass
+
+
+def _review_max_attempts() -> int:
+  try:
+    value = int(os.getenv("EXAM_GPT_REVIEW_MAX_ATTEMPTS", "3"))
+    return value if value > 0 else 3
+  except ValueError:
+    return 3
+
+
+def _review_chunk_budget() -> float:
+  try:
+    value = float(os.getenv("EXAM_GPT_REVIEW_CHUNK_BUDGET_SEC", "600"))
+    return value if value > 0 else 600.0
+  except ValueError:
+    return 600.0
+
+
+def _check_review_budget(deadline: float | None) -> None:
+  if deadline is not None and time.monotonic() >= deadline:
+    raise _ReviewBudgetExceeded("hết ngân sách thời gian của nhóm trang")
+
+
 def _call_review_model(
     system: str,
     user_text: str,
@@ -450,97 +482,48 @@ def _call_review_model(
     model: str,
     keys: list[str],
     fallback_model: Optional[str] = None,
+    *,
+    role: str = "chính",
+    deadline: float | None = None,
 ) -> str:
-  """Retry lỗi máy chủ và chỉ đổi key khi lỗi xác thực hoặc quota."""
+  """Retry API trong giới hạn cấu hình cho một model."""
   if not keys:
     raise ValueError("Chưa cấu hình Gemini API key cho bước rà soát.")
 
-  backup = fallback_model or ""
-  models = [model]
-  if backup and backup != model:
-    models.append(backup)
-  retries = len(REVIEW_RETRY_DELAYS) + 1
+  attempts = _review_max_attempts()
   last_exc: Optional[Exception] = None
-
-  for model_index, current_model in enumerate(models):
-    key_index = 0
-    rotated_keys: set[int] = set()
-    for attempt in range(1, retries + 1):
-      key = keys[key_index]
-      try:
-        response = _request_review_model(
-            system, user_text, files, current_model, key
-        )
-        print(
-            f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
-            f"thành công | mã lỗi=không | chờ 0s | model={current_model}",
-            flush=True,
-        )
-        return response
-      except Exception as exc:  # noqa: BLE001
-        last_exc = exc
-        error_code = _gemini_error_code(exc)
-        key_error = error_code in {"401", "403"} or (
-            error_code == "429" and _is_quota_error(exc)
-        )
-        retry_same_key = error_code in {"429", "500", "503", "504", "timeout"}
-        if error_code == "429" and not key_error:
-          retry_same_key = True
-        if error_code == "UNAVAILABLE":
-          retry_same_key = True
-
-        if key_error:
-          rotated_keys.add(key_index)
-          next_key = next(
-              (
-                  index for index in range(len(keys))
-                  if index not in rotated_keys
-              ),
-              None,
-          )
-          if next_key is not None and attempt < retries:
-            key_index = next_key
-            print(
-                f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
-                f"thất bại | mã lỗi={error_code} | chờ 0s, xoay key | "
-                f"model={current_model}",
-                flush=True,
-            )
-            continue
-        elif retry_same_key and attempt < retries:
-          delay = random.uniform(
-              REVIEW_RETRY_DELAYS[attempt - 1] * 0.8,
-              REVIEW_RETRY_DELAYS[attempt - 1] * 1.2,
-          )
-          print(
-              f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
-              f"thất bại | mã lỗi={error_code} | chờ {delay:.1f}s | "
-              f"model={current_model}",
-              flush=True,
-          )
-          time.sleep(delay)
-          continue
-
-        print(
-            f"[Gemini Flash - Rà soát PDF] lần thử {attempt}/{retries} "
-          f"thất bại | mã lỗi={error_code} | chờ 0s | "
-          f"{'hết số lần thử/key' if key_error or retry_same_key else 'không retry lỗi này'} | "
-            f"model={current_model}",
-            flush=True,
-        )
-        break
-
-    if model_index + 1 < len(models):
+  key_index = 0
+  rotated_keys: set[int] = set()
+  for attempt in range(1, attempts + 1):
+    _check_review_budget(deadline)
+    try:
+      response = _request_review_model(system, user_text, files, model, keys[key_index])
       print(
-          f"[Gemini Flash - Rà soát PDF] chuyển sang model dự phòng "
-        f"{models[model_index + 1]} sau lần thử {attempt}/{retries} với "
-          f"model={current_model}",
+          f"[Gemini Flash - Rà soát PDF] chính/dự phòng={role} lần thử "
+          f"{attempt}/{attempts} thành công | model={model}",
           flush=True,
       )
-
-  raise RuntimeError(
-      f"Gemini review lỗi sau khi thử các model {', '.join(models)}: {type(last_exc).__name__}"
-  ) from last_exc
+      _check_review_budget(deadline)
+      return response
+    except _ReviewBudgetExceeded:
+      raise
+    except Exception as exc:  # noqa: BLE001
+      last_exc = exc
+      code = _gemini_error_code(exc)
+      if code in {"401", "403"} or (code == "429" and _is_quota_error(exc)):
+        rotated_keys.add(key_index)
+        next_key = next((index for index in range(len(keys)) if index not in rotated_keys), None)
+        if next_key is not None:
+          key_index = next_key
+      if attempt < attempts:
+        delay = REVIEW_RETRY_DELAYS[min(attempt - 1, len(REVIEW_RETRY_DELAYS) - 1)]
+        print(f"[Gemini Flash - Rà soát PDF] {role} lần thử {attempt}/{attempts} "
+              f"lỗi gọi API ({code}) | chờ {delay:g}s | model={model}", flush=True)
+        time.sleep(delay)
+        continue
+      print(f"[Gemini Flash - Rà soát PDF] {role} lần thử {attempt}/{attempts} "
+            f"lỗi gọi API ({code}) | hết số lần thử | model={model}", flush=True)
+  raise _ReviewAPIError(_gemini_error_code(last_exc or RuntimeError("unknown"))) from last_exc
 
 
 def _parse_review_json(raw: str) -> list[dict[str, Any]]:
@@ -702,6 +685,52 @@ def _build_reviewed(
   return result
 
 
+def _snap(q: QuestionItem) -> dict[str, Any]:
+  return {"q_num": q.q_num, "stem": q.stem, "options": list(q.options),
+          "student_note": q.student_note, "raw_key": q.raw_key}
+
+
+def _dup_key(body: str) -> str:
+  """Chuẩn hóa NHẸ để so 'trùng hoàn toàn' (không bỏ dấu câu giữa chữ/số)."""
+  return re.sub(r"\s+", " ", body).strip().casefold().rstrip(".;, ")
+
+
+def mark_duplicate_options(questions: list[QuestionItem]) -> list[dict[str, Any]]:
+  """Hai lựa chọn trùng hoàn toàn: giữ 1, các bản còn lại đổi thành 'đáp án trùng'.
+
+  Giữ lại lựa chọn đang được đánh dấu là đáp án (raw_key) nếu nó thuộc nhóm trùng,
+  nếu không thì giữ lựa chọn đứng trước. Xử lý bằng quy tắc, không dùng AI.
+  """
+  empty_key = _dup_key(EMPTY_ANSWER_TEXT)
+  dup_prefix = _dup_key(DUPLICATE_ANSWER_TEXT)
+  entries: list[dict[str, Any]] = []
+  for q in questions:
+    groups: dict[str, list[int]] = {}
+    for i, opt in enumerate(q.options):
+      key = _dup_key(opt[3:])
+      if key and key != empty_key and not key.startswith(dup_prefix):
+        groups.setdefault(key, []).append(i)
+    before = _snap(q)
+    changes: list[str] = []
+    for indices in groups.values():
+      if len(indices) < 2:
+        continue
+      keep = next((i for i in indices if q.raw_key and q.options[i][:1] == q.raw_key), indices[0])
+      for i in indices:
+        if i != keep:
+          letter, keep_letter = q.options[i][:1], q.options[keep][:1]
+          q.options[i] = f"{letter}. {DUPLICATE_ANSWER_TEXT} với {keep_letter}"
+          changes.append(
+              f"lựa chọn {letter} trùng hoàn toàn với {keep_letter} → "
+              f"'{DUPLICATE_ANSWER_TEXT} với {keep_letter}'"
+          )
+    if changes:
+      q.reviewed = True
+      entries.append({"type": "duplicate", "source_id": q.id, "changes": changes,
+                      "before": before, "after": [_snap(q)]})
+  return entries
+
+
 def classify_question(q: QuestionItem, stem_limit: int, option_limit: int) -> tuple[int, str, int, float]:
   """Phân loại theo hình ảnh và độ dài, không dựa vào từ khóa lâm sàng."""
   stem_words = len(q.stem.split())
@@ -777,7 +806,8 @@ def _review_fingerprint(questions: list[QuestionItem], source_hash: str, model: 
 
 
 def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]], model: str,
-                      fallback: str, keys: list[str]) -> list[QuestionItem]:
+                      fallback: str, keys: list[str], *,
+                      deadline: float | None = None) -> list[QuestionItem]:
   nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
   payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
               "student_note": q.student_note, "colored_fragments": q.colored_fragments,
@@ -787,11 +817,14 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
              for i, q in enumerate(chunk)]
   prompt = render_prompt("exam_gpt_review")
   user_text = json.dumps({"questions": payload}, ensure_ascii=False)
-  for current_model in dict.fromkeys((model, fallback)):
+  for model_index, current_model in enumerate(dict.fromkeys((model, fallback))):
     if not current_model:
       continue
+    role = "chính" if model_index == 0 else "dự phòng"
     try:
-      raw = _call_review_model(prompt, user_text, files, current_model, keys, fallback_model="")
+      _check_review_budget(deadline)
+      raw = _call_review_model(prompt, user_text, files, current_model, keys,
+                               role=role, deadline=deadline)
       fixes = _parse_review_json(raw)
       by_id = {item.get("source_id"): item for item in fixes}
       if len(by_id) != len(fixes) or set(by_id) != {q.id for q in chunk}:
@@ -800,11 +833,16 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
       for q in chunk:
         clean, reason = _validate_review_items(q, by_id[q.id].get("items"))
         if clean is None:
-          raise ValueError(reason)
+          raise ValueError(f"không qua validator: {reason}")
         result.extend(_build_reviewed(q, clean))
+      _check_review_budget(deadline)
       return result
+    except _ReviewBudgetExceeded:
+      raise
+    except _ReviewAPIError as exc:
+      print(f"[Gemini] {role}: lỗi gọi API ({exc.code}); chuyển model dự phòng nếu có.")
     except (ValueError, RuntimeError, TypeError, KeyError) as exc:
-      print(f"[Gemini] Nhóm chưa hợp lệ ({type(exc).__name__}); thử model dự phòng nếu có.")
+      print(f"[Gemini] {role}: không qua validator: {exc}; thử model dự phòng nếu có.")
   raise ValueError("Không rà soát được nhóm bằng Gemini")
 
 
@@ -845,7 +883,12 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
       if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
         files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
       try:
-        reviewed = _review_one_chunk(chunk, files, model, fallback, keys)
+        deadline = time.monotonic() + _review_chunk_budget()
+        reviewed = _review_one_chunk(chunk, files, model, fallback, keys, deadline=deadline)
+      except _ReviewBudgetExceeded:
+        print(f"[Gemini] Nhóm trang {start + 1}-{end} hết ngân sách thời gian; giữ bản gốc.")
+        result.extend(chunk)
+        continue
       except (OSError, ValueError, RuntimeError) as exc:
         print(f"[Gemini] Nhóm trang {start + 1}-{end} lỗi {type(exc).__name__}; giữ bản gốc.")
         result.extend(chunk)
@@ -857,13 +900,14 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
 
 
 def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,
-                   ocr_done: bool = False) -> list[QuestionItem]:
-  source = Path(pdf_path) if ocr_done else ensure_ocr(pdf_path)
+                   ocr_done: bool = False, allow_ocr: bool = True) -> list[QuestionItem]:
+  source = Path(pdf_path) if ocr_done or not allow_ocr else ensure_ocr(pdf_path)
   source_hash = _pdf_digest(source)
   with open_pdf(source) as doc:
     questions = parse_questions(_extract_clean_lines(doc), doc=doc)
     if questions and ai_review:
       questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash)
+    mark_duplicate_options(questions)
   return questions
 
 

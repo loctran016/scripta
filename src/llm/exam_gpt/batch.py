@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .config import Settings
 from .events import log_event

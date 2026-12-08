@@ -27,3 +27,16 @@ def test_settings_reject_nonpositive_batch_size(monkeypatch):
     monkeypatch.setenv("EXAM_GPT_SHORT_PER_REQUEST", "0")
     with pytest.raises(ValueError, match="EXAM_GPT_SHORT_PER_REQUEST"):
         config.load_settings()
+
+
+def test_dry_classify_disables_ocr(monkeypatch, tmp_path):
+    from src.llm.exam_gpt import preprocess
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setattr(cli.common, "resolve_inputs", lambda *args: ([pdf], None))
+    monkeypatch.setattr(cli, "load_settings", config.load_settings)
+    monkeypatch.setattr("src.llm.exam_gpt.pipeline._scan_inputs", lambda _: [(pdf, tmp_path)])
+    received = {}
+    monkeypatch.setattr(preprocess, "preprocess_pdf", lambda *args, **kwargs: received.update(kwargs) or [])
+    assert cli.main(["--dry-classify", "--in", str(pdf)]) == 0
+    assert received == {"ai_review": False, "allow_ocr": False}

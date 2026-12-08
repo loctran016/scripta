@@ -5,6 +5,7 @@ from collections import Counter
 from math import ceil
 
 from src.core import common
+from src.llm.exam_logging import log_print as print
 from .config import load_settings
 
 
@@ -46,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
         for path in files:
             print(f"Đề: {path}")
             counts: Counter[tuple[int, str]] = Counter()
-            for question in preprocess_pdf(path, ai_review=False):
+            for question in preprocess_pdf(path, ai_review=False, allow_ocr=False):
                 group, kind, words, average = classify_question(
                     question, settings.long_stem_words, settings.long_option_words
                 )

@@ -9,6 +9,8 @@ if not __package__:
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
 
+from src.llm.exam_logging import log_print as print  # noqa: E402
+
 
 def main() -> None:
     if "--legacy" in sys.argv[1:]:

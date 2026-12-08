@@ -9,12 +9,18 @@ from pathlib import Path
 from typing import Any
 
 from src.core.quality_check import clean_exam_strings, normalize_nfc
+from src.llm.exam_logging import log_print as print
 from .preprocess import QuestionItem
 from .storage import copy_asset, write_json
 from .validation import validate_exam_data
 
 GROUP_NAMES = {1: "Giải phẫu", 2: "Giải phẫu bệnh", 3: "Mô phôi", 4: "Sinh lý",
                5: "Sinh lý bệnh", 6: "Dược lý", 7: "Lâm sàng (Câu dài)", 8: "Hình ảnh"}
+_EXAM_REQUIRED = {"exam_id", "cohort", "subject", "subject_label", "title",
+                  "default_time_sec", "question_count", "questions"}
+_QUESTION_REQUIRED = {"id", "exam_id", "cohort", "num", "group_id", "group_name",
+                      "stem", "options", "answer", "status", "legacy_key", "student_note",
+                      "hint", "formula_work", "explanation", "textbook_excerpt", "note_ref", "image"}
 
 
 def _read(path: Path, default: Any) -> Any:
@@ -64,6 +70,10 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
             continue
         validation_ids.add(item_id)
         result = results[q.id]
+        if not isinstance(result, dict) or not {"group_id", "answer", "status"}.issubset(result):
+            raise ValueError(f"Câu {item_id} thiếu trường bắt buộc.")
+        if type(result["group_id"]) is not int or result["group_id"] not in GROUP_NAMES:
+            raise ValueError(f"Câu {item_id} có group_id ngoài 1..8.")
         image = None
         if q.image_path:
             source = Path(q.image_path)
@@ -94,11 +104,25 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
     payload["questions"] = cleaned
     # Các câu cũ được giữ nguyên, không chạy lại kiểm định dữ liệu cũ.
     validation_payload = dict(payload, questions=[q for q in payload["questions"] if q["id"] in validation_ids])
-    issues = validate_exam_data(validation_payload, allow_slug_label=allow_slug_label)
-    if issues:
-        raise ValueError("Không xuất đề vì kiểm tra dữ liệu thất bại: " + "; ".join(issues))
-    bank, manifest = _merge_bank(subject_dir, payload, out_root)
-    # Chỉ bắt đầu ghi sau khi toàn bộ đề mới đã vượt qua cổng kiểm tra.
+    if not _EXAM_REQUIRED.issubset(validation_payload):
+        raise ValueError("Đề thiếu trường bắt buộc.")
+    warned_ids = set()
+    for question in validation_payload["questions"]:
+        if not _QUESTION_REQUIRED.issubset(question):
+            raise ValueError(f"Câu {question.get('id', '?')} thiếu trường bắt buộc.")
+        qid = question["id"]
+        if type(question["group_id"]) is not int or question["group_id"] not in GROUP_NAMES:
+            raise ValueError(f"Câu {qid} có group_id ngoài 1..8.")
+    warnings = validate_exam_data(validation_payload, allow_slug_label=allow_slug_label)
+    for warning in warnings:
+        print(f"[VALIDATION] ⚠ {warning}", flush=True)
+    warned_ids.update(
+        question["id"] for index, question in enumerate(validation_payload["questions"])
+        if any(warning.startswith(f"{question['id']}:") or
+               warning.startswith(f"$.questions[{index}]") for warning in warnings)
+    )
+    bank, manifest = _merge_bank(subject_dir, payload, out_root, warned_ids=warned_ids)
+    # Cảnh báo nội dung cần soát không chặn xuất; lỗi cấu trúc đã được chặn phía trên.
     for source, destination in assets:
         copy_asset(source, destination)
     exam_path = subject_dir / f"{exam_id}.json"
@@ -108,7 +132,8 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
     return exam_path
 
 
-def _merge_bank(subject_dir: Path, payload: dict[str, Any], out_root: Path) -> tuple[dict, dict]:
+def _merge_bank(subject_dir: Path, payload: dict[str, Any], out_root: Path,
+                *, warned_ids: set[str] | None = None) -> tuple[dict, dict]:
     old_bank = _read(subject_dir / "bank.json", {})
     if not isinstance(old_bank, dict):
         raise ValueError("bank.json hiện có không hợp lệ")
@@ -125,11 +150,12 @@ def _merge_bank(subject_dir: Path, payload: dict[str, Any], out_root: Path) -> t
     bank = {"subject": payload["subject"], "subject_label": payload["subject_label"],
             "updated_at": datetime.now(timezone.utc).isoformat(), "total_questions": len(questions),
             "exams": exams, "questions": questions}
-    manifest = _generate_exams_manifest(out_root, payload)
+    manifest = _generate_exams_manifest(out_root, payload, warned_ids=warned_ids)
     return bank, manifest
 
 
-def _generate_exams_manifest(out_root: Path, payload: dict[str, Any]) -> dict:
+def _generate_exams_manifest(out_root: Path, payload: dict[str, Any],
+                             *, warned_ids: set[str] | None = None) -> dict:
     manifest = _read(out_root / "exams-manifest.json", {"subjects": []})
     if not isinstance(manifest, dict) or not isinstance(manifest.get("subjects"), list):
         raise ValueError("Manifest hiện có không đúng cấu trúc")
@@ -143,7 +169,8 @@ def _generate_exams_manifest(out_root: Path, payload: dict[str, Any]) -> dict:
     questions = payload["questions"]
     counts = Counter(str(q.get("group_id", "")) for q in questions)
     needs_review = [q.get("id", "") for q in questions if q.get("status") in {"error", "conflict"}
-                    or len(q.get("options") or []) < 2 or not q.get("textbook_excerpt")]
+                    or len(q.get("options") or []) < 2 or not q.get("textbook_excerpt")
+                    or q.get("id") in (warned_ids or set())]
     entry = {"exam_id": payload["exam_id"], "cohort": payload["cohort"], "title": payload["title"],
              "default_time_sec": payload["default_time_sec"], "question_count": len(questions),
              "group_counts": dict(counts), "conflict_count": sum(q.get("status") == "conflict" for q in questions),

@@ -44,8 +44,33 @@ def test_enter_keeps_book_and_noninteractive_without_book_stops(layout, monkeypa
     with pytest.raises(ValueError, match="--book"):
         books.select_books(exam, None, yes=True, interactive=False)
     _save(group / ".vectorstore.json", first)
-    monkeypatch.setattr(books.common, "prompt_dropped_paths", lambda *args: None)
+    monkeypatch.setattr("builtins.input", lambda *_: "")
     assert books.select_books(exam, None, yes=False, interactive=True) == [first]
+
+
+def test_enter_without_saved_book_requires_selection(layout, monkeypatch):
+    _, _, _, exam, _, _ = layout
+    monkeypatch.setattr("builtins.input", lambda *_: "")
+    with pytest.raises(ValueError, match="Chưa có sách"):
+        books.select_books(exam, None, yes=False, interactive=True)
+
+
+def test_interactive_book_selection_accepts_dropped_files(layout, monkeypatch, capsys):
+    _, _, _, exam, first, second = layout
+    inputs = iter([str(first), str(second), ""])
+    monkeypatch.setattr("builtins.input", lambda *_: next(inputs))
+    selected = books.select_books(exam, None, yes=False, interactive=True)
+    assert selected == [first, second]
+    output = capsys.readouterr().out
+    assert "Đã chọn: sách 1.md" in output and "Đã chọn: sách 2.md" in output
+
+
+def test_pending_selection_is_saved_before_upload(layout):
+    root, _, group, _, first, second = layout
+    books.save_pending_selection(group, [first, second])
+    saved = json.loads((group / ".vectorstore.json").read_text(encoding="utf-8"))
+    assert [entry["book_path"] for entry in saved["books"]] == [str(first.resolve()), str(second.resolve())]
+    assert all(entry["vector_store_id"] is None for entry in saved["books"])
 
 
 class FakeFiles:
@@ -53,12 +78,15 @@ class FakeFiles:
         self.uploads = []
         self.status = "completed"
         self.strategy = None
+        self.deleted = []
     def upload_and_poll(self, **kwargs):
         self.uploads.append(kwargs["file"].read())
         self.strategy = kwargs["chunking_strategy"]
         return SimpleNamespace(id=f"file-{len(self.uploads)}", status=self.status)
     def retrieve(self, file_id, *, vector_store_id):
         return SimpleNamespace(status=self.status, chunking_strategy=self.strategy)
+    def delete(self, file_id, *, vector_store_id):
+        self.deleted.append((file_id, vector_store_id))
 
 
 class FakeStores:
@@ -66,11 +94,14 @@ class FakeStores:
         self.files = FakeFiles()
         self.creates = []
         self.status = "completed"
+        self.deleted = []
     def create(self, **kwargs):
         self.creates.append(kwargs)
         return SimpleNamespace(id=f"store-{len(self.creates)}")
     def retrieve(self, store_id):
         return SimpleNamespace(status=self.status)
+    def delete(self, store_id):
+        self.deleted.append(store_id)
 
 
 def test_same_content_reuses_store_but_chunk_change_uploads(layout):
@@ -102,6 +133,76 @@ def test_chunk_strategy_is_checked_after_upload(layout):
     stores.files.retrieve = lambda *args, **kwargs: SimpleNamespace(status="completed", chunking_strategy={"type": "auto"})
     with pytest.raises(RuntimeError, match="Chunking"):
         books.ensure_store(SimpleNamespace(vector_stores=stores), first)
+
+
+def test_failed_new_store_cleans_up_store_and_file(layout):
+    _, _, _, _, first, _ = layout
+    stores = FakeStores()
+    stores.files.retrieve = lambda *args, **kwargs: SimpleNamespace(
+        status="completed", chunking_strategy={"type": "auto"})
+    global_files = SimpleNamespace(deleted=[], delete=lambda file_id: global_files.deleted.append(file_id))
+    client = SimpleNamespace(vector_stores=stores, files=global_files)
+    with pytest.raises(RuntimeError, match="Chunking"):
+        books.ensure_store(client, first)
+    assert stores.deleted == ["store-1"]
+    assert stores.files.deleted == [("file-1", "store-1")]
+    assert global_files.deleted == ["file-1"]
+
+
+def test_cleanup_failures_warn_without_replacing_upload_error(layout, capsys):
+    _, _, _, _, first, _ = layout
+    stores = FakeStores()
+    def failed_upload(**kwargs):
+        raise RuntimeError("lỗi upload gốc")
+    stores.files.upload_and_poll = failed_upload
+    stores.files.list = lambda **kwargs: SimpleNamespace(data=[SimpleNamespace(id="orphan")])
+    stores.files.delete = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("delete"))
+    stores.delete = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("delete"))
+    global_files = SimpleNamespace(delete=lambda *a, **k: (_ for _ in ()).throw(RuntimeError("delete")))
+    with pytest.raises(RuntimeError, match="lỗi upload gốc"):
+        books.ensure_store(SimpleNamespace(vector_stores=stores, files=global_files), first)
+    assert "Cảnh báo" in capsys.readouterr().out
+
+
+def test_missing_registry_store_is_removed_then_reuploaded(layout, monkeypatch):
+    _, _, _, _, first, _ = layout
+    stores = FakeStores()
+    registry_path = books._registry_path()
+    registry_path.parent.mkdir(parents=True, exist_ok=True)
+    digest = books.common.file_sha256(first)
+    registry_path.write_text(json.dumps({f"{digest}:500:100": {
+        "vector_store_id": "missing", "file_id": "missing-file"}}), encoding="utf-8")
+    class MissingError(Exception):
+        pass
+    monkeypatch.setattr(books, "NotFoundError", MissingError)
+    calls = []
+    def verify(*a, **k):
+        calls.append(1)
+        if len(calls) == 1:
+            raise MissingError()
+    monkeypatch.setattr(books, "_verify_ready", verify)
+    result = books.ensure_store(SimpleNamespace(vector_stores=stores), first)
+    assert result.vector_store_id == "store-1"
+    assert len(stores.files.uploads) == 1
+
+
+def test_expired_registry_entry_is_removed_then_reuploaded(layout, monkeypatch):
+    _, _, _, _, first, _ = layout
+    stores = FakeStores()
+    registry_path = books._registry_path()
+    registry_path.parent.mkdir(parents=True, exist_ok=True)
+    digest = books.common.file_sha256(first)
+    registry_path.write_text(json.dumps({f"{digest}:500:100": {
+        "vector_store_id": "expired", "file_id": "expired-file"}}), encoding="utf-8")
+    calls = []
+    def verify(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("Vector store chưa sẵn sàng (trạng thái: expired).")
+    monkeypatch.setattr(books, "_verify_ready", verify)
+    result = books.ensure_store(SimpleNamespace(vector_stores=stores), first)
+    assert result.vector_store_id == "store-1"
+    assert len(calls) == 2 and len(stores.files.uploads) == 1
 
 
 def test_save_selection_backups_and_logs(layout):

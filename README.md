@@ -11,31 +11,60 @@ Chạy được trên **WSL Ubuntu** và **Windows** (và macOS ở mức cơ b�
 > **Đã kiểm tra gì, chưa kiểm tra gì.** Toàn bộ logic được chạy thử trên Linux bằng thư viện giả (không gọi NotebookLM thật, không chạy trên Windows thật). Vì vậy các bước đầu tiên của từng chức năng luôn nên chạy thử một bài trước.
 > `notebooklm-py` là thư viện **không chính thức**, dùng API nội bộ của Google nên có thể hỏng khi Google thay đổi. Theo trang PyPI của nó, NotebookLM đã được đổi tên thành **Gemini Notebook** (7/2026), cùng một dịch vụ và thư viện vẫn chạy như cũ.
 
-## Giải đề thi với OpenAI
+## Giải đề thi (`exam_gpt` mới)
 
-Mục giải đề trong menu dùng `src.llm.exam_gpt`. Đầu vào là file PDF hoặc thư mục PDF; file và thư mục ẩn được bỏ qua. Hệ mới cần `OPENAI_API_KEY` trong `.env` và sách giáo trình `.md`. Gemini dùng khóa `GEMINI_API_KEYS` để rà soát bản trích xuất; có thể bỏ bước đó bằng `--no-ai-review`.
+Lệnh này chạy hệ giải đề mới trong `src/llm/exam_gpt/`. Hệ mới dùng **OpenAI để tìm nội dung trong sách Markdown và giải câu hỏi**; **Gemini chỉ được dùng tùy chọn để rà soát kết quả đọc PDF**, không phải để giải đề. Đầu vào là một hoặc nhiều PDF, hoặc thư mục chứa PDF; file/thư mục ẩn được bỏ qua.
+
+### Quy trình
+
+1. Đọc PDF và OCR nếu PDF không có lớp chữ. Nếu OCR cần thay file PDF, chương trình sao lưu bản gốc và ghi thay đổi vào `docs/DATA_CHANGES.md`.
+2. Tách câu hỏi; mặc định gửi các nhóm trang cho Gemini rà soát lỗi trích xuất. Dùng `--no-ai-review` để bỏ bước này. Thiếu khóa Gemini hoặc Gemini không rà soát được thì chương trình giữ nội dung đã trích xuất, rồi tiếp tục.
+3. Chọn sách Markdown, lập chỉ mục trên OpenAI và tìm đoạn sách liên quan cho từng câu chữ. Câu có hình được đánh dấu để tự giải, không được AI giải tự động.
+4. Gửi câu hỏi cùng đoạn sách cho OpenAI giải. Trường bắt buộc thiếu hoặc `group_id` ngoài 1–8 sẽ chặn xuất; các cảnh báo chất lượng như thiếu phương án vẫn xuất kèm cảnh báo và được đánh dấu trong `needs_review`.
+
+### Chuẩn bị và chạy
+
+Thiết lập `OPENAI_API_KEY` trong `.env` và chuẩn bị ít nhất một sách giáo trình `.md`. Gemini review cần `GEMINI_API_KEYS` hoặc `GEMINI_API_KEY`; đây là khóa riêng, không thay thế khóa OpenAI. Với chạy không tương tác (`--yes`), truyền sách bằng `--book` hoặc dùng lựa chọn sách đã lưu; nếu không có sách chương trình sẽ dừng.
 
 ```bash
+# Xem toàn bộ tùy chọn
 uv run -m src.llm.exam_gpt --help
+
+# Phân loại PDF để xem số câu và số request dự kiến; không gọi API
 uv run -m src.llm.exam_gpt --in workspace/de_thi --dry-classify
+
+# Chạy một đề với sách được chỉ định
 uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --subject tim-mach --book workspace/sach.md --yes
+
+# Kiểm tra OCR, truy xuất sách và chuẩn bị request nhưng không gọi model giải
 uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --book workspace/sach.md --dry-run --yes
-uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --mode batch --yes
-uv run -m src.llm.exam_gpt --in workspace/de_thi/tim-mach/de.pdf --retry-failed --yes
-uv run -m src.llm.exam_gpt --selftest
 ```
 
-`--selftest` thực sự tạo store tạm và gửi một request sync cùng một batch hai request; lệnh có thể phát sinh chi phí. Sau khi kiểm tra, chương trình cố xóa tài nguyên tạm. Selftest thật chưa được chạy trong các kiểm thử của dự án. Chế độ mặc định vẫn là `sync`; chỉ đổi `EXAM_GPT_MODE=batch` sau khi tự kiểm tra thành công.
+`--dry-classify` không gọi API; `--dry-run` vẫn có thể tải sách lên và truy xuất sách, nên vẫn có thể phát sinh yêu cầu API. `--selftest` cũng gọi OpenAI thật, tạo vector store tạm và gửi request mẫu; lệnh có thể phát sinh chi phí và chương trình sẽ cố xóa tài nguyên tạm sau đó.
 
-`--dry-classify` chỉ in nhóm, độ dài và số request dự kiến; không gọi API. `--dry-run` có upload/truy xuất sách nếu cần nhưng dừng trước khi gọi model giải. Mỗi câu văn bản được truy xuất riêng qua vector store; câu có hình được đánh dấu cần tự giải. Đáp án và trích dẫn chỉ được xuất sau cổng kiểm định; đề thiếu bốn phương án hiện bị cổng này chặn xuất.
+### Tùy chọn thường dùng và dữ liệu
 
-Khi chạy tương tác, Enter giữ sách trước đó; `--book` nhận một hoặc nhiều file và được ưu tiên. Không có sách trong chế độ `--yes` hoặc không có terminal thì chương trình dừng và nhắc truyền `--book`. Sách được lưu theo nội dung và chunk/overlap, mặc định 500/100 token; kiểm tra sách đã lập chỉ mục trước khi dùng. Lựa chọn nằm trong `.vectorstore.json` của thư mục đề hoặc `.cache/exam_gpt/<file_key>/vectorstore.json` cho đề lẻ. Đổi sách hoặc chunk tạo store khác.
+- `--in`: PDF hoặc thư mục đầu vào; `--out`: thư mục gốc kết quả; `--subject`: môn học.
+- `--book`: một hoặc nhiều file sách Markdown. Khi chạy tương tác, Enter giữ lựa chọn sách đã lưu; sách được chọn qua `--book` sẽ được ưu tiên.
+- `--formula-mode calc_only|all|off`: điều khiển lời giải phép tính; `--force`: bỏ qua cache; `--retry-failed`: chỉ chạy lại câu lỗi trước đó.
+- `--mode sync|batch`: chọn gửi đồng bộ hoặc Batch API. Mặc định là `sync`; batch có thể được tiếp tục bằng cách chạy lại cùng lệnh.
 
-Các cờ khác: `--out` chọn gốc kết quả, `--subject` chọn môn, `--formula-mode calc_only|all|off` điều khiển lời giải phép tính, `--force` bỏ qua cache, `--retry-failed` chỉ chạy lại câu lỗi, và `--mode sync|batch` chọn cách gửi. Với batch đang xử lý, chạy lại cùng lệnh để theo dõi; nếu trạng thái chỉ ghi nhận đang gửi mà chưa có ID, hãy kiểm tra trên OpenAI trước khi thao tác tiếp. `.env.example` liệt kê các ngưỡng, model, số câu mỗi request và cấu hình retrieval. `OPENAI_SOLVE_MODEL` và `EXAM_GPT_RAG_TOP_K`, khi được đặt, lần lượt ưu tiên hơn `EXAM_GPT_MODEL` và `EXAM_GPT_FILE_SEARCH_RESULTS`.
+Sách được lập chỉ mục theo nội dung và cấu hình chunk (mặc định 500/100 token); đổi sách hoặc cấu hình chunk sẽ tạo vector store khác. Lựa chọn sách được lưu trong `.vectorstore.json` cạnh thư mục đề, hoặc trong `.cache/exam_gpt/` cho đề lẻ. Kết quả nằm tại `workspace/ket_qua/giai_de/<subject>/`, cache tại `.cache/exam_gpt/`, nhật ký sự kiện tại `logs/<file_key>.events.jsonl`. Trước khi ghi đè kết quả cũ, chương trình tạo bản sao lưu.
 
-Kết quả nằm tại `workspace/ket_qua/giai_de/<subject>/`, cache mới tại `.cache/exam_gpt/`, sự kiện tại `logs/<file_key>.events.jsonl`. PDF không có chữ có thể được OCR và thay thế nguyên tử; bản gốc được sao lưu và ghi vào `docs/DATA_CHANGES.md`. Kết quả cũ cũng được sao lưu trước khi thay. Chi phí token được ước tính theo giá GPT-6 Luna khi viết chức năng, chưa tính lưu trữ, cache hoặc ngữ cảnh dài; xem [giá OpenAI](https://developers.openai.com/api/docs/pricing) để đối chiếu.
+Model, ngưỡng phân loại, số câu mỗi request và cấu hình truy xuất được đặt trong `.env.example`. `OPENAI_SOLVE_MODEL` ưu tiên hơn `EXAM_GPT_MODEL`; `EXAM_GPT_RAG_TOP_K` ưu tiên hơn `EXAM_GPT_FILE_SEARCH_RESULTS`. `EXAM_GPT_REVIEW_MAX_ATTEMPTS` giới hạn số lần gọi mỗi model và `EXAM_GPT_REVIEW_CHUNK_BUDGET_SEC` đặt ngân sách thời gian mỗi nhóm trang khi Gemini rà soát PDF. Tên model và giá API có thể thay đổi; kiểm tra cấu hình và [bảng giá OpenAI](https://developers.openai.com/api/docs/pricing) trước khi chạy khối lượng lớn.
 
-Để chạy hệ cũ, dùng `uv run -m src.llm.exam_gpt --legacy` với các cờ legacy tương ứng, hoặc gọi trực tiếp `uv run -m src.llm.exam_solver`. Hai hệ có cache riêng.
+### Các tệp Markdown liên quan
+
+Các file trong `config/prompts/` là prompt chuẩn được chương trình nạp khi chạy, không phải hướng dẫn thao tác:
+
+| Tệp | Vai trò |
+| --- | --- |
+| `config/prompts/exam_gpt_review.md` | Hướng dẫn Gemini hiệu đính nội dung trích xuất; không giải câu hỏi. |
+| `config/prompts/exam_gpt_solver.md` | Hướng dẫn OpenAI giải câu hỏi dựa trên đoạn sách được truy xuất. |
+| `config/prompts/exam_gpt_selftest.md` | Prompt cho request kiểm tra API trong `--selftest`. |
+| `docs/exam_gpt_preprocess_dependencies.md` | Ghi chú kỹ thuật cho người phát triển về các phần tiền xử lý PDF và phụ thuộc dùng chung. |
+
+Để chạy hệ cũ, dùng `uv run -m src.llm.exam_gpt --legacy` với các cờ legacy tương ứng, hoặc gọi trực tiếp `uv run -m src.llm.exam_solver`. Hệ cũ có pipeline và cache riêng; xem mục tiếp theo.
 
 ## Pipeline giải đề cũ (legacy)
 

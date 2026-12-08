@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 
 from src.core import common  # Nạp .env theo cấu hình chung của dự án.
+from src.llm.exam_logging import log_print as print
 
 
 @dataclass(frozen=True)

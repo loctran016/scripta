@@ -12,15 +12,16 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 from src.core import common
 from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
-from src.llm.exam_logging import ExamFileLogger
+from src.llm.exam_logging import ExamFileLogger, activate_logger, restore_logger
+from src.llm.exam_logging import log_print as print
 from .batch import _read_state, pending_ids, run_batch
-from .books import ensure_store, save_selection, select_books
+from .books import ensure_store, save_pending_selection, save_selection, select_books
 from .config import Settings
-from .events import log_event
+from .events import log_event, redact
 from .export import _export_exam
 from .preprocess import classify_question, ensure_ocr, preprocess_pdf
 from .retrieval import search_question
@@ -88,7 +89,7 @@ def _previous(path: Path, questions: list, exam_id: str) -> tuple[set[str], dict
         used.add(unique)
         if unique not in rows:
             raise ValueError("Đề đã thay đổi số câu; không thể chỉ chạy lại câu lỗi.")
-        if rows[unique].get("status") == "error":
+        if rows[unique].get("status") == "error" and not q.has_image:
             failures.add(q.id)
         else:
             preserved[unique] = rows[unique]
@@ -150,9 +151,25 @@ def _cost(metrics: dict, model: str) -> str:
 def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any) -> None:
     file_key = common.make_file_key(pdf)
     logger = ExamFileLogger(pdf)
+    logger_token = activate_logger(logger)
     succeeded = False
+    failure: Exception | None = None
     try:
         log_event(file_key, "exam", "start")
+        if not os.getenv("OPENAI_API_KEY"):
+            loaded = common.load_project_env()
+            if not os.getenv("OPENAI_API_KEY"):
+                loaded_files = ", ".join(str(path) for path in loaded) or "không có"
+                raise ValueError(f"Chưa có OPENAI_API_KEY trong .env (đã nạp: {loaded_files})")
+        selected = select_books(source, args.book, yes=args.yes, interactive=sys.stdin.isatty())
+        save_pending_selection(source, selected)
+        if client is None:
+            try:
+                client = OpenAI(timeout=180.0, max_retries=2)
+            except OpenAIError as exc:
+                raise RuntimeError(f"Không thể khởi tạo OpenAI client: {exc}") from exc
+        stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
+        save_selection(source, stores)
         ensure_ocr(pdf)
         subject, label = _subject(pdf, args.subject)
         questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True)
@@ -170,15 +187,10 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         pending = pending_ids(state_path)
         if pending and args.mode != "batch" and not args.dry_run:
             raise ValueError("Có batch đang chạy; dùng --mode batch để tiếp tục theo dõi, tránh gửi trùng.")
-        selected = select_books(source, args.book, yes=args.yes, interactive=sys.stdin.isatty())
         batch_context = {"books": [common.file_sha256(path) for path in selected],
                          "settings": asdict(settings), "formula_mode": args.formula_mode}
         if pending and _read_state(state_path).get("context") != batch_context:
             raise ValueError("Sách hoặc cấu hình khác batch đang chạy; dừng để tránh gửi trùng.")
-        if client is None:
-            client = OpenAI(timeout=180.0, max_retries=2)
-        stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
-        save_selection(source, stores)
         for store in stores:
             print(f"Sách: {store.path.name} | store: …{store.vector_store_id[-8:]} | chunk {store.chunk}/{store.overlap} | {len(questions)} câu")
         metrics: dict[str, int] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0}
@@ -238,8 +250,13 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                   tokens={"input": metrics["input_tokens"], "output": metrics["output_tokens"]})
         logger.write(f"Đã xuất {path}\n")
         succeeded = True
+    except Exception as exc:
+        failure = exc
+        log_event(file_key, "exam", "error", error_class=type(exc).__name__, message=redact(str(exc)))
+        raise
     finally:
-        logger.finish(succeeded)
+        logger.finish(succeeded, failure)
+        restore_logger(logger_token)
 
 
 def run(args: Any, settings: Settings) -> int:
@@ -253,10 +270,7 @@ def run(args: Any, settings: Settings) -> int:
     for pdf, source in files:
         try:
             _run_file(pdf, source, out_root, args, settings, None)
-        except (ValueError, OSError) as exc:
-            print(f"Không xử lý được {pdf.name}: {exc}")
-            failed = True
         except Exception as exc:
-            print(f"Không xử lý được {pdf.name}: {type(exc).__name__}")
+            print(f"{type(exc).__name__}: {redact(str(exc))}")
             failed = True
     return int(failed)

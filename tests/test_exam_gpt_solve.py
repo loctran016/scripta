@@ -125,16 +125,49 @@ def test_export_golden_keys_status_manifest_and_backup(context):
     assert len(list((root / ".cache" / "exam_gpt" / "backups").rglob("*.json"))) == 3
 
 
-def test_validation_failure_writes_no_output(context):
+def test_validation_warning_exports_and_marks_question_for_review(context, capsys):
     root, book, settings = context
     item = _item("Q1", path=book.path)
     item.question.options = ["A. Tâm thất trái"]
     req = solve.make_requests([item], settings, "calc_only")[0]
     row = {"group_id": 4, "answer": None, "status": "error", "explanation": "Thiếu phương án."}
     out = root / "output"
-    with pytest.raises(ValueError, match="Không xuất"):
-        export._export_exam(root / "exam.pdf", out, "tim-mach", "Tim mạch", [item.question], {"Q1": row})
+    path = export._export_exam(root / "exam.pdf", out, "tim-mach", "Tim mạch", [item.question], {"Q1": row})
+    assert path.exists()
+    assert "không đủ 4 phương án" in capsys.readouterr().out
+    manifest = json.loads((out / "exams-manifest.json").read_text(encoding="utf-8"))
+    assert manifest["subjects"][0]["exams"][0]["needs_review"] == ["exam_Q1"]
+
+
+def test_structural_group_error_blocks_export(context):
+    root, _, _ = context
+    item = _item("Q1")
+    out = root / "output"
+    with pytest.raises(ValueError, match="group_id ngoài 1..8"):
+        export._export_exam(root / "exam.pdf", out, "tim-mach", "Tim mạch",
+                            [item.question], {"Q1": {"group_id": 9, "answer": None, "status": "error"}})
     assert not out.exists()
+
+
+def test_missing_required_result_field_blocks_export(context):
+    root, _, _ = context
+    item = _item("Q1")
+    with pytest.raises(ValueError, match="thiếu trường bắt buộc"):
+        export._export_exam(root / "exam.pdf", root / "output", "tim-mach", "Tim mạch",
+                            [item.question], {"Q1": {"group_id": 4, "status": "error"}})
+    assert not (root / "output").exists()
+
+
+def test_nested_validation_warning_marks_question_for_review(monkeypatch, context):
+    root, book, settings = context
+    item = _item("Q1", path=book.path)
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    results = solve.parse_response(req, _response(req), "calc_only")
+    monkeypatch.setattr(export, "validate_exam_data", lambda *a, **k: ["$.questions[0].stem: còn cảnh báo"])
+    export._export_exam(root / "exam.pdf", root / "output", "tim-mach", "Tim mạch",
+                        [item.question], results)
+    manifest = json.loads((root / "output" / "exams-manifest.json").read_text(encoding="utf-8"))
+    assert "exam_Q1" in manifest["subjects"][0]["exams"][0]["needs_review"]
 
 
 def test_event_redacts_api_key(monkeypatch, context):
@@ -190,6 +223,105 @@ def test_retry_failed_sends_only_failed_question(monkeypatch, context):
     assert list(captured["preserved"]) == ["exam_Q1"]
 
 
+def test_missing_openai_key_fails_before_book_or_ocr(monkeypatch, context):
+    root, _, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    loaded = [root / ".env"]
+    monkeypatch.setattr(pipeline.common, "load_project_env", lambda: loaded)
+    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: pytest.fail("không chọn sách"))
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda *a, **k: pytest.fail("không OCR"))
+    events = []
+    monkeypatch.setattr(pipeline, "log_event", lambda *a, **k: events.append((a, k)))
+    args = SimpleNamespace(book=None, yes=True, subject=None, no_ai_review=False, force=False,
+                           retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
+    with pytest.raises(ValueError) as exc:
+        pipeline._run_file(pdf, pdf, root / "output", args, settings, None)
+    assert str(exc.value) == f"Chưa có OPENAI_API_KEY trong .env (đã nạp: {loaded[0]})"
+    assert events[-1][1]["message"] == str(exc.value)
+    assert events[-1][1]["error_class"] == "ValueError"
+    log_path = root / "logs" / f"{pipeline.common.make_file_key(pdf)}.log"
+    assert "Traceback (most recent call last)" in log_path.read_text(encoding="utf-8")
+
+
+def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
+    root, book, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    calls = []
+    store = books.BookStore(book.path, book.sha256, "vs-test", "file-test", 500, 100)
+    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: calls.append("select_books") or [book.path])
+    monkeypatch.setattr(pipeline, "save_pending_selection", lambda *a: calls.append("pending"))
+    monkeypatch.setattr(pipeline, "ensure_store", lambda *a: calls.append("ensure_store") or store)
+    monkeypatch.setattr(pipeline, "save_selection", lambda *a: calls.append("save_selection"))
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda *a: calls.append("ensure_ocr"))
+    monkeypatch.setattr(pipeline, "_subject", lambda *a: ("tim-mach", "Tim mạch"))
+    def preprocess(*a, **k):
+        calls.append("preprocess_pdf")
+        return []
+    monkeypatch.setattr(pipeline, "preprocess_pdf", preprocess)
+    monkeypatch.setattr(pipeline, "log_event", lambda *a, **k: None)
+    class Logger:
+        def __init__(self, *_): pass
+        def finish(self, *_): pass
+        def write(self, *_): pass
+    monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
+    args = SimpleNamespace(book=[str(book.path)], yes=True, subject="Tim mạch", no_ai_review=True,
+                           force=False, retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
+    with pytest.raises(ValueError, match="Không tìm thấy câu hỏi"):
+        pipeline._run_file(pdf, pdf, root / "output", args, settings, object())
+    assert calls == ["select_books", "pending", "ensure_store", "save_selection",
+                     "ensure_ocr", "preprocess_pdf"]
+
+
+def test_openai_client_error_is_clear_and_stops_before_ocr(monkeypatch, context):
+    from openai import OpenAIError
+    root, book, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(pipeline, "select_books", lambda *a, **k: [book.path])
+    monkeypatch.setattr(pipeline, "save_pending_selection", lambda *a: None)
+    monkeypatch.setattr(pipeline, "OpenAI", lambda **kwargs: (_ for _ in ()).throw(OpenAIError("bad client")))
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda *a: pytest.fail("không OCR"))
+    monkeypatch.setattr(pipeline, "log_event", lambda *a, **k: None)
+    class Logger:
+        def __init__(self, *_): pass
+        def finish(self, *_): pass
+        def write(self, *_): pass
+    monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
+    args = SimpleNamespace(book=None, yes=True, subject=None, no_ai_review=False, force=False,
+                           retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
+    with pytest.raises(RuntimeError, match="Không thể khởi tạo OpenAI client"):
+        pipeline._run_file(pdf, pdf, root / "out", args, settings, None)
+
+
+def test_run_prints_redacted_error(monkeypatch, context, capsys):
+    root, _, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-private")
+    monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *a: ([pdf], None))
+    monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *a: (root / "out", None))
+    monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, root)])
+    monkeypatch.setattr(pipeline, "_run_file", lambda *a: (_ for _ in ()).throw(ValueError("failed sk-private")))
+    args = SimpleNamespace(inputs=[str(pdf)], out=str(root / "out"))
+    assert pipeline.run(args, settings) == 1
+    assert capsys.readouterr().out.strip() == "ValueError: failed [đã ẩn]"
+
+
+def test_retry_failed_preserves_image_error_without_retry(context):
+    root, _, _ = context
+    path = root / "previous.json"
+    path.write_text(json.dumps({"questions": [{"id": "exam_Q1", "status": "error"}]}), encoding="utf-8")
+    image = QuestionItem(id="Q1", q_num="1", stem="Câu hỏi hình", has_image=True)
+    failures, preserved = pipeline._previous(path, [image], "exam")
+    assert failures == set()
+    assert preserved == {"exam_Q1": {"id": "exam_Q1", "status": "error"}}
+
+
 def test_sync_error_is_not_cached(context):
     _, book, settings = context
     item = _item("Q1", path=book.path)
@@ -205,8 +337,8 @@ def test_slug_label_is_allowed_only_for_explicit_slug(context):
     item = _item("Q1", path=book.path)
     req = solve.make_requests([item], settings, "calc_only")[0]
     result = solve.parse_response(req, _response(req), "calc_only")
-    with pytest.raises(ValueError, match="Không xuất"):
-        export._export_exam(root / "exam.pdf", root / "blocked", "noi-tiet", "Noi Tiet", [item.question], result)
+    path = export._export_exam(root / "exam.pdf", root / "not-blocked", "noi-tiet", "Noi Tiet", [item.question], result)
+    assert path.exists()
     path = export._export_exam(root / "exam.pdf", root / "allowed", "noi-tiet", "Noi Tiet", [item.question], result, allow_slug_label=True)
     assert path.exists()
     assert pipeline._allows_slug_label(root / "exam.pdf", "noi-tiet")

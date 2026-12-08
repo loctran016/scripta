@@ -89,7 +89,18 @@ def test_timeout_is_retryable(monkeypatch, capsys):
     monkeypatch.setattr(p.time, "sleep", lambda _: None)
     assert p._call_review_model("p", "u", [], "model", ["secret"], "") == "{}"
     assert len(attempts) == 2
-    assert "mã lỗi=timeout" in capsys.readouterr().out
+    assert "lỗi gọi API (timeout)" in capsys.readouterr().out
+
+
+def test_retry_limit_exhaustion_raises_api_error(monkeypatch):
+    monkeypatch.setenv("EXAM_GPT_REVIEW_MAX_ATTEMPTS", "2")
+    calls, sleeps = [], []
+    monkeypatch.setattr(p.time, "sleep", sleeps.append)
+    monkeypatch.setattr(p, "_request_review_model", lambda *args: calls.append(args[3]) or (_ for _ in ()).throw(TimeoutError()))
+    with pytest.raises(p._ReviewAPIError, match="timeout"):
+        p._call_review_model("p", "u", [], "primary", ["k"])
+    assert calls == ["primary", "primary"]
+    assert sleeps == [5.0]
 
 
 def test_ocr_does_not_rewrite_pdf_with_text(monkeypatch, tmp_path):
@@ -113,18 +124,65 @@ def test_preprocess_hashes_after_ocr(monkeypatch, tmp_path):
     assert calls == ["ocr", "hash"]
 
 
+def test_dry_classify_preprocess_skips_ocr_and_marks_duplicate_options(monkeypatch, tmp_path):
+    path = tmp_path / "exam.pdf"
+    path.write_bytes(b"pdf")
+    question = _question(options=["A. aspirin", "B. aspirin", "C. insulin", "D. insulin"])
+    monkeypatch.setattr(p, "ensure_ocr", lambda _: pytest.fail("không được OCR"))
+    monkeypatch.setattr(p, "_pdf_digest", lambda _: "hash")
+    monkeypatch.setattr(p, "open_pdf", lambda _: nullcontext(object()))
+    monkeypatch.setattr(p, "_extract_clean_lines", lambda _: [])
+    monkeypatch.setattr(p, "parse_questions", lambda *args, **kwargs: [question])
+    result = p.preprocess_pdf(path, ai_review=False, allow_ocr=False)
+    assert result[0].options == ["A. aspirin", "B. đáp án trùng với A", "C. insulin", "D. đáp án trùng với C"]
+    assert result[0].reviewed
+
+
 def test_invalid_review_uses_fallback_and_validates_group(monkeypatch):
     import json
     q = _question()
     calls = []
-    def call(prompt, user, files, model, keys, fallback_model):
-        calls.append(model)
+    def call(prompt, user, files, model, keys, fallback_model=None, **kwargs):
+        calls.append((model, kwargs.get("role")))
         group = 7 if model == "first" else 6
         return json.dumps({"fixes": [{"source_id": q.id, "items": [{"stem": q.stem, "options": q.options, "group_id": group}]}]})
     monkeypatch.setattr(p, "_call_review_model", call)
     result = p._review_one_chunk([q], [], "first", "fallback", ["test"])
-    assert calls == ["first", "fallback"]
+    assert calls == [("first", "chính"), ("fallback", "dự phòng")]
     assert result[0].hint_group == 6
+
+
+def test_exhausted_primary_uses_fallback_model(monkeypatch):
+    import json
+    q = _question()
+    attempts = []
+    def call(prompt, user, files, model, keys, **kwargs):
+        attempts.append((model, kwargs["role"]))
+        if model == "primary":
+            raise p._ReviewAPIError("503")
+        return json.dumps({"fixes": [{"source_id": q.id, "items": [
+            {"stem": q.stem, "options": q.options, "group_id": 6}]}]})
+    monkeypatch.setattr(p, "_call_review_model", call)
+    result = p._review_one_chunk([q], [], "primary", "fallback", ["test"])
+    assert attempts == [("primary", "chính"), ("fallback", "dự phòng")]
+    assert result[0].hint_group == 6
+
+
+def test_chunk_budget_exhaustion_keeps_original_group(monkeypatch, tmp_path):
+    import json
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    monkeypatch.setenv("EXAM_GPT_REVIEW_CHUNK_BUDGET_SEC", "0.001")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    monkeypatch.setattr(p, "split_pdf_chunks", lambda *args, **kwargs: [pdf])
+    class Doc:
+        def __len__(self):
+            return 1
+    q = _question()
+    monkeypatch.setattr(p.time, "monotonic", lambda: 10.0)
+    monkeypatch.setattr(p, "_review_one_chunk", lambda *args, **kwargs: (_ for _ in ()).throw(p._ReviewBudgetExceeded()))
+    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="hash") == [q]
 
 
 def test_cross_page_overlap_and_resume_cache(monkeypatch, tmp_path):
@@ -146,7 +204,7 @@ def test_cross_page_overlap_and_resume_cache(monkeypatch, tmp_path):
             assert index == 4
             return Page()
     calls = []
-    def review(chunk, files, *args):
+    def review(chunk, files, *args, **kwargs):
         calls.append(files)
         return chunk
     monkeypatch.setattr(p, "_review_one_chunk", review)

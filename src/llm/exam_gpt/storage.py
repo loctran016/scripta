@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.core import common
+from src.llm.exam_logging import log_print as print
 
 
 def write_json(path: Path, data: Any, *, reason: str) -> None:
