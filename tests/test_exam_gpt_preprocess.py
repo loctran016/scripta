@@ -146,18 +146,19 @@ def test_dry_classify_preprocess_skips_ocr_and_marks_duplicate_options(monkeypat
     assert result[0].reviewed
 
 
-def test_invalid_review_uses_fallback_and_validates_group(monkeypatch):
+def test_invalid_review_keeps_original_without_fallback(monkeypatch):
     import json
     q = _question()
     calls = []
     def call(prompt, user, files, model, keys, fallback_model=None, **kwargs):
         calls.append((model, kwargs.get("role")))
-        group = 7 if model == "first" else 6
-        return json.dumps({"fixes": [{"source_id": q.id, "items": [{"stem": q.stem, "options": q.options, "group_id": group}]}]})
+        return json.dumps({"fixes": [{"source_id": q.id, "items": [
+            {"stem": q.stem, "options": q.options, "group_id": 7}]}]})
     monkeypatch.setattr(p, "_call_review_model", call)
     result = p._review_one_chunk([q], [], "first", "fallback", ["test"])
-    assert calls == [("first", "chính"), ("fallback", "dự phòng")]
-    assert result[0].hint_group == 6
+    assert calls == [("first", "chính")]
+    assert result == [q]
+    assert not result[0].reviewed
 
 
 def test_exhausted_primary_uses_fallback_model(monkeypatch):
@@ -239,10 +240,135 @@ def test_cross_page_overlap_and_resume_cache(monkeypatch, tmp_path):
     calls = []
     def review(chunk, files, *args, **kwargs):
         calls.append(files)
-        return chunk
+        return [p.replace(chunk[0], reviewed=True)] if chunk else chunk
     monkeypatch.setattr(p, "_review_one_chunk", review)
     q = _question(start_page_idx=3, end_page_idx=4)
-    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    first = p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc")
+    assert first[0].id == q.id and first[0].reviewed
     assert [mime for _, mime in calls[0]] == ["application/pdf", "image/png"]
-    assert p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc") == [q]
+    second = p.review_questions_with_ai([q], Doc(), pdf, source_hash="abc")
+    assert second[0].id == q.id and second[0].reviewed
+    assert len(calls) == 1
+
+
+def test_question_start_regex_does_not_split_decimals():
+    assert not p.Q_START_RE.match("2,5 ml/phút là tốc độ truyền")
+    assert not p.Q_START_RE.match("1.5 mg/kg mỗi 8 giờ")
+    assert not p.Q_START_RE.match("1. 5 mg/kg mỗi 8 giờ")
+    assert p.Q_START_RE.match("Câu 1: Bệnh nhân nam")
+    assert p.Q_START_RE.match("Câu 1:Bệnh nhân nam")
+    assert p.Q_START_RE.match("12. Viêm phổi")
+    assert p.Q_START_RE.match("12.Viêm phổi")
+    assert p.Q_START_RE.match("1:Bệnh nhân nam")
+
+
+def test_default_group_is_logged(monkeypatch, tmp_path):
+    import json
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    q = _question(hint_group=9)
+    assert p.classify_question(q, 60, 12, file_key="exam")[:2] == (4, "short")
+    record = json.loads((tmp_path / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert record["code"] == "GROUP_DEFAULTED"
+    assert record["question_id"] == "Q1"
+    assert record["assigned_group"] == 4
+
+
+def test_review_keeps_valid_correction_when_other_question_invalid(monkeypatch):
+    import json
+    q1 = _question(id="Q1", q_num="1")
+    q2 = _question(id="Q2", q_num="2", stem="Bệnh nhân cần chọn thuốc khác")
+    calls = []
+
+    def call(prompt, user, files, model, keys, **kwargs):
+        calls.append(model)
+        return json.dumps({"fixes": [
+            {"source_id": "Q1", "items": [{"stem": q1.stem, "options": q1.options, "group_id": 6}]},
+            {"source_id": "Q2", "items": [{"stem": q2.stem, "options": q2.options, "group_id": 7}]},
+        ]})
+
+    monkeypatch.setattr(p, "_call_review_model", call)
+    result = p._review_one_chunk([q1, q2], [], "first", "fallback", ["test"])
+    assert calls == ["first"]
+    by_id = {item.id: item for item in result}
+    assert by_id["Q1"].reviewed and by_id["Q1"].hint_group == 6
+    assert by_id["Q2"] == q2 and not by_id["Q2"].reviewed
+
+
+def test_review_ignores_unhashable_and_nonstring_source_ids_without_fallback(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    q1 = _question(id="Q1", q_num="1")
+    q2 = _question(id="Q2", q_num="2", stem="Bệnh nhân cần chọn thuốc khác")
+    calls = []
+
+    def call(prompt, user, files, model, keys, **kwargs):
+        calls.append(model)
+        return json.dumps({"fixes": [
+            "not an object",
+            {"source_id": {"bad": "dict"}, "items": []},
+            {"source_id": ["bad", "list"], "items": []},
+            {"source_id": 12, "items": []},
+            {"source_id": "Q1", "items": [{"stem": q1.stem, "options": q1.options, "group_id": 6}]},
+            {"source_id": "Q2", "items": [{"stem": q2.stem, "options": q2.options, "group_id": 5}]},
+        ]})
+
+    monkeypatch.setattr(p, "_call_review_model", call)
+    result = p._review_one_chunk([q1, q2], [], "primary", "fallback", ["test"], file_key="exam")
+    assert calls == ["primary"]
+    assert {item.id: item.hint_group for item in result} == {"Q1": 6, "Q2": 5}
+    records = [json.loads(line) for line in
+               (tmp_path / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8").splitlines()]
+    invalid_ids = [record["raw_id"] for record in records if record.get("code") == "REVIEW_INVALID_SOURCE_ID"]
+    assert invalid_ids == [{"bad": "dict"}, ["bad", "list"], 12]
+    assert any(record.get("code") == "REVIEW_ITEM_INVALID" for record in records)
+
+
+def test_ocr_timeout_logs_diagnostic_and_preserves_source(monkeypatch, tmp_path):
+    import json
+    from src.ingest import ocr_pdfs
+
+    source = tmp_path / "exam.pdf"
+    source.write_bytes(b"original PDF")
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setattr(p, "inspect_pdf", lambda _: SimpleNamespace(error="", pages_with_text=0))
+    monkeypatch.setattr(ocr_pdfs, "ocr_command", lambda: ["ocr"])
+
+    def timeout(*args, **kwargs):
+        raise p.subprocess.TimeoutExpired(args[0], kwargs["timeout"])
+
+    monkeypatch.setattr(p.subprocess, "run", timeout)
+    assert p.ensure_ocr(source) == source
+    assert source.read_bytes() == b"original PDF"
+    record = json.loads((tmp_path / "logs" / "diagnostics" /
+                         f"{p.common.make_file_key(source)}.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert record["code"] == "OCR_TIMEOUT"
+    assert "quá thời gian" in record["reason"].casefold()
+    assert "giữ nguyên PDF gốc" in record["action"]
+    assert record["severity"] == "WARNING"
+
+
+def test_review_cache_keeps_split_question(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEYS", "test")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+
+    class Doc:
+        def __len__(self):
+            return 1
+
+    q = _question()
+    split = p.replace(q, id="Q1_s2", stem=q.stem + " phần 2", reviewed=True)
+    calls = []
+
+    def review(chunk, files, *args, **kwargs):
+        calls.append(1)
+        return [p.replace(q, reviewed=True), split]
+
+    monkeypatch.setattr(p, "_review_one_chunk", review)
+    first = p.review_questions_with_ai([q], Doc(), pdf, source_hash="h")
+    assert [item.id for item in first] == ["Q1", "Q1_s2"]
+    second = p.review_questions_with_ai([q], Doc(), pdf, source_hash="h")
+    assert [item.id for item in second] == ["Q1", "Q1_s2"]
     assert len(calls) == 1

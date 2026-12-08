@@ -24,6 +24,8 @@ from src.core.pdf_utils import PDFError, inspect_pdf, open_pdf, split_pdf_chunks
 from src.core.prompts import render_prompt
 from src.core.quality_check import clean_exam_text, normalize_nfc as _normalize_nfc
 from src.llm.exam_logging import log_print as print
+from .events import log_diagnostic
+from .config import DEFAULT_REVIEW_FALLBACK_MODEL, DEFAULT_REVIEW_MODEL
 from .storage import write_json
 
 DEFAULT_IMG_DIR = common.ROOT_DIR / ".cache" / "exam_gpt" / "images"
@@ -43,7 +45,9 @@ SHARED_CTX_RE = re.compile(
 SHARED_IMG_RE = re.compile(
     r"^Hình\s*chung\s*câu\s*([\d,\s\-và]+)\s*[:\-]?", re.IGNORECASE
 )
-Q_START_RE = re.compile(r"^(?:Câu\s*)?(\d+)\s*[:.,]\s*(.+)", re.IGNORECASE)
+# Số thứ tự được phép sát dấu câu; dấu chấm không được theo sau bởi chữ số
+# (có hoặc không có khoảng trắng), để không nhận nhầm số thập phân.
+Q_START_RE = re.compile(r"^(?:Câu\s*)?(\d+)\s*(?::\s*|\)\s*|\.(?!\s*\d)\s*)(.+)$", re.IGNORECASE)
 OPT_START_RE = re.compile(r"^([A-D])\s*[.)]\s*(.*)", re.IGNORECASE)
 
 HEADER_FOOTER_RE = re.compile(
@@ -65,11 +69,13 @@ IMAGE_HINT_RE = re.compile(
 
 # Bắt ý định tính toán thực sự (kể cả cặp cân nặng + chiều cao để tính BMI)
 MATH_INTENT_RE = re.compile(
-    r"(tính\b|bao nhiêu\s*(?:g|gam|kg|kcal|ml|lít|%|nhịp|lần|tuần|tháng)|"
-    r"chuyển hóa cơ bản|\bbmi\b|nhịp tim tối đa|tổng năng lượng|"
-    r"chiếm bao nhiêu|tỷ lệ|xác suất|kiểu gen|tần số alen|"
-    r"(?:cân nặng|nặng)\s*\d+(?:[.,]\d+)?\s*kg.*(?:chiều cao|cao)\s*\d|"
-    r"(?:chiều cao|cao)\s*\d+(?:[.,]\d+)?\s*m.*(?:cân nặng|nặng)\s*\d)",
+    r"((?<!mạn )(?<!cấp )(?<!giới )(?<!đặc )(?<!thuộc )(?<!vô )(?<!hữu )tính\b"
+    r"(?!\s+(?:chất|thấm|kháng|đặc hiệu|trạng|dục|mạng|hình|linh|điểm)))"
+    r"|(?:bao nhiêu\s*(?:g|gam|kg|kcal|ml|lít|%|nhịp|lần|tuần|tháng))"
+    r"|(?:chuyển hóa cơ bản|\bbmi\b|nhịp tim tối đa|tổng năng lượng|chiếm bao nhiêu"
+    r"|xác suất|kiểu gen|tần số alen"
+    r"|(?:cân nặng|nặng)\s*\d+(?:[.,]\d+)?\s*kg.*(?:chiều cao|cao)\s*\d"
+    r"|(?:chiều cao|cao)\s*\d+(?:[.,]\d+)?\s*m.*(?:cân nặng|nặng)\s*\d)",
     re.IGNORECASE,
 )
 
@@ -290,6 +296,7 @@ REVIEW_PROMPT_VERSION = "exam-gpt-review-v1"
 REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0)
 REVIEW_MIN_SIMILARITY = 0.6
 EMPTY_ANSWER_TEXT = "đáp án trống"
+_REVIEW_USAGE = {"input": 0, "output": 0}
 DUPLICATE_ANSWER_TEXT = "đáp án trùng"
 
 _REVIEW_OPT_RE = re.compile(r"^\s*([A-D])\s*[.)]\s*(.*)$", re.S)
@@ -413,6 +420,10 @@ def _request_review_model(
           temperature=0.1,
       ),
   )
+  usage = getattr(resp, "usage_metadata", None)
+  if usage is not None:
+    _REVIEW_USAGE["input"] += int(getattr(usage, "prompt_token_count", 0) or 0)
+    _REVIEW_USAGE["output"] += int(getattr(usage, "candidates_token_count", 0) or 0)
   return resp.text or ""
 
 
@@ -539,8 +550,6 @@ def _parse_review_json(raw: str) -> list[dict[str, Any]]:
   fixes = data.get("fixes", []) if isinstance(data, dict) else None
   if not isinstance(fixes, list):
     raise ValueError("JSON thiếu trường fixes dạng list")
-  if not all(isinstance(f, dict) for f in fixes):
-    raise ValueError("fixes chứa phần tử không phải object")
   return fixes
 
 
@@ -730,7 +739,8 @@ def mark_duplicate_options(questions: list[QuestionItem]) -> list[dict[str, Any]
   return entries
 
 
-def classify_question(q: QuestionItem, stem_limit: int, option_limit: int) -> tuple[int, str, int, float]:
+def classify_question(q: QuestionItem, stem_limit: int, option_limit: int, *,
+                      file_key: str | None = None) -> tuple[int, str, int, float]:
   """Phân loại theo hình ảnh và độ dài, không dựa vào từ khóa lâm sàng."""
   stem_words = len(q.stem.split())
   option_words = [len(re.sub(r"^[A-D]\s*[.)]\s*", "", o).split()) for o in q.options]
@@ -739,7 +749,13 @@ def classify_question(q: QuestionItem, stem_limit: int, option_limit: int) -> tu
     return 8, "image", stem_words, average
   if stem_words >= stem_limit and average >= option_limit:
     return 7, "long", stem_words, average
-  return q.hint_group if q.hint_group in range(1, 7) else 4, "short", stem_words, average
+  if q.hint_group in range(1, 7):
+    return q.hint_group, "short", stem_words, average
+  if file_key:
+    log_diagnostic(file_key, "preprocess", event="field_warning", question_id=q.id,
+                   code="GROUP_DEFAULTED", hint_group=q.hint_group, assigned_group=4,
+                   action="gán nhóm mặc định 4, ghi cảnh báo")
+  return 4, "short", stem_words, average
 
 
 def _review_chunks(questions: list[QuestionItem], page_count: int) -> list[tuple[int, int, list[QuestionItem]]]:
@@ -753,6 +769,14 @@ def _review_chunks(questions: list[QuestionItem], page_count: int) -> list[tuple
 
 def _pdf_digest(pdf_path: str | Path) -> str:
   return common.file_sha256(pdf_path)
+
+
+def _ocr_timeout() -> float:
+  try:
+    value = float(os.getenv("EXAM_GPT_OCR_TIMEOUT", "600"))
+    return value if value > 0 else 600.0
+  except ValueError:
+    return 600.0
 
 
 def ensure_ocr(pdf_path: str | Path) -> Path:
@@ -769,7 +793,15 @@ def ensure_ocr(pdf_path: str | Path) -> Path:
   temporary.unlink()
   try:
     command = ocr_command() + ["-l", "vie+eng", "--skip-text", "--output-type", "pdf", str(source), str(temporary)]
-    completed = subprocess.run(command, env=common.tesseract_env(), check=False)
+    try:
+      completed = subprocess.run(command, env=common.tesseract_env(), check=False,
+                                 timeout=_ocr_timeout())
+    except subprocess.TimeoutExpired:
+      print(f"[OCR] Quá thời gian {_ocr_timeout():g}s khi OCR {source.name}; dùng PDF gốc.")
+      log_diagnostic(common.make_file_key(source), "preprocess", event="ocr_timeout",
+                     code="OCR_TIMEOUT", reason=f"OCR quá thời gian {_ocr_timeout():g}s",
+                     action="giữ nguyên PDF gốc, không thay file")
+      return source
     if completed.returncode or not temporary.is_file() or inspect_pdf(temporary).error:
       print(f"[OCR] Không OCR được {source.name}; dùng PDF gốc.")
       return source
@@ -804,8 +836,17 @@ def _review_fingerprint(questions: list[QuestionItem], source_hash: str, model: 
   return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def _review_question_error(file_key: str | None, question_id: str, code: str, reason: str,
+                           raw: Any = None) -> None:
+  if not file_key:
+    return
+  log_diagnostic(file_key, "preprocess", event="review_question_error", question_id=question_id,
+                 code=code, reason=reason, raw=raw,
+                 action="giữ QuestionItem gốc, không nhận bản sửa")
+
+
 def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]], model: str,
-                      fallback: str, keys: list[str]) -> list[QuestionItem]:
+                      fallback: str, keys: list[str], *, file_key: str | None = None) -> list[QuestionItem]:
   nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
   payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
               "student_note": q.student_note, "colored_fragments": q.colored_fragments,
@@ -824,16 +865,58 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
     try:
       raw = _call_review_model(prompt, user_text, files, current_model, keys,
                                role=role, deadline=deadline)
-      fixes = _parse_review_json(raw)
-      by_id = {item.get("source_id"): item for item in fixes}
-      if len(by_id) != len(fixes) or set(by_id) != {q.id for q in chunk}:
-        raise ValueError("Danh sách câu rà soát thiếu, trùng hoặc sai ID")
+      try:
+        fixes = _parse_review_json(raw)
+      except (ValueError, TypeError) as exc:
+        raise ValueError(f"JSON rà soát hỏng: {exc}") from exc
+      counts: Counter[str] = Counter()
+      by_id: dict[str, dict[str, Any]] = {}
+      for item in fixes:
+        if not isinstance(item, dict):
+          if file_key:
+            log_diagnostic(file_key, "preprocess", event="review_invalid_item",
+                           code="REVIEW_ITEM_INVALID", raw_id=None, raw=item,
+                           action="bỏ qua mục kết quả không phải object")
+          continue
+        source_id = item.get("source_id")
+        if not isinstance(source_id, str):
+          if file_key:
+            log_diagnostic(file_key, "preprocess", event="review_invalid_source_id",
+                           code="REVIEW_INVALID_SOURCE_ID", raw_id=source_id,
+                           action="bỏ qua ID không phải chuỗi; giữ câu gốc tương ứng")
+          continue
+        counts[source_id] += 1
+        by_id[source_id] = item
+      expected = {q.id for q in chunk}
+      for extra in set(by_id) - expected:
+        if file_key:
+          log_diagnostic(file_key, "preprocess", event="review_extra_id", source_id=str(extra),
+                         action="bỏ qua kết quả ID thừa")
       result: list[QuestionItem] = []
       for q in chunk:
-        clean, reason = _validate_review_items(q, by_id[q.id].get("items"))
+        if counts.get(q.id, 0) == 0:
+          _review_question_error(file_key, q.id, "REVIEW_MISSING_ID", "Thiếu kết quả cho câu")
+          result.append(q)
+          continue
+        if counts[q.id] > 1:
+          _review_question_error(file_key, q.id, "REVIEW_DUPLICATE_ID",
+                                 "Có nhiều kết quả cùng ID", by_id[q.id])
+          result.append(q)
+          continue
+        try:
+          clean, reason = _validate_review_items(q, by_id[q.id].get("items"))
+        except (ValueError, TypeError, KeyError) as exc:
+          clean, reason = None, str(exc)
         if clean is None:
-          raise ValueError(f"không qua validator: {reason}")
-        result.extend(_build_reviewed(q, clean))
+          _review_question_error(file_key, q.id, "REVIEW_VALIDATION_ERROR",
+                                 reason or "không qua validator", by_id[q.id].get("items"))
+          result.append(q)
+          continue
+        try:
+          result.extend(_build_reviewed(q, clean))
+        except (KeyError, TypeError, ValueError) as exc:
+          _review_question_error(file_key, q.id, "REVIEW_BUILD_ERROR", str(exc), clean)
+          result.append(q)
       return result
     except _ReviewBudgetExceeded:
       budget_exceeded = True
@@ -841,72 +924,107 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
     except _ReviewAPIError as exc:
       print(f"[Gemini] {role}: lỗi gọi API ({exc.code}); chuyển model dự phòng nếu có.")
     except (ValueError, RuntimeError, TypeError, KeyError) as exc:
-      print(f"[Gemini] {role}: không qua validator: {exc}; thử model dự phòng nếu có.")
+      print(f"[Gemini] {role}: lỗi cấp nhóm ({exc}); thử model dự phòng nếu có.")
   if budget_exceeded:
     raise _ReviewBudgetExceeded("hết ngân sách thời gian rà soát")
   raise ValueError("Không rà soát được nhóm bằng Gemini")
 
 
 def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, pdf_path: str | Path,
-                             force: bool = False, source_hash: Optional[str] = None) -> list[QuestionItem]:
+                             force: bool = False, source_hash: Optional[str] = None, *,
+                             model: str | None = None, fallback: str | None = None,
+                             metrics: dict | None = None,
+                             file_key: str | None = None) -> list[QuestionItem]:
   pdf_path = Path(pdf_path)
   source_hash = source_hash or _pdf_digest(pdf_path)
-  model = os.getenv("EXAM_GPT_REVIEW_MODEL") or "gemini-3.1-flash-lite"
-  fallback = os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or "gemini-3.8-flash"
+  model = model or os.getenv("EXAM_GPT_REVIEW_MODEL") or DEFAULT_REVIEW_MODEL
+  fallback = fallback or os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or DEFAULT_REVIEW_FALLBACK_MODEL
+  file_key = file_key or common.make_file_key(pdf_path)
   keys = parse_list(os.getenv("GEMINI_API_KEYS", "") + "," + os.getenv("GEMINI_API_KEY", ""))
   if not keys:
     print("[Gemini] Chưa có khóa rà soát; giữ kết quả phân tích ban đầu.")
     return questions
   chunks = _review_chunks(questions, len(doc))
-  fingerprint = _review_fingerprint(questions, source_hash, model, fallback)
   cache_path = _review_cache_path(pdf_path, source_hash)
-  saved: dict[str, Any] = {}
+  saved: dict[str, dict] = {}
   if not force and cache_path.is_file():
     try:
       cached = json.loads(cache_path.read_text(encoding="utf-8"))
-      if cached.get("fingerprint") == fingerprint and isinstance(cached.get("chunks"), dict):
-        saved = cached["chunks"]
+      if isinstance(cached.get("questions"), dict):
+        saved = cached["questions"]
     except (OSError, ValueError, AttributeError):
-      pass
+      saved = {}
+  usage_base = dict(_REVIEW_USAGE)
   result: list[QuestionItem] = []
   with tempfile.TemporaryDirectory(prefix="exam-gpt-review-") as temp_dir:
     paths = ([pdf_path] if len(doc) <= 7 else
              split_pdf_chunks(pdf_path, pages_per_chunk=4, out_dir=temp_dir))
     for start, end, chunk in chunks:
-      index = str(start)
-      if index in saved:
+      chunk_results: dict[str, QuestionItem] = {}
+      pending: list[QuestionItem] = []
+      extras: dict[str, list[QuestionItem]] = {}
+      for q in chunk:
+        entry = saved.get(q.id)
+        expected = _review_fingerprint([q], source_hash, model, fallback)
+        if (not force and isinstance(entry, dict) and entry.get("fingerprint") == expected
+                and isinstance(entry.get("items"), list) and entry["items"]):
+          try:
+            cached_items = [QuestionItem(**row) for row in entry["items"]]
+            chunk_results[q.id] = cached_items[0]
+            extras[q.id] = cached_items[1:]
+            continue
+          except (TypeError, ValueError):
+            saved.pop(q.id, None)
+        pending.append(q)
+      if pending:
+        files = [(paths[0 if len(doc) <= 7 else start // 4].read_bytes(), "application/pdf")]
+        if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
+          files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
         try:
-          result.extend(QuestionItem(**item) for item in saved[index])
-          continue
-        except (TypeError, ValueError):
-          saved.pop(index, None)
-      files = [(paths[0 if len(doc) <= 7 else start // 4].read_bytes(), "application/pdf")]
-      if end < len(doc) and any(q.end_page_idx >= end for q in chunk):
-        files.append((doc[end].get_pixmap(dpi=110).tobytes("png"), "image/png"))
-      try:
-        reviewed = _review_one_chunk(chunk, files, model, fallback, keys)
-      except _ReviewBudgetExceeded:
-        print(f"[Gemini] Nhóm trang {start + 1}-{end} hết ngân sách thời gian; giữ bản gốc.")
-        result.extend(chunk)
-        continue
-      except (OSError, ValueError, RuntimeError) as exc:
-        print(f"[Gemini] Nhóm trang {start + 1}-{end} lỗi {type(exc).__name__}; giữ bản gốc.")
-        result.extend(chunk)
-        continue
-      result.extend(reviewed)
-      saved[index] = [asdict(q) for q in reviewed]
-      _atomic_json(cache_path, {"fingerprint": fingerprint, "chunks": saved})
+          reviewed = _review_one_chunk(pending, files, model, fallback, keys, file_key=file_key)
+        except _ReviewBudgetExceeded:
+          print(f"[Gemini] Nhóm trang {start + 1}-{end} hết ngân sách thời gian; giữ bản gốc.")
+          reviewed = pending
+        except (OSError, ValueError, RuntimeError) as exc:
+          print(f"[Gemini] Nhóm trang {start + 1}-{end} lỗi {type(exc).__name__}; giữ bản gốc.")
+          reviewed = pending
+        by_base: dict[str, list[QuestionItem]] = {}
+        for item in reviewed:
+          by_base.setdefault(item.id.split("_s", 1)[0], []).append(item)
+        changed = False
+        for q in pending:
+          items = by_base.get(q.id, [q])
+          chunk_results[q.id] = items[0]
+          extras[q.id] = items[1:]
+          if items[0].reviewed:
+            saved[q.id] = {"fingerprint": _review_fingerprint([q], source_hash, model, fallback),
+                           "items": [asdict(item) for item in items]}
+            changed = True
+        if changed:
+          _atomic_json(cache_path, {"questions": saved})
+      for q in chunk:
+        result.append(chunk_results.get(q.id, q))
+        result.extend(extras.get(q.id, []))
+  if metrics is not None:
+    metrics["review_input_tokens"] = metrics.get("review_input_tokens", 0) + (_REVIEW_USAGE["input"] - usage_base["input"])
+    metrics["review_output_tokens"] = metrics.get("review_output_tokens", 0) + (_REVIEW_USAGE["output"] - usage_base["output"])
   return result
 
 
 def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,
-                   ocr_done: bool = False, allow_ocr: bool = True) -> list[QuestionItem]:
+                   ocr_done: bool = False, allow_ocr: bool = True,
+                   review_model: str | None = None, review_fallback_model: str | None = None,
+                   metrics: dict | None = None) -> list[QuestionItem]:
   source = Path(pdf_path) if ocr_done or not allow_ocr else ensure_ocr(pdf_path)
   source_hash = _pdf_digest(source)
+  file_key = common.make_file_key(source)
   with open_pdf(source) as doc:
-    questions = parse_questions(_extract_clean_lines(doc), doc=doc)
+    questions = parse_questions(_extract_clean_lines(doc), doc=doc,
+                                img_out_dir=DEFAULT_IMG_DIR / file_key)
     if questions and ai_review:
-      questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash)
+      questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash,
+                                           model=review_model, fallback=review_fallback_model,
+                                           metrics=metrics, file_key=file_key)
     mark_duplicate_options(questions)
   return questions
 

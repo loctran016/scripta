@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from src.core import common  # Nạp .env theo cấu hình chung của dự án.
 from src.llm.exam_logging import log_print as print
 
-
+DEFAULT_REVIEW_MODEL = "gemini-3.1-flash-lite"
+DEFAULT_REVIEW_FALLBACK_MODEL = "gemini-3.8-flash"
 @dataclass(frozen=True)
 class Settings:
     model: str
@@ -24,6 +25,7 @@ class Settings:
     mode: str
     review_model: str
     review_fallback_model: str
+    max_retries: int
 
 
 def _positive_int(name: str, default: int) -> int:
@@ -49,7 +51,8 @@ def load_settings() -> Settings:
         file_search_results=_positive_int(top_k_name, 5),
         chunk_size=_positive_int("EXAM_GPT_CHUNK_SIZE", 500),
         chunk_overlap=int(os.getenv("EXAM_GPT_CHUNK_OVERLAP") or 100),
-        mode=os.getenv("EXAM_GPT_MODE") or "sync",
-        review_model=os.getenv("EXAM_GPT_REVIEW_MODEL") or "gemini-3.1-flash-lite",
-        review_fallback_model=os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or "gemini-3.8-flash",
+        mode=os.getenv("EXAM_GPT_MODE") or "batch",
+        review_model=os.getenv("EXAM_GPT_REVIEW_MODEL") or DEFAULT_REVIEW_MODEL,
+        review_fallback_model=os.getenv("EXAM_GPT_REVIEW_FALLBACK_MODEL") or DEFAULT_REVIEW_FALLBACK_MODEL,
+        max_retries=_positive_int("EXAM_GPT_MAX_RETRIES", 3),
     )

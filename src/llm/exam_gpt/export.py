@@ -69,7 +69,9 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
             exported.append(preserved[item_id])
             continue
         validation_ids.add(item_id)
-        result = results[q.id]
+        result = results.get(q.id)
+        if result is None:
+            raise ValueError(f"Câu {item_id} chưa có kết quả; không xuất.")
         if not isinstance(result, dict) or not {"group_id", "answer", "status"}.issubset(result):
             raise ValueError(f"Câu {item_id} thiếu trường bắt buộc.")
         if type(result["group_id"]) is not int or result["group_id"] not in GROUP_NAMES:
@@ -79,7 +81,7 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
             source = Path(q.image_path)
             if not source.is_file():
                 raise ValueError(f"Không tìm thấy ảnh của câu {q.id}")
-            image = f"assets/{source.name}"
+            image = f"assets/{exam_id}_{source.name}"
             assets.append((source, subject_dir / image))
         exported.append({"id": item_id, "exam_id": exam_id, "cohort": cohort,
                          "num": int(q.q_num) if str(q.q_num).isdigit() else q.q_num,

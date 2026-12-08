@@ -71,14 +71,16 @@ def test_bad_request_is_not_retried_or_split(monkeypatch, context):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-secret")
     events = []
     monkeypatch.setattr(solve, "log_event", lambda *args, **kwargs: events.append(kwargs))
-    with pytest.raises(RuntimeError, match=r"Lỗi OpenAI không thể thử lại: BadRequestError: bad \[đã ẩn\]"):
-        solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
-                         "calc_only", [book], file_key="exam")
+    results = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
+                               "calc_only", [book], file_key="exam")
     assert calls == [1]
+    assert {qid for qid, row in results.items() if row["status"] == "error"} == {"Q1", "Q2"}
+    assert all("Lỗi OpenAI không thể thử lại: BadRequestError: bad [đã ẩn]" in row["explanation"]
+               for row in results.values())
     assert events[0]["message"] == "bad [đã ẩn]"
 
 
-def test_single_incomplete_response_retries_once_with_double_tokens(context):
+def test_incomplete_response_is_not_retried(context):
     _, book, settings = context
     item = _item("Q1", path=book.path)
     req = solve.make_requests([item], settings, "calc_only")[0]
@@ -90,47 +92,49 @@ def test_single_incomplete_response_retries_once_with_double_tokens(context):
 
     result = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
                               "calc_only", [book])
-    assert token_limits == [settings.out_tokens_per_q, settings.out_tokens_per_q * 2]
+    assert token_limits == [settings.out_tokens_per_q]
     assert result["Q1"]["status"] == "error"
-
+    assert result["Q1"]["answer"] is None
 
 def test_response_ids_and_quote_grounding(context):
     _, book, settings = context
     req = solve.make_requests([_item("Q1", raw_key="A", path=book.path), _item("Q2", raw_key="B", path=book.path)], settings, "calc_only")[0]
-    parsed = solve.parse_response(req, _response(req), "calc_only")
-    assert parsed["Q1"]["status"] == "verified"
-    assert parsed["Q2"]["status"] == "conflict"
-    assert parsed["Q1"]["note_ref"] == "sách.md > Chương Một"
+    outcome = solve.parse_response(req, _response(req), "calc_only")
+    assert outcome.results["Q1"]["status"] == "verified"
+    assert outcome.results["Q2"]["status"] == "conflict"
+    assert outcome.results["Q1"]["note_ref"] == "sách.md > Chương Một"
     wrong_quote = solve.parse_response(req, _response(req, quote="Đoạn bịa ra"), "calc_only")
-    assert wrong_quote["Q1"]["textbook_excerpt"] is None
+    assert wrong_quote.results["Q1"]["textbook_excerpt"] is None
+    assert any(solve.FIELD_QUOTE_UNVERIFIED in text for text in wrong_quote.warnings["Q1"])
     response = _response(req)
     data = json.loads(response.output_text)
     data["results"][1]["id"] = "Q1"
     response.output_text = json.dumps(data)
-    with pytest.raises(ValueError, match="trùng"):
-        solve.parse_response(req, response, "calc_only")
+    duplicate = solve.parse_response(req, response, "calc_only")
+    assert duplicate.question_errors["Q1"]["code"] == solve.QUESTION_DUPLICATE
+    assert duplicate.question_errors["Q2"]["code"] == solve.QUESTION_MISSING
     data["results"] = data["results"][:1]
     response.output_text = json.dumps(data)
-    with pytest.raises(ValueError, match="thiếu"):
-        solve.parse_response(req, response, "calc_only")
+    missing = solve.parse_response(req, response, "calc_only")
+    assert set(missing.results) == {"Q1"}
+    assert missing.question_errors["Q2"]["code"] == solve.QUESTION_MISSING
 
 
-def test_malformed_response_retries_then_splits(context):
+def test_malformed_response_is_reported_without_split(context):
     _, book, settings = context
     req = solve.make_requests([_item("Q1", path=book.path), _item("Q2", path=book.path)], settings, "calc_only")[0]
     calls = []
+
     class Responses:
         def create(self, **body):
             payload = json.loads(body["input"][1]["content"][0]["text"])
-            ids = [q["id"] for q in payload["questions"]]
-            calls.append(ids)
-            if len(ids) > 1:
-                return SimpleNamespace(status="completed", output_text="{")
-            single = solve.make_requests([next(x for x in req.questions if x.question.id == ids[0])], settings, "calc_only")[0]
-            return _response(single)
+            calls.append([q["id"] for q in payload["questions"]])
+            return SimpleNamespace(status="completed", output_text="{")
+
     results = solve.solve_sync(SimpleNamespace(responses=Responses()), [req], settings, "calc_only", [book])
-    assert calls == [["Q1", "Q2"]] * 3 + [["Q1"], ["Q2"]]
+    assert calls == [["Q1", "Q2"]]
     assert set(results) == {"Q1", "Q2"}
+    assert all(row["status"] == "error" for row in results.values())
 
 
 def test_cache_reuses_question_across_exams_and_recomputes_status(context):
@@ -180,10 +184,16 @@ def test_search_cleans_query_filters_garbage_and_oversamples(context):
     question = _item("Q1").question
     question.options = ["A. Tâm thất trái", "B. Tâm thất phải",
                         "C. đáp án trống", "D. Đáp án trùng với phương án A"]
-    passages = retrieval.search_question(client, question, [book], 1, force=True)
+    passages = retrieval.search_question(client, question, [book], 5, force=True)
+    texts = [passage.text for passage in passages]
     assert calls[0][1]["query"] == "Tim bơm máu ở đâu? Tâm thất trái Tâm thất phải"
-    assert calls[0][1]["max_num_results"] == 2
-    assert [passage.text for passage in passages] == ["Đoạn sách phù hợp."]
+    assert calls[0][1]["max_num_results"] == 10
+    assert not any("TỰ LƯỢNG GIÁ" in text for text in texts)
+    assert "TÀI LIỆU THAM KHẢO" not in texts
+    assert "Chọn một câu đúng" not in texts
+    assert "Nguyen et al. (2020)\nNhà xuất bản Y khoa" in texts
+    assert any("| WHO |" in text for text in texts)
+    assert "Đoạn sách phù hợp." in texts
 
 
 def test_quote_normalization_matches_math_markdown_and_keeps_model_quote(context):
@@ -209,7 +219,7 @@ def test_export_golden_keys_status_manifest_and_backup(context):
     root, book, settings = context
     q1, q2 = _item("Q1", raw_key="A", path=book.path), _item("Q2", raw_key="B", path=book.path)
     req = solve.make_requests([q1, q2], settings, "calc_only")[0]
-    results = solve.parse_response(req, _response(req), "calc_only")
+    results = solve.parse_response(req, _response(req), "calc_only").results
     out = root / "output"
     path = export._export_exam(root / "Y22-90.pdf", out, "tim-mach", "Tim mạch", [q1.question, q2.question], results)
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -259,7 +269,7 @@ def test_nested_validation_warning_marks_question_for_review(monkeypatch, contex
     root, book, settings = context
     item = _item("Q1", path=book.path)
     req = solve.make_requests([item], settings, "calc_only")[0]
-    results = solve.parse_response(req, _response(req), "calc_only")
+    results = solve.parse_response(req, _response(req), "calc_only").results
     monkeypatch.setattr(export, "validate_exam_data", lambda *a, **k: ["$.questions[0].stem: còn cảnh báo"])
     export._export_exam(root / "exam.pdf", root / "output", "tim-mach", "Tim mạch",
                         [item.question], results)
@@ -299,7 +309,7 @@ def test_retry_failed_sends_only_failed_question(monkeypatch, context):
     monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
     monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: None)
     monkeypatch.setattr(pipeline, "search_question", lambda *args, **kwargs: q2.passages)
-    monkeypatch.setattr(pipeline, "ExamFileLogger", lambda *args: SimpleNamespace(write=lambda *a: None, finish=lambda *a: None))
+    monkeypatch.setattr(pipeline, "ExamFileLogger", lambda *args: SimpleNamespace(write=lambda *a, **k: None, finish=lambda *a: None))
     captured = {}
     def fake_export(pdf, out, subject, label, questions, results, preserved, allow_slug_label=False):
         captured.update(results=results, preserved=preserved)
@@ -362,7 +372,7 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
     class Logger:
         def __init__(self, *_): pass
         def finish(self, *_): pass
-        def write(self, *_): pass
+        def write(self, *_args, **_kwargs): pass
     monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
     args = SimpleNamespace(book=[str(book.path)], yes=True, subject="Tim mạch", no_ai_review=True,
                            force=False, retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
@@ -386,7 +396,7 @@ def test_openai_client_error_is_clear_and_stops_before_ocr(monkeypatch, context)
     class Logger:
         def __init__(self, *_): pass
         def finish(self, *_): pass
-        def write(self, *_): pass
+        def write(self, *_args, **_kwargs): pass
     monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
     args = SimpleNamespace(book=None, yes=True, subject=None, no_ai_review=False, force=False,
                            retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
@@ -478,7 +488,7 @@ def test_slug_label_is_allowed_only_for_explicit_slug(context):
     root, book, settings = context
     item = _item("Q1", path=book.path)
     req = solve.make_requests([item], settings, "calc_only")[0]
-    result = solve.parse_response(req, _response(req), "calc_only")
+    result = solve.parse_response(req, _response(req), "calc_only").results
     path = export._export_exam(root / "exam.pdf", root / "not-blocked", "noi-tiet", "Noi Tiet", [item.question], result)
     assert path.exists()
     path = export._export_exam(root / "exam.pdf", root / "allowed", "noi-tiet", "Noi Tiet", [item.question], result, allow_slug_label=True)
@@ -518,7 +528,7 @@ def test_retry_preserves_old_question_without_validating_it(monkeypatch, context
            "options": [{"key": "A", "text": "x"}], "textbook_excerpt": None,
            "group_id": 4, "custom_old_field": "giữ nguyên"}
     req = solve.make_requests([second], settings, "calc_only")[0]
-    results = solve.parse_response(req, _response(req), "calc_only")
+    results = solve.parse_response(req, _response(req), "calc_only").results
     checked = []
     monkeypatch.setattr(export, "validate_exam_data", lambda data, **kwargs: checked.extend(data["questions"]) or [])
     path = export._export_exam(root / "exam.pdf", root / "out", "tim-mach", "Tim mạch",
@@ -526,3 +536,390 @@ def test_retry_preserves_old_question_without_validating_it(monkeypatch, context
     result = json.loads(path.read_text(encoding="utf-8"))
     assert result["questions"][0] == old
     assert [q["id"] for q in checked] == ["exam_Q2"]
+
+
+def test_question_error_keeps_other_questions(context):
+    _, book, settings = context
+    settings = replace(settings, short_per_request=15)
+    items = [_item(f"Q{number}", path=book.path) for number in range(1, 16)]
+    req = solve.make_requests(items, settings, "calc_only")[0]
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][7]["answer"] = "Z"
+    response.output_text = json.dumps(data, ensure_ascii=False)
+    outcome = solve.parse_response(req, response, "calc_only")
+    assert len(outcome.results) == 14
+    assert outcome.question_errors["Q8"]["code"] == solve.QUESTION_ANSWER_LABEL_INVALID
+
+
+def test_source_from_another_question_is_warning(context):
+    _, book, settings = context
+    first, second = _item("Q1", path=book.path), _item("Q2", path=book.path)
+    second.passages = [retrieval.Passage("Phổi trao đổi khí.", str(book.path), 0.8)]
+    req = solve.make_requests([first, second], settings, "calc_only")[0]
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][0]["source_ids"] = ["S2"]
+    response.output_text = json.dumps(data, ensure_ascii=False)
+    outcome = solve.parse_response(req, response, "calc_only")
+    row = outcome.results["Q1"]
+    assert row["answer"] == "A"
+    assert row["textbook_excerpt"] is None
+    assert row["note_ref"] == "Nguồn không thuộc câu"
+    assert any(solve.FIELD_SOURCE_NOT_ALLOWED in text for text in outcome.warnings["Q1"])
+
+
+def test_formula_mismatch_is_warning_not_error(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    req = solve.make_requests([item], settings, "off")[0]
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][0]["formula_work"] = ""
+    response.output_text = json.dumps(data)
+    outcome = solve.parse_response(req, response, "off")
+    assert outcome.results["Q1"]["status"] != "error"
+    assert "Q1" not in outcome.warnings
+    req_all = solve.make_requests([item], settings, "all")[0]
+    response = _response(req_all)
+    data = json.loads(response.output_text)
+    data["results"][0]["formula_work"] = "Không có phép tính."
+    response.output_text = json.dumps(data)
+    assert "Q1" not in solve.parse_response(req_all, response, "all").warnings
+    data["results"][0]["formula_work"] = None
+    response.output_text = json.dumps(data)
+    warned = solve.parse_response(req_all, response, "all")
+    assert any(solve.FIELD_FORMULA_MODE_MISMATCH in text for text in warned.warnings["Q1"])
+
+
+def test_math_intent_excludes_non_math_and_keeps_calculations():
+    from src.llm.exam_gpt.preprocess import MATH_INTENT_RE
+
+    for text in ("Viêm mạn tính thường gặp", "Viêm cấp tính", "Tính chất của enzyme",
+                 "Giới tính nam", "Tỷ lệ mắc bệnh cao nhất ở", "Đặc tính dược lý",
+                 "Kháng sinh nào là lựa chọn đầu tay?"):
+        assert not MATH_INTENT_RE.search(text), text
+    for text in ("Tính BMI của bệnh nhân cao 1,7 m nặng 60 kg", "Cần bao nhiêu kcal/ngày?",
+                 "Xác suất sinh con bị bệnh là bao nhiêu?", "Tần số alen A",
+                 "Bệnh nhân nặng 60 kg, cao 1,7 m", "Tính toán liều thuốc"):
+        assert MATH_INTENT_RE.search(text), text
+
+
+def test_rate_limit_is_retried_with_backoff(monkeypatch, context):
+    from openai import RateLimitError
+
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path)], settings, "calc_only")[0]
+    error = RateLimitError.__new__(RateLimitError)
+    Exception.__init__(error, "429 rate limit")
+    calls, sleeps = [], []
+    monkeypatch.setattr(solve.time, "sleep", lambda seconds: sleeps.append(seconds))
+
+    def create(**body):
+        calls.append(1)
+        if len(calls) == 1:
+            raise error
+        return _response(req)
+
+    results = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
+                               "calc_only", [book])
+    assert len(calls) == 2
+    assert sleeps == [solve._retry_delay(0)]
+    assert results["Q1"]["status"] != "error"
+
+
+def test_nonretryable_error_preserves_prior_results_and_marks_unsent_requests(monkeypatch, context):
+    from openai import RateLimitError
+
+    _, book, settings = context
+    settings = replace(settings, short_per_request=1)
+    requests = solve.make_requests([_item(f"Q{i}", path=book.path) for i in range(1, 4)],
+                                   settings, "calc_only")
+    error = RateLimitError.__new__(RateLimitError)
+    Exception.__init__(error, "Error code: 429 - {'code': 'insufficient_quota'}")
+    calls = []
+    metrics = {"request_errors": 0}
+
+    def create(**body):
+        calls.append(1)
+        if len(calls) == 1:
+            return _response(requests[0])
+        raise error
+
+    results = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), requests, settings,
+                               "calc_only", [book], metrics=metrics)
+    assert results["Q1"]["status"] == "ai_only"
+    assert results["Q2"]["status"] == results["Q3"]["status"] == "error"
+    assert "insufficient_quota" in results["Q2"]["explanation"]
+    assert "Không gửi request" in results["Q3"]["explanation"]
+    assert len(calls) == 2
+    assert metrics["request_errors"] == 2
+    assert metrics["fatal_api_errors"] == 1
+    assert "insufficient_quota" in metrics["fatal_api_error_message"]
+
+
+def test_pipeline_exports_results_and_returns_failure_for_quota(monkeypatch, context, capsys):
+    from openai import BadRequestError
+
+    root, book, settings = context
+    settings = replace(settings, short_per_request=1)
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    prepared = [_item(f"Q{i}", path=book.path) for i in range(1, 4)]
+    requests = solve.make_requests(prepared, settings, "calc_only")
+    quota = BadRequestError.__new__(BadRequestError)
+    Exception.__init__(quota, "Error code: 429 - {'code': 'insufficient_quota'}")
+    calls, exported, logged = [], {}, []
+
+    def create(**_body):
+        index = len(calls)
+        calls.append(index)
+        if index == 0:
+            return _response(requests[0])
+        raise quota
+
+    client = SimpleNamespace(responses=SimpleNamespace(create=create))
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *args: ([pdf], None))
+    monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *args: (root / "out", None))
+    monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, root)])
+    monkeypatch.setattr(pipeline, "select_books", lambda *args, **kwargs: [book.path])
+    monkeypatch.setattr(pipeline, "save_pending_selection", lambda *args: None)
+    monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
+    monkeypatch.setattr(pipeline, "ensure_store", lambda *args: book)
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda path: path)
+    monkeypatch.setattr(pipeline, "_subject", lambda *args: ("tim-mach", "Tim mạch"))
+    monkeypatch.setattr(pipeline, "preprocess_pdf", lambda *args, **kwargs: [item.question for item in prepared])
+    monkeypatch.setattr(pipeline, "search_question", lambda *args, **kwargs: prepared[0].passages)
+    monkeypatch.setattr(pipeline, "_new_openai_client", lambda: client)
+    monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: logged.append((args, kwargs)))
+    monkeypatch.setattr(pipeline, "log_diagnostic", lambda *args, **kwargs: None)
+    monkeypatch.setattr(pipeline, "log_prompt", lambda *args, **kwargs: None)
+    monkeypatch.setattr(pipeline, "_export_exam",
+                        lambda *args, **kwargs: exported.update(results=args[5]) or root / "exam.json")
+
+    class Logger:
+        def __init__(self, *_): pass
+        def write(self, *_args, **_kwargs): pass
+        def finish(self, *_args): pass
+
+    monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
+    args = SimpleNamespace(inputs=[str(pdf)], out=str(root / "out"), book=[str(book.path)], yes=True,
+                           subject="Tim mạch",
+                           mode="sync", formula_mode="calc_only", no_ai_review=True, force=False,
+                           retry_failed=False, dry_run=False, rebatch=False, sync_failed=False)
+
+    assert pipeline.run(args, settings) == 1
+    assert exported["results"]["Q1"]["status"] == "ai_only"
+    assert exported["results"]["Q2"]["status"] == exported["results"]["Q3"]["status"] == "error"
+    assert "insufficient_quota" in capsys.readouterr().out
+    exam_statuses = [call_args[2] for call_args, _kwargs in logged
+                     if len(call_args) > 2 and call_args[1] == "exam"]
+    assert "error" in exam_statuses and "ok" not in exam_statuses
+
+
+def test_openai_client_disables_untracked_sdk_retries(monkeypatch):
+    calls = []
+
+    def fake_openai(**kwargs):
+        calls.append(kwargs)
+        return object()
+
+    monkeypatch.setattr(pipeline, "OpenAI", fake_openai)
+    pipeline._new_openai_client()
+    assert calls == [{"timeout": 180.0, "max_retries": 0}]
+
+
+@pytest.mark.parametrize("rebatch", [False, True])
+def test_force_with_finished_unresolved_cache_policy(monkeypatch, context, rebatch):
+    from src.llm.exam_gpt import batch as batch_module
+
+    root, book, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf bytes")
+    q1, q2 = _item("Q1", path=book.path), _item("Q2", path=book.path)
+    file_key = pipeline.common.make_file_key(pdf)
+    state_path = (root / ".cache" / "exam_gpt" / file_key
+                  / pipeline.common.file_sha256(pdf) / "batch_state.json")
+    state_path.parent.mkdir(parents=True)
+    state_path.write_text(json.dumps({"status": "finished_unresolved"}), encoding="utf-8")
+    searched, requested, captured = [], [], {}
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(pipeline, "save_pending_selection", lambda *args: None)
+    monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
+    monkeypatch.setattr(pipeline, "ensure_store", lambda *args: book)
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda path: path)
+    monkeypatch.setattr(pipeline, "_subject", lambda *args: ("tim-mach", "Tim mạch"))
+    monkeypatch.setattr(pipeline, "preprocess_pdf", lambda *args, **kwargs: [q1.question, q2.question])
+    monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(pipeline, "log_diagnostic", lambda *args, **kwargs: None)
+    monkeypatch.setattr(pipeline, "log_prompt", lambda *args, **kwargs: None)
+    monkeypatch.setattr(pipeline, "search_question",
+                        lambda *args, **kwargs: searched.append(args[1].id) or q2.passages)
+    cached = {"group_id": 4, "answer": "A", "status": "ai_only", "hint": None,
+              "formula_work": None, "explanation": "Cached", "textbook_excerpt": None,
+              "note_ref": "Không có trích dẫn từ sách"}
+    monkeypatch.setattr(pipeline, "load_result", lambda item, *args: cached if item.question.id == "Q1" else None)
+    monkeypatch.setattr(pipeline, "run_batch", lambda _client, requests, *_args, **_kwargs:
+                        requested.extend(item.question.id for req in requests for item in req.questions)
+                        or batch_module.BatchOutcome({}, [batch_module.SyncCandidate(
+                            "Q2", "BATCH_OUTPUT_MISSING", batch_module.RECOMMENDED, "thiếu")],
+                            {"requests": 1, "pass_requests": 0}))
+    monkeypatch.setattr(pipeline, "_export_exam",
+                        lambda *args, **kwargs: captured.update(results=args[5]) or root / "exam.json")
+
+    class Logger:
+        def __init__(self, *_): pass
+        def write(self, *_args, **_kwargs): pass
+        def finish(self, *_args): pass
+
+    monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
+    args = SimpleNamespace(subject="Tim mạch", no_ai_review=True, force=True, retry_failed=False,
+                           formula_mode="calc_only", dry_run=False, mode="batch", rebatch=rebatch,
+                           sync_failed=False)
+    pipeline._run_file(pdf, pdf, root / "output", args, settings, object(), [book.path])
+
+    assert searched == (["Q1", "Q2"] if rebatch else ["Q2"])
+    assert requested == (["Q1", "Q2"] if rebatch else ["Q2"])
+    if rebatch:
+        assert captured["results"]["Q1"]["status"] == "error"
+    else:
+        assert captured["results"]["Q1"] == cached
+    assert captured["results"]["Q2"]["status"] == "error"
+
+
+def test_sync_candidates_require_consent_and_skip_not_recommended(monkeypatch, context):
+    from src.llm.exam_gpt import batch as batch_module
+
+    _, book, settings = context
+    items = [_item("Q1", path=book.path), _item("Q2", path=book.path)]
+    outcome = batch_module.BatchOutcome(
+        {}, [batch_module.SyncCandidate("Q1", "BATCH_API_ERROR", batch_module.RECOMMENDED, "tạm thời"),
+             batch_module.SyncCandidate("Q2", "BATCH_API_ERROR", batch_module.NOT_RECOMMENDED, "cấu hình")],
+        {})
+    text = pipeline._format_batch_report(outcome)
+    assert "BATCH DIAGNOSTIC REPORT" in text
+    assert "NOT_RECOMMENDED" in text and "Sync candidates: 1 câu" in text
+    monkeypatch.setattr(pipeline, "_can_prompt_for_sync", lambda: False)
+    monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: None)
+    results: dict = {}
+    pipeline._handle_sync_candidates(outcome, items, SimpleNamespace(formula_mode="calc_only"),
+                                     settings, [book], object(), results, {}, "exam")
+    assert results["Q1"]["status"] == results["Q2"]["status"] == "error"
+    assert "tạm thời" in results["Q1"]["explanation"]
+
+    calls = []
+    monkeypatch.setattr(pipeline, "solve_sync",
+                        lambda client, singles, *args, **kwargs: calls.append(singles) or {
+                            "Q1": {"group_id": 4, "answer": "A", "status": "ai_only", "hint": None,
+                                   "formula_work": None, "explanation": "x",
+                                   "textbook_excerpt": None, "note_ref": "x"}})
+    results = {}
+    pipeline._handle_sync_candidates(
+        outcome, items, SimpleNamespace(formula_mode="calc_only", sync_failed=True),
+        settings, [book], object(), results, {}, "exam")
+    assert len(calls) == 1 and len(calls[0]) == 1
+    assert results["Q1"]["status"] == "ai_only"
+    assert results["Q2"]["status"] == "error"
+
+
+def test_retrieval_keeps_soft_warnings_and_filters_hard(monkeypatch, context):
+    root, book, _ = context
+    chunks = [
+        "| Ký hiệu | Vitamin | Vai trò |\n|---|---|---|\n| A | Retinol | Thị lực |\n| D | Calciferol | Xương |\n| E | Tocopherol | Chống oxy hóa |",
+        "| Nhóm | Kháng nguyên |\n| A | A |\n| B | B |\n| AB | AB |\n| O | O |",
+        "Tác giả A (2019) nghiên cứu.\nTác giả B (2018) báo cáo.",
+        "Sinh lý bệnh viêm phổi rất phức tạp.\n\nTÀI LIỆU THAM KHẢO\n1. Bộ Y tế.",
+        "CÂU HỎI TỰ LƯỢNG GIÁ\n1. Bệnh nhân nam",
+        "Viêm phổi là nhiễm trùng nhu mô phổi.",
+    ]
+
+    def search(store_id, **kwargs):
+        return SimpleNamespace(data=[SimpleNamespace(score=0.9,
+                                                     content=[SimpleNamespace(text=chunk)])
+                                     for chunk in chunks])
+
+    client = SimpleNamespace(vector_stores=SimpleNamespace(search=search))
+    question = _item("Q1").question
+    passages = retrieval.search_question(client, question, [book], 5, force=True, file_key="exam")
+    texts = [passage.text for passage in passages]
+    assert "CÂU HỎI TỰ LƯỢNG GIÁ\n1. Bệnh nhân nam" not in texts
+    for chunk in chunks[:-2]:
+        assert chunk in texts, chunk
+    assert "Viêm phổi là nhiễm trùng nhu mô phổi." in texts
+    cached = json.loads(next((root / ".cache" / "exam_gpt" / "search").glob("*.json")).read_text(encoding="utf-8"))
+    assert any(row["filter"] == retrieval.SOFT_WARNING for row in cached)
+    assert any(row["filter"] == retrieval.HARD_FILTER for row in cached)
+    diagnostics = (root / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8")
+    assert "passage_filtered" in diagnostics and "TỰ LƯỢNG GIÁ" in diagnostics
+
+
+def test_heading_index_is_cached_by_file_state(context):
+    _, book, _ = context
+    first = retrieval._book_index(book.path)
+    second = retrieval._book_index(book.path)
+    assert first is second
+    assert retrieval.heading_for_quote(book.path, "Tim bơm máu đi khắp cơ thể.") == "sách.md > Chương Một"
+
+
+def test_diagnostic_log_keeps_unknown_fields_and_redacts(monkeypatch, context):
+    root, _, _ = context
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-secret-value")
+    events.log_diagnostic("exam", "test_module", custom_field="giữ nguyên",
+                          raw="sk-secret-value và AIza" + "x" * 30,
+                          long_text="a" * 9000)
+    record = json.loads((root / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert record["custom_field"] == "giữ nguyên"
+    assert record["module"] == "test_module" and record["input"] == "exam"
+    assert record["run_id"]
+    assert "sk-secret-value" not in json.dumps(record)
+    assert "AIza" not in json.dumps(record)
+    assert "truncated" in record["long_text"]
+
+
+def test_jsonl_records_have_standard_diagnostic_fields(monkeypatch, context):
+    root, _, _ = context
+    events.log_event("exam", "solve", "error", message="API lỗi")
+    events.log_diagnostic("exam", "solve", event="request_not_sent", code="REQUEST_NOT_SENT",
+                          actual="bad", custom_field="keep")
+    ordinary, diagnostic = [json.loads(line) for line in
+                            (root / "logs" / "exam.events.jsonl").read_text(encoding="utf-8").splitlines()], \
+                           [json.loads(line) for line in
+                            (root / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8").splitlines()]
+    required = {"question_id", "code", "actual", "expected", "action"}
+    assert not required.intersection(ordinary[-1])
+    assert required.issubset(diagnostic[-1])
+    assert diagnostic[-1]["question_id"] is None and diagnostic[-1]["expected"] is None
+    assert diagnostic[-1]["actual"] == "bad" and diagnostic[-1]["custom_field"] == "keep"
+    assert diagnostic[-1]["severity"] == "ERROR"
+
+
+def test_jsonl_serialization_and_stderr_errors_do_not_mask_original(monkeypatch, context):
+    root, _, _ = context
+
+    class BrokenStderr:
+        def write(self, _text):
+            raise RuntimeError("stderr unavailable")
+
+    monkeypatch.setattr(events.sys, "stderr", BrokenStderr())
+    with pytest.raises(RuntimeError, match="original failure"):
+        try:
+            raise RuntimeError("original failure")
+        except RuntimeError:
+            events._append_jsonl(root / "logs" / "broken.jsonl", {"unsupported": object()})
+            raise
+    assert (root / "logs" / "broken.jsonl").read_text(encoding="utf-8") == ""
+
+
+def test_log_event_survives_orphan_lock_and_write_failure(monkeypatch, context):
+    root, _, _ = context
+    logs = root / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    (logs / ".exam.events.jsonl.lock").write_text("", encoding="utf-8")
+    events.log_event("exam", "exam", "ok", message="x")
+    assert (logs / "exam.events.jsonl").exists()
+    monkeypatch.setattr(events, "cache_write_lock",
+                        lambda path: (_ for _ in ()).throw(OSError("denied")))
+    events.log_event("exam", "exam", "ok")
+    events.log_diagnostic("exam", "test_module", message="x")

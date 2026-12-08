@@ -10,14 +10,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from openai import AuthenticationError, BadRequestError, NotFoundError, PermissionDeniedError
+from openai import (APIConnectionError, APITimeoutError, AuthenticationError, BadRequestError,
+                    NotFoundError, PermissionDeniedError, RateLimitError)
 from src.core import common
 from src.core.prompts import render_prompt
 from src.llm.exam_logging import log_print as print
 from . import retrieval
 from .books import BookStore, _field
 from .config import Settings
-from .events import log_event, redact
+from .events import log_diagnostic, log_event, redact
 from .preprocess import MATH_INTENT_RE, QuestionItem
 from .retrieval import Passage, heading_for_quote, verify_quote
 from .storage import write_json
@@ -48,6 +49,30 @@ class SolveRequest:
     body: dict[str, Any]
     sources: dict[str, Passage]
     allowed: dict[str, set[str]]
+
+
+# Mã lỗi dùng cho chẩn đoán; không thêm trường vào schema JSON xuất ra.
+REQUEST_RESPONSE_INCOMPLETE = "REQUEST_RESPONSE_INCOMPLETE"
+REQUEST_RESPONSE_NOT_COMPLETED = "REQUEST_RESPONSE_NOT_COMPLETED"
+REQUEST_JSON_INVALID = "REQUEST_JSON_INVALID"
+REQUEST_RESULTS_INVALID = "REQUEST_RESULTS_INVALID"
+QUESTION_MISSING = "QUESTION_MISSING"
+QUESTION_DUPLICATE = "QUESTION_DUPLICATE"
+QUESTION_SCHEMA_INVALID = "QUESTION_SCHEMA_INVALID"
+QUESTION_ANSWER_LABEL_INVALID = "QUESTION_ANSWER_LABEL_INVALID"
+FIELD_SOURCE_NOT_ALLOWED = "FIELD_SOURCE_NOT_ALLOWED"
+FIELD_QUOTE_UNVERIFIED = "FIELD_QUOTE_UNVERIFIED"
+FIELD_FORMULA_MODE_MISMATCH = "FIELD_FORMULA_MODE_MISMATCH"
+FIELD_ANSWER_NULL = "FIELD_ANSWER_NULL"
+
+
+@dataclass
+class ParseOutcome:
+    """Kết quả đọc một response: giữ câu hợp lệ, tách lỗi câu khỏi lỗi request."""
+    results: dict[str, dict[str, Any]]
+    question_errors: dict[str, dict[str, Any]]
+    warnings: dict[str, list[str]]
+    request_error: dict[str, Any] | None = None
 
 
 def _labels(q: QuestionItem) -> set[str]:
@@ -107,50 +132,138 @@ def _response_text(response: Any) -> str:
     return "".join(chunks)
 
 
-def parse_response(request: SolveRequest, response: Any, formula_mode: str) -> dict[str, dict[str, Any]]:
-    if _field(response, "status") != "completed":
-        raise ValueError("Phản hồi chưa hoàn tất")
+def _question_error(code: str, reason: str, raw: Any = None) -> dict[str, Any]:
+    return {"code": code, "reason": reason, "raw": raw}
+
+
+def error_result(item: PreparedQuestion, message: str) -> dict[str, Any]:
+    """Dòng kết quả lỗi giữ đủ trường của schema xuất ra."""
+    return {"group_id": item.group_id, "answer": None, "status": "error", "hint": None,
+            "formula_work": None, "explanation": message,
+            "textbook_excerpt": None, "note_ref": "Không có trích dẫn từ sách"}
+
+
+def _formula_normalized(value: Any) -> str:
+    if value is None:
+        return ""
+    return re.sub(r"\s+", " ", str(value)).strip().rstrip(".").casefold()
+
+
+def _formula_expected(formula_mode: str, has_math: bool) -> str | None:
+    """None = phải để trống; "không có phép tính" = đúng câu chữ; "" = phải có lời giải."""
+    if formula_mode == "off" or (formula_mode == "calc_only" and not has_math):
+        return None
+    if not has_math:
+        return "không có phép tính"
+    return ""
+
+
+def _formula_mismatch_reason(formula: Any, expected: str | None) -> str | None:
+    actual = _formula_normalized(formula)
+    if expected is None:
+        return None if not actual else f"chế độ không cần phép tính nhưng model trả {formula!r}"
+    if expected == "không có phép tính":
+        return None if actual == expected else f"câu không có phép tính nhưng formula_work={formula!r}"
+    return None if actual else "câu cần tính toán nhưng formula_work trống"
+
+
+def _validate_row(item: PreparedQuestion, row: dict[str, Any], request: SolveRequest,
+                  formula_mode: str, required: set[str]) -> tuple[dict[str, Any] | None, list[str], dict[str, Any] | None]:
+    """Kiểm một câu duy nhất; trả (kết quả, cảnh báo, lỗi câu) và không ném lỗi."""
+    q = item.question
+    if set(row) != required or not isinstance(row.get("explanation"), str):
+        return None, [], _question_error(QUESTION_SCHEMA_INVALID, "Kết quả sai schema", row)
+    if any(row[name] is not None and not isinstance(row[name], str)
+           for name in ("answer", "hint", "formula_work", "quote")):
+        return None, [], _question_error(QUESTION_SCHEMA_INVALID, "Kiểu trường kết quả không hợp lệ", row)
+    source_ids = row["source_ids"]
+    if (not isinstance(source_ids, list) or not all(isinstance(s, str) for s in source_ids)
+            or type(row["grounded"]) is not bool):
+        return None, [], _question_error(QUESTION_SCHEMA_INVALID, "Nguồn không hợp lệ", row)
+    labels = _labels(q)
+    answer = row["answer"]
+    if answer is not None and (answer not in labels or len(labels) < 2):
+        return None, [], _question_error(QUESTION_ANSWER_LABEL_INVALID, "Nhãn đáp án không hợp lệ", row)
+    warnings: list[str] = []
+    has_math = bool(MATH_INTENT_RE.search(" ".join([q.stem, *q.options])))
+    formula = row["formula_work"]
+    mismatch = _formula_mismatch_reason(formula, _formula_expected(formula_mode, has_math))
+    if mismatch:
+        warnings.append(f"{FIELD_FORMULA_MODE_MISMATCH}: {mismatch}")
+    allowed = request.allowed.get(q.id, set())
+    invalid_sources = [sid for sid in source_ids if sid not in allowed]
+    if invalid_sources:
+        warnings.append(f"{FIELD_SOURCE_NOT_ALLOWED}: model trích {invalid_sources}; "
+                        f"nguồn hợp lệ của câu: {sorted(allowed)}")
+        quote, note_ref = None, "Nguồn không thuộc câu"
+    else:
+        quote, note_ref = verify_quote(row["quote"], source_ids, request.sources, allowed, row["grounded"])
+        if row["quote"] and quote is None:
+            warnings.append(f"{FIELD_QUOTE_UNVERIFIED}: {note_ref}")
+    if answer is None:
+        warnings.append(f"{FIELD_ANSWER_NULL}: model trả answer=null")
+    status = "error" if answer is None else ("verified" if q.raw_key and answer == q.raw_key
+                                             else "conflict" if q.raw_key else "ai_only")
+    result = {"group_id": item.group_id, "answer": answer, "status": status,
+              "hint": row["hint"], "formula_work": formula,
+              "explanation": row["explanation"] if answer else row["explanation"] or "Không xác định được đáp án.",
+              "textbook_excerpt": quote, "note_ref": note_ref}
+    return result, warnings, None
+
+
+def parse_response(request: SolveRequest, response: Any, formula_mode: str) -> ParseOutcome:
+    """Đọc response; chỉ trả lỗi cấp request khi không thể xác định từng câu."""
+    status = _field(response, "status")
+    raw_text = _response_text(response)
+    if status == "incomplete":
+        details = _field(response, "incomplete_details", None)
+        return ParseOutcome({}, {}, {}, _question_error(
+            REQUEST_RESPONSE_INCOMPLETE,
+            f"Phản hồi chưa hoàn tất (incomplete_details={details!r}, response_id={_field(response, 'id')!r})",
+            raw_text))
+    if status != "completed":
+        return ParseOutcome({}, {}, {}, _question_error(
+            REQUEST_RESPONSE_NOT_COMPLETED, f"Phản hồi có status={status!r}", raw_text))
     try:
-        data = json.loads(_response_text(response))
-    except (ValueError, TypeError) as exc:
-        raise ValueError("JSON phản hồi không hợp lệ") from exc
+        data = json.loads(raw_text)
+    except (ValueError, TypeError):
+        return ParseOutcome({}, {}, {}, _question_error(
+            REQUEST_JSON_INVALID, "JSON phản hồi không hợp lệ", raw_text))
     rows = data.get("results") if isinstance(data, dict) else None
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
-        raise ValueError("Thiếu danh sách kết quả")
-    by_id = {row.get("id"): row for row in rows}
-    expected = {item.question.id for item in request.questions}
-    if len(rows) != len(by_id) or set(by_id) != expected:
-        raise ValueError("Kết quả thiếu, trùng hoặc sai ID")
-    results = {}
+        return ParseOutcome({}, {}, {}, _question_error(
+            REQUEST_RESULTS_INVALID, "Thiếu danh sách kết quả", raw_text))
     required = set(SCHEMA["properties"]["results"]["items"]["required"])
+    expected = {item.question.id for item in request.questions}
+    by_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    warnings: dict[str, list[str]] = {}
+    for row in rows:
+        row_id = row.get("id")
+        if not isinstance(row_id, str):
+            warnings.setdefault("<không có ID>", []).append(f"Kết quả thiếu id hợp lệ: {row_id!r}")
+            continue
+        if row_id not in expected:
+            warnings.setdefault("<ID lạ>", []).append(f"ID ngoài yêu cầu: {row_id!r}")
+        by_id[row_id].append(row)
+    results: dict[str, dict[str, Any]] = {}
+    errors: dict[str, dict[str, Any]] = {}
     for item in request.questions:
-        q = item.question
-        row = by_id[q.id]
-        if set(row) != required or not isinstance(row["explanation"], str):
-            raise ValueError("Kết quả sai schema")
-        if any(row[name] is not None and not isinstance(row[name], str) for name in ("answer", "hint", "formula_work", "quote")):
-            raise ValueError("Kiểu trường kết quả không hợp lệ")
-        if not isinstance(row["source_ids"], list) or not all(isinstance(s, str) for s in row["source_ids"]) or type(row["grounded"]) is not bool:
-            raise ValueError("Nguồn không hợp lệ")
-        if not set(row["source_ids"]).issubset(request.allowed[q.id]):
-            raise ValueError("Nguồn không thuộc câu")
-        labels = _labels(q)
-        answer = row["answer"]
-        if answer is not None and (answer not in labels or len(labels) < 2):
-            raise ValueError("Nhãn đáp án không hợp lệ")
-        has_math = bool(MATH_INTENT_RE.search(" ".join([q.stem, *q.options])))
-        formula = row["formula_work"]
-        if ((formula_mode == "off" or (formula_mode == "calc_only" and not has_math)) and formula is not None
-            or formula_mode == "all" and not has_math and formula != "Không có phép tính"
-            or (formula_mode == "all" or formula_mode == "calc_only" and has_math) and not formula):
-            raise ValueError("formula_work không đúng chế độ")
-        quote, note = verify_quote(row["quote"], row["source_ids"], request.sources, request.allowed[q.id], row["grounded"])
-        status = "error" if answer is None else ("verified" if q.raw_key and answer == q.raw_key else "conflict" if q.raw_key else "ai_only")
-        results[q.id] = {"group_id": item.group_id, "answer": answer, "status": status,
-                         "hint": row["hint"], "formula_work": formula,
-                         "explanation": row["explanation"] if answer else row["explanation"] or "Không xác định được đáp án.",
-                         "textbook_excerpt": quote, "note_ref": note}
-    return results
+        qid = item.question.id
+        matched = by_id.get(qid, [])
+        if not matched:
+            errors[qid] = _question_error(QUESTION_MISSING, "Thiếu kết quả cho câu này")
+            continue
+        if len(matched) > 1:
+            errors[qid] = _question_error(QUESTION_DUPLICATE, "Có nhiều kết quả cùng ID", matched)
+            continue
+        result, messages, error = _validate_row(item, matched[0], request, formula_mode, required)
+        if error is not None:
+            errors[qid] = error
+            continue
+        if messages:
+            warnings[qid] = messages
+        results[qid] = result
+    return ParseOutcome(results, errors, warnings)
 
 
 def result_cache_path(item: PreparedQuestion, books: list[BookStore], settings: Settings, formula_mode: str) -> Path:
@@ -184,67 +297,179 @@ def load_result(item: PreparedQuestion, books: list[BookStore], settings: Settin
         return None
 
 
+_RETRY_BASE_SECONDS = 2.0
+
+
+def _retry_delay(attempt: int) -> float:
+    return min(_RETRY_BASE_SECONDS * (2 ** attempt), 30.0)
+
+
+def _is_quota_error(exc: Exception) -> bool:
+    return getattr(exc, "code", None) == "insufficient_quota" or "insufficient_quota" in str(exc).casefold()
+
+
+def _is_retryable_error(exc: Exception) -> bool:
+    """Chỉ thử lại lỗi tạm thời: timeout, mất kết nối, 429 rate limit, 5xx."""
+    if isinstance(exc, (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)):
+        return False
+    if _is_quota_error(exc):
+        return False
+    if isinstance(exc, (APIConnectionError, APITimeoutError, RateLimitError)):
+        return True
+    status_code = getattr(exc, "status_code", None)
+    return isinstance(status_code, int) and (status_code == 429 or status_code >= 500)
+
+
+def add_usage(metrics: dict | None, usage: Any, mode: str) -> None:
+    if metrics is None:
+        return
+    input_tokens = int(_field(usage, "input_tokens", 0) or 0)
+    output_tokens = int(_field(usage, "output_tokens", 0) or 0)
+    metrics["input_tokens"] = metrics.get("input_tokens", 0) + input_tokens
+    metrics["output_tokens"] = metrics.get("output_tokens", 0) + output_tokens
+    metrics[f"{mode}_input_tokens"] = metrics.get(f"{mode}_input_tokens", 0) + input_tokens
+    metrics[f"{mode}_output_tokens"] = metrics.get(f"{mode}_output_tokens", 0) + output_tokens
+
+
 def solve_sync(client: Any, requests: list[SolveRequest], settings: Settings, formula_mode: str,
                books: list[BookStore], *, metrics: dict | None = None,
                file_key: str | None = None) -> dict[str, dict[str, Any]]:
     results: dict[str, dict[str, Any]] = {}
-    for request in requests:
-        result = None
-        split = False
-        incomplete_retried = False
-        for attempt in range(3):
+    stop_message: str | None = None
+    for request_index, request in enumerate(requests):
+        outcome: ParseOutcome | None = None
+        failure = ""
+        for attempt in range(settings.max_retries):
             started = time.monotonic()
             try:
                 response = client.responses.create(**request.body)
-                usage = _field(response, "usage", {}) or {}
-                if metrics is not None:
-                    metrics["input_tokens"] = metrics.get("input_tokens", 0) + int(_field(usage, "input_tokens", 0) or 0)
-                    metrics["output_tokens"] = metrics.get("output_tokens", 0) + int(_field(usage, "output_tokens", 0) or 0)
-                if _field(response, "status") == "incomplete":
-                    if len(request.questions) > 1 or incomplete_retried:
-                        break
-                    request = SolveRequest(
-                        request.questions,
-                        {**request.body, "max_output_tokens": request.body["max_output_tokens"] * 2},
-                        request.sources,
-                        request.allowed,
-                    )
-                    incomplete_retried = True
-                    continue
-                result = parse_response(request, response, formula_mode)
+            except Exception as exc:
+                redacted = redact(str(exc))
+                if not _is_retryable_error(exc):
+                    if file_key:
+                        log_event(file_key, "solve", "error", duration=time.monotonic() - started,
+                                  model=settings.model, error_class=type(exc).__name__, message=redacted)
+                    if file_key:
+                        log_diagnostic(file_key, "solve", event="api_error", attempt=attempt + 1,
+                                      max_attempts=settings.max_retries, error_class=type(exc).__name__,
+                                      message=redacted, action="dừng các request còn lại, không thử lại")
+                    _bump(metrics, "request_errors")
+                    if _is_quota_error(exc):
+                        failure = f"Hết hạn mức OpenAI (insufficient_quota); không thử lại: {redacted}"
+                    else:
+                        failure = f"Lỗi OpenAI không thể thử lại: {type(exc).__name__}: {redacted}"
+                    if metrics is not None:
+                        metrics["fatal_api_errors"] = metrics.get("fatal_api_errors", 0) + 1
+                        metrics["fatal_api_error_message"] = failure
+                    stop_message = failure
+                    break
+                if attempt + 1 >= settings.max_retries:
+                    failure = f"Lỗi tạm thời sau {settings.max_retries} lần thử: {type(exc).__name__}: {redacted}"
+                    if file_key:
+                        log_event(file_key, "solve", "error", duration=time.monotonic() - started,
+                                  model=settings.model, error_class=type(exc).__name__, message=redacted)
+                    if file_key:
+                        log_diagnostic(file_key, "solve", event="retry_exhausted", attempt=attempt + 1,
+                                      max_attempts=settings.max_retries, error_class=type(exc).__name__,
+                                      message=redacted, action="dừng sau số lần thử tối đa")
+                    _bump(metrics, "request_errors")
+                    break
+                delay = _retry_delay(attempt)
                 if file_key:
-                    log_event(file_key, "solve", "ok", duration=time.monotonic() - started,
-                              model=settings.model, reasoning=request.body["reasoning"]["effort"],
-                              response_id=_field(response, "id"), counts={"questions": len(request.questions)},
-                              tokens={"input": _field(usage, "input_tokens", 0), "output": _field(usage, "output_tokens", 0)})
-                break
-            except (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError) as exc:
-                message = f"Lỗi OpenAI không thể thử lại: {type(exc).__name__}: {redact(str(exc))}"
+                    log_event(file_key, "solve", "retry", duration=time.monotonic() - started,
+                              model=settings.model, error_class=type(exc).__name__,
+                              message=f"thử lại sau {delay:.1f}s: {redacted}")
+                if file_key:
+                    log_diagnostic(file_key, "solve", event="retry", attempt=attempt + 1,
+                                  max_attempts=settings.max_retries, error_class=type(exc).__name__,
+                                  message=redacted, delay_seconds=delay, action="thử lại")
+                _bump(metrics, "retries")
+                time.sleep(delay)
+                continue
+            usage = _field(response, "usage", {}) or {}
+            add_usage(metrics, usage, "sync")
+            outcome = parse_response(request, response, formula_mode)
+            _log_solve_outcome(file_key, request, outcome, settings)
+            _bump(metrics, "warning_questions", len(outcome.warnings))
+            _bump(metrics, "question_errors", len(outcome.question_errors))
+            if outcome.request_error is not None:
+                _bump(metrics, "request_errors")
+            if outcome.request_error is not None:
+                failure = str(outcome.request_error["reason"])
                 if file_key:
                     log_event(file_key, "solve", "error", duration=time.monotonic() - started,
-                              model=settings.model, error_class=type(exc).__name__, message=redact(str(exc)))
-                raise RuntimeError(message) from exc
-            except Exception as exc:  # Lỗi provider hoặc JSON được thử lại; nhật ký chỉ nhận nội dung đã khử bí mật.
-                if file_key:
-                    log_event(file_key, "solve", "retry" if attempt < 2 else "error", duration=time.monotonic() - started,
-                              model=settings.model, error_class=type(exc).__name__, message=redact(str(exc)))
-                continue
-        if result is None and len(request.questions) > 1:
-            split = True
-            result = solve_sync(client, make_requests_for_single(request, settings, formula_mode), settings, formula_mode, books,
-                                metrics=metrics, file_key=file_key)
-        if result is None:
-            item = request.questions[0]
-            result = {item.question.id: {"group_id": item.group_id, "answer": None, "status": "error",
-                                        "hint": None, "formula_work": None, "explanation": "Không nhận được kết quả hợp lệ sau các lần thử.",
-                                        "textbook_excerpt": None, "note_ref": "Không có trích dẫn từ sách"}}
+                              model=settings.model, reasoning=request.body["reasoning"]["effort"],
+                              response_id=_field(response, "id"),
+                              error_class=outcome.request_error["code"], message=failure)
+                break
+            if file_key:
+                log_event(file_key, "solve", "ok", duration=time.monotonic() - started,
+                          model=settings.model, reasoning=request.body["reasoning"]["effort"],
+                          response_id=_field(response, "id"), counts={"questions": len(request.questions)},
+                          tokens={"input": _field(usage, "input_tokens", 0), "output": _field(usage, "output_tokens", 0)})
+                for qid, messages in outcome.warnings.items():
+                    for text in messages:
+                        log_event(file_key, "solve", "skip", error_class=text.split(":", 1)[0],
+                                  message=f"{qid}: {text}")
+                for qid, error in outcome.question_errors.items():
+                    log_event(file_key, "solve", "error", error_class=error["code"],
+                              message=f"{qid}: {error['reason']}")
+            break
+        if outcome is not None and outcome.request_error is None:
+            result = dict(outcome.results)
+            by_id = {item.question.id: item for item in request.questions}
+            for qid, error in outcome.question_errors.items():
+                result[qid] = error_result(by_id[qid], error["reason"])
+        else:
+            message = failure or (outcome.request_error["reason"] if outcome else "")
+            result = {item.question.id: error_result(item, message or "Không nhận được kết quả hợp lệ.")
+                      for item in request.questions}
         for item in request.questions:
             row = result[item.question.id]
-            if row["status"] != "error" and not split:
-                write_json(result_cache_path(item, books, settings, formula_mode), row, reason="lưu kết quả giải câu hỏi")
+            if row["status"] != "error":
+                write_json(result_cache_path(item, books, settings, formula_mode), row,
+                           reason="lưu kết quả giải câu hỏi")
         results.update(result)
+        if stop_message is not None:
+            remaining = requests[request_index + 1:]
+            for pending in remaining:
+                message = f"Không gửi request do request trước dừng: {stop_message}"
+                for item in pending.questions:
+                    results[item.question.id] = error_result(item, message)
+                _bump(metrics, "request_errors")
+                if file_key:
+                    log_diagnostic(file_key, "solve", event="request_not_sent",
+                                  question_ids=[item.question.id for item in pending.questions],
+                                  code="REQUEST_NOT_SENT", reason=stop_message,
+                                  action="không gửi do lỗi request trước")
+            break
     return results
 
 
-def make_requests_for_single(request: SolveRequest, settings: Settings, formula_mode: str) -> list[SolveRequest]:
-    return [make_requests([item], settings, formula_mode)[0] for item in request.questions]
+def _bump(metrics: dict | None, key: str, amount: int = 1) -> None:
+    if metrics is not None:
+        metrics[key] = metrics.get(key, 0) + amount
+
+
+def _log_solve_outcome(file_key: str | None, request: SolveRequest, outcome: ParseOutcome,
+                       settings: Settings) -> None:
+    if not file_key:
+        return
+    context = {"model": settings.model,
+               "reasoning": (request.body.get("reasoning") or {}).get("effort"),
+               "question_ids": [item.question.id for item in request.questions],
+               "max_output_tokens": request.body.get("max_output_tokens")}
+    if outcome.request_error is not None:
+        log_diagnostic(file_key, "solve", event="request_error", code=outcome.request_error["code"],
+                      reason=outcome.request_error["reason"], raw=outcome.request_error.get("raw"),
+                      action="không retry; trả câu lỗi", **context)
+        return
+    for qid, error in outcome.question_errors.items():
+        log_diagnostic(file_key, "solve", event="question_error", question_id=qid, code=error["code"],
+                      reason=error["reason"], raw=error.get("raw"),
+                      action="giữ câu lỗi, không chạy lại", **context)
+    for qid, messages in outcome.warnings.items():
+        for text in messages:
+            log_diagnostic(file_key, "solve", event="field_warning", question_id=qid,
+                          code=text.split(":", 1)[0], message=text,
+                          action="giữ đáp án, ghi cảnh báo", **context)

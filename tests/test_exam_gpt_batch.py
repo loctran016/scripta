@@ -56,34 +56,34 @@ def test_batch_resume_does_not_resubmit_and_reversed_output_matches_ids(monkeypa
     state["status"] = "completed"
     result = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam", max_wait_seconds=0)
     assert len(uploads) == len(creates) == 1
-    assert result["Q1"]["answer"] == result["Q2"]["answer"] == "A"
+    assert result.results["Q1"]["answer"] == result.results["Q2"]["answer"] == "A"
+    assert result.candidates == []
     assert batch.pending_ids(path) == set()
 
 
-def test_expired_batch_retries_only_missing_question(monkeypatch, tmp_path):
+def test_expired_batch_returns_candidates_without_auto_sync(monkeypatch, tmp_path):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     lines = batch._make_lines("exam", requests)
     output = json.dumps(_row(lines[0]["custom_id"], requests[0]), ensure_ascii=False)
+    error = json.dumps({"custom_id": lines[1]["custom_id"], "error": "expired"})
     sync_calls = []
+
     class Files:
-        def create(self, **kwargs):
-            return SimpleNamespace(id="input")
         def content(self, file_id):
-            return SimpleNamespace(text=output if file_id == "output" else json.dumps({"custom_id": lines[1]["custom_id"], "error": "expired"}))
+            return SimpleNamespace(text=output if file_id == "output" else error)
+
     class Batches:
-        def create(self, **kwargs):
-            return SimpleNamespace(id="batch", status="validating")
         def retrieve(self, batch_id):
             return SimpleNamespace(status="expired", output_file_id="output", error_file_id="errors")
-    def respond(**kwargs):
-        sync_calls.append(1)
-        return SimpleNamespace(**_row(lines[1]["custom_id"], requests[1])["response"]["body"])
-    client = SimpleNamespace(files=Files(), batches=Batches(), responses=SimpleNamespace(create=respond))
-    path = tmp_path / "batch_state.json"
-    result = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam", max_wait_seconds=0)
-    assert set(result) == {"Q1", "Q2"}
-    assert len(sync_calls) == 1
 
+    client = SimpleNamespace(files=Files(), batches=Batches(),
+                             responses=SimpleNamespace(create=lambda **kwargs: sync_calls.append(1)))
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    result = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam", max_wait_seconds=0)
+    assert set(result.results) == {"Q1"}
+    assert [(c.question_id, c.code, c.retry) for c in result.candidates] == [
+        ("Q2", "BATCH_API_ERROR", batch.UNCERTAIN)]
+    assert sync_calls == []
 
 def test_unknown_batch_submission_never_submits_twice(monkeypatch, tmp_path):
     store, settings, requests = _setup(monkeypatch, tmp_path)
@@ -131,3 +131,194 @@ def test_selftest_mock_checks_search_and_cleans_resources(monkeypatch, tmp_path)
                              responses=SimpleNamespace(create=lambda **kwargs: response))
     assert selftest.run_selftest(settings, client=client, max_wait_seconds=0) == 0
     assert set(deleted) == {"store", "book", "input", "output"}
+
+
+def _seed(monkeypatch, tmp_path, requests, lines):
+    state = {"status": "in_progress", "batch_id": "batch-1", "fingerprint": batch._fingerprint(lines),
+             "custom_ids": {line["custom_id"]: [item.question.id for item in request.questions]
+                            for line, request in zip(lines, requests)}}
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps(state), encoding="utf-8")
+    return path, state
+
+
+def _client(output, error="", status="completed", responses=None):
+    class Files:
+        def content(self, file_id):
+            return SimpleNamespace(text=output if file_id == "output" else error)
+
+    class Batches:
+        def retrieve(self, batch_id):
+            return SimpleNamespace(status=status, output_file_id="output",
+                                   error_file_id="errors" if error else None)
+
+    return SimpleNamespace(files=Files(), batches=Batches(),
+                           responses=responses or SimpleNamespace(create=lambda **kwargs: None))
+
+
+def test_corrupted_jsonl_is_reported_without_silent_skip(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    output = json.dumps(_row(lines[0]["custom_id"], requests[0]), ensure_ascii=False) + "\n{dòng hỏng"
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(output), requests, settings, "calc_only", [store], path, "exam",
+                              max_wait_seconds=0)
+    assert outcome.report["corrupted_lines"][0]["line"] == 2
+    assert "dòng hỏng" in outcome.report["corrupted_lines"][0]["preview"]
+    assert outcome.candidates[0].question_id == "Q2"
+    assert outcome.candidates[0].code == "BATCH_OUTPUT_MISSING"
+
+
+def test_non_200_is_not_recommended_and_usage_is_counted(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    row = _row(lines[0]["custom_id"], requests[0])
+    row["response"] = {"status_code": 500, "body": {"usage": {"input_tokens": 7, "output_tokens": 5}}}
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    metrics = {"input_tokens": 0, "output_tokens": 0}
+    outcome = batch.run_batch(_client(json.dumps(row)), requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0, metrics=metrics)
+    candidate = next(c for c in outcome.candidates if c.question_id == "Q1")
+    assert candidate.code == "BATCH_OUTPUT_NON_200"
+    assert candidate.retry == batch.RECOMMENDED
+    assert metrics["input_tokens"] == 7 and metrics["output_tokens"] == 5
+
+
+def test_non_200_insufficient_quota_is_not_recommended(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    row = _row(lines[0]["custom_id"], requests[0])
+    row["response"] = {"status_code": 429,
+                       "body": {"error": {"code": "insufficient_quota", "message": "quota"}}}
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(json.dumps(row)), requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    candidate = next(c for c in outcome.candidates if c.question_id == "Q1")
+    assert candidate.retry == batch.NOT_RECOMMENDED
+
+
+@pytest.mark.parametrize("response", [None, [], "bad"])
+def test_malformed_response_shape_is_request_error_and_keeps_other_output(monkeypatch, tmp_path, response):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    good = _row(lines[1]["custom_id"], requests[1])
+    bad = {"custom_id": lines[0]["custom_id"], "response": response}
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client("\n".join([json.dumps(bad), json.dumps(good)])),
+                              requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    assert set(outcome.results) == {"Q2"}
+    assert [(c.question_id, c.code) for c in outcome.candidates] == [
+        ("Q1", "BATCH_RESPONSE_INVALID")]
+
+
+def test_duplicate_custom_id_across_output_and_error_is_not_selected(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    output = json.dumps(_row(lines[0]["custom_id"], requests[0]), ensure_ascii=False)
+    error = json.dumps({"custom_id": lines[0]["custom_id"],
+                        "error": {"code": "server_error", "message": "failed"}})
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(output, error=error), requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    candidate = next(c for c in outcome.candidates if c.question_id == "Q1")
+    assert candidate.code == "BATCH_DUPLICATE_CUSTOM_ID"
+    assert "Q1" not in outcome.results
+
+
+def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    requests = requests[:1]
+    lines = batch._make_lines("exam", requests)
+    row = _row(lines[0]["custom_id"], requests[0])
+    body = row["response"]["body"]
+    data = json.loads(body["output_text"])
+    data["results"][0]["answer"] = None
+    body["output_text"] = json.dumps(data, ensure_ascii=False)
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(json.dumps(row)), requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    assert outcome.results == {}
+    assert outcome.candidates[0].code == "FIELD_ANSWER_NULL"
+    assert outcome.report["pass_requests"] == 0
+    assert outcome.report["error_questions"] == 1
+
+
+def test_unhashable_unknown_custom_id_does_not_break_state_write(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    bad = {"custom_id": lines[0]["custom_id"], "response": {"status_code": 200, "body": []}}
+    unknown = {"custom_id": ["unhashable"], "response": {"status_code": 200, "body": []}}
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client("\n".join([json.dumps(bad), json.dumps(unknown)])),
+                              requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    assert outcome.candidates[0].code == "BATCH_RESPONSE_INVALID"
+
+
+@pytest.mark.parametrize("status", [[429], {"code": 429}])
+def test_retry_status_with_unhashable_value_is_uncertain(status):
+    assert batch._retry_for_status(status) == batch.UNCERTAIN
+
+
+def test_duplicate_and_unknown_custom_ids_are_reported(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    valid = json.dumps(_row(lines[0]["custom_id"], requests[0]), ensure_ascii=False)
+    ghost = json.dumps({"custom_id": "ghost", "response": {"status_code": 200, "body": {}}})
+    output = "\n".join([valid, valid, ghost])
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(output), requests, settings, "calc_only", [store], path, "exam",
+                              max_wait_seconds=0)
+    duplicate = next(c for c in outcome.candidates if c.question_id == "Q1")
+    assert duplicate.code == "BATCH_DUPLICATE_CUSTOM_ID"
+    assert duplicate.retry == batch.UNCERTAIN
+    assert outcome.report["unknown_custom_ids"] == ["ghost"]
+
+
+def test_question_validation_error_keeps_other_questions(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    settings = replace(settings, short_per_request=2)
+    items = []
+    for request in requests:
+        items.append(solve.PreparedQuestion(request.questions[0].question, 4, "short",
+                                            [retrieval.Passage("Tim bơm máu đi khắp cơ thể.",
+                                                               str(store.path), 0.9)]))
+    grouped = solve.make_requests(items, settings, "calc_only")
+    assert len(grouped) == 1
+    lines = batch._make_lines("exam", grouped)
+    results = []
+    for index, item in enumerate(grouped[0].questions):
+        results.append({"id": item.question.id, "answer": "Z" if index == 0 else "A",
+                        "explanation": "Giải thích", "hint": "Gợi ý", "formula_work": None,
+                        "source_ids": sorted(grouped[0].allowed[item.question.id]),
+                        "quote": "Tim bơm máu đi khắp cơ thể.", "grounded": True})
+    row = {"custom_id": lines[0]["custom_id"],
+           "response": {"status_code": 200, "body": {"status": "completed",
+                       "output_text": json.dumps({"results": results}, ensure_ascii=False)}}}
+    path, _ = _seed(monkeypatch, tmp_path, grouped, lines)
+    outcome = batch.run_batch(_client(json.dumps(row)), grouped, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    assert set(outcome.results) == {"Q2"}
+    assert [(c.question_id, c.code) for c in outcome.candidates] == [
+        ("Q1", "BATCH_QUESTION_VALIDATION_ERROR")]
+
+
+def test_finished_unresolved_does_not_submit_without_rebatch(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    lines = batch._make_lines("exam", requests)
+    path = tmp_path / "batch_state.json"
+    path.write_text(json.dumps({"status": "finished_unresolved", "batch_id": "batch-1",
+                                "candidates": [{"question_id": "Q2", "code": "BATCH_OUTPUT_MISSING",
+                                                "retry": "RECOMMENDED", "detail": "thiếu"}],
+                                "report": {"requests": 2}}), encoding="utf-8")
+
+    class Forbidden:
+        def __getattr__(self, name):
+            raise AssertionError("không được gọi API khi chưa --rebatch")
+
+    client = SimpleNamespace(files=Forbidden(), batches=Forbidden(), responses=Forbidden())
+    outcome = batch.run_batch(client, requests, settings, "calc_only", [store], path, "exam", max_wait_seconds=0)
+    assert outcome.results == {}
+    assert [c.question_id for c in outcome.candidates] == ["Q2"]
+    assert outcome.report["requests"] == 2

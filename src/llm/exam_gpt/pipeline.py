@@ -16,16 +16,16 @@ from openai import OpenAI, OpenAIError
 from src.core import common
 from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
-from src.llm.exam_logging import ExamFileLogger, activate_logger, restore_logger
+from src.llm.exam_logging import ExamFileLogger, activate_logger, log_prompt, restore_logger
 from src.llm.exam_logging import log_print as print
-from .batch import _read_state, pending_ids, run_batch
+from .batch import NOT_RECOMMENDED, _read_state, pending_ids, run_batch
 from .books import ensure_store, save_pending_selection, save_selection, select_books
 from .config import Settings
-from .events import log_event, redact
+from .events import log_diagnostic, log_event, redact
 from .export import _export_exam
 from .preprocess import classify_question, ensure_ocr, preprocess_pdf
 from .retrieval import search_question
-from .solve import PreparedQuestion, load_result, make_requests, solve_sync
+from .solve import PreparedQuestion, error_result, load_result, make_requests, solve_sync
 
 
 def _scan_inputs(inputs: list[Path]) -> list[tuple[Path, Path]]:
@@ -115,6 +115,109 @@ def _error(group: int, message: str) -> dict[str, Any]:
             "note_ref": "Không có trích dẫn từ sách"}
 
 
+def _can_prompt_for_sync() -> bool:
+    return bool(
+        getattr(sys.stdin, "isatty", lambda: False)()
+        and getattr(sys.stdout, "isatty", lambda: False)()
+        and not os.getenv("CI")
+    )
+
+
+def _request_sync_consent(candidate_count: int, file_key: str) -> bool:
+    if not _can_prompt_for_sync():
+        return False
+    log_prompt(f"Chạy Sync cho {candidate_count} câu chưa có kết quả hợp lệ? [y/N] ")
+    try:
+        answer = input().strip().casefold()
+    except EOFError:
+        answer = ""
+    log_event(file_key, "batch", "skip", message=f"Sync: người dùng trả lời {answer!r}")
+    return answer in {"y", "yes", "có", "co"}
+
+
+def _format_batch_report(outcome: Any) -> str:
+    report = outcome.report or {}
+    requests_count = int(report.get("requests") or 0)
+    passed = int(report.get("pass_requests") or 0)
+    lines = ["", "EXAM GPT — BATCH DIAGNOSTIC REPORT",
+             f"Batch ID: {report.get('batch_id') or '?'}   Batch status: {report.get('batch_status') or '?'}",
+             f"Batch requests: {requests_count} | PASS: {passed} | lỗi/thiếu: {requests_count - passed}",
+             f"Câu hỏi: PASS {report.get('pass_questions', 0)} | WARNING {report.get('warning_questions', 0)} | "
+             f"ERROR {report.get('error_questions', 0)}"]
+    for row in report.get("request_errors") or []:
+        question_ids = row.get("question_ids") or []
+        span = question_ids[0] if len(question_ids) == 1 else (
+            f"{question_ids[0]}–{question_ids[-1]}" if question_ids else "?")
+        lines.append(f"  {row.get('custom_id')} — {row.get('code')} ({row.get('retry')}) "
+                     f"— {row.get('detail')} — {span}")
+    corrupted = report.get("corrupted_lines") or []
+    if corrupted:
+        lines.append(f"Dòng JSONL hỏng: {len(corrupted)}")
+    if report.get("unknown_custom_ids"):
+        lines.append("custom_id lạ: " + ", ".join(report["unknown_custom_ids"]))
+    runnable = [candidate for candidate in outcome.candidates if candidate.retry != NOT_RECOMMENDED]
+    lines.append(f"Sync candidates: {len(runnable)} câu")
+    blocked = [candidate for candidate in outcome.candidates if candidate.retry == NOT_RECOMMENDED]
+    if blocked:
+        lines.append("Không đề xuất Sync (NOT_RECOMMENDED — cần sửa cấu hình/nguồn): "
+                     + ", ".join(f"{candidate.question_id} [{candidate.code}]" for candidate in blocked))
+    return "\n".join(lines) + "\n"
+
+
+def _handle_sync_candidates(outcome: Any, items: list[PreparedQuestion], args: Any, settings: Settings,
+                            stores: list[Any], client: Any, results: dict[str, dict],
+                            metrics: dict, file_key: str) -> None:
+    items_by_id = {item.question.id: item for item in items}
+    candidates = [c for c in outcome.candidates if c.question_id in items_by_id]
+    if not candidates:
+        return
+    for candidate in candidates:
+        if candidate.retry == NOT_RECOMMENDED:
+            results[candidate.question_id] = error_result(
+                items_by_id[candidate.question_id], f"{candidate.code}: {candidate.detail}")
+    runnable = [c for c in candidates if c.retry != NOT_RECOMMENDED]
+    metrics["sync_candidates"] = len(runnable)
+    if not runnable:
+        return
+    approved = bool(getattr(args, "sync_failed", False))
+    if not approved:
+        approved = _request_sync_consent(len(runnable), file_key)
+    if not approved:
+        for candidate in runnable:
+            results[candidate.question_id] = error_result(
+                items_by_id[candidate.question_id], f"{candidate.code}: {candidate.detail}")
+        return
+    singles = [make_requests([items_by_id[candidate.question_id]], settings, args.formula_mode)[0]
+               for candidate in runnable]
+    metrics["sync_questions"] = metrics.get("sync_questions", 0) + len(singles)
+    results.update(solve_sync(client, singles, settings, args.formula_mode, stores,
+                              metrics=metrics, file_key=file_key))
+    log_event(file_key, "batch", "skip", counts={"sync_candidates": len(singles)})
+
+
+def _format_summary(questions: list, results: dict[str, dict], metrics: dict) -> str:
+    total = len(questions)
+    passed = sum(1 for row in results.values() if row.get("status") in {"verified", "ai_only"})
+    errors = sum(1 for row in results.values() if row.get("status") == "error")
+    warnings = metrics.get("warning_questions", 0) + sum(
+        1 for row in results.values() if row.get("status") == "conflict")
+    lines = ["", "TỔNG KẾT CHẨN ĐOÁN",
+             f"Tổng câu: {total} | PASS: {passed} | WARNING: {warnings} | "
+             f"ERROR: {errors} | câu hình chưa xử lý: {metrics.get('image_unprocessed', 0)}",
+             f"Batch request: {metrics.get('batch_requests', 0)} | PASS: {metrics.get('batch_pass', 0)} | "
+             f"output thiếu: {metrics.get('batch_missing', 0)} | "
+             f"thiếu/lỗi: {metrics.get('batch_requests', 0) - metrics.get('batch_pass', 0)} | "
+             f"incomplete: {metrics.get('batch_incomplete', 0)} | parse lỗi: {metrics.get('batch_parse', 0)} | "
+             f"JSONL hỏng: {metrics.get('batch_corrupted', 0)}",
+             f"Câu lỗi validation: {metrics.get('question_errors', 0)} | lỗi request: {metrics.get('request_errors', 0)} | "
+             f"retry: {metrics.get('retries', 0)}",
+             f"Sync candidates: {metrics.get('sync_candidates', 0)} | đã chạy Sync: {metrics.get('sync_questions', 0)}",
+             f"Token batch: {metrics.get('batch_input_tokens', 0)}/{metrics.get('batch_output_tokens', 0)} | "
+             f"sync: {metrics.get('sync_input_tokens', 0)}/{metrics.get('sync_output_tokens', 0)} | "
+             f"review: {metrics.get('review_input_tokens', 0)}/{metrics.get('review_output_tokens', 0)}"]
+    return "\n".join(lines) + "\n"
+
+
 def _warn_duplicates(bank_path: Path, exam_id: str, questions: list) -> None:
     if not bank_path.is_file():
         return
@@ -148,6 +251,11 @@ def _cost(metrics: dict, model: str) -> str:
     return f"~${amount:.6f} tiền token chuẩn, chưa tính lưu trữ và chiết khấu cache"
 
 
+def _new_openai_client() -> OpenAI:
+    # Retry do SDK không đi qua metrics/diagnostic; chỉ retry trong solve_sync.
+    return OpenAI(timeout=180.0, max_retries=0)
+
+
 def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any,
               selected: list[Path]) -> None:
     file_key = common.make_file_key(pdf)
@@ -157,6 +265,9 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
     failure: Exception | None = None
     try:
         log_event(file_key, "exam", "start")
+        log_diagnostic(file_key, "pipeline", event="run_start", pdf=str(pdf), source=str(source),
+                       mode=args.mode, formula_mode=args.formula_mode,
+                       books=[str(path) for path in selected])
         if not os.getenv("OPENAI_API_KEY"):
             loaded = common.load_project_env()
             if not os.getenv("OPENAI_API_KEY"):
@@ -165,14 +276,25 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         save_pending_selection(source, selected)
         if client is None:
             try:
-                client = OpenAI(timeout=180.0, max_retries=2)
+                client = _new_openai_client()
             except OpenAIError as exc:
                 raise RuntimeError(f"Không thể khởi tạo OpenAI client: {exc}") from exc
         stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
         save_selection(source, stores)
         ensure_ocr(pdf)
         subject, label = _subject(pdf, args.subject)
-        questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True)
+        metrics: dict[str, Any] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0,
+                                  "warning_questions": 0, "question_errors": 0, "request_errors": 0,
+                                  "retries": 0, "fatal_api_errors": 0,
+                                  "sync_candidates": 0, "sync_questions": 0,
+                                  "image_unprocessed": 0, "batch_requests": 0, "batch_pass": 0,
+                                  "batch_incomplete": 0, "batch_parse": 0, "batch_corrupted": 0,
+                                  "batch_missing": 0,
+                                  "review_input_tokens": 0, "review_output_tokens": 0}
+        questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True,
+                                   review_model=settings.review_model,
+                                   review_fallback_model=settings.review_fallback_model,
+                                   metrics=metrics)
         if not questions:
             raise ValueError("Không tìm thấy câu hỏi trong đề.")
         _warn_duplicates(out_root / subject / "bank.json", pdf.stem, questions)
@@ -185,6 +307,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 return
         state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
         pending = pending_ids(state_path)
+        finished_unresolved = _read_state(state_path).get("status") == "finished_unresolved"
         if pending and args.mode != "batch" and not args.dry_run:
             raise ValueError("Có batch đang chạy; dùng --mode batch để tiếp tục theo dõi, tránh gửi trùng.")
         batch_context = {"books": [common.file_sha256(path) for path in selected],
@@ -193,25 +316,34 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             raise ValueError("Sách hoặc cấu hình khác batch đang chạy; dừng để tránh gửi trùng.")
         for store in stores:
             print(f"Sách: {store.path.name} | store: …{store.vector_store_id[-8:]} | chunk {store.chunk}/{store.overlap} | {len(questions)} câu")
-        metrics: dict[str, int] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0}
         results: dict[str, dict] = {}
         items: list[PreparedQuestion] = []
         for q in questions:
             if q.id not in failures:
                 continue
-            group, kind, _, _ = classify_question(q, settings.long_stem_words, settings.long_option_words)
+            group, kind, _, _ = classify_question(q, settings.long_stem_words, settings.long_option_words,
+                                                   file_key=file_key)
             if kind == "image":
                 results[q.id] = _error(group, "Câu có hình: vui lòng tự giải.")
+                metrics["image_unprocessed"] += 1
                 print(f"{q.id}: câu có hình, cần tự giải.")
+                log_diagnostic(file_key, "pipeline", event="image_not_processed", question_id=q.id,
+                              group_id=group, code="IMAGE_NOT_PROCESSED",
+                              action="ghi lỗi, người dùng tự giải; không tính là đã giải")
                 continue
             item = PreparedQuestion(q, group, kind, [])
-            cached = None if args.force or args.dry_run or q.id in pending else load_result(item, stores, settings, args.formula_mode)
+            preserve_finished_cache = (args.mode == "batch" and args.force and finished_unresolved
+                                       and not getattr(args, "rebatch", False))
+            cached = (None if args.dry_run or (args.force and not preserve_finished_cache)
+                      or q.id in pending else load_result(item, stores, settings, args.formula_mode))
             if cached:
                 results[q.id] = cached
                 metrics["reused"] += 1
                 log_event(file_key, "cache", "ok", cache="HIT")
                 continue
-            item.passages = search_question(client, q, stores, settings.file_search_results, force=args.force and q.id not in pending, metrics=metrics)
+            item.passages = search_question(client, q, stores, settings.file_search_results,
+                                            force=args.force and q.id not in pending,
+                                            metrics=metrics, file_key=file_key)
             log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
             items.append(item)
             if args.dry_run:
@@ -227,14 +359,29 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             succeeded = True
             return
         if args.mode == "batch":
-            batch_results = run_batch(client, requests, settings, args.formula_mode, stores, state_path, file_key,
-                                      metrics=metrics, context=batch_context)
-            if batch_results is None:
+            outcome = run_batch(client, requests, settings, args.formula_mode, stores, state_path, file_key,
+                                metrics=metrics, context=batch_context,
+                                allow_resubmit=bool(getattr(args, "rebatch", False)))
+            if outcome is None:
                 succeeded = True
                 return
-            results.update(batch_results)
+            report = outcome.report or {}
+            metrics["batch_requests"] = int(report.get("requests") or 0)
+            metrics["batch_pass"] = int(report.get("pass_requests") or 0)
+            metrics["batch_incomplete"] = sum(1 for row in report.get("request_errors") or []
+                                               if "INCOMPLETE" in str(row.get("code")))
+            metrics["batch_parse"] = sum(1 for row in report.get("request_errors") or []
+                                          if "PARSE_ERROR" in str(row.get("code")))
+            metrics["batch_corrupted"] = len(report.get("corrupted_lines") or [])
+            metrics["batch_missing"] = sum(1 for row in report.get("request_errors") or []
+                                           if "OUTPUT_MISSING" in str(row.get("code")))
+            log_prompt(_format_batch_report(outcome))
+            results.update(outcome.results)
+            _handle_sync_candidates(outcome, items, args, settings, stores, client, results, metrics, file_key)
         else:
             results.update(solve_sync(client, requests, settings, args.formula_mode, stores, metrics=metrics, file_key=file_key))
+        for item in items:
+            results.setdefault(item.question.id, error_result(item, "Không có kết quả cho câu này."))
         path = _export_exam(pdf, out_root, subject, label, questions, results, preserved=preserved,
                             allow_slug_label=_allows_slug_label(pdf, args.subject))
         reviewed = [(q.id, results[q.id]) for q in questions if q.id in results and
@@ -246,12 +393,26 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             print("Cảnh báo: trên 30% câu không có nguồn; có thể đã chọn nhầm sách.")
         print(f"Đã xuất: {path} | token vào/ra: {metrics['input_tokens']}/{metrics['output_tokens']} | "
               f"lượt search: {metrics['search_calls']} | USD {_cost(metrics, settings.model)}")
+        summary = _format_summary(questions, results, metrics)
+        log_prompt(summary)
+        if metrics.get("fatal_api_errors"):
+            raise RuntimeError(
+                f"Đã xuất kết quả kèm câu lỗi, nhưng lượt chạy thất bại: "
+                f"{metrics.get('fatal_api_error_message') or 'lỗi API không thể thử lại'}"
+            )
+        log_diagnostic(file_key, "pipeline", event="run_end", pdf=str(pdf), exported=str(path),
+                       questions=len(questions), mode=args.mode, summary=summary)
         log_event(file_key, "exam", "ok", model=settings.model, counts={"questions": len(questions), "search_calls": metrics["search_calls"]},
                   tokens={"input": metrics["input_tokens"], "output": metrics["output_tokens"]})
         logger.write(f"Đã xuất {path}\n")
         succeeded = True
     except Exception as exc:
         failure = exc
+        log_diagnostic(file_key, "pipeline", event="run_error", error_class=type(exc).__name__,
+                       message=redact(str(exc)),
+                       exported=str(path) if "path" in locals() else None,
+                       action=("đã xuất kết quả; đánh dấu lượt chạy thất bại" if "path" in locals()
+                               else "dừng run, không xuất kết quả"))
         log_event(file_key, "exam", "error", error_class=type(exc).__name__, message=redact(str(exc)))
         raise
     finally:

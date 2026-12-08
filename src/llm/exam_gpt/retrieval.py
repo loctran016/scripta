@@ -4,17 +4,25 @@ import hashlib
 import json
 import re
 import unicodedata
-from dataclasses import asdict, dataclass
+from bisect import bisect_right
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from src.core import common
-from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
+from .events import log_diagnostic
 from .preprocess import QuestionItem
 from .storage import write_json
 
-RETRIEVAL_VERSION = "v2"
+RETRIEVAL_VERSION = "v3"
+
+HARD_FILTER = "HARD_FILTER"
+SOFT_WARNING = "SOFT_WARNING"
+
+_REF_RE = re.compile(r"\(\d{4}\)|et al|Nhà xuất bản", re.IGNORECASE)
+_OUTLINE_RE = re.compile(r"(?m)^\s*-?\s*[A-D][.)]\s")
+_ABBREVIATION_ROW_RE = re.compile(r"(?m)^\s*\|\s*[A-Z]{1,6}\s*\|[^|\n]*(?:\|.*)?\|\s*$")
 
 
 @dataclass(frozen=True)
@@ -69,18 +77,44 @@ def _quote_normalized(text: str) -> tuple[str, list[int]]:
     return "".join(normalized), normalized_positions
 
 
-def _is_garbage_passage(text: str) -> bool:
-    if (len(re.findall(r"(?m)^\s*-?\s*[A-D][.)]\s", text)) >= 3
-            or "CÂU HỎI TỰ LƯỢNG GIÁ" in text.upper()
-            or "CHỌN MỘT CÂU ĐÚNG" in text.upper()):
-        return True
-    if "TÀI LIỆU THAM KHẢO" in text.upper():
-        return True
-    citation_lines = re.findall(r"(?im)^.*(?:\(\d{4}\)|et al|Nhà xuất bản).*$", text)
-    if len(citation_lines) >= 2:
-        return True
-    abbreviation_rows = re.findall(r"(?m)^\s*\|\s*[A-Z]{1,6}\s*\|[^|\n]*(?:\|.*)?\|\s*$", text)
-    return len(abbreviation_rows) >= 3
+def classify_passage(text: str) -> tuple[str | None, str]:
+    """HARD_FILTER chỉ cho rác chắc chắn; còn lại SOFT_WARNING để giữ và ghi cảnh báo."""
+    upper = text.upper()
+    if "CÂU HỎI TỰ LƯỢNG GIÁ" in upper or "CHỌN MỘT CÂU ĐÚNG" in upper:
+        return HARD_FILTER, "đề mục tự lượng giá/chọn một câu đúng"
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    citations = [line for line in lines if _REF_RE.search(line)]
+    has_references = "TÀI LIỆU THAM KHẢO" in upper
+    if has_references and not citations and len(lines) <= 2:
+        return HARD_FILTER, "chỉ có mục tài liệu tham khảo"
+    if has_references and citations and len(citations) * 2 >= max(1, len(lines)):
+        return HARD_FILTER, "phần lớn đoạn là mục tài liệu tham khảo"
+    if len(citations) >= 2:
+        return SOFT_WARNING, "nhiều dòng trích dẫn/năm"
+    if has_references:
+        return SOFT_WARNING, "có mục tài liệu tham khảo lẫn trong đoạn"
+    if len(_ABBREVIATION_ROW_RE.findall(text)) >= 3:
+        return SOFT_WARNING, "bảng ký hiệu viết hoa"
+    if len(_OUTLINE_RE.findall(text)) >= 3:
+        return SOFT_WARNING, "đoạn dạng đề cương A./B./C."
+    return None, ""
+
+
+
+
+def _log_passage(file_key: str | None, question: QuestionItem, book: BookStore,
+                 entry: dict[str, Any]) -> None:
+    if not file_key:
+        return
+    verdict = entry.get("filter")
+    if verdict is None:
+        return
+    log_diagnostic(file_key, "retrieval",
+                   event="passage_filtered" if verdict == HARD_FILTER else "passage_warning",
+                   question_id=question.id, book=book.path.name, book_path=str(book.path),
+                   score=entry.get("score"), filter=verdict, reason=entry.get("reason"),
+                   preview=str(entry.get("text") or "")[:200],
+                   action=("loại đoạn" if verdict == HARD_FILTER else "giữ đoạn, ghi cảnh báo"))
 
 
 def _search_cache_path(book: BookStore, query: str, top_k: int) -> Path:
@@ -89,8 +123,29 @@ def _search_cache_path(book: BookStore, query: str, top_k: int) -> Path:
     return common.ROOT_DIR / ".cache" / "exam_gpt" / "search" / f"{digest}.json"
 
 
+def _cache_entries(path: Path) -> list[dict[str, Any]] | None:
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+    if not isinstance(rows, list):
+        return None
+    entries = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("text"), str):
+            return None
+        verdict, reason = row.get("filter"), row.get("reason", "")
+        if verdict not in {HARD_FILTER, SOFT_WARNING, None}:
+            verdict, reason = classify_passage(row["text"])
+        entries.append({"text": row["text"], "book_path": str(row.get("book_path") or ""),
+                        "score": float(row.get("score", 0) or 0),
+                        "filter": verdict, "reason": reason})
+    return entries
+
+
 def search_question(client: Any, question: QuestionItem, books: list[BookStore], top_k: int,
-                    *, force: bool = False, metrics: dict | None = None) -> list[Passage]:
+                    *, force: bool = False, metrics: dict | None = None,
+                    file_key: str | None = None) -> list[Passage]:
     options = []
     for option in question.options:
         clean_option = re.sub(r"^\s*[A-D]\s*[.)]\s*", "", option, flags=re.I)
@@ -101,47 +156,76 @@ def search_question(client: Any, question: QuestionItem, books: list[BookStore],
     passages: list[Passage] = []
     for book in books:
         path = _search_cache_path(book, query, top_k)
-        if not force and path.is_file():
-            try:
-                passages.extend(Passage(text=row["text"], book_path=str(book.path), score=row["score"])
-                                for row in json.loads(path.read_text(encoding="utf-8")))
+        entries = None if force else _cache_entries(path)
+        if entries is None:
+            if metrics is not None:
+                metrics["search_calls"] = metrics.get("search_calls", 0) + 1
+            response = client.vector_stores.search(book.vector_store_id, query=query,
+                                                   max_num_results=top_k * 2, rewrite_query=False)
+            entries = []
+            for item in _field(response, "data", []):
+                score = float(_field(item, "score", 0) or 0)
+                for content in _field(item, "content", []):
+                    text = _field(content, "text", "")
+                    if not isinstance(text, str) or not text.strip():
+                        continue
+                    verdict, reason = classify_passage(text)
+                    entries.append({"text": unicodedata.normalize("NFC", text),
+                                    "book_path": str(book.path), "score": score,
+                                    "filter": verdict, "reason": reason})
+            write_json(path, entries, reason="lưu kết quả truy xuất sách")
+        kept = []
+        for entry in entries:
+            _log_passage(file_key, question, book, entry)
+            if entry["filter"] == HARD_FILTER:
                 continue
-            except (OSError, ValueError, TypeError, KeyError):
-                pass
-        if metrics is not None:
-            metrics["search_calls"] = metrics.get("search_calls", 0) + 1
-        response = client.vector_stores.search(book.vector_store_id, query=query,
-                                               max_num_results=top_k * 2, rewrite_query=False)
-        found = []
-        for item in _field(response, "data", []):
-            score = float(_field(item, "score", 0) or 0)
-            for content in _field(item, "content", []):
-                text = _field(content, "text", "")
-                if isinstance(text, str) and text.strip() and not _is_garbage_passage(text):
-                    found.append(Passage(unicodedata.normalize("NFC", text), str(book.path), score))
-        found = found[:top_k]
-        passages.extend(found)
-        write_json(path, [asdict(p) for p in found], reason="lưu kết quả truy xuất sách")
+            kept.append(Passage(entry["text"], entry["book_path"] or str(book.path), entry["score"]))
+        passages.extend(kept[:top_k])
     return passages
+
+
+_BOOK_INDEX_CACHE: dict[tuple[str, int, int], tuple[str, list[int], list[tuple[int, str]]]] = {}
+_BOOK_INDEX_LIMIT = 8
+
+
+def _book_index(path: Path) -> tuple[str, list[int], list[tuple[int, str]]]:
+    stat = path.stat()
+    key = (str(path), stat.st_mtime_ns, stat.st_size)
+    cached = _BOOK_INDEX_CACHE.get(key)
+    if cached is not None:
+        return cached
+    text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))
+    normalized, positions = _quote_normalized(text)
+    headings: list[tuple[int, str]] = []
+    stack: list[tuple[int, str]] = []
+    for match in re.finditer(r"(?m)^(#{1,6})\s+(.+?)\s*#*\s*$", text):
+        level = len(match.group(1))
+        while stack and stack[-1][0] >= level:
+            stack.pop()
+        stack.append((level, match.group(2).strip()))
+        headings.append((match.start(), " > ".join(title for _, title in stack)))
+    value = (normalized, positions, headings)
+    _BOOK_INDEX_CACHE[key] = value
+    if len(_BOOK_INDEX_CACHE) > _BOOK_INDEX_LIMIT:
+        _BOOK_INDEX_CACHE.pop(next(iter(_BOOK_INDEX_CACHE)))
+    return value
 
 
 def heading_for_quote(path: Path, quote: str) -> str | None:
     try:
-        text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))
+        normalized, positions, headings = _book_index(path)
     except (OSError, UnicodeError):
         return None
-    normalized, positions = _quote_normalized(text)
     normalized_quote, _ = _quote_normalized(quote)
     index = normalized.find(normalized_quote)
     if index < 0 or not normalized_quote:
         return None
-    headings: list[tuple[int, str]] = []
-    for match in re.finditer(r"(?m)^(#{1,6})\s+(.+?)\s*#*\s*$", text[:positions[index]]):
-        level = len(match.group(1))
-        while headings and headings[-1][0] >= level:
-            headings.pop()
-        headings.append((level, match.group(2).strip()))
-    return " > ".join([path.name, *(title for _, title in headings)])
+    limit = positions[index]
+    offsets = [offset for offset, _ in headings]
+    position = bisect_right(offsets, limit) - 1
+    if position < 0:
+        return path.name
+    return " > ".join([path.name, headings[position][1]])
 
 
 def verify_quote(quote: str | None, source_ids: list[str], sources: dict[str, Passage],
