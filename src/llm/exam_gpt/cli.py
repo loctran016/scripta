@@ -1,12 +1,40 @@
 """Giao diện dòng lệnh của hệ giải đề mới."""
 
 import argparse
+import os
+import sys
 from collections import Counter
 from math import ceil
 
-from src.core import common
+from src.core import common, ui
 from src.llm.exam_logging import log_print as print
 from .config import load_settings
+
+
+def _resolve_formula_mode(args: argparse.Namespace) -> None:
+    if args.formula_mode:
+        return
+    interactive = (getattr(sys.stdin, "isatty", lambda: False)()
+                   and getattr(sys.stdout, "isatty", lambda: False)()
+                   and not os.getenv("CI"))
+    if args.yes or not interactive:
+        args.formula_mode = "all"
+        return
+
+    choices = {"1": "calc_only", "2": "all", "3": "off"}
+    print("Chế độ formula_work:")
+    print("  [1] Chỉ câu tính toán")
+    print("  [2] Toàn bộ câu hỏi (mặc định)")
+    print("  [3] Tắt formula_work")
+    while True:
+        choice = ui.ask("Chọn chế độ [1/2/3] (Enter=2): ")
+        if not choice:
+            args.formula_mode = "all"
+            return
+        if choice in choices:
+            args.formula_mode = choices[choice]
+            return
+        print("Lựa chọn không hợp lệ; vui lòng nhập 1, 2 hoặc 3.")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -15,7 +43,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", help="Thư mục kết quả")
     parser.add_argument("--subject", help="Tên môn học")
     parser.add_argument("--yes", action="store_true", help="Chạy không hỏi xác nhận")
-    parser.add_argument("--formula-mode", choices=("calc_only", "all", "off"), default="calc_only", help="Chế độ lời giải phép tính")
+    parser.add_argument("--formula-mode", choices=("calc_only", "all", "off"),
+                        help="Chế độ formula_work (bỏ qua câu hỏi tương tác)")
     parser.add_argument("--force", action="store_true", help="Bỏ qua bộ nhớ đệm")
     parser.add_argument("--no-ai-review", action="store_true", help="Bỏ rà soát Gemini")
     parser.add_argument("--book", nargs="+", help="File sách Markdown")
@@ -64,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
                 expected = 0 if kind == "image" else ceil(count / limit)
                 print(f"Nhóm {group}, {kind}: {count} câu, dự kiến {expected} yêu cầu")
         return 0
+    _resolve_formula_mode(args)
     from .pipeline import run
 
     args.mode = args.mode or settings.mode

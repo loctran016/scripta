@@ -19,7 +19,8 @@ from src.core.quality_check import slugify_vi
 from src.llm.exam_logging import ExamFileLogger, activate_logger, log_prompt, restore_logger
 from src.llm.exam_logging import log_print as print
 from .batch import (_ACTIVE, NOT_RECOMMENDED, _read_state, book_display_names, cancel_batch,
-                    pending_ids, resume_pending_batch, run_batch)
+                    _requests_from_state, _reviewed_questions, _saved_input_rows, _state_books,
+                    _state_settings, pending_ids, resume_pending_batch, run_batch)
 from .books import ensure_stores, save_pending_selection, save_selection, select_books
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
@@ -27,6 +28,7 @@ from .export import _export_exam
 from .preprocess import classify_question, ensure_ocr, preprocess_pdf
 from .retrieval import search_grouped_questions
 from .solve import PreparedQuestion, error_result, load_result, make_requests, solve_sync
+from .storage import write_json
 
 
 def _scan_inputs(inputs: list[Path]) -> list[tuple[Path, Path]]:
@@ -343,7 +345,9 @@ def _pending_batch_states() -> list[Path]:
             state = _read_state(state_path)
         except ValueError as exc:
             raise RuntimeError(f"Không đọc được trạng thái batch {state_path}: {exc}") from exc
-        if state.get("status") in _ACTIVE:
+        needs_report = (state.get("status") == "finished_unresolved"
+                        and not Path(str(state.get("batch_report_path") or "")).is_file())
+        if state.get("status") in _ACTIVE or needs_report:
             states.append(state_path)
     return states
 
@@ -368,7 +372,91 @@ def _saved_status(outcome: Any) -> str:
     report = getattr(outcome, "report", {}) or {}
     total = int(report.get("requests") or 0)
     passed = int(report.get("pass_requests") or 0)
-    return f"đã lưu {passed}/{total} yêu cầu" if total else "đã lưu"
+    return f"đạt {passed}/{total} yêu cầu" if total else "đã đồng bộ"
+
+
+def _save_batch_report(out_root: Path, state_path: Path, outcome: Any, settings: Settings) -> Path:
+    state = _read_state(state_path)
+    mapping = state.get("custom_ids") if isinstance(state.get("custom_ids"), dict) else {}
+    request_ids = {str(question_id): str(custom_id)
+                   for custom_id, question_ids in mapping.items()
+                   if isinstance(question_ids, list)
+                   for question_id in question_ids}
+    input_questions: dict[str, dict] = {}
+    if state.get("input_path"):
+        for custom_id, request in _saved_input_rows(state).items():
+            try:
+                body_text = request["body"]["input"][1]["content"][0]["text"]
+                payload = json.loads(body_text)
+            except (TypeError, KeyError, IndexError, ValueError) as exc:
+                raise ValueError(f"Không đọc được câu hỏi trong input batch {custom_id}.") from exc
+            if not isinstance(payload, dict):
+                raise ValueError(f"Input batch {custom_id} không chứa dữ liệu câu hỏi hợp lệ.")
+            for question in payload.get("questions") or []:
+                if isinstance(question, dict) and question.get("id"):
+                    input_questions[str(question["id"])] = question
+    results = dict(getattr(outcome, "results", {}) or {})
+    if (not results and state.get("status") == "finished_unresolved"
+            and state.get("context") and state.get("input_path")):
+        saved_settings = _state_settings(state, settings)
+        books = _state_books(state, state_path, saved_settings)
+        answers = state.get("answers") if isinstance(state.get("answers"), dict) else {}
+        requests = _requests_from_state(
+            state, saved_settings, books, _reviewed_questions(state_path), answers,
+            state_path.parent.parent.name)
+        formula_mode = str((state.get("context") or {}).get("formula_mode") or "calc_only")
+        for request in requests:
+            for item in request.questions:
+                cached = load_result(item, books, saved_settings, formula_mode)
+                if cached is not None:
+                    results[item.question.id] = cached
+    candidates = {
+        candidate.question_id: {"code": candidate.code, "retry": candidate.retry,
+                                "detail": candidate.detail}
+        for candidate in getattr(outcome, "candidates", [])
+    }
+    saved_candidates = state.get("candidates")
+    if isinstance(saved_candidates, list):
+        for candidate in saved_candidates:
+            if isinstance(candidate, dict) and candidate.get("question_id"):
+                candidates.setdefault(str(candidate["question_id"]), candidate)
+
+    question_ids = set(request_ids) | set(results) | set(candidates)
+    questions = []
+    for question_id in sorted(question_ids):
+        result = results.get(question_id)
+        row = {"question_id": question_id, "custom_id": request_ids.get(question_id)}
+        question = input_questions.get(question_id)
+        if question:
+            row.update(stem=question.get("stem"), options=question.get("options"))
+        if isinstance(result, dict):
+            row.update(result)
+        else:
+            candidate = candidates.get(question_id, {})
+            row.update(status="error", answer=None,
+                       error_code=candidate.get("code", "BATCH_RESULT_MISSING"),
+                       retry=candidate.get("retry"),
+                       error_detail=candidate.get(
+                           "detail", "Batch không trả kết quả hợp lệ cho câu này."))
+        questions.append(row)
+
+    report = getattr(outcome, "report", {}) or {}
+    payload = {
+        "exam_key": state_path.parent.parent.name,
+        "batch_id": state.get("batch_id"),
+        "batch_status": state.get("batch_status"),
+        "request_count": report.get("requests", 0),
+        "passed_request_count": report.get("pass_requests", 0),
+        "question_count": report.get("question_count", len(questions)),
+        "passed_question_count": report.get("pass_questions", len(results)),
+        "error_question_count": sum(row["status"] == "error" for row in questions),
+        "questions": questions,
+    }
+    path = out_root / "batch_reports" / f"{state_path.parent.parent.name}.json"
+    write_json(path, payload, reason="lưu báo cáo batch gồm kết quả đạt và lỗi")
+    state["batch_report_path"] = str(path)
+    write_json(state_path, state, reason="đánh dấu đã xuất báo cáo batch")
+    return path
 
 
 def _render_sync_overview(rows: list[tuple[str, str, str]]) -> None:
@@ -392,32 +480,40 @@ def _can_prompt_continue() -> bool:
 
 def _ask_continue_sync(exam: str, books: str, process: str) -> bool:
     prompt = (f"Đề: {exam} | Sách: {books} | Process: {process}. "
-              "Bạn có muốn tiếp tục giải đề mới [Y/n]: ")
+              "Bạn có muốn tiếp tục xử lý các đề đã chọn [Y/n]: ")
     answer = ui.ask(prompt).casefold()
     return answer not in {"n", "no", "không", "khong"}
 
 
-def _sync_pending_batches(args: Any, settings: Settings, *, can_continue: bool) -> bool:
+def _sync_pending_batches(args: Any, settings: Settings, *, can_continue: bool,
+                           out_root: Path | None = None) -> bool:
     """Tải mọi batch còn dang dở về cache trước khi hiển thị đề/sách và hỏi tiếp tục."""
     states = _pending_batch_states()
     if not states:
         return True
-    if not os.getenv("OPENAI_API_KEY"):
+    active_states = [path for path in states if _read_state(path).get("status") in _ACTIVE]
+    client = None
+    if active_states and not os.getenv("OPENAI_API_KEY"):
         raise ValueError("Chưa có OPENAI_API_KEY trong .env; không thể đồng bộ batch.")
-    client = _new_openai_client()
+    if active_states:
+        client = _new_openai_client()
     rows: list[tuple[str, str, str]] = []
     total = len(states)
     for state_path in states:
         exam, books = _batch_sync_labels(state_path)
         try:
-            outcome = _resume_batch(client, state_path, state_path.parent.parent.name, settings)
+            state_client = client if state_path in active_states else None
+            outcome = _resume_batch(state_client, state_path, state_path.parent.parent.name, settings)
         except Exception as exc:
             raise RuntimeError(
                 f"Đã lưu batch {len(rows)}/{total}. Không đồng bộ được batch của đề {exam}: "
                 f"{redact(str(exc))}") from exc
+        report_path = _save_batch_report(
+            out_root or common.GIAI_DE_DIR, state_path, outcome, settings)
+        ui.say(f"Báo cáo batch đã lưu: {report_path}", indent=0)
         rows.append((exam, books, _saved_status(outcome)))
     _render_sync_overview(rows)
-    process = "đã lưu hết batch" if len(rows) == total else f"đã lưu batch {len(rows)}/{total}"
+    process = "đã đồng bộ hết batch" if len(rows) == total else f"đã đồng bộ batch {len(rows)}/{total}"
     exam_label = "; ".join(dict.fromkeys(row[0] for row in rows))
     book_label = "; ".join(dict.fromkeys(row[1] for row in rows))
     if can_continue and not getattr(args, "yes", False) and _can_prompt_continue():
@@ -639,11 +735,12 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
 def run(args: Any, settings: Settings) -> int:
     inputs, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, args.inputs)
     files = _scan_inputs(inputs)
+    out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
     if not os.getenv("OPENAI_API_KEY"):
         common.load_project_env()
     if not getattr(args, "cancel_batch", False):
         try:
-            if not _sync_pending_batches(args, settings, can_continue=bool(files)):
+            if not _sync_pending_batches(args, settings, can_continue=bool(files), out_root=out_root):
                 return 0
         except Exception as exc:
             ui.error("Không đồng bộ được batch trước khi giải đề", str(exc))
@@ -651,7 +748,6 @@ def run(args: Any, settings: Settings) -> int:
     if not files:
         print("Không tìm thấy file đề PDF.")
         return 1
-    out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
     failed = False
     waiting = False
     selections: dict[Path, list[Path] | Exception] = {}

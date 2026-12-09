@@ -56,13 +56,16 @@ def test_sync_all_pending_batches_before_continue_prompt(monkeypatch, tmp_path, 
                         lambda exam, books_label, process: events.append(
                             ("ask", exam, books_label, process)) or True)
 
-    assert pipeline._sync_pending_batches(SimpleNamespace(yes=False), _settings(), can_continue=True)
+    out_root = tmp_path / "workspace" / "ket_qua" / "giai_de"
+    assert pipeline._sync_pending_batches(SimpleNamespace(yes=False), _settings(),
+                                          can_continue=True, out_root=out_root)
     assert [event[0] for event in events] == ["resume", "resume", "ask"]
     assert sorted(event[1] for event in events if event[0] == "resume") == [
         "workspace_de_thi_A__a.PDF__11111111", "workspace_de_thi_B__b.PDF__22222222"]
-    assert events[-1][3] == "đã lưu hết batch"
+    assert events[-1][3] == "đã đồng bộ hết batch"
     assert "a.PDF" in events[-1][1] and "b.PDF" in events[-1][1]
     assert "ĐỒNG BỘ BATCH" in capsys.readouterr().out
+    assert len(list((out_root / "batch_reports").glob("*.json"))) == 2
 
 
 def test_sync_error_stops_before_prompt_and_reports_progress(monkeypatch, tmp_path):
@@ -84,7 +87,9 @@ def test_sync_error_stops_before_prompt_and_reports_progress(monkeypatch, tmp_pa
     monkeypatch.setattr(pipeline, "_resume_batch", resume)
 
     with pytest.raises(RuntimeError, match="Đã lưu batch 1/2"):
-        pipeline._sync_pending_batches(SimpleNamespace(yes=False), _settings(), can_continue=True)
+        pipeline._sync_pending_batches(
+            SimpleNamespace(yes=False), _settings(), can_continue=True,
+            out_root=tmp_path / "workspace" / "ket_qua" / "giai_de")
     assert asked == []
 
 
@@ -94,7 +99,9 @@ def test_no_pending_batches_does_not_prompt_or_create_client(monkeypatch, tmp_pa
     monkeypatch.setattr(pipeline, "_new_openai_client", lambda: clients.append(1))
     monkeypatch.setattr(pipeline, "_ask_continue_sync", lambda *args: asked.append(args) or True)
 
-    assert pipeline._sync_pending_batches(SimpleNamespace(yes=False), _settings(), can_continue=True)
+    assert pipeline._sync_pending_batches(
+        SimpleNamespace(yes=False), _settings(), can_continue=True,
+        out_root=tmp_path / "workspace" / "ket_qua" / "giai_de")
     assert clients == [] and asked == []
 
 
@@ -108,9 +115,49 @@ def test_yes_still_syncs_but_never_prompts(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(pipeline, "_can_prompt_continue", lambda: True)
     monkeypatch.setattr(pipeline, "_ask_continue_sync", lambda *args: asked.append(args) or True)
 
-    assert pipeline._sync_pending_batches(SimpleNamespace(yes=True), _settings(), can_continue=True)
+    assert pipeline._sync_pending_batches(
+        SimpleNamespace(yes=True), _settings(), can_continue=True,
+        out_root=tmp_path / "workspace" / "ket_qua" / "giai_de")
     assert len(synced) == 1 and asked == []
-    assert "Process: đã lưu hết batch." in capsys.readouterr().out
+    assert "Process: đã đồng bộ hết batch." in capsys.readouterr().out
+
+
+def test_unreported_finished_batch_is_resumed_for_report(monkeypatch, tmp_path):
+    monkeypatch.setattr(pipeline.common, "ROOT_DIR", tmp_path)
+    state_path = _pending_state(tmp_path, "workspace_de_thi_exam.pdf__12345678",
+                                status="finished_unresolved")
+
+    assert pipeline._pending_batch_states() == [state_path]
+
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    report_path = tmp_path / "workspace" / "ket_qua" / "giai_de" / "batch_reports" / "exam.json"
+    report_path.parent.mkdir(parents=True)
+    report_path.touch()
+    state["batch_report_path"] = str(report_path)
+    state_path.write_text(json.dumps(state), encoding="utf-8")
+    assert pipeline._pending_batch_states() == []
+
+
+def test_finished_batch_report_does_not_require_api_client(monkeypatch, tmp_path):
+    monkeypatch.setattr(pipeline.common, "ROOT_DIR", tmp_path)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    _pending_state(tmp_path, "workspace_de_thi_exam.pdf__12345678",
+                   status="finished_unresolved")
+    clients = []
+    monkeypatch.setattr(pipeline, "_new_openai_client",
+                        lambda: clients.append("created") or object())
+    resumed = []
+    monkeypatch.setattr(
+        pipeline, "_resume_batch",
+        lambda client, *args: resumed.append(client) or SimpleNamespace(
+            report={"requests": 1, "pass_requests": 0}, results={}, candidates=[]))
+    out_root = tmp_path / "workspace" / "ket_qua" / "giai_de"
+
+    assert pipeline._sync_pending_batches(
+        SimpleNamespace(yes=True), _settings(), can_continue=False, out_root=out_root)
+    assert clients == []
+    assert resumed == [None]
+    assert len(list((out_root / "batch_reports").glob("*.json"))) == 1
 
 
 @pytest.mark.parametrize(("answer", "expected"), [("y", True), ("", True), ("n", False), ("N", False),
@@ -125,10 +172,51 @@ def test_continue_prompt_accepts_yes_and_no(monkeypatch, tmp_path, answer, expec
     prompts = []
     monkeypatch.setattr("builtins.input", lambda prompt="": prompts.append(prompt) or answer)
 
-    assert pipeline._sync_pending_batches(SimpleNamespace(yes=False), _settings(),
-                                          can_continue=True) is expected
-    assert prompts == ["Đề: a.PDF | Sách: không rõ | Process: đã lưu hết batch. "
-                       "Bạn có muốn tiếp tục giải đề mới [Y/n]: "]
+    assert pipeline._sync_pending_batches(
+        SimpleNamespace(yes=False), _settings(), can_continue=True,
+        out_root=tmp_path / "workspace" / "ket_qua" / "giai_de") is expected
+    assert prompts == ["Đề: a.PDF | Sách: không rõ | Process: đã đồng bộ hết batch. "
+                       "Bạn có muốn tiếp tục xử lý các đề đã chọn [Y/n]: "]
+
+
+def test_batch_report_keeps_successes_and_errors(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline.common, "ROOT_DIR", tmp_path)
+    state_path = tmp_path / ".cache" / "exam_gpt" / "exam-key" / ("a" * 64) / "batch_state.json"
+    state_path.parent.mkdir(parents=True)
+    input_path = state_path.parent / "batch-input.jsonl"
+    input_path.write_text(json.dumps({
+        "custom_id": "request-1",
+        "body": {"input": [{}, {"content": [{"text": json.dumps({
+            "questions": [{"id": "Q1", "stem": "Câu đạt?", "options": ["A. Có", "B. Không"]},
+                          {"id": "Q2", "stem": "Câu lỗi?", "options": ["A. Có", "B. Không"]}],
+        }, ensure_ascii=False)}]}]},
+    }, ensure_ascii=False), encoding="utf-8")
+    state_path.write_text(json.dumps({
+        "status": "finished_unresolved",
+        "batch_id": "batch-1",
+        "batch_status": "completed",
+        "input_path": str(input_path),
+        "custom_ids": {"request-1": ["Q1", "Q2"]},
+        "candidates": [{"question_id": "Q2", "code": "FIELD_ANSWER_NULL",
+                        "retry": "NOT_RECOMMENDED", "detail": "Model trả answer=null"}],
+    }), encoding="utf-8")
+    outcome = SimpleNamespace(
+        report={"requests": 1, "pass_requests": 0, "question_count": 2, "pass_questions": 1},
+        results={"Q1": {"status": "verified", "answer": "A", "explanation": "Đã có lời giải"}},
+        candidates=[],
+    )
+
+    report_path = pipeline._save_batch_report(
+        tmp_path / "workspace" / "ket_qua" / "giai_de", state_path, outcome, _settings())
+    payload = json.loads(report_path.read_text(encoding="utf-8"))
+    by_id = {row["question_id"]: row for row in payload["questions"]}
+    assert by_id["Q1"]["status"] == "verified"
+    assert by_id["Q1"]["answer"] == "A"
+    assert by_id["Q2"]["stem"] == "Câu lỗi?"
+    assert by_id["Q2"]["status"] == "error"
+    assert by_id["Q2"]["error_code"] == "FIELD_ANSWER_NULL"
+    assert by_id["Q2"]["error_detail"] == "Model trả answer=null"
+    assert payload["error_question_count"] == 1
 
 
 def test_resume_pending_batch_saves_results_without_resubmitting(monkeypatch, tmp_path):

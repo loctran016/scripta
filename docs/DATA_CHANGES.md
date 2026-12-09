@@ -102,3 +102,4 @@
 20261208T051807216365Z | /home/loctran016/docmint/.cache/exam_gpt/search/87c98e305a265971a677235194823037eaffc6e1ad03df2f4905a08aa6947cd4.json | ghi JSON nguyên tử | lưu kết quả truy xuất sách | không có bản gốc
 20261208T051808525846Z | /home/loctran016/docmint/.cache/exam_gpt/search/99b40f15278b545a51314d84e3cef4ef335d1c4a997c704a77b0bdb4249472c7.json | ghi JSON nguyên tử | lưu kết quả truy xuất sách | không có bản gốc
 20261208T051810352607Z | /home/loctran016/docmint/.cache/exam_gpt/search/23f6fa5dce5fdd95c9fbc79a59d2381bb15b836acbd976c1ceec9ebc3d6e7b2b.json | ghi JSON nguyên tử | lưu kết quả truy xuất sách | không có bản gốc
+20261209T150259414839Z | /home/loctran016/docmint/workspace/ket_qua/giai_de/batch_reports/workspace_de_thi_Dinh dưỡng__Y22-90.PDF__68d6242e.json | ghi JSON nguyên tử | lưu báo cáo batch gồm kết quả đạt và lỗi | không có bản gốc

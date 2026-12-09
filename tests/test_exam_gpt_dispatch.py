@@ -1,10 +1,46 @@
 import runpy
 import sys
+from types import SimpleNamespace
 
 import pytest
 
 from src.llm.exam_gpt import __main__ as dispatcher
 from src.llm.exam_gpt import cli, config
+
+
+def test_formula_mode_defaults_to_prompted_all(monkeypatch):
+    monkeypatch.setattr(cli.sys, "stdin", SimpleNamespace(isatty=lambda: True))
+    monkeypatch.setattr(cli.sys, "stdout", SimpleNamespace(isatty=lambda: True))
+    messages = []
+    monkeypatch.setattr(cli, "print", lambda *args, **kwargs: messages.append(" ".join(map(str, args))))
+    answers = iter(["invalid", "2"])
+    prompts = []
+    monkeypatch.setattr(cli.ui, "ask", lambda prompt: prompts.append(prompt) or next(answers))
+    args = SimpleNamespace(formula_mode=None, yes=False)
+
+    cli._resolve_formula_mode(args)
+
+    assert args.formula_mode == "all"
+    assert prompts == ["Chọn chế độ [1/2/3] (Enter=2): "] * 2
+    assert any("Lựa chọn không hợp lệ" in message for message in messages)
+
+
+@pytest.mark.parametrize("yes", [True, False])
+def test_formula_mode_noninteractive_and_explicit(monkeypatch, yes):
+    monkeypatch.setattr(cli.sys, "stdin", SimpleNamespace(isatty=lambda: False))
+    monkeypatch.setattr(cli.ui, "ask", lambda *_: pytest.fail("không được hỏi"))
+    args = SimpleNamespace(formula_mode=None, yes=yes)
+    cli._resolve_formula_mode(args)
+    assert args.formula_mode == "all"
+
+    explicit = SimpleNamespace(formula_mode="off", yes=False)
+    cli._resolve_formula_mode(explicit)
+    assert explicit.formula_mode == "off"
+
+
+def test_formula_mode_parser_leaves_unspecified_for_prompt():
+    args = cli._parser().parse_args(["--in", "exam.pdf"])
+    assert args.formula_mode is None
 
 
 def test_dispatch_legacy_preserves_other_arguments(monkeypatch):
