@@ -507,3 +507,74 @@ def test_cancel_batch_on_finished_batch_refuses_and_keeps_state(monkeypatch, tmp
     with pytest.raises(ValueError, match="đã kết thúc"):
         batch.cancel_batch(SimpleNamespace(batches=Batches()), path, "exam")
     assert json.loads(path.read_text(encoding="utf-8"))["status"] == "in_progress"
+
+
+def test_state_settings_fills_missing_new_fields_from_fallback(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    settings = replace(config.load_settings(), short_search_group=9, long_search_group=7,
+                       file_search_results_short=4)
+    restored = batch._state_settings(
+        {"context": {"settings": {"model": "fake-model"}}}, settings)
+    assert restored.model == "fake-model"
+    assert restored.short_search_group == 9
+    assert restored.long_search_group == 7
+    assert restored.file_search_results_short == 4
+
+
+def test_legacy_sources_single_book_uses_that_book_without_api(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    first = tmp_path / "sách 1.md"
+    second = tmp_path / "sách 2.md"
+    first.write_text("Nội dung một", encoding="utf-8")
+    second.write_text("Nội dung hai", encoding="utf-8")
+    book = books.BookStore(first, "hash-1", "vs-1", "file-1", 500, 100)
+    payload = {"sources": [{"id": "S1", "text": "Đoạn chưa có trong cache"}]}
+    sources = batch._legacy_sources(payload, [book], "exam")
+    assert sources["S1"].book_path == str(first)
+    with pytest.raises(ValueError, match="không gọi lại search"):
+        batch._legacy_sources(payload, [book, books.BookStore(second, "hash-2", "vs-2", "file-2", 500, 100)],
+                              "exam")
+
+
+def test_state_books_resolves_windows_path_by_sha(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    book_path = tmp_path / "workspace" / "de_thi" / "sách.md"
+    book_path.parent.mkdir(parents=True)
+    book_path.write_text("Nội dung sách", encoding="utf-8")
+    digest = books.common.file_sha256(book_path)
+    state = {"batch_id": "batch-1",
+             "context": {"books": [digest], "settings": {}, "formula_mode": "calc_only"}}
+    state_path = tmp_path / ".cache" / "exam_gpt" / "exam" / ("a" * 64) / "batch_state.json"
+    state_path.parent.mkdir(parents=True)
+    (state_path.parent.parent / "vectorstore.json").write_text(json.dumps({
+        "book_path": r"C:\Users\cu\sách.md", "book_sha256": digest,
+        "vector_store_id": "vs-1", "file_id": "file-1", "chunk": 500, "overlap": 100,
+    }, ensure_ascii=False), encoding="utf-8")
+    result = batch._state_books(state, state_path, config.load_settings())
+    assert result[0].path == book_path.resolve()
+    assert result[0].sha256 == digest
+
+
+def test_legacy_sources_matches_normalized_retrieval_cache(monkeypatch, tmp_path):
+    monkeypatch.setattr(books.common, "ROOT_DIR", tmp_path)
+    first = tmp_path / "sách 1.md"
+    second = tmp_path / "sách 2.md"
+    first.write_text("Nội dung một", encoding="utf-8")
+    second.write_text("Nội dung hai", encoding="utf-8")
+    cache_dir = tmp_path / ".cache" / "exam_gpt" / "search"
+    cache_dir.mkdir(parents=True)
+    (cache_dir / "entry.json").write_text(json.dumps([{
+        "text": "Dòng một\nDòng hai", "book_path": str(second), "score": 0.7,
+    }], ensure_ascii=False), encoding="utf-8")
+    payload = {"sources": [{"id": "S1", "text": "Dòng một\nDòng hai"}]}
+    sources = batch._legacy_sources(
+        payload, [books.BookStore(first, "hash-1", "vs-1", "file-1", 500, 100),
+                  books.BookStore(second, "hash-2", "vs-2", "file-2", 500, 100)], "exam")
+    assert sources["S1"].book_path == str(second)
+
+
+@pytest.mark.parametrize("value", ["0", "-2", "abc"])
+def test_invalid_search_group_setting_fails_clearly(monkeypatch, value):
+    monkeypatch.setenv("EXAM_GPT_SHORT_SEARCH_GROUP", value)
+    with pytest.raises(ValueError, match="EXAM_GPT_SHORT_SEARCH_GROUP"):
+        config.load_settings()

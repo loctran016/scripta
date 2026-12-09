@@ -9,6 +9,7 @@ import os
 import re
 import tempfile
 import time
+import unicodedata
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import dataclass, fields
@@ -18,11 +19,11 @@ from typing import Any, Iterator
 
 from src.core import common
 from src.llm.exam_logging import log_print as print
-from .books import BookStore, _field
+from .books import BookStore, _field, resolve_book_path
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
 from .preprocess import QuestionItem
-from .retrieval import Passage, search_question
+from .retrieval import Passage, cached_passages_by_text
 from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED, PreparedQuestion,
                    SolveRequest, _is_retryable_error, _labels, _retry_delay, add_usage,
                    parse_response, result_cache_path)
@@ -89,10 +90,15 @@ def _state_books(state: dict, state_path: Path, settings: Settings) -> list[Book
         raise ValueError(f"Không tìm thấy cấu hình sách khớp batch {state.get('batch_id') or ''} "
                          f"của {state_path.parent.parent}.")
     books: list[BookStore] = []
+    hints = [Path(str(entry["book_path"])) for entry in entries if entry.get("book_path")]
     for book_hash, entry in zip((state.get("context") or {}).get("books") or [], entries):
-        if not entry.get("book_path"):
-            raise ValueError(f"Sách {book_hash} của batch thiếu đường dẫn.")
-        books.append(BookStore(Path(str(entry["book_path"])), str(book_hash),
+        raw_path = entry.get("book_path")
+        path = resolve_book_path(str(raw_path or ""), str(book_hash), hints=hints)
+        if path is None:
+            raise ValueError(
+                f"Không phân giải được sách {book_hash} của batch {state.get('batch_id') or ''} "
+                f"(đường dẫn đã lưu: {raw_path or 'không có'}); dừng để tránh dùng sai nguồn.")
+        books.append(BookStore(path, str(book_hash),
                                str(entry.get("vector_store_id") or ""),
                                str(entry.get("file_id") or ""),
                                int(entry.get("chunk") or settings.chunk_size),
@@ -199,14 +205,84 @@ def _reviewed_questions(state_path: Path) -> dict[str, QuestionItem]:
     return result
 
 
+def _source_text(text: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip()
+
+
+def _meta_sources(meta: Any, books: list[BookStore], file_key: str | None) -> dict[str, Passage]:
+    if not isinstance(meta, dict) or not meta:
+        raise ValueError("Metadata nguồn của batch không hợp lệ.")
+    by_sha = {book.sha256: book for book in books}
+    sources: dict[str, Passage] = {}
+    for source_id, row in meta.items():
+        if not isinstance(source_id, str) or not isinstance(row, dict) or not isinstance(row.get("text"), str):
+            raise ValueError("Metadata nguồn của batch không hợp lệ; dừng để tránh dùng sai nguồn.")
+        sha = str(row.get("book_sha256") or "")
+        raw_path = str(row.get("book_path") or "")
+        path = resolve_book_path(raw_path, sha)
+        if path is None:
+            book = by_sha.get(sha)
+            if book is not None:
+                path = book.path
+            elif raw_path:
+                log_diagnostic(file_key, "batch", event="source_book_missing", source_id=source_id,
+                               book_path=raw_path, book_sha256=sha,
+                               action="dùng nội dung đã lưu, cảnh báo thiếu sách gốc")
+                path = Path(raw_path)
+            else:
+                raise ValueError(f"Nguồn {source_id} của batch thiếu đường dẫn sách; dừng để tránh dùng sai nguồn.")
+        try:
+            score = float(row.get("score", 0) or 0)
+        except (TypeError, ValueError):
+            raise ValueError(f"Nguồn {source_id} của batch có score không hợp lệ.") from None
+        sources[source_id] = Passage(row["text"], str(path), score)
+    return sources
+
+
+def _legacy_sources(payload: dict, books: list[BookStore],
+                    file_key: str | None) -> dict[str, Passage]:
+    """Khôi phục nguồn cho batch cũ thiếu metadata bằng cache truy xuất cục bộ."""
+    cached = cached_passages_by_text()
+    sources: dict[str, Passage] = {}
+    missing: list[str] = []
+    for entry in payload.get("sources") or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            continue
+        text = str(entry.get("text") or "")
+        candidates = cached.get(_source_text(text)) or []
+        unique: dict[str, Passage] = {}
+        for passage in candidates:
+            if passage.book_path:
+                unique.setdefault(passage.book_path, passage)
+        if len(books) == 1:
+            best = unique.get(str(books[0].path)) or next(iter(unique.values()), None)
+            sources[entry["id"]] = Passage(text, str(books[0].path), best.score if best else 0.0)
+        elif len(unique) == 1:
+            best = next(iter(unique.values()))
+            sources[entry["id"]] = Passage(text, best.book_path, best.score)
+        else:
+            missing.append(entry["id"])
+    if missing:
+        raise ValueError(
+            "Batch cũ thiếu metadata nguồn và không khớp được cache truy xuất cho "
+            f"{len(missing)} nguồn ({', '.join(missing[:3])}"
+            f"{'…' if len(missing) > 3 else ''}); không gọi lại search. "
+            "Hãy dùng --rebatch để gửi batch mới có lưu metadata nguồn.")
+    log_diagnostic(file_key, "batch", event="legacy_sources_fallback",
+                   sources=len(sources), action="khớp văn bản với cache truy xuất cục bộ")
+    return sources
+
+
 def _requests_from_state(state: dict, settings: Settings, books: list[BookStore],
-                         client: Any, reviewed: dict[str, QuestionItem],
-                         answers: dict[str, str | None]) -> list[SolveRequest]:
-    """Dựng lại yêu cầu batch từ input đã lưu; không dựa vào PDF/preprocess."""
+                         reviewed: dict[str, QuestionItem],
+                         answers: dict[str, str | None],
+                         file_key: str | None = None) -> list[SolveRequest]:
+    """Dựng lại yêu cầu batch từ input đã lưu; không gọi search/upload lại."""
     rows = _saved_input_rows(state)
     mapping = state.get("custom_ids")
     if not isinstance(mapping, dict) or not mapping:
         raise ValueError("Ánh xạ batch không hợp lệ; dừng để tránh xử lý sai.")
+    meta_by_request = state.get("sources_meta") if isinstance(state.get("sources_meta"), dict) else {}
     requests: list[SolveRequest] = []
     for custom_id, question_ids in mapping.items():
         row = rows.get(custom_id)
@@ -237,22 +313,24 @@ def _requests_from_state(state: dict, settings: Settings, books: list[BookStore]
                         QuestionItem(id=str(question_id), q_num="", stem=stem, options=options,
                                      raw_key=answers.get(str(question_id))))
             prepared.append(PreparedQuestion(question, group, kind, []))
-        passages_by_text: dict[str, Passage] = {}
-        for item in prepared:
-            item.passages = search_question(client, item.question, books, settings.file_search_results)
-            for passage in item.passages:
-                passages_by_text.setdefault(passage.text, passage)
-        sources: dict[str, Passage] = {}
-        for entry in payload.get("sources") or []:
-            if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
-                continue
-            text = str(entry.get("text") or "")
-            sources[entry["id"]] = passages_by_text.get(text) or Passage(text, str(books[0].path), 0.0)
+        meta = meta_by_request.get(custom_id)
+        sources = (_meta_sources(meta, books, file_key) if isinstance(meta, dict) and meta
+                   else _legacy_sources(payload, books, file_key))
+        payload_source_ids = {entry["id"] for entry in payload.get("sources") or []
+                              if isinstance(entry, dict) and isinstance(entry.get("id"), str)}
+        if set(sources) != payload_source_ids:
+            raise ValueError(
+                f"Nguồn khôi phục của {custom_id} không khớp payload batch "
+                f"({sorted(set(sources) ^ payload_source_ids)}); dừng để tránh sai trích dẫn.")
         allowed: dict[str, set[str]] = {}
         for custom, question_id in zip(prepared, question_ids):
             raw_ids = payload_by_id[str(question_id)].get("source_ids")
-            allowed[custom.question.id] = ({sid for sid in raw_ids if isinstance(sid, str)}
-                                           if isinstance(raw_ids, list) else set())
+            ids = ({sid for sid in raw_ids if isinstance(sid, str)}
+                   if isinstance(raw_ids, list) else set())
+            if not ids.issubset(payload_source_ids):
+                raise ValueError(f"Câu {question_id} trích nguồn ngoài payload batch; dừng để tránh sai.")
+            allowed[custom.question.id] = ids
+            custom.passages = [sources[sid] for sid in ids if sid in sources]
         requests.append(SolveRequest(prepared, row["body"], sources, allowed))
     return requests
 
@@ -264,8 +342,8 @@ def resume_pending_batch(client: Any, state_path: Path, file_key: str,
     saved_settings = _state_settings(state, settings)
     books = _state_books(state, state_path, saved_settings)
     answers = state.get("answers") if isinstance(state.get("answers"), dict) else {}
-    requests = _requests_from_state(state, saved_settings, books, client,
-                                    _reviewed_questions(state_path), answers)
+    requests = _requests_from_state(state, saved_settings, books,
+                                    _reviewed_questions(state_path), answers, file_key)
     formula_mode = str((state.get("context") or {}).get("formula_mode") or "calc_only")
     fingerprint = _fingerprint(_make_lines(file_key, requests))
     if state.get("fingerprint") and fingerprint != state["fingerprint"]:
@@ -306,6 +384,34 @@ def _custom_id(file_key: str, request: SolveRequest, index: int) -> str:
 def _make_lines(file_key: str, requests: list[SolveRequest]) -> list[dict]:
     return [{"custom_id": _custom_id(file_key, req, index), "method": "POST",
              "url": "/v1/responses", "body": req.body} for index, req in enumerate(requests)]
+
+
+SEARCH_METRIC_KEYS = ("search_api_calls", "search_groups", "cache_hits", "cache_misses",
+                      "deduped_queries", "fallback_to_single", "search_results")
+
+
+def _search_metrics_snapshot(metrics: dict | None) -> dict[str, int]:
+    if metrics is None:
+        return {key: 0 for key in SEARCH_METRIC_KEYS}
+    return {key: int(metrics.get(key, 0) or 0) for key in SEARCH_METRIC_KEYS}
+
+
+def _sources_meta(request_by_id: dict[str, SolveRequest],
+                  books: list[BookStore]) -> dict[str, dict[str, dict[str, Any]]]:
+    by_path = {str(book.path.resolve()): book for book in books}
+    result: dict[str, dict[str, dict[str, Any]]] = {}
+    for custom_id, request in request_by_id.items():
+        rows: dict[str, dict[str, Any]] = {}
+        for source_id, passage in request.sources.items():
+            book = by_path.get(str(Path(passage.book_path).resolve())) if passage.book_path else None
+            sha = book.sha256 if book is not None else ""
+            if not sha:
+                sha = next((candidate.sha256 for candidate in books
+                            if candidate.path.name == Path(passage.book_path).name), "")
+            rows[source_id] = {"text": passage.text, "book_path": str(passage.book_path),
+                               "book_sha256": sha, "score": float(passage.score)}
+        result[custom_id] = rows
+    return result
 
 
 def _fingerprint(lines: list[dict]) -> str:
@@ -669,7 +775,9 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
                                 "chunk": book.chunk, "overlap": book.overlap}
                                for book in books],
                      "answers": {item.question.id: item.question.raw_key
-                                 for request in requests for item in request.questions}}
+                                 for request in requests for item in request.questions},
+                     "sources_meta": _sources_meta(request_by_id, books),
+                     "search_metrics": _search_metrics_snapshot(metrics)}
             write_json(state_path, state, reason="đánh dấu batch trước khi gửi")
             batch = client.batches.create(input_file_id=input_id, endpoint="/v1/responses", completion_window="24h",
                                           metadata={"run_id": fingerprint[:24]})
@@ -725,7 +833,8 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
                   "unresolved_custom_ids": sorted(cid for cid, request in request_by_id.items()
                                                      if any(item.question.id in {c.question_id for c in candidates}
                                                             for item in request.questions)),
-                  "corrupted_lines": output_corrupted + error_corrupted}
+                  "corrupted_lines": output_corrupted + error_corrupted,
+                  "search_metrics": state.get("search_metrics") or {}}
         state.update(status="finished_unresolved" if candidates else "finished", batch_status=status,
                      candidates=[{"question_id": c.question_id, "code": c.code, "retry": c.retry,
                                   "detail": c.detail} for c in candidates],

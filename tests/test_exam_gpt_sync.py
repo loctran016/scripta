@@ -135,7 +135,8 @@ def test_resume_pending_batch_saves_results_without_resubmitting(monkeypatch, tm
     monkeypatch.setattr(pipeline.common, "ROOT_DIR", tmp_path)
     book_path = tmp_path / "sách.md"
     book_path.write_text("# Chương Một\nTim bơm máu đi khắp cơ thể.\n", encoding="utf-8")
-    book = books.BookStore(book_path, "book-hash", "vs-test", "file-test", 500, 100)
+    book_hash = books.common.file_sha256(book_path)
+    book = books.BookStore(book_path, book_hash, "vs-test", "file-test", 500, 100)
     settings = _settings()
     items = [solve.PreparedQuestion(
         QuestionItem(id=f"Q{number}", q_num=str(number), stem="Tim bơm máu ở đâu?",
@@ -155,19 +156,18 @@ def test_resume_pending_batch_saves_results_without_resubmitting(monkeypatch, tm
         "input_path": str(input_path),
         "custom_ids": {line["custom_id"]: [item.question.id for item in request.questions]
                        for line, request in zip(lines, requests)},
-        "context": {"books": ["book-hash"], "settings": asdict(settings), "formula_mode": "calc_only"},
+        "context": {"books": [book_hash], "settings": asdict(settings), "formula_mode": "calc_only"},
+        "sources_meta": {line["custom_id"]: batch._sources_meta({line["custom_id"]: request}, [book])[line["custom_id"]]
+                         for line, request in zip(lines, requests)},
     }, ensure_ascii=False), encoding="utf-8")
     (state_path.parent.parent / "vectorstore.json").write_text(json.dumps({
-        "book_path": str(book_path), "book_sha256": "book-hash", "vector_store_id": "vs-test",
+        "book_path": str(book_path), "book_sha256": book_hash, "vector_store_id": "vs-test",
         "file_id": "file-test", "chunk": 500, "overlap": 100,
     }), encoding="utf-8")
     (state_path.parent / "review.json").write_text(json.dumps({
         "questions": {item.question.id: {"items": [asdict(replace(item.question, raw_key="A"))]}
                       for item in items},
     }, ensure_ascii=False), encoding="utf-8")
-    monkeypatch.setattr(batch, "search_question",
-                        lambda client, question, books_arg, top_k:
-                        [retrieval.Passage("Tim bơm máu đi khắp cơ thể.", str(book_path), 0.9)])
     output = "\n".join(json.dumps(_row(line["custom_id"], request), ensure_ascii=False)
                        for line, request in zip(lines, requests))
     created = []

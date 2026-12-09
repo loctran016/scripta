@@ -20,12 +20,12 @@ from src.llm.exam_logging import ExamFileLogger, activate_logger, log_prompt, re
 from src.llm.exam_logging import log_print as print
 from .batch import (_ACTIVE, NOT_RECOMMENDED, _read_state, book_display_names, cancel_batch,
                     pending_ids, resume_pending_batch, run_batch)
-from .books import ensure_store, save_pending_selection, save_selection, select_books
+from .books import ensure_stores, save_pending_selection, save_selection, select_books
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
 from .export import _export_exam
 from .preprocess import classify_question, ensure_ocr, preprocess_pdf
-from .retrieval import search_question
+from .retrieval import search_grouped_questions
 from .solve import PreparedQuestion, error_result, load_result, make_requests, solve_sync
 
 
@@ -158,6 +158,13 @@ def _format_batch_report(outcome: Any) -> str:
         lines.append("custom_id lạ: " + ", ".join(report["unknown_custom_ids"]))
     runnable = [candidate for candidate in outcome.candidates if candidate.retry != NOT_RECOMMENDED]
     lines.append(f"Sync candidates: {len(runnable)} câu")
+    search = report.get("search_metrics") or {}
+    if search:
+        lines.append(f"Search API: {search.get('search_api_calls', 0)} lượt / "
+                     f"{search.get('search_groups', 0)} nhóm | cache hit/miss: "
+                     f"{search.get('cache_hits', 0)}/{search.get('cache_misses', 0)} | "
+                     f"dedupe: {search.get('deduped_queries', 0)} | "
+                     f"fallback: {search.get('fallback_to_single', 0)}")
     blocked = [candidate for candidate in outcome.candidates if candidate.retry == NOT_RECOMMENDED]
     if blocked:
         lines.append("Không đề xuất Sync (NOT_RECOMMENDED — cần sửa cấu hình/nguồn): "
@@ -213,6 +220,10 @@ def _format_summary(questions: list, results: dict[str, dict], metrics: dict) ->
              f"Câu lỗi validation: {metrics.get('question_errors', 0)} | lỗi request: {metrics.get('request_errors', 0)} | "
              f"retry: {metrics.get('retries', 0)}",
              f"Sync candidates: {metrics.get('sync_candidates', 0)} | đã chạy Sync: {metrics.get('sync_questions', 0)}",
+             f"Search API: {metrics.get('search_api_calls', 0)} lượt / {metrics.get('search_groups', 0)} nhóm | "
+             f"cache hit/miss: {metrics.get('cache_hits', 0)}/{metrics.get('cache_misses', 0)} | "
+             f"dedupe: {metrics.get('deduped_queries', 0)} | fallback từng câu: {metrics.get('fallback_to_single', 0)} | "
+             f"kết quả: {metrics.get('search_results', 0)} | câu: {total}",
              f"Token batch: {metrics.get('batch_input_tokens', 0)}/{metrics.get('batch_output_tokens', 0)} | "
              f"sync: {metrics.get('sync_input_tokens', 0)}/{metrics.get('sync_output_tokens', 0)} | "
              f"review: {metrics.get('review_input_tokens', 0)}/{metrics.get('review_output_tokens', 0)}"]
@@ -439,7 +450,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 client = _new_openai_client()
             except OpenAIError as exc:
                 raise RuntimeError(f"Không thể khởi tạo OpenAI client: {exc}") from exc
-        stores = [ensure_store(client, path, settings.chunk_size, settings.chunk_overlap) for path in selected]
+        stores = ensure_stores(client, selected, settings.chunk_size, settings.chunk_overlap)
         save_selection(source, stores)
         ensure_ocr(pdf)
         state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
@@ -448,14 +459,17 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             succeeded = True
             return False
         subject, label = _subject(pdf, args.subject)
-        metrics: dict[str, Any] = {"search_calls": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0,
-                                  "warning_questions": 0, "question_errors": 0, "request_errors": 0,
-                                  "retries": 0, "fatal_api_errors": 0,
-                                  "sync_candidates": 0, "sync_questions": 0,
-                                  "image_unprocessed": 0, "batch_requests": 0, "batch_pass": 0,
-                                  "batch_incomplete": 0, "batch_parse": 0, "batch_corrupted": 0,
-                                  "batch_missing": 0,
-                                  "review_input_tokens": 0, "review_output_tokens": 0}
+        metrics: dict[str, Any] = {
+            "search_api_calls": 0, "search_groups": 0, "cache_hits": 0,
+            "cache_misses": 0, "deduped_queries": 0, "fallback_to_single": 0,
+            "search_results": 0, "input_tokens": 0, "output_tokens": 0, "reused": 0,
+            "warning_questions": 0, "question_errors": 0, "request_errors": 0,
+            "retries": 0, "fatal_api_errors": 0,
+            "sync_candidates": 0, "sync_questions": 0,
+            "image_unprocessed": 0, "batch_requests": 0, "batch_pass": 0,
+            "batch_incomplete": 0, "batch_parse": 0, "batch_corrupted": 0,
+            "batch_missing": 0,
+            "review_input_tokens": 0, "review_output_tokens": 0}
         questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True,
                                    review_model=settings.review_model,
                                    review_fallback_model=settings.review_fallback_model,
@@ -519,16 +533,20 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 metrics["reused"] += 1
                 log_event(file_key, "cache", "ok", cache="HIT")
                 continue
-            item.passages = search_question(client, q, stores, settings.file_search_results,
-                                            force=args.force and q.id not in pending,
-                                            metrics=metrics, file_key=file_key,
-                                            max_retries=settings.max_retries)
-            log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
             items.append(item)
+        force_ids = {item.question.id for item in items if item.question.id not in pending}
+        passages_by_question = search_grouped_questions(
+            client, [(item.question, item.group_id, item.kind) for item in items], stores, settings,
+            force=bool(args.force), force_ids=force_ids if args.force else None,
+            metrics=metrics, file_key=file_key, max_retries=settings.max_retries)
+        for item in items:
+            item.passages = passages_by_question.get(item.question.id, [])
+            log_event(file_key, "search", "ok", cache="MISS", counts={"passages": len(item.passages)})
             if args.dry_run:
-                best = max((p.score for p in item.passages), default=0.0)
+                best = max((passage.score for passage in item.passages), default=0.0)
                 snippet = item.passages[0].text[:120] if item.passages else "không tìm thấy"
-                print(f"{q.id}: nhóm {group}, {kind}, điểm {best:.3f}, đoạn: {snippet}")
+                print(f"{item.question.id}: nhóm {item.group_id}, {item.kind}, "
+                      f"điểm {best:.3f}, đoạn: {snippet}")
         requests = make_requests(items, settings, args.formula_mode)
         request_ids = {item.question.id for request in requests for item in request.questions}
         if pending and pending != request_ids:
@@ -576,8 +594,20 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
         missing = sum(not row["textbook_excerpt"] for row in results.values())
         if results and missing / len(results) > 0.3:
             print("Cảnh báo: trên 30% câu không có nguồn; có thể đã chọn nhầm sách.")
+        search_line = (
+            f"lượt search API: {metrics['search_api_calls']}/{metrics['search_groups']} nhóm | "
+            f"cache hit/miss: {metrics['cache_hits']}/{metrics['cache_misses']} | "
+            f"dedupe: {metrics['deduped_queries']} | fallback từng câu: {metrics['fallback_to_single']} | "
+            f"kết quả: {metrics['search_results']} | câu: {len(questions)}")
         print(f"Đã xuất: {path} | token vào/ra: {metrics['input_tokens']}/{metrics['output_tokens']} | "
-              f"lượt search: {metrics['search_calls']} | USD {_cost(metrics, settings.model)}")
+              f"{search_line} | USD {_cost(metrics, settings.model)}")
+        log_diagnostic(file_key, "retrieval", event="search_metrics",
+                       search_api_calls=metrics["search_api_calls"],
+                       search_groups=metrics["search_groups"], cache_hits=metrics["cache_hits"],
+                       cache_misses=metrics["cache_misses"],
+                       deduped_queries=metrics["deduped_queries"],
+                       fallback_to_single=metrics["fallback_to_single"],
+                       search_results=metrics["search_results"], questions=len(questions))
         summary = _format_summary(questions, results, metrics)
         log_prompt(summary)
         if metrics.get("fatal_api_errors"):
@@ -587,7 +617,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             )
         log_diagnostic(file_key, "pipeline", event="run_end", pdf=str(pdf), exported=str(path),
                        questions=len(questions), mode=args.mode, summary=summary)
-        log_event(file_key, "exam", "ok", model=settings.model, counts={"questions": len(questions), "search_calls": metrics["search_calls"]},
+        log_event(file_key, "exam", "ok", model=settings.model, counts={"questions": len(questions), "search_api_calls": metrics["search_api_calls"], "search_groups": metrics["search_groups"]},
                   tokens={"input": metrics["input_tokens"], "output": metrics["output_tokens"]})
         logger.write(f"Đã xuất {path}\n")
         succeeded = True

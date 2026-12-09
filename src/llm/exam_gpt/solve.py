@@ -110,7 +110,7 @@ def make_requests(items: list[PreparedQuestion], settings: Settings, formula_mod
             payload = {"questions": questions, "sources": [{"id": sid, "text": p.text} for sid, p in sources.items()]}
             body = {"model": settings.model,
                     "reasoning": {"effort": settings.reasoning_long if kind == "long" else settings.reasoning_short},
-                    "input": [{"role": "developer", "content": [{"type": "input_text", "text": render_prompt("exam_gpt_solver", formula_mode=formula_mode)}]},
+                    "input": [{"role": "developer", "content": [{"type": "input_text", "text": render_prompt("exam_gpt_solver", formula_mode=formula_mode, max_sources=retrieval.per_question_results(settings, kind))}]},
                               {"role": "user", "content": [{"type": "input_text", "text": json.dumps(payload, ensure_ascii=False)}]}],
                     "text": {"format": {"type": "json_schema", "name": "exam_results", "strict": True, "schema": SCHEMA}},
                     "max_output_tokens": len(chunk) * (
@@ -271,6 +271,13 @@ def result_cache_path(item: PreparedQuestion, books: list[BookStore], settings: 
     identity = {"stem": unicodedata.normalize("NFC", q.stem), "options": [unicodedata.normalize("NFC", x) for x in q.options],
                 "group": item.group_id, "books": [(b.sha256, b.chunk, b.overlap) for b in books],
                 "top_k": settings.file_search_results, "model": settings.model,
+                "retrieval_settings": {
+                    "file_search_results_short": settings.file_search_results_short,
+                    "short_search_group": settings.short_search_group,
+                    "long_search_group": settings.long_search_group,
+                    "max_search_results": retrieval.MAX_SEARCH_RESULTS,
+                    "max_query_chars": retrieval.MAX_QUERY_CHARS,
+                },
                 "effort": settings.reasoning_long if item.kind == "long" else settings.reasoning_short,
                 "prompt": PROMPT_VERSION, "retrieval": retrieval.RETRIEVAL_VERSION,
                 "formula": formula_mode}

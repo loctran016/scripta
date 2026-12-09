@@ -267,6 +267,44 @@ def test_result_cache_identity_includes_retrieval_version(monkeypatch, context):
     assert solve.result_cache_path(item, [book], settings, "calc_only") != original
 
 
+@pytest.mark.parametrize("field", [
+    "file_search_results_short",
+    "short_search_group",
+    "long_search_group",
+])
+def test_result_cache_key_changes_for_each_retrieval_setting(context, field):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    original = solve.result_cache_path(item, [book], settings, "calc_only")
+    changed = replace(settings, **{field: getattr(settings, field) + 1})
+    assert solve.result_cache_path(item, [book], changed, "calc_only") != original
+
+
+def test_result_cache_key_tracks_search_result_cap(monkeypatch, context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    original = solve.result_cache_path(item, [book], settings, "calc_only")
+    monkeypatch.setattr(retrieval, "MAX_SEARCH_RESULTS", retrieval.MAX_SEARCH_RESULTS + 1)
+    assert solve.result_cache_path(item, [book], settings, "calc_only") != original
+
+
+def test_result_cache_key_tracks_query_length_cap(monkeypatch, context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    original = solve.result_cache_path(item, [book], settings, "calc_only")
+    monkeypatch.setattr(retrieval, "MAX_QUERY_CHARS", retrieval.MAX_QUERY_CHARS + 1)
+    assert solve.result_cache_path(item, [book], settings, "calc_only") != original
+
+
+def test_result_cache_key_ignores_non_retrieval_settings(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    original = solve.result_cache_path(item, [book], settings, "calc_only")
+    assert solve.result_cache_path(item, [book], settings, "calc_only") == original
+    unrelated = replace(settings, review_model=settings.review_model + "-other")
+    assert solve.result_cache_path(item, [book], unrelated, "calc_only") == original
+
+
 def test_export_golden_keys_status_manifest_and_backup(context):
     root, book, settings = context
     q1, q2 = _item("Q1", raw_key="A", path=book.path), _item("Q2", raw_key="B", path=book.path)
@@ -357,10 +395,11 @@ def test_retry_failed_sends_only_failed_question(monkeypatch, context):
     monkeypatch.setattr(pipeline, "_subject", lambda *args: ("tim-mach", "Tim mạch"))
     monkeypatch.setattr(pipeline, "preprocess_pdf", lambda *args, **kwargs: [q1.question, q2.question])
     monkeypatch.setattr(pipeline, "select_books", lambda *args, **kwargs: [book.path])
-    monkeypatch.setattr(pipeline, "ensure_store", lambda *args: book)
+    monkeypatch.setattr(pipeline, "ensure_stores", lambda *args: [book])
     monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
     monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: None)
-    monkeypatch.setattr(pipeline, "search_question", lambda *args, **kwargs: q2.passages)
+    monkeypatch.setattr(pipeline, "search_grouped_questions",
+                        lambda *args, **kwargs: {q2.question.id: q2.passages})
     monkeypatch.setattr(pipeline, "ExamFileLogger", lambda *args: SimpleNamespace(write=lambda *a, **k: None, finish=lambda *a: None))
     captured = {}
     def fake_export(pdf, out, subject, label, questions, results, preserved, allow_slug_label=False):
@@ -412,7 +451,7 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
     calls = []
     store = books.BookStore(book.path, book.sha256, "vs-test", "file-test", 500, 100)
     monkeypatch.setattr(pipeline, "save_pending_selection", lambda *a: calls.append("pending"))
-    monkeypatch.setattr(pipeline, "ensure_store", lambda *a: calls.append("ensure_store") or store)
+    monkeypatch.setattr(pipeline, "ensure_stores", lambda *a: calls.append("ensure_stores") or [store])
     monkeypatch.setattr(pipeline, "save_selection", lambda *a: calls.append("save_selection"))
     monkeypatch.setattr(pipeline, "ensure_ocr", lambda *a: calls.append("ensure_ocr"))
     monkeypatch.setattr(pipeline, "_subject", lambda *a: ("tim-mach", "Tim mạch"))
@@ -430,7 +469,7 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
                            force=False, retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
     with pytest.raises(ValueError, match="Không tìm thấy câu hỏi"):
         pipeline._run_file(pdf, pdf, root / "output", args, settings, object(), [book.path])
-    assert calls == ["pending", "ensure_store", "save_selection",
+    assert calls == ["pending", "ensure_stores", "save_selection",
                      "ensure_ocr", "preprocess_pdf"]
 
 
@@ -519,7 +558,14 @@ def test_pending_book_selection_does_not_rewrite_unchanged_config(context):
     payload = {"book_path": str(book.path.resolve()),
                "book_sha256": books.common.file_sha256(book.path),
                "vector_store_id": "vs-existing", "file_id": "file-existing",
-               "chunk": 500, "overlap": 100}
+               "chunk": 500, "overlap": 100,
+               "store": {"vector_store_id": "vs-existing",
+                         "fingerprint": books._store_fingerprint([
+                             {"book_sha256": books.common.file_sha256(book.path),
+                              "chunk": 500, "overlap": 100}]),
+                         "chunk": 500, "overlap": 100,
+                         "expires_after": dict(books._EXPIRES_AFTER),
+                         "files": {books.common.file_sha256(book.path): "file-existing"}}}
     config_path.write_text(json.dumps(payload), encoding="utf-8")
     before = config_path.read_text(encoding="utf-8")
 
@@ -753,11 +799,12 @@ def test_pipeline_exports_results_and_returns_failure_for_quota(monkeypatch, con
     monkeypatch.setattr(pipeline, "select_books", lambda *args, **kwargs: [book.path])
     monkeypatch.setattr(pipeline, "save_pending_selection", lambda *args: None)
     monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
-    monkeypatch.setattr(pipeline, "ensure_store", lambda *args: book)
+    monkeypatch.setattr(pipeline, "ensure_stores", lambda *args: [book])
     monkeypatch.setattr(pipeline, "ensure_ocr", lambda path: path)
     monkeypatch.setattr(pipeline, "_subject", lambda *args: ("tim-mach", "Tim mạch"))
     monkeypatch.setattr(pipeline, "preprocess_pdf", lambda *args, **kwargs: [item.question for item in prepared])
-    monkeypatch.setattr(pipeline, "search_question", lambda *args, **kwargs: prepared[0].passages)
+    monkeypatch.setattr(pipeline, "search_grouped_questions",
+                        lambda *args, **kwargs: {item.question.id: item.passages for item in prepared})
     monkeypatch.setattr(pipeline, "_new_openai_client", lambda: client)
     monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: logged.append((args, kwargs)))
     monkeypatch.setattr(pipeline, "log_diagnostic", lambda *args, **kwargs: None)
@@ -815,15 +862,17 @@ def test_force_with_finished_unresolved_cache_policy(monkeypatch, context, rebat
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.setattr(pipeline, "save_pending_selection", lambda *args: None)
     monkeypatch.setattr(pipeline, "save_selection", lambda *args: None)
-    monkeypatch.setattr(pipeline, "ensure_store", lambda *args: book)
+    monkeypatch.setattr(pipeline, "ensure_stores", lambda *args: [book])
     monkeypatch.setattr(pipeline, "ensure_ocr", lambda path: path)
     monkeypatch.setattr(pipeline, "_subject", lambda *args: ("tim-mach", "Tim mạch"))
     monkeypatch.setattr(pipeline, "preprocess_pdf", lambda *args, **kwargs: [q1.question, q2.question])
     monkeypatch.setattr(pipeline, "log_event", lambda *args, **kwargs: None)
     monkeypatch.setattr(pipeline, "log_diagnostic", lambda *args, **kwargs: None)
     monkeypatch.setattr(pipeline, "log_prompt", lambda *args, **kwargs: None)
-    monkeypatch.setattr(pipeline, "search_question",
-                        lambda *args, **kwargs: searched.append(args[1].id) or q2.passages)
+    monkeypatch.setattr(pipeline, "search_grouped_questions",
+                        lambda _client, grouped, *args, **kwargs:
+                        searched.extend(question.id for question, _, _ in grouped)
+                        or {question.id: q2.passages for question, _, _ in grouped})
     cached = {"group_id": 4, "answer": "A", "status": "ai_only", "hint": None,
               "formula_work": None, "explanation": "Cached", "textbook_excerpt": None,
               "note_ref": "Không có trích dẫn từ sách"}
@@ -915,7 +964,8 @@ def test_retrieval_keeps_soft_warnings_and_filters_hard(monkeypatch, context):
     for chunk in chunks[:-2]:
         assert chunk in texts, chunk
     assert "Viêm phổi là nhiễm trùng nhu mô phổi." in texts
-    cached = json.loads(next((root / ".cache" / "exam_gpt" / "search").glob("*.json")).read_text(encoding="utf-8"))
+    cached = json.loads(next((root / ".cache" / "exam_gpt" / "search_pool").glob("*.json"))
+                        .read_text(encoding="utf-8"))["entries"]
     assert any(row["filter"] == retrieval.SOFT_WARNING for row in cached)
     assert any(row["filter"] == retrieval.HARD_FILTER for row in cached)
     diagnostics = (root / "logs" / "diagnostics" / "exam.jsonl").read_text(encoding="utf-8")

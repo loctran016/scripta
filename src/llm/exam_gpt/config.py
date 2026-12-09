@@ -20,6 +20,9 @@ class Settings:
     out_tokens_per_q: int
     long_out_tokens_per_q: int
     file_search_results: int
+    file_search_results_short: int
+    short_search_group: int
+    long_search_group: int
     chunk_size: int
     chunk_overlap: int
     mode: str
@@ -29,7 +32,11 @@ class Settings:
 
 
 def _positive_int(name: str, default: int) -> int:
-    value = int(os.getenv(name) or default)
+    raw = os.getenv(name)
+    try:
+        value = int(str(raw).strip()) if raw is not None and str(raw).strip() else default
+    except ValueError:
+        raise ValueError(f"{name} phải là số nguyên dương") from None
     if value < 1:
         raise ValueError(f"{name} phải là số nguyên dương")
     return value
@@ -49,6 +56,9 @@ def load_settings() -> Settings:
         out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
         long_out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q_LONG", 2000),
         file_search_results=_positive_int(top_k_name, 5),
+        file_search_results_short=_positive_int("EXAM_GPT_FILE_SEARCH_RESULTS_SHORT", 3),
+        short_search_group=_positive_int("EXAM_GPT_SHORT_SEARCH_GROUP", 5),
+        long_search_group=_positive_int("EXAM_GPT_LONG_SEARCH_GROUP", 3),
         chunk_size=_positive_int("EXAM_GPT_CHUNK_SIZE", 500),
         chunk_overlap=int(os.getenv("EXAM_GPT_CHUNK_OVERLAP") or 100),
         mode=os.getenv("EXAM_GPT_MODE") or "batch",

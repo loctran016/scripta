@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -43,6 +44,48 @@ def _read_json(path: Path) -> dict:
         return value if isinstance(value, dict) else {}
     except (OSError, UnicodeError, ValueError):
         return {}
+
+def _book_search_dirs(hints: list[Path] | None) -> list[Path]:
+    candidates = [*list(hints or []), common.DE_THI_DIR, common.ROOT_DIR / "workspace"]
+    dirs: list[Path] = []
+    seen: set[str] = set()
+    for value in candidates:
+        try:
+            path = Path(value)
+        except TypeError:
+            continue
+        directory = path if path.is_dir() else path.parent
+        try:
+            key = os.path.normcase(str(directory.resolve()))
+        except OSError:
+            key = str(directory)
+        if directory.is_dir() and key not in seen:
+            seen.add(key)
+            dirs.append(directory)
+    return dirs
+
+
+def resolve_book_path(raw: str | None, sha256: str = "", *,
+                      hints: list[Path] | None = None) -> Path | None:
+    """Phân giải đường dẫn sách đã lưu, dùng lại cơ chế đường dẫn của common."""
+    raw_value = str(raw or "").strip()
+    if raw_value:
+        candidate = common.to_wsl_path(raw_value)
+        if not candidate.is_absolute():
+            candidate = common.ROOT_DIR / candidate
+        valid, _ = common.validate_paths([candidate], kind="file", exts=[".md"])
+        if valid and (not sha256 or common.file_sha256(valid[0]) == sha256):
+            return valid[0].resolve()
+    if not sha256:
+        return None
+    for directory in _book_search_dirs(hints):
+        for path in directory.rglob("*.md"):
+            try:
+                if path.is_file() and common.file_sha256(path) == sha256:
+                    return path.resolve()
+            except OSError:
+                continue
+    return None
 
 
 def _file_config_path(exam_file: Path) -> Path:
@@ -173,75 +216,267 @@ def _verify_ready(client: Any, store_id: str, file_id: str, chunk: int, overlap:
         raise RuntimeError("Chunking của file sách không khớp cấu hình yêu cầu.")
 
 
-def ensure_store(client: Any, book_path: Path, chunk: int = 500, overlap: int = 100,
-                 *, max_wait_seconds: float = 300.0) -> BookStore:
-    """Tái sử dụng store theo hash và chunk; chỉ lưu sau khi xác nhận sẵn sàng."""
+MAX_STORE_FILES = 500
+STORE_EXPIRATION_DAYS = 30
+STORE_FILE_LIST_PAGE_SIZE = 100
+MAX_STORE_FILE_LIST_PAGES = (MAX_STORE_FILES + STORE_FILE_LIST_PAGE_SIZE - 1) // STORE_FILE_LIST_PAGE_SIZE + 1
+_EXPIRES_AFTER = {"anchor": "last_active_at", "days": STORE_EXPIRATION_DAYS}
+
+
+def _validate_chunk(chunk: int, overlap: int) -> None:
     if not 100 <= chunk <= 4096 or not 0 <= overlap <= chunk // 2:
         raise ValueError("Chunk phải từ 100 đến 4096; overlap không quá nửa chunk.")
-    book_path = Path(book_path).resolve()
-    if not book_path.is_file() or book_path.suffix.lower() != ".md":
-        raise ValueError("Sách phải là file Markdown đang tồn tại.")
-    digest = common.file_sha256(book_path)
-    registry_path = _registry_path()
-    registry = _read_json(registry_path)
-    key = f"{digest}:{chunk}:{overlap}"
-    entry = registry.get(key)
-    if isinstance(entry, dict) and entry.get("vector_store_id") and entry.get("file_id"):
+
+
+def _store_fingerprint(entries: list[dict[str, Any]]) -> str:
+    rows = sorted(({"book_sha256": entry["book_sha256"], "chunk": entry["chunk"],
+                    "overlap": entry["overlap"]} for entry in entries),
+                  key=lambda row: (row["book_sha256"], row["chunk"], row["overlap"]))
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False)
+                          .encode("utf-8")).hexdigest()
+
+
+def _wait_store(client: Any, store_id: str, max_wait_seconds: float) -> Any:
+    deadline = time.monotonic() + max_wait_seconds
+    while True:
+        store = client.vector_stores.retrieve(store_id)
+        status = _field(store, "status")
+        if status == "completed":
+            return store
+        if status != "in_progress" or time.monotonic() >= deadline:
+            raise RuntimeError(f"Vector store chưa sẵn sàng (trạng thái: {status}).")
+        time.sleep(min(2.0, max(0.0, deadline - time.monotonic())))
+
+
+def _file_chunk_ok(client: Any, store_id: str, file_id: str, chunk: int, overlap: int) -> bool:
+    file = client.vector_stores.files.retrieve(file_id, vector_store_id=store_id)
+    if _field(file, "status") != "completed":
+        return False
+    strategy = _field(file, "chunking_strategy")
+    static = _field(strategy, "static")
+    return (_field(strategy, "type") == "static"
+            and _field(static, "max_chunk_size_tokens") == chunk
+            and _field(static, "chunk_overlap_tokens") == overlap)
+
+
+def _list_store_files(client: Any, store_id: str) -> list[Any]:
+    files: list[Any] = []
+    after: str | None = None
+    seen_cursors: set[str] = set()
+    for _ in range(MAX_STORE_FILE_LIST_PAGES):
+        params = {"vector_store_id": store_id, "limit": STORE_FILE_LIST_PAGE_SIZE}
+        if after is not None:
+            params["after"] = after
         try:
-            _verify_ready(client, entry["vector_store_id"], entry["file_id"], chunk, overlap,
-                          max_wait_seconds=max_wait_seconds)
-        except NotFoundError:
-            registry.pop(key, None)
-            write_json(registry_path, registry, reason="xóa vector store không còn tồn tại")
-        except RuntimeError as exc:
-            if not any(status in str(exc).casefold() for status in ("failed", "expired")):
-                raise
-            registry.pop(key, None)
-            write_json(registry_path, registry, reason="xóa vector store lập chỉ mục thất bại")
-        else:
-            return BookStore(book_path, digest, entry["vector_store_id"], entry["file_id"], chunk, overlap)
-    strategy = {"type": "static", "static": {"max_chunk_size_tokens": chunk, "chunk_overlap_tokens": overlap}}
-    store = client.vector_stores.create(name=book_path.name)
-    store_id = _field(store, "id")
+            page = client.vector_stores.files.list(**params)
+        except Exception as exc:
+            raise RuntimeError(f"Không liệt kê được đầy đủ file của vector store {store_id}.") from exc
+        rows = _field(page, "data", None)
+        if not isinstance(rows, (list, tuple)):
+            raise RuntimeError(f"SDK trả danh sách file không hợp lệ cho vector store {store_id}.")
+        rows = list(rows)
+        files.extend(rows)
+        if len(files) > MAX_STORE_FILES:
+            raise ValueError(f"Vector store {store_id} đã vượt giới hạn {MAX_STORE_FILES} file.")
+        has_more = _field(page, "has_more", None)
+        if has_more is False or (has_more is None and len(rows) < STORE_FILE_LIST_PAGE_SIZE):
+            return files
+        if not rows:
+            if has_more:
+                raise RuntimeError(f"Vector store {store_id} báo còn trang nhưng không trả file.")
+            return files
+        cursor = str(_field(rows[-1], "id") or "")
+        if not cursor or cursor in seen_cursors:
+            raise RuntimeError(f"Phân trang file của vector store {store_id} bị lặp hoặc thiếu cursor.")
+        seen_cursors.add(cursor)
+        after = cursor
+    raise RuntimeError(
+        f"Không thể đọc hết file của vector store {store_id} trong "
+        f"{MAX_STORE_FILE_LIST_PAGES} trang an toàn.")
+
+
+def _reuse_store(client: Any, entry: dict, entries: list[dict[str, Any]], chunk: int, overlap: int,
+                 max_wait_seconds: float) -> dict[str, Any] | None:
+    store_id = str(entry.get("vector_store_id") or "")
     if not store_id:
-        raise RuntimeError("OpenAI không trả về ID vector store.")
-    file_id = None
+        return None
+    stored_expiry = entry.get("expires_at")
+    if isinstance(stored_expiry, (int, float)) and stored_expiry <= time.time():
+        return None
     try:
-        with book_path.open("rb") as stream:
-            uploaded = client.vector_stores.files.upload_and_poll(
-                vector_store_id=store_id, file=stream, chunking_strategy=strategy,
-                max_wait_seconds=max_wait_seconds,
-            )
-        file_id = _field(uploaded, "id")
-        if _field(uploaded, "status") != "completed" or not file_id:
-            raise RuntimeError("File sách chưa hoàn tất lập chỉ mục.")
-        _verify_ready(client, store_id, file_id, chunk, overlap, max_wait_seconds=max_wait_seconds)
-    except Exception:
-        uploaded_ids = [file_id] if file_id else []
-        if not uploaded_ids:
+        store = _wait_store(client, store_id, max_wait_seconds)
+    except (NotFoundError, RuntimeError):
+        return None
+    server_expiry = _field(store, "expires_at", None)
+    if isinstance(server_expiry, (int, float)) and server_expiry <= time.time():
+        return None
+    policy = _field(store, "expires_after", None)
+    if _field(policy, "anchor") != "last_active_at" or _field(policy, "days") != STORE_EXPIRATION_DAYS:
+        update = getattr(client.vector_stores, "update", None)
+        if callable(update):
             try:
-                listing = client.vector_stores.files.list(vector_store_id=store_id)
-                uploaded_ids = [_field(item, "id") for item in _field(listing, "data", []) if _field(item, "id")]
-            except Exception as cleanup_exc:
-                print(f"Cảnh báo: không xác định được file sách tạm của vector store {store_id}: {cleanup_exc}")
-        for uploaded_id in uploaded_ids:
-            try:
-                client.vector_stores.files.delete(uploaded_id, vector_store_id=store_id)
-            except Exception as cleanup_exc:
-                print(f"Cảnh báo: không xóa được file sách tạm {uploaded_id}: {cleanup_exc}")
-            try:
-                client.files.delete(uploaded_id)
-            except Exception as cleanup_exc:
-                print(f"Cảnh báo: không xóa được file OpenAI tạm {uploaded_id}: {cleanup_exc}")
+                update(store_id, expires_after=_EXPIRES_AFTER)
+            except Exception as exc:  # noqa: BLE001 - chỉ cảnh báo, vẫn dùng được store
+                print(f"Cảnh báo: không cập nhật được hạn vector store {store_id}: {exc}")
+    expected = {str(item["book_sha256"]): item for item in entries}
+    listed_files = _list_store_files(client, store_id)
+    listed_by_id = {str(_field(item, "id") or ""): item for item in listed_files
+                    if _field(item, "id")}
+    files: dict[str, str] = {}
+    stored = entry.get("files") if isinstance(entry.get("files"), dict) else {}
+    for sha, file_id in stored.items():
+        sha, file_id = str(sha), str(file_id or "")
+        listed = listed_by_id.get(file_id)
+        attributes = _field(listed, "attributes", {}) or {}
+        listed_sha = str(_field(attributes, "book_sha256") or "")
+        if (sha not in expected or not file_id or listed is None
+                or (listed_sha and listed_sha != sha)):
+            continue
+        try:
+            if _file_chunk_ok(client, store_id, file_id, chunk, overlap):
+                files[sha] = file_id
+        except NotFoundError:
+            continue
+        except Exception:  # noqa: BLE001 - file hỏng/không xác thực được thì upload lại
+            continue
+    missing = {sha for sha in expected if sha not in files}
+    for item in listed_files:
+        sha = str((_field(item, "attributes", {}) or {}).get("book_sha256") or "")
+        file_id = str(_field(item, "id") or "")
+        if sha not in missing or not file_id or _field(item, "status") != "completed":
+            continue
+        try:
+            if _file_chunk_ok(client, store_id, file_id, chunk, overlap):
+                files[sha] = file_id
+                missing.discard(sha)
+        except Exception:  # noqa: BLE001 - file không xác thực được thì upload bù
+            continue
+    return {"vector_store_id": store_id, "files": files,
+            "total": len(listed_files)}
+
+
+def _cleanup_uploads(client: Any, store_id: str, uploaded_ids: list[str], created: bool) -> None:
+    ids = list(uploaded_ids)
+    if not ids and created:
+        try:
+            listing = client.vector_stores.files.list(vector_store_id=store_id)
+            rows = _field(listing, "data", None)
+            if rows is None:
+                rows = list(listing) if not isinstance(listing, dict) else []
+            ids = [str(_field(item, "id")) for item in rows if _field(item, "id")]
+        except Exception as cleanup_exc:  # noqa: BLE001 - dọn dẹp chỉ cảnh báo
+            print(f"Cảnh báo: không xác định được file sách tạm của vector store {store_id}: {cleanup_exc}")
+    for uploaded_id in ids:
+        try:
+            client.vector_stores.files.delete(uploaded_id, vector_store_id=store_id)
+        except Exception as cleanup_exc:  # noqa: BLE001
+            print(f"Cảnh báo: không xóa được file sách tạm {uploaded_id}: {cleanup_exc}")
+        try:
+            client.files.delete(uploaded_id)
+        except Exception as cleanup_exc:  # noqa: BLE001
+            print(f"Cảnh báo: không xóa được file OpenAI tạm {uploaded_id}: {cleanup_exc}")
+    if created:
         try:
             client.vector_stores.delete(store_id)
-        except Exception as cleanup_exc:
+        except Exception as cleanup_exc:  # noqa: BLE001
             print(f"Cảnh báo: không xóa được vector store tạm {store_id}: {cleanup_exc}")
+
+
+def ensure_stores(client: Any, paths: list[Path], chunk: int = 500, overlap: int = 100,
+                  *, max_wait_seconds: float = 300.0) -> list[BookStore]:
+    """Tạo/tái sử dụng MỘT vector store chung cho bộ sách; không phụ thuộc thứ tự chọn."""
+    _validate_chunk(chunk, overlap)
+    resolved = [Path(path).resolve() for path in paths]
+    if not resolved:
+        raise ValueError("Chưa có sách để lập chỉ mục.")
+    unique: list[Path] = []
+    seen: set[str] = set()
+    for path in resolved:
+        identity = os.path.normcase(str(path))
+        if identity not in seen:
+            seen.add(identity)
+            unique.append(path)
+    if len(unique) > MAX_STORE_FILES:
+        raise ValueError(f"Có {len(unique)} sách, vượt giới hạn {MAX_STORE_FILES} file mỗi vector store; "
+                         "hãy chia nhỏ bộ sách.")
+    for path in unique:
+        if not path.is_file() or path.suffix.lower() != ".md":
+            raise ValueError("Sách phải là file Markdown đang tồn tại.")
+    entries = [{"path": path, "book_sha256": common.file_sha256(path),
+                "chunk": chunk, "overlap": overlap} for path in unique]
+    fingerprint = _store_fingerprint(entries)
+    registry_path = _registry_path()
+    registry = _read_json(registry_path)
+    key = f"shared:{fingerprint}"
+    stored = registry.get(key)
+    reused = (_reuse_store(client, stored, entries, chunk, overlap, max_wait_seconds)
+              if isinstance(stored, dict) else None)
+    store_id = str(reused["vector_store_id"]) if reused else ""
+    files: dict[str, str] = dict(reused["files"]) if reused else {}
+    existing_total = int(reused["total"]) if reused else 0
+    missing = [item for item in entries if item["book_sha256"] not in files]
+    if existing_total + len(missing) > MAX_STORE_FILES:
+        raise ValueError(f"Vector store dùng chung sẽ có {existing_total + len(missing)} file, "
+                         f"vượt giới hạn {MAX_STORE_FILES}; hãy chia nhỏ bộ sách.")
+    created = not store_id
+    if created:
+        name = "exam-gpt: " + ", ".join(path.name for path in unique[:3])
+        if len(unique) > 3:
+            name += f" +{len(unique) - 3}"
+        store = client.vector_stores.create(name=name[:200], expires_after=_EXPIRES_AFTER)
+        store_id = str(_field(store, "id") or "")
+        if not store_id:
+            raise RuntimeError("OpenAI không trả về ID vector store.")
+        files = {}
+    strategy = {"type": "static", "static": {"max_chunk_size_tokens": chunk,
+                                              "chunk_overlap_tokens": overlap}}
+    uploaded_ids: list[str] = []
+    try:
+        for item in missing:
+            path = item["path"]
+            with path.open("rb") as stream:
+                uploaded = client.vector_stores.files.upload_and_poll(
+                    vector_store_id=store_id, file=stream, chunking_strategy=strategy,
+                    attributes={"book_sha256": item["book_sha256"], "book_name": path.name[:512]},
+                    max_wait_seconds=max_wait_seconds,
+                )
+            file_id = str(_field(uploaded, "id") or "")
+            if _field(uploaded, "status") != "completed" or not file_id:
+                raise RuntimeError("File sách chưa hoàn tất lập chỉ mục.")
+            files[item["book_sha256"]] = file_id
+            uploaded_ids.append(file_id)
+            _verify_ready(client, store_id, file_id, chunk, overlap,
+                          max_wait_seconds=max_wait_seconds)
+    except Exception:
+        _cleanup_uploads(client, store_id, uploaded_ids, created)
         raise
-    registry[key] = {"vector_store_id": store_id, "file_id": file_id,
-                     "name": book_path.name, "uploaded_at": datetime.now(timezone.utc).isoformat()}
-    write_json(registry_path, registry, reason="đăng ký vector store cho sách")
-    return BookStore(book_path, digest, store_id, file_id, chunk, overlap)
+    expires_at = None
+    try:
+        refreshed = client.vector_stores.retrieve(store_id)
+        expires_at = _field(refreshed, "expires_at", None)
+    except Exception:  # noqa: BLE001 - không lấy được hạn thì vẫn dùng được store vừa xác thực
+        pass
+    now = datetime.now(timezone.utc).isoformat()
+    registry[key] = {"schema": 2, "fingerprint": fingerprint, "vector_store_id": store_id,
+                     "chunk": chunk, "overlap": overlap, "files": files,
+                     "book_sha256": [item["book_sha256"] for item in entries],
+                     "created_at": now, "updated_at": now,
+                     "expires_after": dict(_EXPIRES_AFTER), "expires_at": expires_at}
+    write_json(registry_path, registry, reason="đăng ký vector store dùng chung cho bộ sách")
+    result = []
+    for item in entries:
+        file_id = files.get(item["book_sha256"])
+        if not file_id:
+            raise RuntimeError(f"Thiếu file chỉ mục cho sách {item['path'].name}.")
+        result.append(BookStore(item["path"], item["book_sha256"], store_id, file_id, chunk, overlap))
+    return result
+
+
+def ensure_store(client: Any, book_path: Path, chunk: int = 500, overlap: int = 100,
+                 *, max_wait_seconds: float = 300.0) -> BookStore:
+    """Tương thích cũ: lập chỉ mục một sách qua cơ chế vector store chung."""
+    return ensure_stores(client, [book_path], chunk, overlap,
+                         max_wait_seconds=max_wait_seconds)[0]
 
 
 def save_selection(source: Path, books: list[BookStore]) -> None:
@@ -254,6 +489,13 @@ def save_selection(source: Path, books: list[BookStore]) -> None:
     payload = dict(entries[0])
     if len(entries) > 1:
         payload["books"] = entries
+    payload["store"] = {"vector_store_id": books[0].vector_store_id,
+                        "fingerprint": _store_fingerprint(
+                            [{"book_sha256": book.sha256, "chunk": book.chunk,
+                              "overlap": book.overlap} for book in books]),
+                        "chunk": books[0].chunk, "overlap": books[0].overlap,
+                        "expires_after": dict(_EXPIRES_AFTER),
+                        "files": {book.sha256: book.file_id for book in books}}
     path = _config_path(Path(source).resolve())
     existing = _read_json(path)
     old_entries = existing.get("books") if isinstance(existing.get("books"), list) else [existing]
@@ -261,6 +503,6 @@ def save_selection(source: Path, books: list[BookStore]) -> None:
     if len(old_entries) == len(entries) and all(
         isinstance(old, dict) and all(old.get(field) == new.get(field) for field in fields)
         for old, new in zip(old_entries, entries)
-    ):
+    ) and existing.get("store") == payload["store"]:
         return
     write_json(path, payload, reason="lưu lựa chọn sách cho đề")
