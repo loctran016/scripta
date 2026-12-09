@@ -260,12 +260,12 @@ def test_duplicate_custom_id_across_output_and_error_is_not_selected(monkeypatch
 
 
 @pytest.mark.parametrize(
-    "options,retry",
-    [(["A. aspirin"], batch.NOT_RECOMMENDED),
-     (["A. aspirin", "B. insulin", "C. heparin", "D. saline"], batch.UNCERTAIN)],
+    "options,code,retry",
+    [(["A. aspirin"], "QUESTION_INPUT_INCOMPLETE", batch.NOT_RECOMMENDED),
+     (["A. aspirin", "B. insulin", "C. heparin", "D. saline"], "FIELD_ANSWER_NULL", batch.UNCERTAIN)],
 )
 def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(
-        monkeypatch, tmp_path, options, retry):
+        monkeypatch, tmp_path, options, code, retry):
     store, settings, requests = _setup(monkeypatch, tmp_path)
     requests = requests[:1]
     requests[0].questions[0].question.options = options
@@ -279,7 +279,7 @@ def test_error_answer_null_is_sync_candidate_and_not_pass_or_cached(
     outcome = batch.run_batch(_client(json.dumps(row)), requests, settings, "calc_only", [store], path,
                               "exam", max_wait_seconds=0)
     assert outcome.results == {}
-    assert outcome.candidates[0].code == "FIELD_ANSWER_NULL"
+    assert outcome.candidates[0].code == code
     assert outcome.candidates[0].retry == retry
     assert outcome.report["pass_requests"] == 0
     assert outcome.report["error_questions"] == 1

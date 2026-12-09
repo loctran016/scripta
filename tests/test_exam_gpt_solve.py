@@ -681,6 +681,45 @@ def test_source_from_another_question_is_warning(context):
     assert row["note_ref"] == "Nguồn không thuộc câu"
     assert any(solve.FIELD_SOURCE_NOT_ALLOWED in text for text in outcome.warnings["Q1"])
 
+def test_answer_label_with_option_text_is_normalized(context):
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path)], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="A. Tâm thất trái"), "calc_only")
+    assert outcome.results["Q1"]["answer"] == "A"
+    assert "Q1" not in outcome.question_errors
+
+
+def test_grounded_false_appends_weak_evidence_note(context):
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path)], settings, "calc_only")[0]
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][0].update(grounded=False, quote=None, source_ids=[])
+    response.output_text = json.dumps(data, ensure_ascii=False)
+    outcome = solve.parse_response(req, response, "calc_only")
+    assert outcome.results["Q1"]["explanation"].endswith(solve.GROUNDING_WEAK_NOTE)
+
+
+def test_uncertain_answer_is_warning_not_error(context):
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path)], settings, "calc_only")[0]
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][0]["explanation"] = "Giải thích. " + solve.ANSWER_UNCERTAIN_NOTE
+    response.output_text = json.dumps(data, ensure_ascii=False)
+    outcome = solve.parse_response(req, response, "calc_only")
+    assert outcome.results["Q1"]["status"] == "ai_only"
+    assert outcome.results["Q1"]["explanation"].endswith(solve.ANSWER_UNCERTAIN_NOTE)
+    assert any(solve.ANSWER_UNCERTAIN in text for text in outcome.warnings["Q1"])
+
+
+def test_question_with_single_option_is_input_incomplete(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options = ["A. Tâm thất trái"]
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req), "calc_only")
+    assert outcome.question_errors["Q1"]["code"] == solve.QUESTION_INPUT_INCOMPLETE
 
 def test_formula_mismatch_is_warning_not_error(context):
     _, book, settings = context

@@ -24,7 +24,8 @@ from .config import Settings
 from .events import log_diagnostic, log_event, redact
 from .preprocess import QuestionItem
 from .retrieval import Passage, cached_passages_by_text
-from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED, PreparedQuestion,
+from .solve import (QUESTION_INPUT_INCOMPLETE, REQUEST_RESPONSE_INCOMPLETE,
+                   REQUEST_RESPONSE_NOT_COMPLETED, PreparedQuestion,
                    SolveRequest, _is_retryable_error, _labels, _retry_delay, add_usage,
                    parse_response, result_cache_path)
 from .storage import write_json
@@ -631,19 +632,22 @@ def _read_outputs(output_rows: list[dict], error_rows: list[dict], request_by_id
         bump("warning_questions", len(outcome.warnings))
         bump("question_errors", len(outcome.question_errors))
         for qid, error in outcome.question_errors.items():
-            candidates[qid] = SyncCandidate(qid, "BATCH_QUESTION_VALIDATION_ERROR", RECOMMENDED, error["reason"])
+            input_incomplete = str(error["code"]) == QUESTION_INPUT_INCOMPLETE
+            code = QUESTION_INPUT_INCOMPLETE if input_incomplete else "BATCH_QUESTION_VALIDATION_ERROR"
+            retry = NOT_RECOMMENDED if input_incomplete else RECOMMENDED
+            candidates[qid] = SyncCandidate(qid, code, retry, error["reason"])
             log_diagnostic(file_key, "batch", event="question_error", **batch_info, custom_id=custom_id,
                           http_status=200, question_id=qid, code=str(error["code"]),
                           message=error["reason"], raw=error.get("raw"), parse_status="ok",
-                          validation_status="question_error", retry_class=RECOMMENDED,
-                          sync_candidate=True, action="đưa câu lỗi vào Sync candidates")
+                          validation_status="question_error", retry_class=retry,
+                          sync_candidate=retry != NOT_RECOMMENDED, action="đưa câu lỗi vào Sync candidates")
             log_event(file_key, "batch", "error", custom_id=custom_id,
                       error_class=str(error["code"]), message=f"{qid}: {error['reason']}")
         for qid, result in outcome.results.items():
             if result.get("status") == "error":
                 retry = (NOT_RECOMMENDED if len(_labels(items_by_id[qid].question)) < 2 else UNCERTAIN)
-                candidates[qid] = SyncCandidate(qid, "FIELD_ANSWER_NULL", retry,
-                                                "Model trả answer=null; chưa có kết quả hợp lệ")
+                detail = str(result.get("explanation") or "").strip() or "Model trả answer=null; chưa có kết quả hợp lệ"
+                candidates[qid] = SyncCandidate(qid, "FIELD_ANSWER_NULL", retry, detail)
                 log_diagnostic(file_key, "batch", event="question_error", **batch_info,
                               custom_id=custom_id, http_status=200, question_id=qid,
                               code="FIELD_ANSWER_NULL", message="Model trả answer=null",

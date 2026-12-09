@@ -457,3 +457,57 @@ def test_review_cache_keeps_split_question(monkeypatch, tmp_path):
     second = p.review_questions_with_ai([q], Doc(), pdf, source_hash="h")
     assert [item.id for item in second] == ["Q1", "Q1_s2"]
     assert len(calls) == 1
+
+
+def test_manual_review_saves_edits_and_reuses_them(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+    opened = []
+
+    def edit(path):
+        opened.append(1)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["questions"][0]["stem"] = "Bệnh nhân cần chọn thuốc (đã sửa)"
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    monkeypatch.setattr(p, "_open_editor", edit)
+    first = p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
+    assert first[0].stem == "Bệnh nhân cần chọn thuốc (đã sửa)"
+    assert len(opened) == 1
+    second = p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
+    assert second[0].stem == first[0].stem
+    assert len(opened) == 1
+    p.manual_review_questions([q], pdf, source_hash="h", enabled=True, force=True)
+    assert len(opened) == 2
+
+
+def test_manual_review_skips_without_interaction(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+    assert p.manual_review_questions([q], pdf, source_hash="h", enabled=False) == [q]
+    assert not p._manual_cache_path(pdf, "h").exists()
+
+
+def test_manual_review_rejects_invalid_file_after_three_tries(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    monkeypatch.setattr(p.ui, "ask", lambda *_: "")
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+
+    def edit(path):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["questions"][0]["options"] = ["A."]
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    monkeypatch.setattr(p, "_open_editor", edit)
+    with pytest.raises(ValueError, match="không hợp lệ sau 3 lần thử"):
+        p.manual_review_questions([q], pdf, source_hash="h", enabled=True)

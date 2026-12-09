@@ -27,7 +27,8 @@ from .events import log_diagnostic, log_event, redact
 from .export import _export_exam
 from .preprocess import classify_question, ensure_ocr, preprocess_pdf
 from .retrieval import search_grouped_questions
-from .solve import PreparedQuestion, error_result, load_result, make_requests, solve_sync
+from .solve import (_labels, PreparedQuestion, error_result, load_result, make_requests,
+                   solve_sync)
 from .storage import write_json
 
 
@@ -220,6 +221,7 @@ def _format_summary(questions: list, results: dict[str, dict], metrics: dict) ->
              f"incomplete: {metrics.get('batch_incomplete', 0)} | parse lỗi: {metrics.get('batch_parse', 0)} | "
              f"JSONL hỏng: {metrics.get('batch_corrupted', 0)}",
              f"Câu lỗi validation: {metrics.get('question_errors', 0)} | lỗi request: {metrics.get('request_errors', 0)} | "
+             f"dữ liệu vào thiếu phương án: {metrics.get('input_incomplete', 0)} | "
              f"retry: {metrics.get('retries', 0)}",
              f"Sync candidates: {metrics.get('sync_candidates', 0)} | đã chạy Sync: {metrics.get('sync_questions', 0)}",
              f"Search API: {metrics.get('search_api_calls', 0)} lượt / {metrics.get('search_groups', 0)} nhóm | "
@@ -565,11 +567,13 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             "image_unprocessed": 0, "batch_requests": 0, "batch_pass": 0,
             "batch_incomplete": 0, "batch_parse": 0, "batch_corrupted": 0,
             "batch_missing": 0,
-            "review_input_tokens": 0, "review_output_tokens": 0}
+            "review_input_tokens": 0, "review_output_tokens": 0, "input_incomplete": 0}
+        manual_review = (not args.no_ai_review and not args.dry_run
+                         and not getattr(args, "yes", False) and _can_prompt_continue())
         questions = preprocess_pdf(pdf, ai_review=not args.no_ai_review, force=args.force, ocr_done=True,
                                    review_model=settings.review_model,
                                    review_fallback_model=settings.review_fallback_model,
-                                   metrics=metrics)
+                                   metrics=metrics, manual_review=manual_review)
         if not questions:
             raise ValueError("Không tìm thấy câu hỏi trong đề.")
         _warn_duplicates(out_root / subject / "bank.json", pdf.stem, questions)
@@ -618,6 +622,15 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 log_diagnostic(file_key, "pipeline", event="image_not_processed", question_id=q.id,
                               group_id=group, code="IMAGE_NOT_PROCESSED",
                               action="ghi lỗi, người dùng tự giải; không tính là đã giải")
+                continue
+            if len(_labels(q)) < 2:
+                results[q.id] = _error(
+                    group, "Câu có dưới hai phương án hợp lệ; cần sửa câu hỏi trước khi giải.")
+                metrics["input_incomplete"] += 1
+                print(f"{q.id}: thiếu phương án hợp lệ, cần sửa tay.")
+                log_diagnostic(file_key, "pipeline", event="input_incomplete", question_id=q.id,
+                               group_id=group, code="QUESTION_INPUT_INCOMPLETE",
+                               action="ghi lỗi dữ liệu vào, không gửi model")
                 continue
             item = PreparedQuestion(q, group, kind, [])
             preserve_finished_cache = (args.mode == "batch" and args.force and finished_unresolved

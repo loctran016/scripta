@@ -29,7 +29,8 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["results
           "properties": {"results": {"type": "array", "items": {
               "type": "object", "additionalProperties": False,
               "required": ["id", "answer", "explanation", "hint", "formula_work", "source_ids", "quote", "grounded"],
-              "properties": {"id": {"type": "string"}, "answer": _NULL_STRING,
+              "properties": {"id": {"type": "string"},
+                             "answer": {"type": "string", "enum": ["A", "B", "C", "D"]},
                              "explanation": {"type": "string"}, "hint": _NULL_STRING,
                              "formula_work": _NULL_STRING, "source_ids": {"type": "array", "items": {"type": "string"}},
                              "quote": _NULL_STRING, "grounded": {"type": "boolean"}}}}}}
@@ -63,7 +64,11 @@ QUESTION_ANSWER_LABEL_INVALID = "QUESTION_ANSWER_LABEL_INVALID"
 FIELD_SOURCE_NOT_ALLOWED = "FIELD_SOURCE_NOT_ALLOWED"
 FIELD_QUOTE_UNVERIFIED = "FIELD_QUOTE_UNVERIFIED"
 FIELD_FORMULA_MODE_MISMATCH = "FIELD_FORMULA_MODE_MISMATCH"
+QUESTION_INPUT_INCOMPLETE = "QUESTION_INPUT_INCOMPLETE"
 FIELD_ANSWER_NULL = "FIELD_ANSWER_NULL"
+ANSWER_UNCERTAIN = "ANSWER_UNCERTAIN"
+ANSWER_UNCERTAIN_NOTE = "Đáp án không chắc, vui lòng kiểm tra lại"
+GROUNDING_WEAK_NOTE = "Bằng chứng của câu trả lời chưa đủ độ tin cậy"
 
 
 @dataclass
@@ -80,6 +85,24 @@ def _labels(q: QuestionItem) -> set[str]:
             if (match := re.match(r"^\s*([A-D])\s*[.)]\s*(\S.*)", opt, re.I))
             and not match.group(2).strip().casefold().startswith(("đáp án trống", "đáp án trùng"))}
 
+
+def _normalize_label(value: Any, labels: set[str]) -> str | None:
+    """Nhận "A", "A.", "A) ...", "A. nội dung" và trả về nhãn A-D có trong câu."""
+    if not isinstance(value, str):
+        return None
+    match = re.match(r"^\s*([A-D])(?=\s|[.)]|$)", value, re.I)
+    if not match:
+        return None
+    label = match.group(1).upper()
+    return label if label in labels else None
+
+
+def _with_final_note(text: str, note: str) -> str:
+    """Đặt câu ghi chú đúng một lần ở cuối explanation."""
+    if note not in text:
+        return f"{text.rstrip()} {note}".strip()
+    rest = " ".join(part.strip() for part in text.split(note) if part.strip())
+    return f"{rest} {note}".strip()
 
 def make_requests(items: list[PreparedQuestion], settings: Settings, formula_mode: str) -> list[SolveRequest]:
     groups: dict[tuple[int, str], list[PreparedQuestion]] = defaultdict(list)
@@ -181,10 +204,21 @@ def _validate_row(item: PreparedQuestion, row: dict[str, Any], request: SolveReq
             or type(row["grounded"]) is not bool):
         return None, [], _question_error(QUESTION_SCHEMA_INVALID, "Nguồn không hợp lệ", row)
     labels = _labels(q)
-    answer = row["answer"]
-    if answer is not None and (answer not in labels or len(labels) < 2):
+    if len(labels) < 2:
+        return None, [], _question_error(
+            QUESTION_INPUT_INCOMPLETE,
+            "Câu có dưới hai phương án hợp lệ; cần sửa câu hỏi trước khi giải", row)
+    raw_answer = row["answer"]
+    answer = None if raw_answer is None else _normalize_label(raw_answer, labels)
+    if raw_answer is not None and answer is None:
         return None, [], _question_error(QUESTION_ANSWER_LABEL_INVALID, "Nhãn đáp án không hợp lệ", row)
     warnings: list[str] = []
+    explanation = row["explanation"]
+    if row["grounded"] is False:
+        explanation = _with_final_note(explanation, GROUNDING_WEAK_NOTE)
+    if ANSWER_UNCERTAIN_NOTE in explanation:
+        explanation = _with_final_note(explanation, ANSWER_UNCERTAIN_NOTE)
+        warnings.append(f"{ANSWER_UNCERTAIN}: model ghi không chắc chắn; cần người soát lại")
     has_math = bool(MATH_INTENT_RE.search(" ".join([q.stem, *q.options])))
     formula = row["formula_work"]
     mismatch = _formula_mismatch_reason(formula, _formula_expected(formula_mode, has_math))
@@ -206,7 +240,7 @@ def _validate_row(item: PreparedQuestion, row: dict[str, Any], request: SolveReq
                                              else "conflict" if q.raw_key else "ai_only")
     result = {"group_id": item.group_id, "answer": answer, "status": status,
               "hint": row["hint"], "formula_work": formula,
-              "explanation": row["explanation"] if answer else row["explanation"] or "Không xác định được đáp án.",
+              "explanation": explanation if answer else explanation or "Không xác định được đáp án.",
               "textbook_excerpt": quote, "note_ref": note_ref}
     return result, warnings, None
 

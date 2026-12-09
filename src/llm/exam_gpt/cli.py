@@ -42,7 +42,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--in", dest="inputs", nargs="+", help="File hoặc thư mục đề")
     parser.add_argument("--out", help="Thư mục kết quả")
     parser.add_argument("--subject", help="Tên môn học")
-    parser.add_argument("--yes", action="store_true", help="Chạy không hỏi xác nhận")
+    parser.add_argument("--yes", action="store_true",
+                        help="Chạy không hỏi xác nhận (bỏ qua cả bước kiểm tra tay bằng micro)")
     parser.add_argument("--formula-mode", choices=("calc_only", "all", "off"),
                         help="Chế độ formula_work (bỏ qua câu hỏi tương tác)")
     parser.add_argument("--force", action="store_true", help="Bỏ qua bộ nhớ đệm")
