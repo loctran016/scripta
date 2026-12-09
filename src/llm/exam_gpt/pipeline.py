@@ -13,12 +13,13 @@ from pathlib import Path
 from typing import Any
 
 from openai import OpenAI, OpenAIError
-from src.core import common
+from src.core import common, ui
 from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
 from src.llm.exam_logging import ExamFileLogger, activate_logger, log_prompt, restore_logger
 from src.llm.exam_logging import log_print as print
-from .batch import NOT_RECOMMENDED, _read_state, cancel_batch, pending_ids, run_batch
+from .batch import (_ACTIVE, NOT_RECOMMENDED, _read_state, book_display_names, cancel_batch,
+                    pending_ids, resume_pending_batch, run_batch)
 from .books import ensure_store, save_pending_selection, save_selection, select_books
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
@@ -319,6 +320,101 @@ def _cancel_running_batch(client: Any, state_path: Path, file_key: str) -> None:
     print(f"Đã hủy batch ({status}); chưa xuất file và không gửi batch mới. "
           "Chạy lại lệnh này để gửi batch với nội dung hiện tại.")
 
+
+def _pending_batch_states() -> list[Path]:
+    """Tìm mọi batch còn dang dở trong cache, không chỉ batch mới nhất."""
+    base = common.ROOT_DIR / ".cache" / "exam_gpt"
+    if not base.is_dir():
+        return []
+    states = []
+    for state_path in sorted(base.glob("**/batch_state.json")):
+        try:
+            state = _read_state(state_path)
+        except ValueError as exc:
+            raise RuntimeError(f"Không đọc được trạng thái batch {state_path}: {exc}") from exc
+        if state.get("status") in _ACTIVE:
+            states.append(state_path)
+    return states
+
+
+def _exam_label(state_path: Path) -> str:
+    file_key = state_path.parent.parent.name
+    stem = re.sub(r"__[0-9a-f]{8}$", "", file_key)
+    return stem.rsplit("__", 1)[-1] or file_key
+
+
+def _book_label(state_path: Path, state: dict) -> str:
+    names = book_display_names(state, state_path)
+    return ", ".join(name for name in names if name) or "không rõ"
+
+
+def _batch_sync_labels(state_path: Path) -> tuple[str, str]:
+    state = _read_state(state_path)
+    return _exam_label(state_path), _book_label(state_path, state)
+
+
+def _saved_status(outcome: Any) -> str:
+    report = getattr(outcome, "report", {}) or {}
+    total = int(report.get("requests") or 0)
+    passed = int(report.get("pass_requests") or 0)
+    return f"đã lưu {passed}/{total} yêu cầu" if total else "đã lưu"
+
+
+def _render_sync_overview(rows: list[tuple[str, str, str]]) -> None:
+    ui.heading("ĐỒNG BỘ BATCH")
+    for index, (exam, books, status) in enumerate(rows, start=1):
+        ui.console.print(ui.kv_panel(f"Batch {index}", [("Đề", exam), ("Sách", books), ("Kết quả", status)]))
+
+
+def _resume_batch(client: Any, state_path: Path, file_key: str, settings: Settings) -> Any:
+    """Theo dõi batch theo chính sách polling hiện có cho đến khi tải được kết quả."""
+    while True:
+        # Chờ theo cửa sổ EXAM_GPT_BATCH_WAIT hiện có; batch chạy mãi thì vẫn chờ (Ctrl+C để dừng).
+        outcome = resume_pending_batch(client, state_path, file_key, settings)
+        if outcome is not None:
+            return outcome
+
+
+def _can_prompt_continue() -> bool:
+    return bool(getattr(sys.stdin, "isatty", lambda: False)() and not os.getenv("CI"))
+
+
+def _ask_continue_sync(exam: str, books: str, process: str) -> bool:
+    prompt = (f"Đề: {exam} | Sách: {books} | Process: {process}. "
+              "Bạn có muốn tiếp tục giải đề mới [Y/n]: ")
+    answer = ui.ask(prompt).casefold()
+    return answer not in {"n", "no", "không", "khong"}
+
+
+def _sync_pending_batches(args: Any, settings: Settings, *, can_continue: bool) -> bool:
+    """Tải mọi batch còn dang dở về cache trước khi hiển thị đề/sách và hỏi tiếp tục."""
+    states = _pending_batch_states()
+    if not states:
+        return True
+    if not os.getenv("OPENAI_API_KEY"):
+        raise ValueError("Chưa có OPENAI_API_KEY trong .env; không thể đồng bộ batch.")
+    client = _new_openai_client()
+    rows: list[tuple[str, str, str]] = []
+    total = len(states)
+    for state_path in states:
+        exam, books = _batch_sync_labels(state_path)
+        try:
+            outcome = _resume_batch(client, state_path, state_path.parent.parent.name, settings)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Đã lưu batch {len(rows)}/{total}. Không đồng bộ được batch của đề {exam}: "
+                f"{redact(str(exc))}") from exc
+        rows.append((exam, books, _saved_status(outcome)))
+    _render_sync_overview(rows)
+    process = "đã lưu hết batch" if len(rows) == total else f"đã lưu batch {len(rows)}/{total}"
+    exam_label = "; ".join(dict.fromkeys(row[0] for row in rows))
+    book_label = "; ".join(dict.fromkeys(row[1] for row in rows))
+    if can_continue and not getattr(args, "yes", False) and _can_prompt_continue():
+        return _ask_continue_sync(exam_label, book_label, process)
+    ui.say(f"Đề: {exam_label} | Sách: {book_label} | Process: {process}.", indent=0)
+    return True
+
+
 def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Settings, client: Any,
               selected: list[Path]) -> bool:
     file_key = common.make_file_key(pdf)
@@ -389,8 +485,15 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                     difference + " Dừng để tránh gửi trùng. Muốn lấy kết quả batch cũ: chạy lại với "
                     "--no-ai-review (chỉ đúng khi batch cũ gửi từ bản chưa rà soát). "
                     "Muốn gửi bản hiện tại: --cancel-batch rồi chạy lại.")
-        for store in stores:
-            print(f"Sách: {store.path.name} | store: …{store.vector_store_id[-8:]} | chunk {store.chunk}/{store.overlap} | {len(questions)} câu")
+        ui.heading(f"ĐỀ: {pdf.name}")
+        ui.console.print(ui.kv_panel("THÔNG TIN ĐỀ", [
+            ("Đề", pdf.name),
+            ("Môn", label),
+            ("Chế độ", args.mode),
+            ("Câu hỏi", len(questions)),
+            ("Sách", ", ".join(store.path.name for store in stores) or "không có"),
+            ("Vector store", ", ".join(f"…{store.vector_store_id[-8:]}" for store in stores) or "không có"),
+        ], border_style="cyan"))
         results: dict[str, dict] = {}
         items: list[PreparedQuestion] = []
         for q in questions:
@@ -506,14 +609,21 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
 def run(args: Any, settings: Settings) -> int:
     inputs, _ = common.resolve_inputs("giai_de_input", common.DE_THI_DIR, args.inputs)
     files = _scan_inputs(inputs)
+    if not os.getenv("OPENAI_API_KEY"):
+        common.load_project_env()
+    if not getattr(args, "cancel_batch", False):
+        try:
+            if not _sync_pending_batches(args, settings, can_continue=bool(files)):
+                return 0
+        except Exception as exc:
+            ui.error("Không đồng bộ được batch trước khi giải đề", str(exc))
+            return 1
     if not files:
         print("Không tìm thấy file đề PDF.")
         return 1
     out_root, _ = common.resolve_dir("giai_de_output", common.GIAI_DE_DIR, args.out)
     failed = False
     waiting = False
-    if not os.getenv("OPENAI_API_KEY"):
-        common.load_project_env()
     selections: dict[Path, list[Path] | Exception] = {}
     for pdf, source in files:
         try:

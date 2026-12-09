@@ -11,18 +11,21 @@ import tempfile
 import time
 from collections import Counter
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+from src.core import common
 from src.llm.exam_logging import log_print as print
 from .books import BookStore, _field
 from .config import Settings
 from .events import log_diagnostic, log_event, redact
-from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED, SolveRequest,
-                    _is_retryable_error, _labels, _retry_delay, add_usage, parse_response,
-                    result_cache_path)
+from .preprocess import QuestionItem
+from .retrieval import Passage, search_question
+from .solve import (REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED, PreparedQuestion,
+                   SolveRequest, _is_retryable_error, _labels, _retry_delay, add_usage,
+                   parse_response, result_cache_path)
 from .storage import write_json
 
 _ACTIVE = {"submitting", "validating", "in_progress", "finalizing", "cancelling"}
@@ -64,6 +67,212 @@ def pending_ids(path: Path) -> set[str]:
     if not isinstance(mapping, dict) or not mapping or any(not isinstance(values, list) or not values for values in mapping.values()):
         raise ValueError("Ánh xạ batch không hợp lệ; dừng để tránh gửi trùng.")
     return {qid for values in mapping.values() if isinstance(values, list) for qid in values}
+
+
+def _state_settings(state: dict, fallback: Settings) -> Settings:
+    """Dùng lại cấu hình đã lưu khi gửi batch để dựng đúng khóa cache kết quả."""
+    raw = (state.get("context") or {}).get("settings")
+    if not isinstance(raw, dict):
+        return fallback
+    values = {field.name: getattr(fallback, field.name) for field in fields(Settings)}
+    values.update({key: value for key, value in raw.items() if key in values})
+    try:
+        return Settings(**values)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Cấu hình đã lưu của batch không hợp lệ; dừng để tránh lưu sai cache.") from exc
+
+
+def _state_books(state: dict, state_path: Path, settings: Settings) -> list[BookStore]:
+    """Dựng lại danh sách sách của batch từ state hoặc vectorstore.json đã lưu."""
+    entries = _matching_book_entries(state, state_path)
+    if entries is None:
+        raise ValueError(f"Không tìm thấy cấu hình sách khớp batch {state.get('batch_id') or ''} "
+                         f"của {state_path.parent.parent}.")
+    books: list[BookStore] = []
+    for book_hash, entry in zip((state.get("context") or {}).get("books") or [], entries):
+        if not entry.get("book_path"):
+            raise ValueError(f"Sách {book_hash} của batch thiếu đường dẫn.")
+        books.append(BookStore(Path(str(entry["book_path"])), str(book_hash),
+                               str(entry.get("vector_store_id") or ""),
+                               str(entry.get("file_id") or ""),
+                               int(entry.get("chunk") or settings.chunk_size),
+                               int(entry.get("overlap") or settings.chunk_overlap)))
+    return books
+
+
+def _matching_book_entries(state: dict, state_path: Path) -> list[dict] | None:
+    hashes = (state.get("context") or {}).get("books")
+    if not isinstance(hashes, list) or not hashes:
+        raise ValueError("Batch không lưu danh sách sách; không thể lưu kết quả đúng cache.")
+    for config in _candidate_book_configs(state, state_path):
+        if isinstance(config, list):
+            entries = [entry for entry in config if isinstance(entry, dict)]
+        elif isinstance(config, dict):
+            raw = config.get("books") if isinstance(config.get("books"), list) else [config]
+            entries = [entry for entry in raw if isinstance(entry, dict)]
+        else:
+            continue
+        by_hash = {str(entry.get("book_sha256")): entry for entry in entries}
+        if all(str(book_hash) in by_hash for book_hash in hashes):
+            return [by_hash[str(book_hash)] for book_hash in hashes]
+    return None
+
+
+def book_display_names(state: dict, state_path: Path) -> list[str]:
+    """Tên sách đang dùng của batch, để hiển thị trước khi hỏi tiếp tục."""
+    try:
+        entries = _matching_book_entries(state, state_path)
+    except ValueError:
+        return []
+    return [str(entry.get("book_name") or Path(str(entry.get("book_path") or "")).name)
+            for entry in (entries or []) if entry.get("book_name") or entry.get("book_path")]
+
+
+def _candidate_book_configs(state: dict, state_path: Path):
+    """Cấu hình sách đã lưu: trong state mới, cạnh cache batch, hoặc dưới workspace (batch cũ)."""
+    stored = state.get("books")
+    if isinstance(stored, list):
+        yield stored
+    try:
+        yield json.loads((state_path.parent.parent / "vectorstore.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    workspace = common.ROOT_DIR / "workspace"
+    if workspace.is_dir():
+        for path in sorted(workspace.glob("**/.vectorstore.json")):
+            try:
+                yield json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+
+
+def _saved_input_rows(state: dict) -> dict[str, dict]:
+    """Đọc lại các dòng yêu cầu đã gửi batch để dựng đúng custom_id và body."""
+    raw = state.get("input_path")
+    if not isinstance(raw, str) or not raw:
+        raise ValueError("Batch không lưu đường dẫn file input; không thể tải kết quả cũ.")
+    path = Path(raw)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise ValueError(f"Không đọc được file input batch {path}; không thể tải kết quả cũ.") from exc
+    rows: dict[str, dict] = {}
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError as exc:
+            raise ValueError(f"File input batch {path} hỏng; không thể tải kết quả cũ.") from exc
+        custom_id = row.get("custom_id") if isinstance(row, dict) else None
+        if isinstance(custom_id, str):
+            rows[custom_id] = row
+    if not rows:
+        raise ValueError(f"File input batch {path} không có yêu cầu nào.")
+    return rows
+
+
+_CUSTOM_ID_RE = re.compile(r"__g(\d+)__(short|long|image)__\d+$")
+
+
+def _reviewed_questions(state_path: Path) -> dict[str, QuestionItem]:
+    """Lấy lại QuestionItem đã rà soát (có raw_key) để giữ trạng thái verified/conflict."""
+    try:
+        payload = json.loads((state_path.parent / "review.json").read_text(encoding="utf-8"))
+        saved = payload["questions"]
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}
+    if not isinstance(saved, dict):
+        return {}
+    result: dict[str, QuestionItem] = {}
+    for entry in saved.values():
+        if not isinstance(entry, dict):
+            continue
+        for row in entry.get("items") or []:
+            if not isinstance(row, dict):
+                continue
+            try:
+                item = QuestionItem(**row)
+            except (TypeError, ValueError):
+                continue
+            result[item.id] = item
+    return result
+
+
+def _requests_from_state(state: dict, settings: Settings, books: list[BookStore],
+                         client: Any, reviewed: dict[str, QuestionItem],
+                         answers: dict[str, str | None]) -> list[SolveRequest]:
+    """Dựng lại yêu cầu batch từ input đã lưu; không dựa vào PDF/preprocess."""
+    rows = _saved_input_rows(state)
+    mapping = state.get("custom_ids")
+    if not isinstance(mapping, dict) or not mapping:
+        raise ValueError("Ánh xạ batch không hợp lệ; dừng để tránh xử lý sai.")
+    requests: list[SolveRequest] = []
+    for custom_id, question_ids in mapping.items():
+        row = rows.get(custom_id)
+        if row is None:
+            raise ValueError(f"Thiếu yêu cầu {custom_id} trong file input batch.")
+        match = _CUSTOM_ID_RE.search(str(custom_id))
+        if not match or not isinstance(question_ids, list) or not question_ids:
+            raise ValueError(f"Yêu cầu {custom_id} trong batch không hợp lệ.")
+        try:
+            payload = json.loads(row["body"]["input"][1]["content"][0]["text"])
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            raise ValueError(f"Yêu cầu {custom_id} trong batch không đọc được.") from exc
+        if not isinstance(payload, dict):
+            raise ValueError(f"Yêu cầu {custom_id} trong batch không hợp lệ.")
+        payload_by_id = {str(item.get("id")): item for item in payload.get("questions") or []
+                         if isinstance(item, dict) and item.get("id")}
+        group, kind = int(match.group(1)), match.group(2)
+        prepared: list[PreparedQuestion] = []
+        for question_id in question_ids:
+            item = payload_by_id.get(str(question_id))
+            if item is None:
+                raise ValueError(f"Thiếu câu {question_id} trong yêu cầu {custom_id}.")
+            stem = str(item.get("stem") or "")
+            options = [str(option) for option in item.get("options") or []]
+            cached = reviewed.get(str(question_id))
+            question = (cached if cached is not None and cached.stem == stem
+                        and list(cached.options) == options else
+                        QuestionItem(id=str(question_id), q_num="", stem=stem, options=options,
+                                     raw_key=answers.get(str(question_id))))
+            prepared.append(PreparedQuestion(question, group, kind, []))
+        passages_by_text: dict[str, Passage] = {}
+        for item in prepared:
+            item.passages = search_question(client, item.question, books, settings.file_search_results)
+            for passage in item.passages:
+                passages_by_text.setdefault(passage.text, passage)
+        sources: dict[str, Passage] = {}
+        for entry in payload.get("sources") or []:
+            if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+                continue
+            text = str(entry.get("text") or "")
+            sources[entry["id"]] = passages_by_text.get(text) or Passage(text, str(books[0].path), 0.0)
+        allowed: dict[str, set[str]] = {}
+        for custom, question_id in zip(prepared, question_ids):
+            raw_ids = payload_by_id[str(question_id)].get("source_ids")
+            allowed[custom.question.id] = ({sid for sid in raw_ids if isinstance(sid, str)}
+                                           if isinstance(raw_ids, list) else set())
+        requests.append(SolveRequest(prepared, row["body"], sources, allowed))
+    return requests
+
+
+def resume_pending_batch(client: Any, state_path: Path, file_key: str,
+                         settings: Settings) -> BatchOutcome | None:
+    """Theo dõi/tải một batch đã gửi còn dang dở; không bao giờ gửi batch mới."""
+    state = _read_state(state_path)
+    saved_settings = _state_settings(state, settings)
+    books = _state_books(state, state_path, saved_settings)
+    answers = state.get("answers") if isinstance(state.get("answers"), dict) else {}
+    requests = _requests_from_state(state, saved_settings, books, client,
+                                    _reviewed_questions(state_path), answers)
+    formula_mode = str((state.get("context") or {}).get("formula_mode") or "calc_only")
+    fingerprint = _fingerprint(_make_lines(file_key, requests))
+    if state.get("fingerprint") and fingerprint != state["fingerprint"]:
+        raise ValueError(f"Không dựng lại được yêu cầu batch {state.get('batch_id') or ''}; "
+                         "dừng để tránh xử lý sai kết quả.")
+    return run_batch(client, requests, saved_settings, formula_mode, books, state_path,
+                     file_key, resume_only=True)
 
 
 @contextmanager
@@ -394,7 +603,8 @@ def _read_outputs(output_rows: list[dict], error_rows: list[dict], request_by_id
 def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, formula_mode: str,
               books: list[BookStore], state_path: Path, file_key: str, *,
               metrics: dict | None = None, max_wait_seconds: float | None = None,
-              context: dict | None = None, allow_resubmit: bool = False) -> BatchOutcome | None:
+              context: dict | None = None, allow_resubmit: bool = False,
+              resume_only: bool = False) -> BatchOutcome | None:
     if not requests:
         return BatchOutcome({}, [], {"requests": 0})
     if max_wait_seconds is None:
@@ -434,6 +644,11 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             print("Batch trước còn câu chưa xử lý; không gửi batch mới (dùng --rebatch nếu muốn gửi lại).")
             return _outcome_from_state(state, requests)
         else:
+            if resume_only:
+                if state.get("batch_id") and state.get("custom_ids"):
+                    print("Batch đã kết thúc; dùng lại kết quả đã lưu, không gửi lại.")
+                    return _outcome_from_state(state, requests)
+                raise ValueError("Không có batch đang chạy để đồng bộ; không gửi batch mới.")
             encoded = "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines)
             state_path.parent.mkdir(parents=True, exist_ok=True)
             fd, temp_name = tempfile.mkstemp(prefix="batch-input-", suffix=".jsonl", dir=state_path.parent)
@@ -448,7 +663,13 @@ def run_batch(client: Any, requests: list[SolveRequest], settings: Settings, for
             state = {"batch_id": None, "input_file_id": input_id,
                      "custom_ids": {cid: [q.question.id for q in req.questions] for cid, req in request_by_id.items()},
                      "created_at": datetime.now(timezone.utc).isoformat(), "fingerprint": fingerprint,
-                     "status": "submitting", "input_path": str(input_path), "context": context}
+                     "status": "submitting", "input_path": str(input_path), "context": context,
+                     "books": [{"book_path": str(book.path), "book_sha256": book.sha256,
+                                "vector_store_id": book.vector_store_id, "file_id": book.file_id,
+                                "chunk": book.chunk, "overlap": book.overlap}
+                               for book in books],
+                     "answers": {item.question.id: item.question.raw_key
+                                 for request in requests for item in request.questions}}
             write_json(state_path, state, reason="đánh dấu batch trước khi gửi")
             batch = client.batches.create(input_file_id=input_id, endpoint="/v1/responses", completion_window="24h",
                                           metadata={"run_id": fingerprint[:24]})
