@@ -344,3 +344,24 @@ def test_resume_keeps_polling_until_batch_has_results(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "resume_pending_batch", resume)
     assert pipeline._resume_batch(object(), tmp_path / "batch_state.json", "exam", _settings()) is outcome
     assert len(calls) == 2
+
+
+def test_run_syncs_pending_batches_before_selecting_books(monkeypatch, tmp_path):
+    monkeypatch.setattr(pipeline.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    events = []
+    monkeypatch.setattr(pipeline.common, "resolve_inputs", lambda *args: ([pdf], None))
+    monkeypatch.setattr(pipeline.common, "resolve_dir", lambda *args: (tmp_path / "out", None))
+    monkeypatch.setattr(pipeline, "_scan_inputs", lambda _: [(pdf, tmp_path)])
+    monkeypatch.setattr(pipeline, "_sync_pending_batches",
+                        lambda *args, **kwargs: events.append("sync") or True)
+    monkeypatch.setattr(pipeline, "select_books",
+                        lambda *args, **kwargs: events.append("select") or [])
+    monkeypatch.setattr(pipeline, "_run_file", lambda *args, **kwargs: events.append("run_file") or False)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    args = SimpleNamespace(inputs=[str(pdf)], out=str(tmp_path / "out"), cancel_batch=False,
+                           book=None, yes=True)
+
+    assert pipeline.run(args, _settings()) == 0
+    assert events == ["sync", "select", "run_file"]

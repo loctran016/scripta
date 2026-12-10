@@ -32,7 +32,7 @@ STOPWORDS = frozenset(
     "đã sẽ ra vào lên nào gì sau đây câu đúng sai nhất".split())
 
 _WORD_RE = re.compile(r"[^\w\s]|_")
-_IDF_MEMO: dict[str, "Bm25Index"] = {}
+_IDF_MEMO: dict[str, tuple["Bm25Index", "Bm25Index"]] = {}
 _IDF_MEMO_LIMIT = 4
 
 
@@ -107,8 +107,10 @@ def score_matrix(queries: list[list[str]], documents: list[list[str]],
     return scores, shared
 
 
-def pool_index(texts: list[str]) -> Bm25Index:
+def pool_index(texts: list[str], *, folded: bool = False) -> Bm25Index:
     """IDF dự phòng tính trên chính các đoạn của lát khi thiếu file sách."""
+    if folded:
+        return Bm25Index.from_documents([tokenize(fold(text), bigrams=False) for text in texts])
     return Bm25Index.from_documents([tokenize(text) for text in texts])
 
 
@@ -129,14 +131,7 @@ def book_identity(books: list) -> str:
     return hashlib.sha256("|".join([TOKENIZER_VERSION, *digests]).encode("utf-8")).hexdigest()
 
 
-def _load_index(path: Path) -> Bm25Index | None:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError, TypeError):
-        return None
-    if not isinstance(data, dict) or data.get("version") != TOKENIZER_VERSION:
-        return None
-    df, n_docs, avgdl = data.get("df"), data.get("n_docs"), data.get("avgdl")
+def _index_from(df: Any, n_docs: Any, avgdl: Any) -> Bm25Index | None:
     if not isinstance(df, dict) or not df or not isinstance(n_docs, int):
         return None
     try:
@@ -146,38 +141,61 @@ def _load_index(path: Path) -> Bm25Index | None:
         return None
 
 
-def _store_index(path: Path, index: Bm25Index) -> None:
+def _load_indexes(path: Path) -> tuple[Bm25Index | None, Bm25Index | None]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None, None
+    if not isinstance(data, dict) or data.get("version") != TOKENIZER_VERSION:
+        return None, None
+    index = _index_from(data.get("df"), data.get("n_docs"), data.get("avgdl"))
+    fold_data = data.get("fold")
+    folded = (_index_from(fold_data.get("df"), fold_data.get("n_docs"), fold_data.get("avgdl"))
+              if isinstance(fold_data, dict) else None)
+    return index, folded
+
+
+def _df_payload(index: Bm25Index) -> dict[str, int]:
+    return {term: count for term, count in index.df.items()
+            if " " not in term or count >= BIGRAM_MIN_DF}
+
+
+def _store_indexes(path: Path, index: Bm25Index, folded: Bm25Index) -> None:
     payload = {"version": TOKENIZER_VERSION, "k1": K1, "b": B,
                "n_docs": index.n_docs, "avgdl": index.avgdl,
-               "bigram_min_df": BIGRAM_MIN_DF,
-               "df": {term: count for term, count in index.df.items()
-                      if " " not in term or count >= BIGRAM_MIN_DF}}
+               "bigram_min_df": BIGRAM_MIN_DF, "df": _df_payload(index),
+               "fold": {"n_docs": folded.n_docs, "avgdl": folded.avgdl,
+                        "df": _df_payload(folded)}}
     write_json(path, payload, reason="lưu IDF BM25 dựng từ sách")
 
 
-def _remember(identity: str, index: Bm25Index) -> None:
-    _IDF_MEMO[identity] = index
+def _remember(identity: str, indexes: tuple[Bm25Index, Bm25Index]) -> None:
+    _IDF_MEMO[identity] = indexes
     while len(_IDF_MEMO) > _IDF_MEMO_LIMIT:
         _IDF_MEMO.pop(next(iter(_IDF_MEMO)))
 
 
-def book_index(books: list) -> Bm25Index:
-    """IDF từ toàn văn các sách; dựng một lần rồi đọc lại từ cache."""
+def book_indexes(books: list) -> tuple[Bm25Index, Bm25Index]:
+    """IDF có dấu và IDF đã bỏ dấu từ toàn văn các sách; dựng một lần rồi đọc lại."""
     identity = book_identity(books)
     memo = _IDF_MEMO.get(identity)
     if memo is not None:
         return memo
     path = _idf_dir() / f"{identity}.json"
-    index = _load_index(path)
-    if index is None:
+    index, folded = _load_indexes(path)
+    if index is None or folded is None:
         documents: list[list[str]] = []
+        folded_documents: list[list[str]] = []
         for book in books:
             book_path = Path(book.path)
             if not book_path.is_file():
                 raise FileNotFoundError(str(book_path))
             text = book_path.read_text(encoding="utf-8")
-            documents.extend(tokenize(window) for window in _windows(text))
+            for window in _windows(text):
+                documents.append(tokenize(window))
+                folded_documents.append(tokenize(fold(window), bigrams=False))
         index = Bm25Index.from_documents(documents)
-        _store_index(path, index)
-    _remember(identity, index)
-    return index
+        folded = Bm25Index.from_documents(folded_documents)
+        _store_indexes(path, index, folded)
+    _remember(identity, (index, folded))
+    return index, folded

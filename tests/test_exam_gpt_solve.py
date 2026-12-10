@@ -443,7 +443,7 @@ def test_missing_openai_key_fails_before_book_or_ocr(monkeypatch, context):
     assert "Traceback (most recent call last)" in log_path.read_text(encoding="utf-8")
 
 
-def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
+def test_pipeline_preprocesses_before_ensuring_stores(monkeypatch, context):
     root, book, settings = context
     pdf = root / "exam.pdf"
     pdf.write_bytes(b"pdf")
@@ -469,8 +469,7 @@ def test_pipeline_orders_books_before_ocr_and_preprocess(monkeypatch, context):
                            force=False, retry_failed=False, dry_run=False, mode="sync", formula_mode="calc_only")
     with pytest.raises(ValueError, match="Không tìm thấy câu hỏi"):
         pipeline._run_file(pdf, pdf, root / "output", args, settings, object(), [book.path])
-    assert calls == ["pending", "ensure_stores", "save_selection",
-                     "ensure_ocr", "preprocess_pdf"]
+    assert calls == ["pending", "ensure_ocr", "preprocess_pdf"]
 
 
 def test_openai_client_error_is_clear_and_stops_before_ocr(monkeypatch, context):

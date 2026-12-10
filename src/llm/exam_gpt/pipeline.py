@@ -548,8 +548,6 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 client = _new_openai_client()
             except OpenAIError as exc:
                 raise RuntimeError(f"Không thể khởi tạo OpenAI client: {exc}") from exc
-        stores = ensure_stores(client, selected, settings.chunk_size, settings.chunk_overlap)
-        save_selection(source, stores)
         ensure_ocr(pdf)
         state_path = common.ROOT_DIR / ".cache" / "exam_gpt" / file_key / common.file_sha256(pdf) / "batch_state.json"
         if getattr(args, "cancel_batch", False):
@@ -576,6 +574,8 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                                    metrics=metrics, manual_review=manual_review)
         if not questions:
             raise ValueError("Không tìm thấy câu hỏi trong đề.")
+        stores = ensure_stores(client, selected, settings.chunk_size, settings.chunk_overlap)
+        save_selection(source, stores)
         _warn_duplicates(out_root / subject / "bank.json", pdf.stem, questions)
         failures, preserved = (set(q.id for q in questions), {})
         if args.retry_failed:

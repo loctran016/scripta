@@ -287,3 +287,19 @@ def test_bm25_cache_report_and_cli_flag(context):
     assert report["top1_agreement"]["full_stem"] == 1.0
     assert quality.bm25_cache_report(limit=0)["questions"] == 0
     assert cli.main(["--bm25-report"]) == 0
+
+
+def test_book_indexes_builds_consistent_folded_idf(context):
+    root, book, settings = context
+    bm25._IDF_MEMO.clear()
+    index, folded = bm25.book_indexes([book])
+    assert folded.df["tang"] == index.df["tăng"]
+    assert "tăng" not in folded.df
+
+    path = next((root / ".cache" / "exam_gpt" / "bm25_idf").glob("*.json"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["fold"]["df"]["tang"] == folded.df["tang"]
+
+    bm25._IDF_MEMO.clear()
+    _, reloaded = bm25.book_indexes([book])
+    assert reloaded.df == folded.df

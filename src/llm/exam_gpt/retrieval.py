@@ -461,19 +461,20 @@ def _bm25_block(slice_: SearchSlice, entries: list[dict[str, Any]], texts: list[
     full_texts = [_question_query(question) for question in slice_.questions]
     stem_texts = [_normalized(question.stem) for question in slice_.questions]
     try:
-        index = bm25.book_index(books)
+        index, folded_index = bm25.book_indexes(books)
         idf_source = "books"
     except Exception:
         pool_texts = [str(entry.get("text") or "") for entry in entries
                       if entry.get("filter") != HARD_FILTER] or list(texts)
         index = bm25.pool_index(pool_texts)
+        folded_index = bm25.pool_index(pool_texts, folded=True)
         idf_source = "pool"
     documents = [bm25.tokenize(text) for text in texts]
     folded = [bm25.tokenize(bm25.fold(text), bigrams=False) for text in texts]
     variants = {"full": _variant(full_texts, documents, index, bigrams=True),
                 "stem": _variant(stem_texts, documents, index, bigrams=True),
-                "fold": _variant([bm25.fold(text) for text in full_texts], folded, index,
-                                 bigrams=False)}
+                "fold": _variant([bm25.fold(text) for text in full_texts], folded,
+                                 folded_index, bigrams=False)}
     return {"version": bm25.BM25_VERSION, "tokenizer": bm25.TOKENIZER_VERSION,
             "k1": bm25.K1, "b": bm25.B, "idf_source": idf_source,
             "entries_digest": digest, "variants": variants}
