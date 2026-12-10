@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -51,7 +52,7 @@ def test_long_questions_use_long_output_token_budget(context):
     items = [_item("Q1", kind="long", group=7, path=book.path),
              _item("Q2", kind="long", group=7, path=book.path)]
     request = solve.make_requests(items, settings, "calc_only")[0]
-    assert request.body["max_output_tokens"] == 2 * 2000
+    assert request.body["max_output_tokens"] == 2 * 2000 + settings.reasoning_reserve_long
 
 
 def test_bad_request_is_not_retried_or_split(monkeypatch, context):
@@ -92,7 +93,7 @@ def test_incomplete_response_is_not_retried(context):
 
     result = solve.solve_sync(SimpleNamespace(responses=SimpleNamespace(create=create)), [req], settings,
                               "calc_only", [book])
-    assert token_limits == [settings.out_tokens_per_q]
+    assert token_limits == [settings.out_tokens_per_q + settings.reasoning_reserve_short]
     assert result["Q1"]["status"] == "error"
     assert result["Q1"]["answer"] is None
 
@@ -688,15 +689,27 @@ def test_answer_label_with_option_text_is_normalized(context):
     assert "Q1" not in outcome.question_errors
 
 
-def test_grounded_false_appends_weak_evidence_note(context):
+def test_grounded_false_appends_uncertain_note_once(context):
     _, book, settings = context
     req = solve.make_requests([_item("Q1", path=book.path)], settings, "calc_only")[0]
     response = _response(req)
     data = json.loads(response.output_text)
-    data["results"][0].update(grounded=False, quote=None, source_ids=[])
+    data["results"][0].update(grounded=False, quote=None, source_ids=[],
+                              explanation="Giải thích. " + solve.ANSWER_UNCERTAIN_NOTE)
     response.output_text = json.dumps(data, ensure_ascii=False)
     outcome = solve.parse_response(req, response, "calc_only")
-    assert outcome.results["Q1"]["explanation"].endswith(solve.GROUNDING_WEAK_NOTE)
+    explanation = outcome.results["Q1"]["explanation"]
+    assert explanation.endswith(solve.ANSWER_UNCERTAIN_NOTE)
+    assert explanation.count(solve.ANSWER_UNCERTAIN_NOTE) == 1
+    assert any(solve.ANSWER_UNCERTAIN in text for text in outcome.warnings["Q1"])
+
+    response = _response(req)
+    data = json.loads(response.output_text)
+    data["results"][0].update(grounded=False, quote=None, source_ids=[])
+    response.output_text = json.dumps(data, ensure_ascii=False)
+    plain = solve.parse_response(req, response, "calc_only")
+    assert plain.results["Q1"]["explanation"].endswith(solve.ANSWER_UNCERTAIN_NOTE)
+    assert plain.results["Q1"]["explanation"].count(solve.ANSWER_UNCERTAIN_NOTE) == 1
 
 
 def test_uncertain_answer_is_warning_not_error(context):
@@ -710,6 +723,84 @@ def test_uncertain_answer_is_warning_not_error(context):
     assert outcome.results["Q1"]["status"] == "ai_only"
     assert outcome.results["Q1"]["explanation"].endswith(solve.ANSWER_UNCERTAIN_NOTE)
     assert any(solve.ANSWER_UNCERTAIN in text for text in outcome.warnings["Q1"])
+
+
+def test_duplicate_option_label_is_remapped_to_original(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options = ["A. Tâm thất trái", "B. đáp án trùng với A",
+                             "C. Tĩnh mạch chủ", "D. Mao mạch phổi"]
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="B"), "calc_only")
+    assert outcome.results["Q1"]["answer"] == "A"
+    assert any(solve.ANSWER_LABEL_REMAPPED in text for text in outcome.warnings["Q1"])
+    assert solve.ANSWER_UNCERTAIN_NOTE not in outcome.results["Q1"]["explanation"]
+
+
+def test_empty_answer_option_is_still_invalid(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options = ["A. Tâm thất trái", "B. đáp án trống",
+                             "C. Tĩnh mạch chủ", "D. Mao mạch phổi"]
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="B"), "calc_only")
+    assert outcome.question_errors["Q1"]["code"] == solve.QUESTION_ANSWER_LABEL_INVALID
+
+
+def test_error_result_uses_raw_key_and_keeps_error_status(context):
+    _, book, _ = context
+    item = _item("Q1", raw_key="A", path=book.path)
+    row = solve.error_result(item, "Lỗi OpenAI không thể thử lại.")
+    assert row["answer"] == "A"
+    assert row["status"] == "error"
+    assert row["explanation"].startswith("Lỗi OpenAI không thể thử lại.")
+    assert "Đáp án lấy từ khóa cũ trong PDF, AI chưa giải được." in row["explanation"]
+    assert solve.ANSWER_UNCERTAIN_NOTE in row["explanation"]
+
+
+def test_error_result_without_valid_raw_key_has_no_answer(context):
+    _, book, _ = context
+    item = _item("Q1", path=book.path)
+    assert solve.error_result(item, "lỗi")["answer"] is None
+    item.question.raw_key = "đáp án trùng"
+    assert solve.error_result(item, "lỗi")["answer"] is None
+
+
+def test_manifest_marks_uncertain_note_question_for_review(context):
+    root, book, settings = context
+    item = _item("Q1", path=book.path)
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    results = solve.parse_response(req, _response(req), "calc_only").results
+    results["Q1"]["explanation"] = "Giải thích. " + solve.ANSWER_UNCERTAIN_NOTE
+    out = root / "output"
+    export._export_exam(root / "exam.pdf", out, "tim-mach", "Tim mạch", [item.question], results)
+    manifest = json.loads((out / "exams-manifest.json").read_text(encoding="utf-8"))
+    assert "exam_Q1" in manifest["subjects"][0]["exams"][0]["needs_review"]
+
+
+def test_solver_prompt_requires_answer_and_uncertain_note():
+    from src.core.prompts import PROMPTS_DIR, render_prompt
+    text = (PROMPTS_DIR / "exam_gpt_solver.md").read_text(encoding="utf-8")
+    assert "answer=null" not in text
+    assert solve.ANSWER_UNCERTAIN_NOTE in text
+    assert set(re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", text)) == {"max_sources", "formula_mode"}
+    rendered = render_prompt("exam_gpt_solver", formula_mode="calc_only", max_sources=3)
+    assert solve.ANSWER_UNCERTAIN_NOTE in rendered
+
+
+def test_truncated_incomplete_response_keeps_finished_questions(context):
+    _, book, settings = context
+    req = solve.make_requests([_item("Q1", path=book.path), _item("Q2", path=book.path)],
+                              settings, "calc_only")[0]
+    response = _response(req)
+    cut = response.output_text.index('{"id": "Q2"')
+    response.status = "incomplete"
+    response.output_text = response.output_text[:cut]
+    outcome = solve.parse_response(req, response, "calc_only")
+    assert outcome.request_error is None
+    assert outcome.salvaged == 1
+    assert set(outcome.results) == {"Q1"}
+    assert outcome.question_errors["Q2"]["code"] == solve.QUESTION_MISSING
 
 
 def test_question_with_single_option_is_input_incomplete(context):

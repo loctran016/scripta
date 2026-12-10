@@ -11,6 +11,7 @@ from typing import Any
 from src.core.quality_check import clean_exam_strings, normalize_nfc
 from src.llm.exam_logging import log_print as print
 from .preprocess import QuestionItem
+from .solve import ANSWER_UNCERTAIN_NOTE
 from .storage import copy_asset, write_json
 from .validation import validate_exam_data
 
@@ -170,7 +171,9 @@ def _generate_exams_manifest(out_root: Path, payload: dict[str, Any],
         raise ValueError("Danh sách đề trong manifest không hợp lệ")
     questions = payload["questions"]
     counts = Counter(str(q.get("group_id", "")) for q in questions)
-    needs_review = [q.get("id", "") for q in questions if q.get("status") in {"error", "conflict"}
+    needs_review = [q.get("id", "") for q in questions
+                    if q.get("status") in {"error", "conflict"}
+                    or ANSWER_UNCERTAIN_NOTE in str(q.get("explanation") or "")
                     or len(q.get("options") or []) < 2 or not q.get("textbook_excerpt")
                     or q.get("id") in (warned_ids or set())]
     entry = {"exam_id": payload["exam_id"], "cohort": payload["cohort"], "title": payload["title"],

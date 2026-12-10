@@ -578,3 +578,27 @@ def test_invalid_search_group_setting_fails_clearly(monkeypatch, value):
     monkeypatch.setenv("EXAM_GPT_SHORT_SEARCH_GROUP", value)
     with pytest.raises(ValueError, match="EXAM_GPT_SHORT_SEARCH_GROUP"):
         config.load_settings()
+
+
+def test_incomplete_batch_output_salvages_finished_questions(monkeypatch, tmp_path):
+    store, settings, requests = _setup(monkeypatch, tmp_path)
+    combined = solve.SolveRequest(
+        requests[0].questions + requests[1].questions, requests[0].body,
+        {**requests[0].sources, **requests[1].sources},
+        {**requests[0].allowed, **requests[1].allowed})
+    requests = [combined]
+    lines = batch._make_lines("exam", requests)
+    row = _row(lines[0]["custom_id"], requests[0])
+    body = row["response"]["body"]
+    data = json.loads(body["output_text"])
+    full = json.dumps({"results": [data["results"][0],
+                                    dict(data["results"][0], id="Q2")]}, ensure_ascii=False)
+    body["output_text"] = full[:full.index('{"id": "Q2"')]
+    body["status"] = "incomplete"
+    path, _ = _seed(monkeypatch, tmp_path, requests, lines)
+    outcome = batch.run_batch(_client(json.dumps(row)), requests, settings, "calc_only", [store], path,
+                              "exam", max_wait_seconds=0)
+    assert set(outcome.results) == {"Q1"}
+    assert [(c.question_id, c.code, c.retry) for c in outcome.candidates] == [
+        ("Q2", "BATCH_QUESTION_VALIDATION_ERROR", batch.RECOMMENDED)]
+    assert outcome.report["request_errors"] == []

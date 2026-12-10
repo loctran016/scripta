@@ -61,6 +61,7 @@ QUESTION_MISSING = "QUESTION_MISSING"
 QUESTION_DUPLICATE = "QUESTION_DUPLICATE"
 QUESTION_SCHEMA_INVALID = "QUESTION_SCHEMA_INVALID"
 QUESTION_ANSWER_LABEL_INVALID = "QUESTION_ANSWER_LABEL_INVALID"
+ANSWER_LABEL_REMAPPED = "ANSWER_LABEL_REMAPPED"
 FIELD_SOURCE_NOT_ALLOWED = "FIELD_SOURCE_NOT_ALLOWED"
 FIELD_QUOTE_UNVERIFIED = "FIELD_QUOTE_UNVERIFIED"
 FIELD_FORMULA_MODE_MISMATCH = "FIELD_FORMULA_MODE_MISMATCH"
@@ -68,7 +69,6 @@ QUESTION_INPUT_INCOMPLETE = "QUESTION_INPUT_INCOMPLETE"
 FIELD_ANSWER_NULL = "FIELD_ANSWER_NULL"
 ANSWER_UNCERTAIN = "ANSWER_UNCERTAIN"
 ANSWER_UNCERTAIN_NOTE = "Đáp án không chắc, vui lòng kiểm tra lại"
-GROUNDING_WEAK_NOTE = "Bằng chứng của câu trả lời chưa đủ độ tin cậy"
 
 
 @dataclass
@@ -78,6 +78,7 @@ class ParseOutcome:
     question_errors: dict[str, dict[str, Any]]
     warnings: dict[str, list[str]]
     request_error: dict[str, Any] | None = None
+    salvaged: int = 0
 
 
 def _labels(q: QuestionItem) -> set[str]:
@@ -86,15 +87,35 @@ def _labels(q: QuestionItem) -> set[str]:
             and not match.group(2).strip().casefold().startswith(("đáp án trống", "đáp án trùng"))}
 
 
-def _normalize_label(value: Any, labels: set[str]) -> str | None:
-    """Nhận "A", "A.", "A) ...", "A. nội dung" và trả về nhãn A-D có trong câu."""
+_DUPLICATE_OPTION_RE = re.compile(
+    r"^\s*([A-D])\s*[.)]\s*đáp án trùng với\s+(?:phương án\s+|đáp án\s+|lựa chọn\s+)?([A-D])\b",
+    re.I)
+
+
+def _leading_label(value: Any) -> str | None:
+    """Nhãn A-D ở đầu chuỗi ("A", "A.", "A) ..."), chưa kiểm tra có trong câu."""
     if not isinstance(value, str):
         return None
     match = re.match(r"^\s*([A-D])(?=\s|[.)]|$)", value, re.I)
-    if not match:
-        return None
-    label = match.group(1).upper()
+    return match.group(1).upper() if match else None
+
+
+def _normalize_label(value: Any, labels: set[str]) -> str | None:
+    """Nhận "A", "A.", "A) ...", "A. nội dung" và trả về nhãn A-D có trong câu."""
+    label = _leading_label(value)
     return label if label in labels else None
+
+
+def _duplicate_answer(q: QuestionItem, label: str | None) -> str | None:
+    """Lựa chọn `label` là bản "đáp án trùng với X"; trả X nếu X còn hợp lệ."""
+    if label is None:
+        return None
+    labels = _labels(q)
+    for option in q.options:
+        match = _DUPLICATE_OPTION_RE.match(option)
+        if match and match.group(1).upper() == label and match.group(2).upper() in labels:
+            return match.group(2).upper()
+    return None
 
 
 def _with_final_note(text: str, note: str) -> str:
@@ -138,7 +159,8 @@ def make_requests(items: list[PreparedQuestion], settings: Settings, formula_mod
                     "text": {"format": {"type": "json_schema", "name": "exam_results", "strict": True, "schema": SCHEMA}},
                     "max_output_tokens": len(chunk) * (
                         settings.long_out_tokens_per_q if kind == "long" else settings.out_tokens_per_q
-                    )}
+                    ) + (settings.reasoning_reserve_long if kind == "long"
+                         else settings.reasoning_reserve_short)}
             requests.append(SolveRequest(chunk, body, sources, allowed))
     return requests
 
@@ -160,9 +182,20 @@ def _question_error(code: str, reason: str, raw: Any = None) -> dict[str, Any]:
 
 
 def error_result(item: PreparedQuestion, message: str) -> dict[str, Any]:
-    """Dòng kết quả lỗi giữ đủ trường của schema xuất ra."""
-    return {"group_id": item.group_id, "answer": None, "status": "error", "hint": None,
-            "formula_work": None, "explanation": message,
+    """Dòng kết quả lỗi giữ đủ trường của schema xuất ra.
+
+    Ưu tiên vẫn có đáp án: nếu câu có khóa cũ hợp lệ trong PDF thì dùng khóa đó,
+    giữ status="error" để --retry-failed vẫn nhặt lại và kết quả không bị cache.
+    """
+    q = item.question
+    key = str(q.raw_key or "").strip().upper()
+    answer = key if key and key in _labels(q) else None
+    explanation = message
+    if answer is not None:
+        explanation = (f"{message} Đáp án lấy từ khóa cũ trong PDF, AI chưa giải được. "
+                       f"{ANSWER_UNCERTAIN_NOTE}")
+    return {"group_id": item.group_id, "answer": answer, "status": "error", "hint": None,
+            "formula_work": None, "explanation": explanation,
             "textbook_excerpt": None, "note_ref": "Không có trích dẫn từ sách"}
 
 
@@ -210,15 +243,27 @@ def _validate_row(item: PreparedQuestion, row: dict[str, Any], request: SolveReq
             "Câu có dưới hai phương án hợp lệ; cần sửa câu hỏi trước khi giải", row)
     raw_answer = row["answer"]
     answer = None if raw_answer is None else _normalize_label(raw_answer, labels)
+    remapped_from = None
+    if raw_answer is not None and answer is None:
+        leading = _leading_label(raw_answer)
+        target = _duplicate_answer(q, leading)
+        if target is not None:
+            answer, remapped_from = target, leading
     if raw_answer is not None and answer is None:
         return None, [], _question_error(QUESTION_ANSWER_LABEL_INVALID, "Nhãn đáp án không hợp lệ", row)
     warnings: list[str] = []
+    if remapped_from is not None:
+        warnings.append(f"{ANSWER_LABEL_REMAPPED}: lựa chọn {remapped_from} là đáp án trùng; "
+                        f"dùng đáp án {answer}")
     explanation = row["explanation"]
+    model_uncertain = ANSWER_UNCERTAIN_NOTE in explanation
     if row["grounded"] is False:
-        explanation = _with_final_note(explanation, GROUNDING_WEAK_NOTE)
-    if ANSWER_UNCERTAIN_NOTE in explanation:
         explanation = _with_final_note(explanation, ANSWER_UNCERTAIN_NOTE)
-        warnings.append(f"{ANSWER_UNCERTAIN}: model ghi không chắc chắn; cần người soát lại")
+    if model_uncertain:
+        explanation = _with_final_note(explanation, ANSWER_UNCERTAIN_NOTE)
+    if row["grounded"] is False or model_uncertain:
+        reason = "câu không đủ căn cứ" if row["grounded"] is False else "model ghi không chắc chắn"
+        warnings.append(f"{ANSWER_UNCERTAIN}: {reason}; cần người soát lại")
     has_math = bool(MATH_INTENT_RE.search(" ".join([q.stem, *q.options])))
     formula = row["formula_work"]
     mismatch = _formula_mismatch_reason(formula, _formula_expected(formula_mode, has_math))
@@ -245,25 +290,55 @@ def _validate_row(item: PreparedQuestion, row: dict[str, Any], request: SolveReq
     return result, warnings, None
 
 
+_DECODER = json.JSONDecoder()
+
+
+def _salvage_rows(text: Any) -> list[dict[str, Any]]:
+    """Vớt các object đã hoàn chỉnh từ JSON bị cắt cụt (status incomplete)."""
+    if not isinstance(text, str):
+        return []
+    match = re.search(r'"results"\s*:\s*\[', text)
+    if match is None:
+        return []
+    index, rows = match.end(), []
+    while True:
+        while index < len(text) and text[index] in " \t\r\n,":
+            index += 1
+        if index >= len(text) or text[index] == "]":
+            break
+        try:
+            row, index = _DECODER.raw_decode(text, index)
+        except ValueError:
+            break
+        if isinstance(row, dict):
+            rows.append(row)
+    return rows
+
+
 def parse_response(request: SolveRequest, response: Any, formula_mode: str) -> ParseOutcome:
     """Đọc response; chỉ trả lỗi cấp request khi không thể xác định từng câu."""
     status = _field(response, "status")
     raw_text = _response_text(response)
+    salvaged = 0
     if status == "incomplete":
-        details = _field(response, "incomplete_details", None)
-        return ParseOutcome({}, {}, {}, _question_error(
-            REQUEST_RESPONSE_INCOMPLETE,
-            f"Phản hồi chưa hoàn tất (incomplete_details={details!r}, response_id={_field(response, 'id')!r})",
-            raw_text))
-    if status != "completed":
-        return ParseOutcome({}, {}, {}, _question_error(
-            REQUEST_RESPONSE_NOT_COMPLETED, f"Phản hồi có status={status!r}", raw_text))
-    try:
-        data = json.loads(raw_text)
-    except (ValueError, TypeError):
-        return ParseOutcome({}, {}, {}, _question_error(
-            REQUEST_JSON_INVALID, "JSON phản hồi không hợp lệ", raw_text))
-    rows = data.get("results") if isinstance(data, dict) else None
+        rows = _salvage_rows(raw_text)
+        if not rows:
+            details = _field(response, "incomplete_details", None)
+            return ParseOutcome({}, {}, {}, _question_error(
+                REQUEST_RESPONSE_INCOMPLETE,
+                f"Phản hồi chưa hoàn tất (incomplete_details={details!r}, response_id={_field(response, 'id')!r})",
+                raw_text))
+        salvaged = len(rows)
+    else:
+        if status != "completed":
+            return ParseOutcome({}, {}, {}, _question_error(
+                REQUEST_RESPONSE_NOT_COMPLETED, f"Phản hồi có status={status!r}", raw_text))
+        try:
+            data = json.loads(raw_text)
+        except (ValueError, TypeError):
+            return ParseOutcome({}, {}, {}, _question_error(
+                REQUEST_JSON_INVALID, "JSON phản hồi không hợp lệ", raw_text))
+        rows = data.get("results") if isinstance(data, dict) else None
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         return ParseOutcome({}, {}, {}, _question_error(
             REQUEST_RESULTS_INVALID, "Thiếu danh sách kết quả", raw_text))
@@ -297,7 +372,7 @@ def parse_response(request: SolveRequest, response: Any, formula_mode: str) -> P
         if messages:
             warnings[qid] = messages
         results[qid] = result
-    return ParseOutcome(results, errors, warnings)
+    return ParseOutcome(results, errors, warnings, salvaged=salvaged)
 
 
 def result_cache_path(item: PreparedQuestion, books: list[BookStore], settings: Settings, formula_mode: str) -> Path:
@@ -505,6 +580,10 @@ def _log_solve_outcome(file_key: str | None, request: SolveRequest, outcome: Par
                       reason=outcome.request_error["reason"], raw=outcome.request_error.get("raw"),
                       action="không retry; trả câu lỗi", **context)
         return
+    if outcome.salvaged:
+        log_diagnostic(file_key, "solve", event="response_incomplete_salvaged",
+                       salvaged=outcome.salvaged, expected=len(request.questions),
+                       action="giữ các câu đã hoàn chỉnh; câu còn lại báo thiếu")
     for qid, error in outcome.question_errors.items():
         log_diagnostic(file_key, "solve", event="question_error", question_id=qid, code=error["code"],
                       reason=error["reason"], raw=error.get("raw"),

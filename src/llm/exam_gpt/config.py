@@ -19,6 +19,8 @@ class Settings:
     long_per_request: int
     out_tokens_per_q: int
     long_out_tokens_per_q: int
+    reasoning_reserve_short: int
+    reasoning_reserve_long: int
     file_search_results: int
     file_search_results_short: int
     short_search_group: int
@@ -55,6 +57,8 @@ def load_settings() -> Settings:
         long_per_request=_positive_int("EXAM_GPT_LONG_PER_REQUEST", 10),
         out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q", 700),
         long_out_tokens_per_q=_positive_int("EXAM_GPT_OUT_TOKENS_PER_Q_LONG", 2000),
+        reasoning_reserve_short=_positive_int("EXAM_GPT_REASONING_RESERVE_SHORT", 3000),
+        reasoning_reserve_long=_positive_int("EXAM_GPT_REASONING_RESERVE_LONG", 6000),
         file_search_results=_positive_int(top_k_name, 5),
         file_search_results_short=_positive_int("EXAM_GPT_FILE_SEARCH_RESULTS_SHORT", 3),
         short_search_group=_positive_int("EXAM_GPT_SHORT_SEARCH_GROUP", 5),

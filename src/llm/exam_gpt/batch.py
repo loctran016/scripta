@@ -614,6 +614,11 @@ def _read_outputs(output_rows: list[dict], error_rows: list[dict], request_by_id
                  "Trường body không phải object", http_status=200, raw=row, parse_status="invalid")
             continue
         outcome = parse_response(request, body, formula_mode)
+        if outcome.salvaged:
+            log_diagnostic(file_key, "batch", event="response_incomplete_salvaged", **batch_info,
+                           custom_id=custom_id, http_status=200, salvaged=outcome.salvaged,
+                           expected=len(request.questions),
+                           action="giữ các câu đã hoàn chỉnh; câu còn lại thành Sync candidate")
         if outcome.request_error is not None:
             error = outcome.request_error
             if error["code"] in {REQUEST_RESPONSE_INCOMPLETE, REQUEST_RESPONSE_NOT_COMPLETED}:
