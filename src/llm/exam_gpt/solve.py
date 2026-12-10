@@ -82,14 +82,41 @@ class ParseOutcome:
 
 
 def _labels(q: QuestionItem) -> set[str]:
-    return {match.group(1).upper() for opt in q.options
-            if (match := re.match(r"^\s*([A-D])\s*[.)]\s*(\S.*)", opt, re.I))
-            and not match.group(2).strip().casefold().startswith(("đáp án trống", "đáp án trùng"))}
+    labels = set()
+    for option in q.options:
+        match = _OPTION_PREFIX_RE.match(_option_text(option))
+        if match is None or not match.group(2).strip() or _placeholder_kind(option) is not None:
+            continue
+        labels.add(match.group(1).upper())
+    return labels
 
 
+_OPTION_PREFIX_RE = re.compile(r"^\s*([A-D])\s*[.)]\s*(.*)$", re.I)
+_EMPTY_OPTION_RE = re.compile(r"^đáp án trống\s*[.)]?\s*(?:\([^)]*\))?\s*$", re.I)
 _DUPLICATE_OPTION_RE = re.compile(
-    r"^\s*([A-D])\s*[.)]\s*đáp án trùng với\s+(?:phương án\s+|đáp án\s+|lựa chọn\s+)?([A-D])\b",
+    r"^(?:đáp án trùng với|đáp án trùng|trùng với|trùng đáp án)\s+"
+    r"(?:(?:đáp án|phương án|lựa chọn)\s+)?([A-D])\s*[.)]?\s*(?:\([^)]*\))?\s*$",
     re.I)
+
+
+def _option_text(option: str) -> str:
+    """Chuẩn hoá để SO KHỚP: NFC và thay NBSP; không đổi q.options."""
+    return unicodedata.normalize("NFC", option).replace("\u00a0", " ")
+
+
+def _placeholder_kind(option: str) -> tuple[str, str | None] | None:
+    """Nhận lựa chọn giữ chỗ khi TOÀN BỘ phần sau nhãn là "đáp án trống"
+    hoặc "…trùng… X" (không phải chỉ là tiền tố)."""
+    match = _OPTION_PREFIX_RE.match(_option_text(option))
+    if match is None:
+        return None
+    text = match.group(2).strip()
+    if _EMPTY_OPTION_RE.match(text):
+        return ("empty", None)
+    duplicate = _DUPLICATE_OPTION_RE.match(text)
+    if duplicate is not None:
+        return ("duplicate", duplicate.group(1).upper())
+    return None
 
 
 def _leading_label(value: Any) -> str | None:
@@ -107,14 +134,18 @@ def _normalize_label(value: Any, labels: set[str]) -> str | None:
 
 
 def _duplicate_answer(q: QuestionItem, label: str | None) -> str | None:
-    """Lựa chọn `label` là bản "đáp án trùng với X"; trả X nếu X còn hợp lệ."""
+    """Lựa chọn `label` là bản "trùng …" của X; trả X nếu X còn hợp lệ."""
     if label is None:
         return None
     labels = _labels(q)
     for option in q.options:
-        match = _DUPLICATE_OPTION_RE.match(option)
-        if match and match.group(1).upper() == label and match.group(2).upper() in labels:
-            return match.group(2).upper()
+        match = _OPTION_PREFIX_RE.match(_option_text(option))
+        if match is None or match.group(1).upper() != label:
+            continue
+        kind = _placeholder_kind(option)
+        if (kind is not None and kind[0] == "duplicate"
+                and kind[1] in labels and kind[1] != label):
+            return kind[1]
     return None
 
 
@@ -188,8 +219,10 @@ def error_result(item: PreparedQuestion, message: str) -> dict[str, Any]:
     giữ status="error" để --retry-failed vẫn nhặt lại và kết quả không bị cache.
     """
     q = item.question
-    key = str(q.raw_key or "").strip().upper()
-    answer = key if key and key in _labels(q) else None
+    labels = _labels(q)
+    answer = _normalize_label(q.raw_key, labels)
+    if answer is None:
+        answer = _duplicate_answer(q, _leading_label(q.raw_key))
     explanation = message
     if answer is not None:
         explanation = (f"{message} Đáp án lấy từ khóa cũ trong PDF, AI chưa giải được. "

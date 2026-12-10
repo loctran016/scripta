@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -764,6 +765,85 @@ def test_error_result_without_valid_raw_key_has_no_answer(context):
     assert solve.error_result(item, "lỗi")["answer"] is None
     item.question.raw_key = "đáp án trùng"
     assert solve.error_result(item, "lỗi")["answer"] is None
+
+
+@pytest.mark.parametrize("raw_key", ["A.", "a)"])
+def test_error_result_normalizes_raw_key_with_punctuation(context, raw_key):
+    _, book, _ = context
+    item = _item("Q1", raw_key=raw_key, path=book.path)
+    row = solve.error_result(item, "lỗi")
+    assert row["answer"] == "A"
+    assert row["status"] == "error"
+
+
+def test_error_result_remaps_raw_key_pointing_to_duplicate_option(context):
+    _, book, _ = context
+    item = _item("Q1", raw_key="C", path=book.path)
+    item.question.options = ["A. Tâm thất trái", "B. Tâm thất phải",
+                             "C. Đáp án trùng với A", "D. Mao mạch phổi"]
+    row = solve.error_result(item, "lỗi")
+    assert row["answer"] == "A"
+    assert row["status"] == "error"
+
+
+def test_error_result_raw_key_on_empty_option_has_no_answer(context):
+    _, book, _ = context
+    item = _item("Q1", raw_key="B", path=book.path)
+    item.question.options = ["A. Tâm thất trái", "B. Đáp án trống",
+                             "C. Tĩnh mạch chủ", "D. Mao mạch phổi"]
+    assert solve.error_result(item, "lỗi")["answer"] is None
+
+
+def test_duplicate_option_nfd_text_is_remapped(context):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options[3] = unicodedata.normalize("NFD", "D. đáp án trùng với B")
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="D"), "calc_only")
+    assert outcome.results["Q1"]["answer"] == "B"
+    assert any(solve.ANSWER_LABEL_REMAPPED in text for text in outcome.warnings["Q1"])
+
+
+@pytest.mark.parametrize("variant", ["trùng đáp án A", "Trùng với A",
+                                     "đáp án trùng A", "trùng với phương án A"])
+def test_duplicate_option_variants_are_remapped(context, variant):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options[3] = f"D. {variant}"
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="D"), "calc_only")
+    assert outcome.results["Q1"]["answer"] == "A"
+    assert any(solve.ANSWER_LABEL_REMAPPED in text for text in outcome.warnings["Q1"])
+
+
+def test_duplicate_variant_label_excluded_from_labels(context):
+    _, book, _ = context
+    item = _item("Q1", path=book.path)
+    item.question.options[1] = "B. trùng đáp án A"
+    assert solve._labels(item.question) == {"A", "C", "D"}
+
+
+@pytest.mark.parametrize("text", ["Trùng với A. baumannii", "Trùng với D-dimer",
+                                  "trùng với B. pertussis",
+                                  "Đáp án trống ở cột C của bảng"])
+def test_real_content_starting_with_trung_is_not_placeholder(context, text):
+    _, book, _ = context
+    item = _item("Q1", path=book.path)
+    item.question.options[3] = f"D. {text}"
+    assert solve._placeholder_kind(item.question.options[3]) is None
+    assert "D" in solve._labels(item.question)
+
+
+@pytest.mark.parametrize("variant", ["Đáp án trùng với A.", "trùng với A)",
+                                     "Đáp án trùng với A (lỗi đề)"])
+def test_duplicate_placeholder_with_trailing_note_is_remapped(context, variant):
+    _, book, settings = context
+    item = _item("Q1", path=book.path)
+    item.question.options[3] = f"D. {variant}"
+    req = solve.make_requests([item], settings, "calc_only")[0]
+    outcome = solve.parse_response(req, _response(req, answer="D"), "calc_only")
+    assert outcome.results["Q1"]["answer"] == "A"
+    assert any(solve.ANSWER_LABEL_REMAPPED in text for text in outcome.warnings["Q1"])
 
 
 def test_manifest_marks_uncertain_note_question_for_review(context):

@@ -167,43 +167,6 @@ bash menu.sh
 
 ### Menu
 
-```
-┌────────────────────────────────────────────────────────────────┐
-│                     BỘ CÔNG CỤ NOTEBOOKLM                      │
-│                   Ubuntu 24.04 LTS (WSL)                       │
-├────────────────────────────────────────────────────────────────┤
-│  Notebook ID: 623ed002… | Obsidian: TẮT                        │
-│  Notebook: Sinh lý học                                          │
-│  uv: có | OCR: có | đăng nhập: có | Gemini: có                 │
-├────────────────────────────────────────────────────────────────┤
-│ [1] Hướng dẫn (README.md)                                      │
-│ [2] Cài & set-up notebooklm-py                                 │
-│ [3] Cài & set-up OCR                                           │
-│ [4] OCR PDFs (cả thư mục)                                      │
-│ [5] PDF → Markdown bằng Gemini (process_book.py)               │
-│ [6] Xử lý Slide, Video Bài giảng Giảng viên       │
-│                        ────────────────                        │
-│ [7] Kiểm tra sách: đọc mục lục Chương/Bài                      │
-│ [8] Giảng bài NotebookLM                                       │
-│ [9] Tạo câu hỏi NotebookLM                                     │
-│ [10] Tạo Mindmap                                               │
-│ [11] Tạo Infographic                                           │
-│ [12] Tạo Video                                                 │
-│ [13] Biên tập văn phong                                        │
-│ [14] Tạo bộ câu hỏi theo chủ đề                                │
-│ [15] Giải đề y khoa — 5 bước                                   │
-│ [16] Xử lý bệnh án bệnh viện                                   │
-│                        ────────────────                        │
-│ [17] Obsidian: đồng bộ vào vault                               │
-│ [18] Đặt ID notebook                                           │
-│ [19] Kiểm tra trạng thái                                       │
-│ [20] Mở thư mục                                                │
-│ [21] Sửa thư mục Input/Output                                  │
-│                        ────────────────                        │
-│ [0] Thoát                                                      │
-└────────────────────────────────────────────────────────────────┘
-```
-
 **Thứ tự dùng lần đầu:** `[2]` → `[3]` → `[18]` → `[4]` (PDF đã OCR chỉ để đọc cho rõ) → `[5]` (PDF → Markdown bằng Gemini, **đây là nguồn tải lên NotebookLM**) → `[7]` → `[8]`…`[12]`.
 
 Muốn thêm transcript bài giảng của giảng viên và slide làm nguồn, rồi giảng theo từng loại nguồn: dùng `[6]` (xem mục 13).
