@@ -1123,7 +1123,7 @@ def _apply_manual_rows(questions: list[QuestionItem],
     if not isinstance(options, list) or (not options and not original.has_image):
       raise ValueError(f"{qid}: options phải là danh sách không rỗng")
     for option in options:
-      if not isinstance(option, str) or not re.match(r"^\s*[A-D]\s*[.)]\s*\S", option):
+      if not isinstance(option, str) or not re.match(r"^\s*[A-D]\s*[.)]\s*\S", option, re.I):
         raise ValueError(f"{qid}: phương án không đúng dạng 'A. nội dung': {option!r}")
     raw_key = row.get("raw_key")
     if raw_key is not None:
@@ -1140,9 +1140,10 @@ def _apply_manual_rows(questions: list[QuestionItem],
     if not isinstance(q_num, str) or not q_num.strip():
       q_num = original.q_num
     edited[qid] = replace(
-        original, q_num=q_num.strip(), stem=stem.strip(),
-        options=[option.strip() for option in options], raw_key=raw_key,
-        student_note=student_note, hint_group=hint_group,
+        original, q_num=_normalize_nfc(q_num).strip(),
+        stem=_normalize_nfc(stem).strip(),
+        options=[_normalize_nfc(option).strip() for option in options], raw_key=raw_key,
+        student_note=_normalize_nfc(student_note), hint_group=hint_group,
         colored_fragments=[], colored_opt_idx=[], reviewed=True)
   missing = [q.id for q in questions if q.id not in edited]
   if missing:
@@ -1216,7 +1217,7 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
     _write_manual_file(cache_path, fingerprint, edited)
     print(f"[Kiểm tra tay] Đã lưu bản kiểm tra: {cache_path}")
     return edited
-  return questions
+  raise ValueError(f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path}")
 
 
 def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,

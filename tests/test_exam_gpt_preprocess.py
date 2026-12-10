@@ -1,3 +1,4 @@
+import unicodedata
 from contextlib import nullcontext
 from types import SimpleNamespace
 
@@ -509,5 +510,38 @@ def test_manual_review_rejects_invalid_file_after_three_tries(monkeypatch, tmp_p
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
     monkeypatch.setattr(p, "_open_editor", edit)
+    with pytest.raises(ValueError, match="không hợp lệ sau 3 lần thử"):
+        p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
+
+
+def test_manual_review_normalizes_edits_to_nfc(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+    decomposed = unicodedata.normalize("NFD", "Bệnh nhân cần chọn thuốc")
+
+    def edit(path):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["questions"][0]["stem"] = decomposed
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    monkeypatch.setattr(p, "_open_editor", edit)
+    result = p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
+    assert result[0].stem == "Bệnh nhân cần chọn thuốc"
+
+
+def test_manual_review_stops_after_three_deletions(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+
+    def remove(path):
+        path.unlink()
+
+    monkeypatch.setattr(p, "_open_editor", remove)
     with pytest.raises(ValueError, match="không hợp lệ sau 3 lần thử"):
         p.manual_review_questions([q], pdf, source_hash="h", enabled=True)

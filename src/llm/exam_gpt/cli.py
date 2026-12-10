@@ -59,6 +59,8 @@ def _parser() -> argparse.ArgumentParser:
                         help="Hủy batch đang chạy rồi dừng, để chạy lại với nội dung hiện tại")
     parser.add_argument("--dry-classify", action="store_true", help="Chỉ phân loại, không gọi API")
     parser.add_argument("--dry-run", action="store_true", help="Dừng sau bước truy xuất sách")
+    parser.add_argument("--bm25-report", action="store_true",
+                        help="In báo cáo điểm BM25 từ cache, không gọi API")
     parser.add_argument("--selftest", action="store_true", help="Kiểm tra API bằng dữ liệu mẫu")
     parser.add_argument("--legacy", action="store_true", help="Dùng hệ giải đề cũ")
     return parser
@@ -67,6 +69,11 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     settings = load_settings()
+    if args.bm25_report:
+        from .quality import print_bm25_cache_report
+
+        print_bm25_cache_report()
+        return 0
     if args.selftest:
         from .selftest import run_selftest
 

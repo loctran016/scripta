@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from src.core import common
+from . import bm25
 from .books import BookStore, _field, resolve_book_path
 from .events import log_diagnostic, redact
 from .preprocess import QuestionItem
@@ -184,16 +185,22 @@ def _pool_size(slice_: SearchSlice, settings: Any) -> int:
     return max(1, min(MAX_SEARCH_RESULTS, total))
 
 
+def _query_parts(slice_: SearchSlice) -> list[str]:
+    return [f"[Câu {index}] {_question_query(question)}"
+            for index, question in enumerate(slice_.questions, start=1)]
+
+
+def _truncate_query(query: str) -> str:
+    if len(query) <= MAX_QUERY_CHARS:
+        return query
+    cut = query[:MAX_QUERY_CHARS]
+    return cut.rsplit(" || ", 1)[0] if " || " in cut else cut
+
+
 # SDK 3.58.0 cho phép query là danh sách, nhưng VectorStoreSearchResponse
 # không có chỉ số/ID query trong từng kết quả nên không ánh xạ được về từng câu.
 def _combined_query(slice_: SearchSlice) -> str:
-    parts = [f"[Câu {index}] {_question_query(question)}"
-             for index, question in enumerate(slice_.questions, start=1)]
-    query = " || ".join(parts)
-    if len(query) > MAX_QUERY_CHARS:
-        cut = query[:MAX_QUERY_CHARS]
-        query = cut.rsplit(" || ", 1)[0] if " || " in cut else cut
-    return query
+    return _truncate_query(" || ".join(_query_parts(slice_)))
 
 
 def _books_identity(books: list[BookStore]) -> list[list[Any]]:
@@ -261,10 +268,12 @@ def _read_cache(path: Path) -> list[dict[str, Any]] | None:
 
 
 def _write_cache(path: Path, entries: list[dict[str, Any]], *, kind: str, pool: int,
-                 question_ids: list[str]) -> None:
-    write_json(path, {"version": SEARCH_CACHE_VERSION, "retrieval": RETRIEVAL_VERSION,
-                      "kind": kind, "pool": pool, "questions": question_ids,
-                      "entries": entries}, reason="lưu kết quả truy xuất nhóm")
+                 question_ids: list[str], meta: dict[str, Any] | None = None) -> None:
+    data = {"version": SEARCH_CACHE_VERSION, "retrieval": RETRIEVAL_VERSION,
+            "kind": kind, "pool": pool, "questions": question_ids, "entries": entries}
+    if meta:
+        data.update({key: meta[key] for key in _BM25_META_KEYS if key in meta})
+    write_json(path, data, reason="lưu kết quả truy xuất nhóm")
 
 
 def _store_groups(books: list[BookStore]) -> dict[str, list[BookStore]]:
@@ -343,24 +352,31 @@ def _response_entries(response: Any, books: list[BookStore],
 
 
 def _fetch_slice(client: Any, slice_: SearchSlice, books: list[BookStore], settings: Any, *,
-                 metrics: dict | None, file_key: str | None, max_retries: int) -> list[dict[str, Any]]:
+                 metrics: dict | None, file_key: str | None, max_retries: int,
+                 meta: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     pool = _pool_size(slice_, settings)
     requested_pool = sum(per_question_results(settings, slice_.kind) for _ in slice_.questions)
     _log_search_result_cap(requested_pool, pool,
                            [question.id for question in slice_.questions], file_key, metrics)
-    query = _combined_query(slice_)
+    full_query = " || ".join(_query_parts(slice_))
+    query = _truncate_query(full_query)
     question_ids = [question.id for question in slice_.questions]
     merged: list[dict[str, Any]] = []
     seen: set[str] = set()
+    raw_count = 0
     for store_id, store_books in _store_groups(books).items():
         response = _call_search(client, store_id, query, pool, question_ids=question_ids,
                                 file_key=file_key, metrics=metrics, max_retries=max_retries)
         for entry in _response_entries(response, store_books, file_key):
+            raw_count += 1
             key = _normalized(entry["text"]).casefold()
             if key in seen:
                 continue
             seen.add(key)
             merged.append(entry)
+    if meta is not None:
+        meta.update({"query": query, "query_truncated": query != full_query,
+                     "api_max_results": pool, "raw_result_count": raw_count})
     merged.sort(key=lambda entry: (-entry["score"], entry["text"]))
     _bump(metrics, "search_results", len(merged[:pool]))
     return merged[:pool]
@@ -399,6 +415,109 @@ def _entries_to_passages(entries: list[dict[str, Any]], books: list[BookStore],
     return passages
 
 
+_BM25_META_KEYS = ("query", "query_truncated", "api_max_results", "raw_result_count")
+
+
+def _entries_digest(texts: list[str]) -> str:
+    return hashlib.sha256(json.dumps(texts, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def _bm25_valid(block: Any, digest: str, n_questions: int, n_entries: int) -> bool:
+    """Chỉ dùng lại khối bm25 khi khớp phiên bản, digest và kích thước ma trận."""
+    if not isinstance(block, dict):
+        return False
+    if block.get("version") != bm25.BM25_VERSION or block.get("tokenizer") != bm25.TOKENIZER_VERSION:
+        return False
+    if block.get("k1") != bm25.K1 or block.get("b") != bm25.B:
+        return False
+    if block.get("entries_digest") != digest:
+        return False
+    variants = block.get("variants")
+    if not isinstance(variants, dict):
+        return False
+    for name in ("full", "stem", "fold"):
+        variant = variants.get(name)
+        if not isinstance(variant, dict):
+            return False
+        for key in ("scores", "shared"):
+            matrix = variant.get(key)
+            if not isinstance(matrix, list) or len(matrix) != n_questions:
+                return False
+            if any(not isinstance(row, list) or len(row) != n_entries for row in matrix):
+                return False
+    return True
+
+
+def _variant(texts: list[str], documents: list[list[str]], index: bm25.Bm25Index,
+             *, bigrams: bool) -> dict[str, list[list[Any]]]:
+    queries = [bm25.tokenize(text, bigrams=bigrams) for text in texts]
+    scores, shared = bm25.score_matrix(queries, documents, index)
+    return {"scores": scores, "shared": shared}
+
+
+def _bm25_block(slice_: SearchSlice, entries: list[dict[str, Any]], texts: list[str],
+                books: list[BookStore], digest: str) -> dict[str, Any]:
+    """Điểm BM25 theo vị trí câu trong lát và theo đúng thứ tự entries (kể cả HARD_FILTER)."""
+    full_texts = [_question_query(question) for question in slice_.questions]
+    stem_texts = [_normalized(question.stem) for question in slice_.questions]
+    try:
+        index = bm25.book_index(books)
+        idf_source = "books"
+    except Exception:
+        pool_texts = [str(entry.get("text") or "") for entry in entries
+                      if entry.get("filter") != HARD_FILTER] or list(texts)
+        index = bm25.pool_index(pool_texts)
+        idf_source = "pool"
+    documents = [bm25.tokenize(text) for text in texts]
+    folded = [bm25.tokenize(bm25.fold(text), bigrams=False) for text in texts]
+    variants = {"full": _variant(full_texts, documents, index, bigrams=True),
+                "stem": _variant(stem_texts, documents, index, bigrams=True),
+                "fold": _variant([bm25.fold(text) for text in full_texts], folded, index,
+                                 bigrams=False)}
+    return {"version": bm25.BM25_VERSION, "tokenizer": bm25.TOKENIZER_VERSION,
+            "k1": bm25.K1, "b": bm25.B, "idf_source": idf_source,
+            "entries_digest": digest, "variants": variants}
+
+
+def _log_bm25_scored(file_key: str | None, slice_: SearchSlice,
+                     block: dict[str, Any]) -> None:
+    full = block["variants"]["full"]
+    per_question = []
+    for scores, shared in zip(full["scores"], full["shared"]):
+        best = max(range(len(scores)), key=lambda index: (scores[index], -index)) if scores else None
+        per_question.append({"best_full_rank": best + 1 if best is not None else None,
+                             "zero_shared": not any(shared)})
+    log_diagnostic(file_key, "retrieval", event="bm25_scored",
+                   slice_questions=[question.id for question in slice_.questions],
+                   idf_source=block["idf_source"], per_question=per_question,
+                   action="ghi điểm BM25 vào cache, không đổi danh sách đoạn trả về")
+
+
+def _ensure_bm25(cache_path: Path, slice_: SearchSlice, books: list[BookStore],
+                 file_key: str | None, metrics: dict | None) -> None:
+    """Bổ sung khóa bm25 vào file cache lát; lỗi chỉ ghi chẩn đoán rồi bỏ qua."""
+    try:
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        entries = data.get("entries") if isinstance(data, dict) else None
+        if not isinstance(entries, list) or len(entries) < len(slice_.questions):
+            raise ValueError("cache lát không hợp lệ để chấm BM25")
+        texts = [str(entry.get("text") or "") for entry in entries]
+        digest = _entries_digest(texts)
+        if _bm25_valid(data.get("bm25"), digest, len(slice_.questions), len(entries)):
+            _bump(metrics, "bm25_cache_hits")
+            return
+        block = _bm25_block(slice_, entries, texts, books, digest)
+        data["bm25"] = block
+        write_json(cache_path, data, reason="lưu điểm BM25 cho lát truy xuất")
+        _bump(metrics, "bm25_scored_slices")
+        _log_bm25_scored(file_key, slice_, block)
+    except Exception as exc:
+        log_diagnostic(file_key, "retrieval", event="bm25_failed", severity="WARNING",
+                       slice_questions=[question.id for question in slice_.questions],
+                       error_class=type(exc).__name__, message=str(exc)[:500],
+                       action="bỏ qua BM25, giữ nguyên kết quả truy xuất")
+
+
 def search_grouped_questions(client: Any, items: list[tuple[QuestionItem, int, str]],
                              books: list[BookStore], settings: Any, *,
                              force: bool = False, force_ids: set[str] | None = None,
@@ -420,13 +539,14 @@ def search_grouped_questions(client: Any, items: list[tuple[QuestionItem, int, s
             _bump(metrics, "deduped_queries")
             entries = seen[cache_key]
         else:
+            meta: dict[str, Any] = {}
             entries = None if forced else _read_cache(cache_path)
             if entries is not None:
                 _bump(metrics, "cache_hits")
             else:
                 _bump(metrics, "cache_misses")
                 entries = _fetch_slice(client, slice_, books, settings, metrics=metrics,
-                                       file_key=file_key, max_retries=max_retries)
+                                       file_key=file_key, max_retries=max_retries, meta=meta)
                 if len(entries) < len(slice_.questions):
                     reason = ("không có kết quả" if not entries else
                               f"chỉ {len(entries)} kết quả cho {len(slice_.questions)} câu")
@@ -444,7 +564,9 @@ def search_grouped_questions(client: Any, items: list[tuple[QuestionItem, int, s
                     continue
                 _write_cache(cache_path, entries, kind=slice_.kind,
                              pool=_pool_size(slice_, settings),
-                             question_ids=[question.id for question in slice_.questions])
+                             question_ids=[question.id for question in slice_.questions],
+                             meta=meta)
+            _ensure_bm25(cache_path, slice_, books, file_key, metrics)
             seen[cache_key] = entries
         passages = _entries_to_passages(entries, books, slice_.questions, file_key)
         for question in slice_.questions:
