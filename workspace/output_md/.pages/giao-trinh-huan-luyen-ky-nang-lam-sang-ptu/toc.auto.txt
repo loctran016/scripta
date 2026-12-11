@@ -1,0 +1,307 @@
+1	Trang Lời nói đầu Danh mục hình Danh mục bảng Bài 1. Kỹ năng giao tiếp trong y khoa	1
+1	Bài 2. Khám toàn trạng	13
+1	Bài 3. Phân tích dấu hiệu sinh tồn	31
+1	Bài 4. Khám đầu mặt cổ - tuyến giáp	45
+1	Bài 5. Khám mạch máu ngoại biên	51
+1	Bài 6. Khám tim	61
+1	Bài 7. Khám phổi	74
+1	Bài 8. Khám tuyến vú	88
+1	Bài 9. Khám bụng	96
+1	Bài 10. Khám hậu môn – trực tràng	112
+1	Bài 11. Khám 12 đôi dây thần kinh sọ não	119
+1	Bài 12. Khám cảm giác và phản xạ	132
+1	Bài 13. Phân tích các xét nghiệm thường quy	141
+1	Bài 14. Phân tích điện tâm đồ cơ bản	149
+1	Bài 15. Kỹ thuật sử dụng các thuốc đường khí dung	159
+1	Bài 16. Phân tích phim X-quang ngực thẳng	172
+1	Bài 17. Kỹ năng phòng mổ cơ bản	183
+1	Bài 18. Các mũi khâu – cột chỉ phẫu thuật cơ bản	193
+1	# DANH MỤC HÌNH Trang Hình 1.1. Tiến trình giao tiếp	2
+1	Hình 1.2. Tỉ lệ tác dụng của một thông điệp	3
+1	Hình 1.3. Các kiểu biểu hiện khuôn mặt	4
+1	Hình 1.4. Các kiểu sắp xếp chỗ ngồi	5
+1	Hình 1.5. Trình tự phát triển kế hoạch quản lý cho bệnh nhân	7
+1	Hình 1.6. Cách hỏi triệu chứng cơ năng	9
+1	Hình 1.7. Cách hỏi các triệu chứng liên quan đến hệ cơ quan	9
+1	Hình 2.1. Dáng đi phạt cỏ	17
+1	Hình 2.2. Dáng đi cắt kéo	17
+1	Hình 2.3. Dáng đi kiểu ngựa	18
+1	Hình 2.4. Dáng đi do tổn thương cảm giác sâu	18
+1	Hình 2.5. Dáng đi do tổn thương tiểu não	18
+1	Hình 2.6. Dáng đi Parkinson	19
+1	Hình 2.7. Tư thế nằm Fowler	19
+1	Hình 2.8. Khám kết mạc mi mắt	19
+1	Hình 2.9. Móng tay lõm hình muỗng	20
+1	Hình 2.10. Viêm khóe miệng	20
+1	Hình 2.11. Củng mạc mắt vàng	21
+1	Hình 2.12. Vàng da lòng bàn tay	21
+1	Hình 2.13. Bạch biến	22
+1	Hình 2.14. Hình dáng cơ thể theo chỉ số vòng eo	24
+1	Hình 2.15. Dáng người Marfan	25
+1	Hình 2.16. Dấu véo da	26
+1	Hình 2.17. Dấu mất trũng	26
+1	Hình 2.18. Dấu hiệu phù, ấn lõm	27
+1	Hình 2.19. Đo áp lực tĩnh mạch cảnh	27
+1	Hình 2.20. Phù dị ứng (phù mạch)	28
+1	Hình 2.21. Vị trí các nhóm hạch ngoại biên	29
+1	Hình 3.1. Nhịp thở kéo dài (sighs)	32
+1	Hình 3.2. Nhịp thở kiểu Cheyne – Stokes	33
+1	Hình 3.3. Nhịp thở kiểu tắc nghẽn	33
+1	Hình 3.4. Nhịp thở Kussmaul	33
+1	Hình 3.5. Nhịp thở Biot	33
+1	Hình 3.6. Tổng hợp các kiểu thở	34
+1	Hình 3.7. Thay đổi thân nhiệt trong ngày	34
+1	Hình 3.8. Biểu đồ mạch bình thường	37
+1	Hình 3.9. Biểu đồ mạch yếu, nhẹ	37
+1	Hình 3.10. Biểu đồ mạch nảy mạnh, biên độ cao	37
+1	Hình 3.11. Biểu đồ mạch 2 đỉnh	37
+1	Hình 3.12. Biểu đồ mạch xen kẽ	38
+1	Hình 3.13. Biểu đồ mạch đôi	38
+1	Hình 3.14. Biểu đồ mạch nghịch	38
+1	Hình 3.15. Các vị trí bắt động mạch	38
+1	Hình 4.1. Nang giáp lưỡi	46
+1	Hình 4.2. Các nhóm hạch vùng cổ	48
+1	Hình 4.3. Giải phẫu tuyến giáp	49
+1	Hình 5.1. Da bàn chân khô, nứt	52
+1	Hình 5.2. Da cẳng bàn chân tím tái do tắc động mạch	52
+1	Hình 5.3. Hoại tử các đầu chi trong bệnh Beurger	52
+1	Hình 5.4. Tím các đầu ngón trong bệnh Raynaud	53
+1	Hình 5.5. Sờ khảo sát nhiệt độ da	53
+1	Hình 5.6. Khám sờ động mạch quay – động mạch trụ – động mạch cánh tay	54
+1	Hình 5.7. Test Allen	54
+1	Hình 5.8. Khám sờ động mạch cảnh – động mạch đùi – động mạch khoeo – động mạch mu chân – động mạch chày sau	55
+1	Hình 5.9. Nghiệm pháp nhấp nháy đầu móng	56
+1	Hình 5.10. Buerger's test	56
+1	Hình 5.11. Hệ thống tĩnh mạch chi dưới	57
+1	Hình 5.12. Các hình dạng của dãn tĩnh mạch chi dưới	58
+1	Hình 5.13. Nghiệm pháp Trendelenburg	59
+1	Hình 5.14. Dấu hiệu Horman	59
+1	Hình 6.1. Giải phẫu tim	61
+1	Hình 6.2. Hội chứng Marfan	64
+1	Hình 6.3. Ngón tay dùi trống	64
+1	Hình 6.4. Tím các ngón tay	64
+1	Hình 6.5. Dấu mũi tên chỉ vị trí tĩnh mạch cảnh ngoài nổi rõ	65
+1	Hình 6.6. Xanthelasma	65
+1	Hình 6.7. Cách ước lượng áp lực tĩnh mạch cảnh trong	65
+1	Hình 6.8. Khám quan sát vùng ngực	66
+1	Hình 6.9. Sờ m̉om tim	66
+1	Hình 6.10. Sờ vùng đáy tim – Sờ rung miu	67
+1	Hình 6.11. Cấu tạo ống nghe	68
+1	Hình 6.12. Chu chuyển tim	68
+1	Hình 6.13. Vị trí các ổ van tim	68
+1	Hình 6.14. Vừa nghe tim vừa sờ mạch cảnh để xác định chu chuyển tim	69
+1	Hình 6.15. Các dạng âm thổi	70
+1	Hình 6.16. Các hướng lan của âm thổi	70
+1	Hình 6.17. Dấu hiệu phù chân	71
+1	Hình 7.1. Phân chia các thùy phổi	75
+1	Hình 7.2. Các mốc giải phẫu	75
+1	Hình 7.3. Các đường tưởng tượng (mặt trước)	75
+1	Hình 7.4. Các đường tưởng tượng (mặt bên)	76
+1	Hình 7.5. Các đường tưởng tượng (mặt sau)	76
+1	Hình 7.6. Quan sát bệnh nhân	77
+1	Hình 7.7. Quan sát bàn tay	77
+1	Hình 7.8. Ngón tay bình thường	77
+1	Hình 7.9. Ngón tay dùi trống	77
+1	Hình 7.10. Ngón tay tẩm nhuận nicotine	77
+1	Hình 7.11. Nhịp thở bình thường	78
+1	Hình 7.12. Nhịp thở Kussmaul	78
+1	Hình 7.13. Nhịp thở Cheyne-Stockes	78
+1	Hình 7.14. Nhịp thở Biot	78
+1	Hình 7.15. Thở chúm môi	79
+1	Hình 7.16. Các hình dạng bất thường của lồng ngực	79
+1	Hình 7.17. Vẹo cột sống	80
+1	Hình 7.18. Cột sống bình thường và gù	80
+1	Hình 7.19. Vị trí giải phẫu của khí quản và cách sờ khí quản	81
+1	Hình 7.20. Các vị trí sờ rung thanh ở mặt lưng và cách sờ rung thanh bằng mặt lòng bàn tay, mặt trụ bàn tay và mặt lưng bàn tay	81
+1	Hình 7.21. Sờ biên độ giãn nở của lồng ngực phía sau lúc thở ra và hít vào	82
+1	Hình 7.22. Sờ biên độ giãn nở của lồng ngực phía trước	82
+1	Hình 7.23. Cách gõ phổi	83
+1	Hình 7.24. Các vị trí gõ ở phía trước và phía sau	83
+1	Hình 7.25. Các vị trí nghe phổi ở mặt trước và mặt sau	84
+1	Hình 8.1. Giải phẫu học tuyến vú	88
+1	Hình 8.2. Vị trí tuyến vú và cách phân chia vùng	89
+1	Hình 8.3. Bộc lộ vùng khám	89
+1	Hình 8.4. Quan sát các bất thường ở vú	90
+1	Hình 8.5. Các tư thế của bệnh nhân trong thăm khám tuyến vú (bước nhìn)	90
+1	Hình 8.6. Tư thế của bệnh nhân trong thăm khám tuyến vú (bước sờ)	91
+1	Hình 8.7. Bàn tay thăm khám vú	91
+1	Hình 8.8. Thăm khám sờ tuyến vú	91
+1	Hình 8.9. Cách khám tuyến vú theo hình xoắn ốc, theo hình ziczac	91
+1	Hình 8.10. Các nhóm hạch quanh vú	92
+1	Hình 8.11. Khám hạch vùng nách	92
+1	Hình 8.12. Nhìn qua gương – tay giơ cao (tự khám tuyến vú)	92
+1	Hình 8.13. Nhìn qua gương (tự khám tuyến vú)	93
+1	Hình 8.14. Nhìn qua gương – tay chống hông (tự khám tuyến vú)	93
+1	Hình 8.15. Sờ tuyến vú tư thế nằm (tự khám tuyến vú)	93
+1	Hình 9.1. Phân chia vùng bụng theo 9 vùng	97
+1	Hình 9.2. Phân chia vùng bụng theo 4 vùng	97
+1	Hình 9.3. Vị trí các điểm đau và tam giác Chauffard – Rivet	98
+1	Hình 9.4. Vị trí các điểm niệu quản	98
+1	Hình 9.5. Vị trí các điểm sườn cột sống	98
+1	Hình 9.6. Tư thế bệnh nhân	99
+1	Hình 9.7. Quan sát thành bụng	100
+1	Hình 9.8. Vị trí các sẹo mổ thường gặp	100
+1	Hình 9.9. Quan sát thành bụng theo chiều nằm ngang	100
+1	Hình 9.10. Nhìn khối u vùng bụng	101
+1	Hình 9.11. Các vị trí nghe động mạch ở bụng	101
+1	Hình 9.12. Nghe tiếng cọ màng bụng vùng gan	102
+1	Hình 9.13. Nghe tiếng cọ màng bụng vùng lách	102
+1	Hình 9.14. Nghe tiếng óc ách	102
+1	Hình 9.15. Gõ bụng	102
+1	Hình 9.16. Báng bụng lớn	103
+1	Hình 9.17. Xác định chiều cao gan	103
+1	Hình 9.18. Đo chiều cao gan ở giữa bụng	103
+1	Hình 9.19. Đo chiều cao gan ở đường trung đòn	103
+1	Hình 9.20. Cách sờ khám bụng: sờ nông, sờ sâu	104
+1	Hình 9.21. Nghiệm pháp Murphy	104
+1	Hình 9.22. Điểm Mc Burney	104
+1	Hình 9.23. Nghiệm pháp rung gan	105
+1	Hình 9.24. Sờ lách	105
+1	Hình 9.25. Phân độ lách to	105
+1	Hình 9.26. Dấu hiệu sóng vỗ	106
+1	Hình 9.27. Dấu hiệu cơ thắt (Psoas sign)	106
+1	Hình 9.28. Dấu hiệu cơ bịt	107
+1	Hình 9.29. Thoát vị bẹn trực tiếp và gián tiếp	107
+1	Hình 9.30. Vị trí thoát vị bẹn, thoát vị đùi	108
+1	Hình 9.31. Thăm dò lỗ bẹn	108
+1	Hình 9.32. Áp lực đẩy khối thoát vị qua lỗ bẹn nông	109
+1	Hình 10.1. Cấu trúc giải phẫu trực tràng – hậu môn	112
+1	Hình 10.2. Các tư thế khám hậu môn – trực tràng	113
+1	Hình 10.3. Tư thế bệnh nhân và vị trí thăm khám	114
+1	Hình 10.4. Khám hậu môn – trực tràng (Nhìn)	114
+1	Hình 10.5. Các tổn thương vùng hậu môn	115
+1	Hình 10.6. Thăm khám hậu môn bằng dụng cụ	115
+1	Hình 10.7. Qui ước theo múi giờ trong thăm khám hậu môn trực tràng	116
+1	Hình 10.8. Thao tác thăm khám trực tràng bằng ngón tay	116
+1	Hình 10.9. Thăm đường rò bằng que	117
+1	Hình 10.10. Định luật Goodsall	117
+1	Hình 10.11. Phân loại rò hậu môn theo Park	117
+1	Hình 11.1. Bảng đo thị lực	120
+1	Hình 11.2. Tổn thương hệ thống thị giác	121
+1	Hình 11.3. Đèn soi đáy mắt	122
+1	Hình 11.4. Đáy mắt bình thường	122
+1	Hình 11.5. Khám phản xạ ánh sáng	122
+1	Hình 11.6. Sơ đồ hướng hoạt động cơ mắt	123
+1	Hình 11.7. Sự phân bố cảm giác của dây thần kinh tam thoa	124
+1	Hình 11.8. Khám phản xạ giác mạc	124
+1	Hình 11.9. Vị trí giải phẫu các cơ nhai	125
+1	Hình 11.10. Khám phản xạ cằm	125
+1	Hình 11.11. Hình ảnh của người liệt dây thần kinh VII	125
+1	Hình 11.12. Khám vận động cơ mặt	126
+1	Hình 11.13. Nghiệm pháp nghe âm thoa	126
+1	Hình 11.14. Rinne’s test	127
+1	Hình 11.15. Weber’s test	127
+1	Hình 11.16. Khám dây thần kinh số IX	128
+1	Hình 11.17. Khám cơ ức đòn chũm	128
+1	Hình 11.18. Khám cơ thang	128
+1	Hình 11.19. Bệnh nhân bị liệt dây XII	129
+1	Hình 12.1. Các dụng cụ khám phản xạ gân cơ, cảm giác	132
+1	Hình 12.2. Khám cảm giác đau	133
+1	Hình 12.3. Khám cảm giác tư thế khớp	133
+1	Hình 12.4. Dụng cụ âm thoa	134
+1	Hình 12.5. Khám cảm giác nhận biết chữ viết	134
+1	Hình 12.6. Các điểm khám phản xạ gân cơ chi trên	135
+1	Hình 12.7. Cách khám phản xạ gân cơ nhị đầu	136
+1	Hình 12.8. Các tư thế khám phản xạ gân cơ tam đầu	136
+1	Hình 12.9. Khám phản xạ trâm quay	136
+1	Hình 12.10. Khám phản xạ gân cơ tứ đầu đùi	137
+1	Hình 12.11. Cách khám phản xạ gối tư thế nằm	137
+1	Hình 12.12. Các cách khám phản xạ gối tư thế ngồi và nghiệm pháp Jendrassik	138
+1	Hình 12.13. Các cách khám phản xạ gân gót	138
+1	Hình 12.14. Các vị trí khám phản xạ da	138
+1	Hình 12.15. Cách khám phản xạ da gan bàn chân (tìm dấu Babinski)	139
+1	Hình 14.1. Giấy ghi điện tâm đồ	150
+1	Hình 14.2. Cách định chuẩn biên độ	150
+1	Hình 14.3. Các kiểu định chuẩn biên độ	151
+1	Hình 14.4. Các chuyển đạo ngoại biên	151
+1	Hình 14.5. Các chuyển đạo trước ngực	151
+1	Hình 14.6. Các thành phần của sóng điện tim	152
+1	Hình 14.7. Thay đổi sóng R và sóng S ở các chuyển đạo trước ngực	153
+1	Hình 14.8. Cách tính nhịp tim	155
+1	Hình 14.9. Cách tính trục QRS	156
+1	Hình 15.1. Máy phun khí dung	161
+1	Hình 15.2. Cấu tạo bình xịt định liều	163
+1	Hình 15.3. Dụng cụ phun không buồng đệm	164
+1	Hình 15.4. Kỹ thuật phun không buồng đệm	165
+1	Hình 15.5. Kỹ thuật phim có buồng đệm không mặt nạ	165
+1	Hình 15.6. Kỹ thuật phun có buồng đệm có mặt nạ	166
+1	Hình 15.7. Cách nhận biết lượng thuốc còn lại trong bình bằng cách thả vào nước	167
+1	Hình 15.8. Bình xịt định liều kèm thiết bị đếm liều	167
+1	Hình 15.9. Các loại bình hít bột khô	167
+1	Hình 16.1. Tư thế chụp sau trước – PA	172
+1	Hình 16.2. Tư thế chụp trước sau – AP	173
+1	Hình 16.3. Sự khác nhau giữa mức độ hít vào khi chụp X-quang ngực thẳng	174
+1	Hình 16.4. Qui ước màu trong phim X-quang	174
+1	Hình 16.5. Các vùng trên phim X-quang ngực thẳng	175
+1	Hình 16.6. Hình ảnh đường thở trên phim X-quang ngực thẳng	176
+1	Hình 16.7. Tỉ lệ bóng tim/lồng ngực	177
+1	Hình 16.8. Bóng tim hình chai nước (Water bottle)	177
+1	Hình 16.9. Bóng tim hình giọt nước	177
+1	Hình 16.10. Các viền bóng tim	178
+1	Hình 16.11. Meniscus sign trong tràn dịch màng phổi	178
+1	Hình 16.12. Dấu Silhouette sign	179
+1	Hình 16.13. Tràn khí dưới da vùng cổ, tràn khí trung thất	179
+1	Hình 16.14. Dày dính màng phổi	180
+1	Hình 16.15. Tràn khí màng phổi (P)	180
+1	Hình 16.16. Bóng khí đỉnh phổi	180
+1	Hình 16.17. Khối áp-xe phổi với mực nước-hơi	180
+1	Hình 16.18. Khối u cạnh rốn phổi (T)	180
+1	Hình 16.19. Liềm hơi dưới hoành	181
+1	Hình 16.20. Hạch rốn phổi (T) phì đại	182
+1	Hình 16.21. Các cấu trúc bất thường ngoài cơ thể	182
+1	Hình 17.1. Các thời điểm rửa tay	184
+1	Hình 17.2. Các bước rửa tay thường quy	184
+1	Hình 17.3. Các thao tác của rửa tay vô khuẩn	187
+1	Hình 17.4. Các thao tác mặc áo choàng vô khuẩn	188
+1	Hình 17.5. Các thao tác cởi áo choàng	188
+1	Hình 17.6. Thao tác mặc áo choàng mang găng vô khuẩn có người phụ	189
+1	Hình 17.7. Thao tác tự mang găng vô khuẩn	190
+1	Hình 17.8. Thao tác tháo găng	191
+1	Hình 18.1. Cấu trúc sợi chỉ	194
+1	Hình 18.2. Thời gian tan sợi chỉ	195
+1	Hình 18.3. Cấu tạo kim phẫu thuật	196
+1	Hình 18.4. Cấu tạo đuôi kim	196
+1	Hình 18.5. Hình dạng thân kim	196
+1	Hình 18.6. Cấu tạo mũi kim	197
+1	Hình 18.7. Các hình dạng kim phẫu thuật	197
+1	Hình 18.8. Thông tin bao chỉ phẫu thuật	197
+1	Hình 18.9. Mũi đơn khâu da	199
+1	Hình 18.10. Mũi Blair – Donati khâu da	199
+1	Hình 18.11. Mũi chữ “U” khâu da	199
+1	Hình 18.12. Mũi khâu liên tục đơn giản (Simple Continuous Sutures)	200
+1	Hình 18.13. Mũi khâu liên tục có khóa (Continuous Lock Sutures)	200
+1	Hình 18.14. Mũi khâu liên tục đệm ngang (Continuous Horizontal Mattress Sutures)	200
+1	Hình 18.15. Mũi khâu chéo liên tục (Gross Sutures)	201
+1	Hình 18.16. Mũi khâu liên tục dưới da	201
+1	Hình 18.17. Mũi khâu đơn dưới da	201
+1	Hình 18.18. Mũi khâu lộn mép	202
+1	Hình 18.19. Mũi khâu vòng	202
+1	Hình 18.20. Mũi khâu chịu lực	202
+1	Hình 18.21. Cột chỉ bằng dụng cụ	203
+1	Hình 18.22. Cột chỉ bằng tay (cách 1)	203
+1	Hình 18.23. Cột chỉ bằng tay (cách 2)	204
+1	# DANH MỤC BẢNG Trang Bảng 2.1. Thông tin thu thập được từ việc quan sát vẻ mặt người bệnh	14
+1	Bảng 2.2. Thông tin thu thập được từ việc quan sát và bắt tay người bệnh	14
+1	Bảng 2.3. Nguyên nhân gây thiếu máu	20
+1	Bảng 2.4. Phân biệt tím trung ương và tím ngoại vi	21
+1	Bảng 2.5. Nguyên nhân gây vàng da	21
+1	Bảng 2.6. Tiêu chuẩn thừa cân và béo phì dựa theo BMI	23
+1	Bảng 2.7. Bảng khảo sát mức độ ảnh hưởng đến vấn đề suy dinh dưỡng	24
+1	Bảng 2.8. Nguyên nhân suy dinh dưỡng	25
+1	Bảng 2.9. Nguyên nhân gây béo phì	25
+1	Bảng 2.10. Nguyên nhân gây mất nước cơ thể	26
+1	Bảng 2.11. Phân độ phù	27
+1	Bảng 3.1. Tần số mạch theo tuổi	36
+1	Bảng 3.2. Tiêu chuẩn huyết áp người trên 18 tuổi (Theo JNC VII-2003)	40
+1	Bảng 3.3. Tiêu chuẩn huyết áp theo Hiệp hội tăng huyết áp Anh Quốc (BHS)	41
+1	Bảng 3.4. Thang điểm Glasgow	42
+1	Bảng 6.1. Chức năng hệ tuần hoàn	62
+1	Bảng 6.2. Các bước khám tim	63
+1	Bảng 7.1. Các tiếng thở ở phổi	86
+1	Bảng 13.1. Các giá trị của công thức máu	142
+1	Bảng 15.1. Tiện lợi và bất tiện của từng loại khí dung	160
+1	Bảng 16.1. Dấu chứng phân biệt tư thế AP hay PA	175
+1	Bảng 16.2. Dấu chứng phân biệt bên T hay P	176
+1	Bảng 18.1. Phân loại chỉ phẫu thuật theo tính tan	193
+1	Bảng 18.2. Thời gian tan và lực giữ mô của các loại chỉ	194
+1	Bảng 18.3. Độ lớn của sợi chỉ giảm dần	195

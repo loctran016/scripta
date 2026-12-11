@@ -1,0 +1,2201 @@
+{
+  "version": 1,
+  "settings_key": "6eb51f177da40b5c0fde8c29ef51a890642c5caacbabb222149b288d1df2bd6e",
+  "pages": {
+    "1": {
+      "hash": "401865fec336dd214927cadc12a5ec05fac5ff40",
+      "len": 161,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:44+00:00"
+    },
+    "2": {
+      "hash": "4544471b4e47e5f419dda13711c605d48ad9f9db",
+      "len": 1114,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ebook→book",
+        "fanpage→manage",
+        "doctorplus"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "3": {
+      "hash": "9bd709197f838ac07d7e641a6e949240ff7b4182",
+      "len": 261,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "4": {
+      "hash": "75e84e985759f1284ee372b4df4ef09021e4491c",
+      "len": 3012,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "5": {
+      "hash": "7f3bc2ccf642d0e0139d8d9993e6f59208ab2401",
+      "len": 1695,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "6": {
+      "hash": "fbc7a54a503c8278059533f69d1456c37865478b",
+      "len": 2108,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "7": {
+      "hash": "231b6bcd4684d172af54d774581ceb853e4613e7",
+      "len": 4561,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "8": {
+      "hash": "86e38edadf147cd7d15bb8323dc56c0762afd843",
+      "len": 3936,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "9": {
+      "hash": "79a039b3b4eff877891606554986ff44837764e1",
+      "len": 4025,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "10": {
+      "hash": "bc5709ee02c32ef5319d6c0932ec6dfb2ca2c756",
+      "len": 3835,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ziczac→zigzag"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "11": {
+      "hash": "f291ba03e470cad1ebf7aedc4c95b19fbd0d665f",
+      "len": 4060,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "12": {
+      "hash": "889b984793c7d8c12defb6706917cedbb7b593ae",
+      "len": 3517,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "13": {
+      "hash": "d83b1f822b412e8d4c5b17e3ffee098eca5dbbd7",
+      "len": 4974,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "14": {
+      "hash": "3653ca145fb862e347f437bc0211ff06ba5ecfc9",
+      "len": 2850,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "15": {
+      "hash": "e8f0eca6912b711e14fee3a3e751c511012fae5c",
+      "len": 3072,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "16": {
+      "hash": "5a04135b83f0659bd39b89878e63b41ba0212de0",
+      "len": 1206,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "17": {
+      "hash": "74610c2a6d2186b7b6a493bda315235dcbbe8d7f",
+      "len": 1174,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "18": {
+      "hash": "0c4f36be3cbaf3ff183a3a2bf032fd2c51390ea6",
+      "len": 1803,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "19": {
+      "hash": "f8252a5caf8b12fa58848dcec8c3cd0931492133",
+      "len": 2219,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "20": {
+      "hash": "a12c3b5fde12f183d4fb782f8f3b29d8b8ecf198",
+      "len": 1715,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bensing→sensing"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "21": {
+      "hash": "08c811481833f318b24e33248792636793cf2242",
+      "len": 1461,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "22": {
+      "hash": "f4a6d8772e502ec63083b79cc59d5bf2fa153d82",
+      "len": 1766,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "23": {
+      "hash": "1eaf9d997afca3abf1ddf784a79284bb7f20731f",
+      "len": 1821,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "24": {
+      "hash": "133452d552624a610a3f5297c1b0fe1eed06169d",
+      "len": 1771,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "25": {
+      "hash": "53efa9fa60408fc9f5bd374bbc8f6b19d50f9dfa",
+      "len": 2162,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "26": {
+      "hash": "a4ef1a7457b4b9c4af872f2e7057894e70c90f99",
+      "len": 2783,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "27": {
+      "hash": "124ffcb36a58e832825f9eb8136a2e23eda75842",
+      "len": 1870,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "haes→has",
+        "bickley→buckley",
+        "szilagyi"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "28": {
+      "hash": "c75e59a91e2645ceac8dc05061145b8b9dd02e31",
+      "len": 1769,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "29": {
+      "hash": "7fe31b3d9c0677e03c1b05b1a819a4433ca99057",
+      "len": 2337,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "30": {
+      "hash": "d04052add4bdd074dd90a955d566afb58c21754d",
+      "len": 2388,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "31": {
+      "hash": "6ea8bff275598d7bcc02a4e89a4e64e088b6d691",
+      "len": 1709,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "32": {
+      "hash": "841b0d20ebb69550dd2230571cd3c0f34dc63b67",
+      "len": 958,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "neron→neon"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "33": {
+      "hash": "a08019610d5bc3f5869c6352377144127598b4ab",
+      "len": 741,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "34": {
+      "hash": "6561476e74379ede80d1d31bdb53fff1de187eee",
+      "len": 1459,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "35": {
+      "hash": "b85d84ac2f6c6300c2cce23b9409c94ee695dea7",
+      "len": 1598,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "folic→frolic"
+      ],
+      "checked_at": "2026-12-11T12:12:45+00:00"
+    },
+    "36": {
+      "hash": "0fe03da571e6816a02c568b42d01321d57deee3a",
+      "len": 1950,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "bilirubin",
+        "caroten→carotene"
+      ],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "37": {
+      "hash": "4b287372121e3af152fd3c2ee27c3b78a1f12f60",
+      "len": 2662,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bilirubin",
+        "tyrosin→tyrosine"
+      ],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "38": {
+      "hash": "69fe4a3051dac02dcea107253b37586b3ad509ef",
+      "len": 2057,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ceton→cyton",
+        "urê"
+      ],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "39": {
+      "hash": "8c930e09f84250cff78579733a4e0e3b24de638a",
+      "len": 2294,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "40": {
+      "hash": "cd21d1d3f177bdcd72f81a9079f4085a69370bf0",
+      "len": 2103,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hypogonadism"
+      ],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "41": {
+      "hash": "71f98910b3ad2286505011bfc7418cfaea9f304d",
+      "len": 2600,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:12:46+00:00"
+    },
+    "42": {
+      "hash": "6e578265f12ebd17bbf285a5b4ef7c2482cc117e",
+      "len": 1378,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "natri→nature",
+        "angiotensin",
+        "aldosteron→aldosterone"
+      ],
+      "checked_at": "2026-12-11T12:12:47+00:00"
+    },
+    "43": {
+      "hash": "8d8b1a776eb6def00588a3b4beb6c873de04a191",
+      "len": 2158,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "histamin→histamine",
+        "bradykinin",
+        "cytokine→cytosine"
+      ],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "44": {
+      "hash": "69d4ea9ec3a2428451eda2fdaab7ec7c89cbca86",
+      "len": 1658,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "45": {
+      "hash": "3c49b8ede0647b98f71b3bece0d6924c632e57c9",
+      "len": 742,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bickley→buckley",
+        "szilagyi"
+      ],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "46": {
+      "hash": "68aa6c2773042ced5a75a92678e34925f1fb5b37",
+      "len": 2072,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "47": {
+      "hash": "095f97cc0f68c40db634bda74a323b9c67b4338b",
+      "len": 1675,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ure→are",
+        "morphin→morphine",
+        "cholinergic"
+      ],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "48": {
+      "hash": "54d7e23f58cd11ed9f46f54241b42c42596966c2",
+      "len": 1017,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "chonic→chronic"
+      ],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "49": {
+      "hash": "496df7be71e7a67846125b71cac072979e5ab6a1",
+      "len": 1112,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:48+00:00"
+    },
+    "50": {
+      "hash": "036caa419c4fafacb3f4db14d3586c4110b4a598",
+      "len": 2354,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "histamin→histamine",
+        "suxathonium"
+      ],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "51": {
+      "hash": "dde2ac33015da257e617d78818d52a7ea8e5378f",
+      "len": 1492,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cafein→caffein"
+      ],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "52": {
+      "hash": "3fd879482791673d9275fb37b7666eb0687902b3",
+      "len": 1798,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "53": {
+      "hash": "516d2a61c83e3150ef4df01c9dbf86ef86c44e65",
+      "len": 910,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "54": {
+      "hash": "911c0f3fd83d1718c3f8df67fbb697975e41e681",
+      "len": 2497,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "55": {
+      "hash": "15f8b9289d772272facca0642fad222a550b7810",
+      "len": 1300,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "56": {
+      "hash": "c123b20ee53ffbaaaa0e5f597c97e65cf778d33b",
+      "len": 1808,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "papilledema",
+        "fundal→fungal"
+      ],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "57": {
+      "hash": "ec860fbfb491aecec230bd715b873f900a04572a",
+      "len": 1998,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cafe→café"
+      ],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "58": {
+      "hash": "0fb7116d47bc222797ea026aef9029b262ad98d9",
+      "len": 1623,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bickley→buckley",
+        "szilagyi"
+      ],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "59": {
+      "hash": "7d548b945ae67bab7d0d890ff9f1c16d8cfdf3c8",
+      "len": 1688,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:49+00:00"
+    },
+    "60": {
+      "hash": "39de5e394b1caa8f12deb21ff0ad74fc18350cd3",
+      "len": 1442,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amydale→amygdala"
+      ],
+      "checked_at": "2026-12-11T12:12:50+00:00"
+    },
+    "61": {
+      "hash": "addeab12f9a4d52e5277165f9924dddc6bad1d5b",
+      "len": 1809,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:50+00:00"
+    },
+    "62": {
+      "hash": "3ff8b759d2945428fc0e77ccf512261f7cdcbfe7",
+      "len": 1836,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "basedow→based"
+      ],
+      "checked_at": "2026-12-11T12:12:50+00:00"
+    },
+    "63": {
+      "hash": "ff33c977548b4b496ad10cbfd21b11e85b05dee4",
+      "len": 1459,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hach (thiếu dấu?)",
+        "hormon→hormone"
+      ],
+      "checked_at": "2026-12-11T12:12:50+00:00"
+    },
+    "64": {
+      "hash": "e45da55563e3a12b0e87d0dbf42afa99b02ba4b0",
+      "len": 1548,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:50+00:00"
+    },
+    "65": {
+      "hash": "381f7abc809c84111e327dff593f178a9d2edc91",
+      "len": 1837,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bickley→buckley",
+        "szilagyi",
+        "sabiston",
+        "multicolumn",
+        "textbf→text"
+      ],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "66": {
+      "hash": "1b2a874efd4ef58f9391cc246a44dc8f9604eef8",
+      "len": 2091,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "67": {
+      "hash": "2bbb65c992d34a54a09db1817e42edc3e709ef72",
+      "len": 1382,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "68": {
+      "hash": "57696c6e0b51f68cc157beead70597b5469fd6a2",
+      "len": 1227,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "69": {
+      "hash": "08b5e56ea7ffd0c4d6bbd8d69f83a7735f76cff9",
+      "len": 1515,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "70": {
+      "hash": "24b16bd950c69010b7a451601a26e5c393340f77",
+      "len": 1421,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "71": {
+      "hash": "c074a33558ad5b735d128c5b66f6c57fec5e40b6",
+      "len": 2136,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "buerger→burger"
+      ],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "72": {
+      "hash": "390b3af52a0b77eca3668ac7f7deeb6c8b4fed17",
+      "len": 1624,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:51+00:00"
+    },
+    "73": {
+      "hash": "5757198be053f9f47f2f4084ed8e80694b4d86e1",
+      "len": 820,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "trendelenburg",
+        "garrot→carrot"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "74": {
+      "hash": "59b04532c00a464ac16645d71169c782dcd7afbf",
+      "len": 1368,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garrot→carrot",
+        "neel→need"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "75": {
+      "hash": "c60791ea8b601d63e19f92e2c879f24146df85c4",
+      "len": 1229,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "76": {
+      "hash": "2adcfaf8e933961f8e60768c49fcf055ff57bf4a",
+      "len": 1490,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "77": {
+      "hash": "f99c76afe839aeb031ba752f507ee13f9f9ddd8d",
+      "len": 2395,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hormon→hormone"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "78": {
+      "hash": "b6dc9f2baaf30655bf6ff1b25a12b258a90dc41c",
+      "len": 1564,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "79": {
+      "hash": "cffaf34b9b93d23bd1f2d9b949fee07caccfef66",
+      "len": 904,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "80": {
+      "hash": "52ab5fb4d0298683ef4e9fe0ce90efb6d0ea6a50",
+      "len": 441,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xanthelasma"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "81": {
+      "hash": "149274a34d501a54673a37beb13f9eaf95478d23",
+      "len": 1257,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "82": {
+      "hash": "592e23f16a6bed7ca4d9a76ffd03202bfa0e0ee2",
+      "len": 2184,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "83": {
+      "hash": "91b3fb769ec7f8888318bcb98cc0b0da7116f1f6",
+      "len": 1291,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "84": {
+      "hash": "517cb66ba3acfc2e9a00414de4a5f9a016132938",
+      "len": 1921,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "85": {
+      "hash": "fa3ac12dfa3c5a3866d24e91414de2668774f85c",
+      "len": 1633,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "milimet→millet"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "86": {
+      "hash": "6253b598a69f18b51eb1ecb4eed49a2df7c6e0f9",
+      "len": 1649,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "87": {
+      "hash": "1b7a6cf8c27cc7411bf993d4da610581798de697",
+      "len": 1010,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "neel→need"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "88": {
+      "hash": "83dee96dd0da60a4bfe7b1f2dda9ada039a4c8b8",
+      "len": 1502,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "89": {
+      "hash": "9dc166ba0d364d1bd18eeaab3e9fed8dd28a401c",
+      "len": 1951,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "90": {
+      "hash": "3a2c0bc7b2f8d2d30cbbc8b9a929ea5c66815e01",
+      "len": 580,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "91": {
+      "hash": "bf29d905fb7104b1190d32b0d4c5732d0c12f444",
+      "len": 1448,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "92": {
+      "hash": "cf20d77357f209a5a906856fb632f2eb929c2188",
+      "len": 1571,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "nicotin→nicotine"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "93": {
+      "hash": "c6bb5394a9d030c3e410b7f52b830cceac01ac80",
+      "len": 1165,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "94": {
+      "hash": "c8037c98331acea3eccfe35d050622cc5a7289f9",
+      "len": 1569,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "95": {
+      "hash": "4390762ea265a7138e4dbd8154cf54b3281b3bb8",
+      "len": 1599,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "96": {
+      "hash": "b8770fbd3451c48d8fa794f323275c326950a58e",
+      "len": 1619,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "97": {
+      "hash": "081588cdacc8582584f97fa576a9792703b2b1c6",
+      "len": 1240,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "98": {
+      "hash": "4866b9bbc6609b664b2baa20ad1470f4f01e17f9",
+      "len": 889,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "99": {
+      "hash": "02ed9fab57c44d784d4ce3e2cedb92e8737b298d",
+      "len": 1563,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "100": {
+      "hash": "33f782a1dd0e087473f76268980848512327cb54",
+      "len": 2630,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "101": {
+      "hash": "094f099c4a50d705245610b62e06e331273b2f63",
+      "len": 2505,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "neel→need"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "102": {
+      "hash": "d1aa6e07542152def26a0f35ad8d6b50c6eefbca",
+      "len": 1154,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "103": {
+      "hash": "076d49adb54a7f70f59feae47c9bc9a98539fdaf",
+      "len": 1333,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "netter→better"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "104": {
+      "hash": "475e59f9620f1f00525e437ba5196fa7a21122b5",
+      "len": 1381,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "gynecomastie→gynecomastia",
+        "lympho→lymph"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "105": {
+      "hash": "7aa7971f1d4728d1551c4ec29bc0392da6ec2a56",
+      "len": 1683,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "106": {
+      "hash": "24f81081607effeed84d159202c7e317ebe7582b",
+      "len": 1293,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ziczac→zigzag"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "107": {
+      "hash": "0bf9d65518945ab81ffd83765fe9491b0977bdfb",
+      "len": 1980,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lympho→lymph",
+        "netter→better"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "108": {
+      "hash": "4eec5a5a21ae032480ea4644310a86d941c6c216",
+      "len": 1713,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "109": {
+      "hash": "947f9de07e38ae7263a07568e52923db3a7159f9",
+      "len": 1889,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "neel→need"
+      ],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "110": {
+      "hash": "f463dd0a2f65121c87010bf35d95c57798e9456f",
+      "len": 1248,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "111": {
+      "hash": "8c2931c765ffd4ded7b4e2e1ca452795593248df",
+      "len": 1468,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "112": {
+      "hash": "726f994f4b0a93956bf9eae54b0af014a436c27a",
+      "len": 1145,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "113": {
+      "hash": "5af4a38895a0cc299f206616ecb3e90a24f8d26b",
+      "len": 830,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "114": {
+      "hash": "2a5be142129735069bcb1b07033510ebaa2f20ec",
+      "len": 1542,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "115": {
+      "hash": "f894fc1ac8d26666f2341c1457b5b5263179697a",
+      "len": 945,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "116": {
+      "hash": "31befc15114c4e62add39cce5e25340f5d4d73ec",
+      "len": 1666,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "117": {
+      "hash": "1651ad34a0fc6fa7286915d34ae2b02dd26b14dc",
+      "len": 975,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "118": {
+      "hash": "908953ef27ff400fa210babb86da60316ff8d729",
+      "len": 1206,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "119": {
+      "hash": "85f26e2e962a75d29ccea2feb93986a6f7cf54bb",
+      "len": 1218,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:52+00:00"
+    },
+    "120": {
+      "hash": "9f285c24e85bbe00852328ac7586253754afaa0d",
+      "len": 2252,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amip→amid"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "121": {
+      "hash": "425c28248309bec8ac25c67da8105451830767d1",
+      "len": 1695,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "122": {
+      "hash": "50dd2680612547637c4737a052c8ef205d930874",
+      "len": 1145,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "epigastric→epigastrium"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "123": {
+      "hash": "c4b55aaf9d457f686b664aae9674e86eb3a3a874",
+      "len": 1266,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "124": {
+      "hash": "3eb405915d896bec91d1ac2175033037972797d9",
+      "len": 942,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hasler→hauler"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "125": {
+      "hash": "5af69215864271275e4097e59d649bb8abdd9f14",
+      "len": 1428,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "126": {
+      "hash": "e704e7adb01a496d49f672fe9f0e5f080f9e39be",
+      "len": 1243,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "127": {
+      "hash": "e3b384d8d94daa20b61ba1f69ac0e7838030eaec",
+      "len": 1415,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "128": {
+      "hash": "6c67c4d104f8319452162ff097771d31ee0b2f9f",
+      "len": 1363,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "129": {
+      "hash": "85f0d2bdb333faf77e475ab049ab695b3bac69e8",
+      "len": 1389,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "130": {
+      "hash": "7d13168470616f59325f92592a3c47bfe80800fb",
+      "len": 1103,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "131": {
+      "hash": "430566972664902567c8ba2b0d5bf8e088859fb0",
+      "len": 1693,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "132": {
+      "hash": "e72bd8b36508644529d96bc77753a9f37bc39e0d",
+      "len": 675,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "133": {
+      "hash": "3cda4b2352f168f13fd04628fe73ba945abcd580",
+      "len": 1366,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dugdale→dundalk",
+        "internert→internet"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "134": {
+      "hash": "6c9803317d50b40c0703e95d700303b3a09fc234",
+      "len": 1709,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "135": {
+      "hash": "435751b083dabe656bc665664ff08e4fae8c0a6f",
+      "len": 1874,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hysterie→hysteria"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "136": {
+      "hash": "5ba4d0d9d9ed7f2387b73af5dcf30d12e9af8d0c",
+      "len": 1985,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "137": {
+      "hash": "fcf69b064fabe19b57c291f0efc10bc8cd7e935e",
+      "len": 1679,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "138": {
+      "hash": "dba9ebdac96a418f45ef134ec9f8ec2d093b733e",
+      "len": 1846,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "139": {
+      "hash": "ecf93eb256fe423a9694caf7b06b773940227d58",
+      "len": 1125,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "140": {
+      "hash": "dc6c63b2b8c0dd0ebc2ed6df9450f708c1d47348",
+      "len": 637,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "141": {
+      "hash": "47e0e25ef45627481f4e9679f93415178712f557",
+      "len": 1926,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "tíc"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "142": {
+      "hash": "6f3e4e355ff1dbe5d00daea11db0ce18a14da71a",
+      "len": 1511,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "rinne→rinse"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "143": {
+      "hash": "46a23c90a3306787e71a9aa89ed24f89a2992778",
+      "len": 1474,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "144": {
+      "hash": "738df70c5e15a6d8e17b38e713f54daf38df5402",
+      "len": 768,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "145": {
+      "hash": "3a7775b53d242632f7116931d51e882807793ff3",
+      "len": 1600,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "146": {
+      "hash": "24d454d4a15261402c8f4f6a0898f0e13dac8a41",
+      "len": 1692,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "147": {
+      "hash": "f26dca2153d3394d52a1d57b980830d7ec353c2f",
+      "len": 1110,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "148": {
+      "hash": "e642c8c79b310d502b5d72156c426615375e8e2d",
+      "len": 1351,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "149": {
+      "hash": "9c1f464ea33b0a8ba32e3fc461cb4ae3ae927774",
+      "len": 1512,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "150": {
+      "hash": "a13fe2b23d5d9f91dfe85aa686d8973c250a03cb",
+      "len": 1150,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "151": {
+      "hash": "1061a7347df37ae75c9e5086d45f4258f2222515",
+      "len": 528,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "152": {
+      "hash": "234f3099b3f34bc5201d9a933837707df13ac4aa",
+      "len": 1033,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "153": {
+      "hash": "aa3ead00b15b6e8c4d2c19535d015feb3e75746f",
+      "len": 761,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "154": {
+      "hash": "f5ba63a84229adb5d7a206a09003483ceafdc66b",
+      "len": 1169,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "155": {
+      "hash": "a27db08226989e31d0966d6b7349b764f9d0538e",
+      "len": 1495,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "156": {
+      "hash": "582bc53d4571c12d0f4519204c11e86eb7bfe669",
+      "len": 1557,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bilan→milan"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "157": {
+      "hash": "9582f05cf04dc83561d4e7ef7e672736d60b6820",
+      "len": 1837,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lympho→lymph"
+      ],
+      "checked_at": "2026-12-11T12:12:53+00:00"
+    },
+    "158": {
+      "hash": "5d6f00eda9d5983b4f3b45acb32f22fb0d872f70",
+      "len": 2119,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "folic→frolic",
+        "femtolit",
+        "thalassemie"
+      ],
+      "checked_at": "2026-12-11T12:12:54+00:00"
+    },
+    "159": {
+      "hash": "15e4b1592a2ee402f59fd2ead67249d122690c04",
+      "len": 2600,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "urê",
+        "bilirubin",
+        "urobilinogen",
+        "cetone→acetone"
+      ],
+      "checked_at": "2026-12-11T12:12:55+00:00"
+    },
+    "160": {
+      "hash": "f723d2c0dc9238ca39ad43bbdb58dab22a2c7788",
+      "len": 2625,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "betadine→betaine",
+        "microalbumin",
+        "coli→cold",
+        "nitrat→nitrate",
+        "nitrit→nitric"
+      ],
+      "checked_at": "2026-12-11T12:12:56+00:00"
+    },
+    "161": {
+      "hash": "ebea158f0284eda5043a57e6249611d69978baea",
+      "len": 2910,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "calci→cali",
+        "acide→aside",
+        "oxalique→oblique",
+        "urique→unique",
+        "urate→rate",
+        "mmol→mom"
+      ],
+      "checked_at": "2026-12-11T12:12:56+00:00"
+    },
+    "162": {
+      "hash": "82a17ebcefc2f6b23b1c84a22bdd273ec740336f",
+      "len": 1807,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "mmol→mom",
+        "creatinin→creatinine",
+        "neel→need"
+      ],
+      "checked_at": "2026-12-11T12:12:56+00:00"
+    },
+    "163": {
+      "hash": "aa1a3571b5b587297892b59ed818d29ccd986501",
+      "len": 534,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:56+00:00"
+    },
+    "164": {
+      "hash": "c043f43e2fd6aad3391f45f175b7068184f07f10",
+      "len": 1915,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:12:56+00:00"
+    },
+    "165": {
+      "hash": "a8bea9f6e4b08c3051d76d4b8d5df6b44e0a881f",
+      "len": 1797,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "milivolt→millivolt"
+      ],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "166": {
+      "hash": "65bd693504345b39c6a460229c190edbc890abcd",
+      "len": 1153,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "167": {
+      "hash": "9a1000e41c3d922d08946b05c77a5de5e1b83879",
+      "len": 1583,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "168": {
+      "hash": "112cdae6af3efd9bb6a724eacc9a71ee1626e727",
+      "len": 1455,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "169": {
+      "hash": "28b14acd2a9b649bb8501265957041262e2ac6e1",
+      "len": 1229,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "170": {
+      "hash": "fdf93e2fe347d08e7430b40a1f0d9781c885165b",
+      "len": 1606,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "171": {
+      "hash": "f77a7d613ad10f7da2d4ba9b6bd2e8bf63d38676",
+      "len": 1213,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "172": {
+      "hash": "871f3c5f455e1b01d8d9aa638ed6a97be9e9ec7f",
+      "len": 603,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "yanowitz"
+      ],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "173": {
+      "hash": "3a07db8e4676a971be9e38d26612d9dd7d37bec9",
+      "len": 792,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:07+00:00"
+    },
+    "174": {
+      "hash": "af802f3a1437f543873b0fcbe756854c40946bf7",
+      "len": 2220,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "corticoide"
+      ],
+      "checked_at": "2026-12-11T12:32:08+00:00"
+    },
+    "175": {
+      "hash": "eda6f2ab23d548bb13efdbe657923e0e1fe00302",
+      "len": 2382,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "corticoide"
+      ],
+      "checked_at": "2026-12-11T12:32:08+00:00"
+    },
+    "176": {
+      "hash": "03d16ebbf19fe053780fec8a6d85f5f56550beae",
+      "len": 2155,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "salbutamol",
+        "terbutalime",
+        "ipratropium"
+      ],
+      "checked_at": "2026-12-11T12:32:10+00:00"
+    },
+    "177": {
+      "hash": "64a764b391c8de05c59c603de7e55989f003f30f",
+      "len": 2143,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "natri→nature",
+        "ventoline→ventolin",
+        "bricanyl",
+        "atrovent",
+        "natrichloride→trichloride",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:32:11+00:00"
+    },
+    "178": {
+      "hash": "8ed255c6a159095b0d0191244a275629a9664d99",
+      "len": 2047,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "surfactan→surfactant",
+        "hydrofluoroalkane"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "179": {
+      "hash": "074dd3dddcaf0ab044fcd8e9b368fd10da34914f",
+      "len": 1547,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ventoline→ventolin"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "180": {
+      "hash": "0cd156217d927ac2d0e211bffacb9d96732c4171",
+      "len": 1434,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "corticoides"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "181": {
+      "hash": "f7e8b6f529c364ffe1d45ec894a669fe44fc56f4",
+      "len": 1449,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "182": {
+      "hash": "b6d36762caf9e7709076fd0505197e0ab0f7f264",
+      "len": 1347,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "184": {
+      "hash": "df7fb577cb7c250504e62b952341c0994f5dbd49",
+      "len": 1627,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "185": {
+      "hash": "1b02bc4c5f9c182c0388fadbbf8f6ebd1326db5a",
+      "len": 1583,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "186": {
+      "hash": "6716065b5a28c7fe0d99c33a5a89c5fe22eac9db",
+      "len": 1313,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "187": {
+      "hash": "9d0b0da4b49543d6e509428f9865423cb3b98510",
+      "len": 2027,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "188": {
+      "hash": "376377f5c945fccf7874251cd7ab294f32b2e0d9",
+      "len": 1943,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "189": {
+      "hash": "eb0886d27855aedea7f247ba3c81cbb26a9a63d4",
+      "len": 1725,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "190": {
+      "hash": "3767679c91d16ba53dae4a0105da48332b321a63",
+      "len": 2258,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "191": {
+      "hash": "79a3029c479f54f173115495611ffcd846638887",
+      "len": 1676,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "192": {
+      "hash": "f486d5557944cdded18bc549a8cc27d61d8ae8fa",
+      "len": 1458,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "shmoo→shoo"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "193": {
+      "hash": "9fb286624d8ea29188548fce4a4291f64d202166",
+      "len": 1493,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "194": {
+      "hash": "50e7fc256a3522613c59c43ab0473c895dcae376",
+      "len": 1020,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "195": {
+      "hash": "d6701b681aab0d0e0185e4e64d7e7e9b1052bcba",
+      "len": 1040,
+      "repeat": true,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "196": {
+      "hash": "59c88642c6c66fa416d54756f84ba9cd2d947ff9",
+      "len": 1649,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "calci→cali",
+        "lympho→lymph"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "197": {
+      "hash": "12570bccead6b8e9cf4897112cd3dc701085c993",
+      "len": 577,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "instrumentations→instrumentation"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "198": {
+      "hash": "69a7b6b82636cfe212127df025337aa6c41184f5",
+      "len": 1919,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "spp→spy"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "199": {
+      "hash": "0c97d68cf2ad45b84e7c218f736b7fe68e2e3cb2",
+      "len": 1537,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "200": {
+      "hash": "aeaf8667aad5e3c2411f70823e60b7889c40739b",
+      "len": 2321,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "gant→want"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "201": {
+      "hash": "57b60ea372a11b706aa8bbf72d27de58a00fdb7c",
+      "len": 1869,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "202": {
+      "hash": "a442e78623e7658ea654b84907df74fc64b72a12",
+      "len": 1398,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "kocher→kosher"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "203": {
+      "hash": "4f7fb023dcd5333e8dc188db173d98dabeec71df",
+      "len": 1169,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "204": {
+      "hash": "1361b5366e86cd4462a2daad045d8906c1eef248",
+      "len": 1504,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "kocher→kosher"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "205": {
+      "hash": "fdab0f5d06b484bb76f8377ad95e5d201aca51f1",
+      "len": 591,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "206": {
+      "hash": "dd821f43a551379650c855a70c17360d7e8c5e21",
+      "len": 395,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "györgy"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "207": {
+      "hash": "5e665a2fad253fe1d9ac744a65ae88e61b4df040",
+      "len": 865,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "208": {
+      "hash": "06e034409927dfe1a342c1eaf84c62d768a2e94a",
+      "len": 1412,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vicryl→viral"
+      ],
+      "checked_at": "2026-12-11T12:32:13+00:00"
+    },
+    "209": {
+      "hash": "ab682c77186f7a03d16151dd878a80546577772d",
+      "len": 1144,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "polyglycolic"
+      ],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "210": {
+      "hash": "10f3dea8d3ace1ad83c2056caa208d1a531236d6",
+      "len": 1507,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "prolene→propene"
+      ],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "211": {
+      "hash": "2456231836320976cae6aa186011a9779a7a289f",
+      "len": 1195,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "212": {
+      "hash": "bfe597824bbb684bb76f4ca8d436bb054ce211db",
+      "len": 1241,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "213": {
+      "hash": "fdbbf8b307d60f08afdde1288fd826c9c1378923",
+      "len": 1647,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "214": {
+      "hash": "b86b142ae8380ab2d76ab8e8ea8d7f54aa85fb42",
+      "len": 901,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "215": {
+      "hash": "251af42d24bdce366c408d27c831392489986909",
+      "len": 1431,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "216": {
+      "hash": "19acf1acc97b7334c5026d255b4dc02d39e51738",
+      "len": 458,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "217": {
+      "hash": "3a9dc3a36cb157de9bc977aa24ba55f0d6619ee5",
+      "len": 1426,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "218": {
+      "hash": "492133e0af185494a0b030a9c62badd32299e8c1",
+      "len": 195,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "219": {
+      "hash": "237852914f008a5396f077a085acfa339f23774c",
+      "len": 954,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "220": {
+      "hash": "a8071999036ebea6aae894588f01140b7601827a",
+      "len": 516,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T12:32:14+00:00"
+    },
+    "221": {
+      "hash": "6b7cff35a88569cca84cc885ed6854e67f747ab7",
+      "len": 873,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cnxuatbanyhoc",
+        "gmail→mail"
+      ],
+      "checked_at": "2026-12-11T12:32:15+00:00"
+    }
+  }
+}

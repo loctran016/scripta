@@ -1,0 +1,121 @@
+# Báo cáo kiểm tra chất lượng
+
+Đánh dấu `[x]` sau khi đã rà soát trang tương ứng.
+
+- [ ] Trang 1 — trang ngắn <!-- hash:c8249afcbfac5a3e911aab29891cc653a23e0b9e -->
+- [ ] Trang 12 — chính tả: "uhm→uh" <!-- hash:ad32c9d923e03cd6fa9304b19e8993fa7c5c8872 -->
+- [ ] Trang 21 — chính tả: "vaccin→vaccine" <!-- hash:205ad002a8156ae603da0e249eeab72f53d63846 -->
+- [ ] Trang 28 — chính tả: "oxy→ox" <!-- hash:cf9a9c5a7fa916dba1a9d2cbd0b3a6f218d91ec5 -->
+- [ ] Trang 42 — chính tả: "parabol→parasol" <!-- hash:c02649563ba362802a13aa257085ec1befe973cb -->
+- [ ] Trang 44 — chính tả: "amíp" <!-- hash:22bfa569d1d60089cc04c449e9195d5c47ac460b -->
+- [ ] Trang 78 — chính tả: "proten→proven", "urê" <!-- hash:2df9520e2bdfe8830225e61fa8815e6b7376114e -->
+- [ ] Trang 83 — chính tả: "zona→zone" <!-- hash:57221708969511b6e0da5204ad6279be984fe71c -->
+- [ ] Trang 91 — chính tả: "lympho→lymph" <!-- hash:cacd661f1a4479923806052bf178f6d7bdad8d44 -->
+- [ ] Trang 94 — chính tả: "lympho→lymph" <!-- hash:f07103868888ac429b3248357839e4c159c35505 -->
+- [ ] Trang 99 — chính tả: "oxy→ox" <!-- hash:4dc1adf48b5b2b5b7c478dc118b82905028622c0 -->
+- [ ] Trang 110 — chính tả: "xxx→six" <!-- hash:caa4a7117235b5ec4b30476b9761c0a1d5de7080 -->
+- [ ] Trang 113 — chính tả: "macrolides", "cyclin→cycling" <!-- hash:170e2354fde94f7fb282835da440c993836f2df0 -->
+- [ ] Trang 120 — chính tả: "eartips→parties", "clic→click", "clắc" <!-- hash:40a22aece4f41addf81b026ff8e8f71196dcdbab -->
+- [ ] Trang 122 — chính tả: "milimet→millet" <!-- hash:dcecc8a5a596076ed2ca35d47bf4d17bff02dd14 -->
+- [ ] Trang 133 — chính tả: "amip→amid" <!-- hash:12fd57ab645f407d53a76b82d8c4b3361f9932a9 -->
+- [ ] Trang 138 — chính tả: "chevassu→crevasse" <!-- hash:b545fff2ccd5d11ce5adef1fad09c4fa92980eed -->
+- [ ] Trang 139 — chính tả: "sebileau", "chevassu→crevasse" <!-- hash:cf53b5c5b41a75110cb93185e74a6f16745be748 -->
+- [ ] Trang 146 — chính tả: "polip→polio" <!-- hash:1fcb0ead272d421f9ffcd4c44842df4ff76c8f56 -->
+- [ ] Trang 150 — chính tả: "vaccin→vaccine" <!-- hash:f01eb5931a9f6e2c6b749072b39a9c506ea2bc35 -->
+- [ ] Trang 153 — chính tả: "centimet→centimes" <!-- hash:28ba3b6a58bfe72214a06e4d27feb3615b83636d -->
+- [ ] Trang 165 — chính tả: "lugol→lugo", "parafin→paraffin" <!-- hash:c391ef356d4d570bf7506ed5928c796cb12bf031 -->
+- [ ] Trang 166 — chính tả: "parafin→paraffin", "polype→polyps", "parafine→paraffine" <!-- hash:7f141fdc7f67790eb341bff075cd43d03a1724fc -->
+- [ ] Trang 170 — chính tả: "centimet→centimes" <!-- hash:d8793fba42146743c2caba3e8bb7aa887ad04e90 -->
+- [ ] Trang 180 — chính tả: "oxy→ox" <!-- hash:9bc8bc629d93d29fe336677b64ac6d470dd9b68b -->
+- [ ] Trang 184 — chính tả: "amygdale→amygdala", "amidan→maidan" <!-- hash:e5fcfe038ef5f46536930343ece8598ecf2240fc -->
+- [ ] Trang 185 — chính tả: "amygdale→amygdala" <!-- hash:8fbdda76aa052d6cb048c25672a49d49663429eb -->
+- [ ] Trang 187 — chính tả: "parafin→paraffin" <!-- hash:b42218a76a8cec2da43c05cc18364e27638639a5 -->
+- [ ] Trang 188 — chính tả: "amydal→amytal" <!-- hash:435156eca411aa3a400eada80c6910b4d335a786 -->
+- [ ] Trang 189 — chính tả: "parafin→paraffin" <!-- hash:8dc4616500f42b50c6aeea31ecc4c1d321eccca5 -->
+- [ ] Trang 190 — chính tả: "parafin→paraffin" <!-- hash:c003ec7dabffe025fa323e17a84289db433e3c7c -->
+- [ ] Trang 195 — chính tả: "oxy→ox" <!-- hash:2a583331211be22ef9b1649cdd8b0900ec345354 -->
+- [ ] Trang 196 — chính tả: "oxy→ox" <!-- hash:a07afb6eb4e74fe5ac62d9a9e505555d3917c3e9 -->
+- [ ] Trang 197 — chính tả: "digoxin→dioxin" <!-- hash:b19b9c5a525bd5a2715358c9cbbef397defd3a59 -->
+- [ ] Trang 198 — chính tả: "angiotensin", "bêta", "oxy→ox" <!-- hash:9831401e53c00df0dd5af54e01821a6d98fd9218 -->
+- [ ] Trang 207 — chính tả: "loxemi→noemi" <!-- hash:657ee9971aa9d6a54c439784477337d25d1eed32 -->
+- [ ] Trang 209 — chính tả: "lơxemi" <!-- hash:1c5eab6d36db9a095e604dec4cfa56c6cbf8f62f -->
+- [ ] Trang 213 — chính tả: "schoenlein", "lơxemi" <!-- hash:7d190f7fad2ba0d6d6bddc4e8e12f0ca3df853dc -->
+- [ ] Trang 214 — chính tả: "cafe→café" <!-- hash:659a19888c678089f55c350b7e895680f12ae5ee -->
+- [ ] Trang 215 — chính tả: "kernig→kerning", "brudzinski→brzezinski" <!-- hash:0641c713ea38b6fc5a89c6c3fd7a37495184a2d8 -->
+- [ ] Trang 219 — chính tả: "oxy→ox" <!-- hash:3050d8af31c2b7f4d8cf569ad18efdb0790087d1 -->
+- [ ] Trang 220 — chính tả: "galeal→galea" <!-- hash:3139cd206a7e64fc642ef4d4174920ae4301a679 -->
+- [ ] Trang 225 — chính tả: "oxy→ox" <!-- hash:40b317d64548b84cceb6e5f9c62589d6b321d496 -->
+- [ ] Trang 231 — chính tả: "lidocain→lidocaine", "xylocain" <!-- hash:ceb05c01fcc638a5eb034aead39411cc26cebc6b -->
+- [ ] Trang 233 — chính tả: "amidan→maidan" <!-- hash:60c70307ac67a62c039cb9db14a58d08ef02d352 -->
+- [ ] Trang 234 — chính tả: "clar→car" <!-- hash:6cd613b4ade860a2c4b1c8d7315de3cab4a6b111 -->
+- [ ] Trang 235 — chính tả: "xylocain", "oxymetazolin" <!-- hash:b327e8defd80ececb394dac296242e7e1c4d5777 -->
+- [ ] Trang 237 — chính tả: "oxy→ox", "xylocain", "sulfarin→sulfuric" <!-- hash:7c7be20d3e08d5b0fcd45dfd669788a0987ee7f6 -->
+- [ ] Trang 238 — chính tả: "clar→car" <!-- hash:b3a09e6dc99919a1c8c648ab8ec5b03d38856b4c -->
+- [ ] Trang 240 — chính tả: "oxy→ox", "aconitine→aconite" <!-- hash:ab6723a3df74ed1a5aaa2c065c9d5ffe20d005da -->
+- [ ] Trang 241 — chính tả: "aiway→away" <!-- hash:e17e5b3bb048efd5d524ffc662b317f98d047741 -->
+- [ ] Trang 242 — chính tả: "oxy→ox" <!-- hash:fc1f2437eb0f28b6f09567dcf248ad745d9dd2be -->
+- [ ] Trang 243 — chính tả: "uỡn", "oxy→ox" <!-- hash:7162185176b1affb923ee82792a456a106610263 -->
+- [ ] Trang 244 — chính tả: "oxy→ox" <!-- hash:be49dc42890d1b73b7acc7d78cb2a9bd61f6861f -->
+- [ ] Trang 245 — chính tả: "vasopressin", "lidocain→lidocaine", "amiodaron", "magiê" <!-- hash:ba90eb47b53844ca6ba40b9922418cbcab5f4585 -->
+- [ ] Trang 247 — chính tả: "catherter→catheter", "seldinger→slinger" <!-- hash:dc3658decc40c7c9e0a0f8f104652e89a6c64962 -->
+- [ ] Trang 248 — chính tả: "xilanh→xian", "xylanh→dylan", "heparine→heparin", "chlorhexedine", "betadine→betaine", "lippincott" <!-- hash:d3fc3ca195d2ee5282cd1a897137cde878f238cc -->
+- [ ] Trang 249 — chính tả: "chlorhexidine", "betadin→retain" <!-- hash:a64a0b77138411d80b07a02396f713277a4d8c90 -->
+- [ ] Trang 250 — chính tả: "lippincott", "chlorhexidine", "betadin→retain" <!-- hash:d03fd16c428960803847bcf39f02def78ad7fb45 -->
+- [ ] Trang 251 — chính tả: "catherter→catheter", "xylanh→dylan" <!-- hash:ca9e68edd8e31617739de16eeec8b35756c5b322 -->
+- [ ] Trang 252 — chính tả: "catherter→catheter" <!-- hash:779012876d3759492036096e7fc0f60337d9082b -->
+- [ ] Trang 254 — chính tả: "benzodiazepine" <!-- hash:6203ed323d07c6e189f8044882408953a4395fd0 -->
+- [ ] Trang 261 — chính tả: "bilirubin", "cephalosporin", "fluoroquinolone" <!-- hash:b0bba71d6e41ffbfb495b3b79e9c63416f3a525c -->
+- [ ] Trang 262 — chính tả: "xylanh→dylan", "lidocain→lidocaine", "chlorhexidine" <!-- hash:e3af8ad54be1cbacf54c383f4c13f36cf3e4159f -->
+- [ ] Trang 263 — chính tả: "bệnhđược", "xylanh→dylan" <!-- hash:2cb7935c538883e159731ed6be488c925a32f0f9 -->
+- [ ] Trang 282 — chính tả: "trívừa" <!-- hash:ca255901bca6cb36500404709cb6441ed53fc481 -->
+- [ ] Trang 291 — chính tả: "garô", "mèche" <!-- hash:afaaa3717fd4228ba15649b142429844cd38a4c4 -->
+- [ ] Trang 292 — chính tả: "bétadin", "povidin→providing", "garô" <!-- hash:2c1268aea42386b1b3b67ff218f2f54f2a4de946 -->
+- [ ] Trang 293 — chính tả: "garô" <!-- hash:7f1f5162d048bcc84285b58b28401814a9ef63dc -->
+- [ ] Trang 294 — chính tả: "garô" <!-- hash:08b86907eb79ef46695e6e0b53642dffd4b90869 -->
+- [ ] Trang 295 — chính tả: "garô", "scarpa→scarp" <!-- hash:5086506bed2454d31fdef408992f029629cc8eab -->
+- [ ] Trang 296 — chính tả: "garô" <!-- hash:287ae16afc8faf1b14250a9e6e1aeec441427e98 -->
+- [ ] Trang 297 — chính tả: "garô", "garo→gary" <!-- hash:176202a75ff9803b82f918bb67e7af468fdc43b6 -->
+- [ ] Trang 298 — chính tả: "garô" <!-- hash:0c45759c8a272467b45af20b6c0564f64019f4c3 -->
+- [ ] Trang 299 — chính tả: "xquang→huang" <!-- hash:751d963f4e408587b867cacc03a508e15163907e -->
+- [ ] Trang 300 — chính tả: "xyclocain" <!-- hash:1066903ce8c88a44cc8540c66d45d93d7b074273 -->
+- [ ] Trang 302 — chính tả: "cuengf→cueing" <!-- hash:dc887fdb2f87bf81cd121acfb9b5b92bdcd89f2b -->
+- [ ] Trang 304 — chính tả: "cucngf→cuing" <!-- hash:0b3f8881ad94a2f3c7c28b7e2e6132ecee310c07 -->
+- [ ] Trang 308 — chính tả: "xylocain" <!-- hash:d68af45ce95e6bccd7728d946ef95d571641a972 -->
+- [ ] Trang 312 — chính tả: "syring→spring" <!-- hash:65ec2099910d0c8b826718e295aa75a6585224a6 -->
+- [ ] Trang 313 — chính tả: "syring→spring" <!-- hash:b9f04e8cd74edd1f5e9ebc4525d82478c7972612 -->
+- [ ] Trang 314 — chính tả: "syring→spring" <!-- hash:2e914be1387326b733fdeb44bcebff0503ca9090 -->
+- [ ] Trang 315 — chính tả: "corticoid→cricoid" <!-- hash:f9b8dd3e3608857a80d85faeb82c6917dc1bb7e9 -->
+- [ ] Trang 316 — chính tả: "betadine→betaine" <!-- hash:779b69f50d0b0cef34599f6164840e5e075052a2 -->
+- [ ] Trang 336 — chính tả: "bệnhcó", "betadine→betaine", "parafin→paraffin", "lidocain→lidocaine", "betadin→retain" <!-- hash:fcb716a880bc4660c983ee15a323668da2aa1fc2 -->
+- [ ] Trang 338 — chính tả: "lidocain→lidocaine", "parafin→paraffin" <!-- hash:984e3e19807f2d12e1ec9bd61d72f80fb722144a -->
+- [ ] Trang 340 — chính tả: "oxy→ox", "ambu→ambo", "canuyl→cancel" <!-- hash:1399a910615c6564b6c43c4a5622305973feac3e -->
+- [ ] Trang 341 — chính tả: "ambu→ambo", "oxy→ox", "combitube", "canuyl→cancel" <!-- hash:40c9ef3750141410f2155476c9fbd73785c89acf -->
+- [ ] Trang 342 — chính tả: "canuyl→cancel" <!-- hash:9e76c35c0fa330021f60b04fadf9ce534541efc0 -->
+- [ ] Trang 343 — chính tả: "oxy→ox", "ambu→ambo", "canuyl→cancel" <!-- hash:9d7f5fc2a0dbea335cf7c5eec1449b4a7e8c8bb0 -->
+- [ ] Trang 344 — chính tả: "lidocain→lidocaine", "mandrin→mandarin", "pince→since", "canuyl→cancel", "oxy→ox" <!-- hash:f8c84a04c3f1b77e151f18f09afe35d484e6d97d -->
+- [ ] Trang 345 — chính tả: "oxy→ox", "combitube" <!-- hash:7634d447bbf8f59ada99669201411fd24af41611 -->
+- [ ] Trang 347 — chính tả: "oxy→ox", "ambu→ambo", "canuyl→cancel", "lidocain→lidocaine", "canul→canal" <!-- hash:f28ce2128629b7f131178f4ea63dc48c3815250d -->
+- [ ] Trang 348 — chính tả: "oxy→ox", "ambu→ambo" <!-- hash:6b75f69c9c74eb246d5703637219ccb680c6506b -->
+- [ ] Trang 349 — chính tả: "oxy→ox" <!-- hash:4839b4828b4d88e123c75f69020133c86bb68679 -->
+- [ ] Trang 357 — chính tả: "pince→since" <!-- hash:a33b4517b3902e7bbdf0e6ac27867dc1abcb6b80 -->
+- [ ] Trang 358 — chính tả: "vicryl→viral", "rapide→rapid" <!-- hash:2f2f84140e96260d7be8ff1e5c43ab9dfaa8f5d6 -->
+- [ ] Trang 362 — chính tả: "iode→code" <!-- hash:48233a6aecb45deb0a55e7194d20c6108695b931 -->
+- [ ] Trang 364 — chính tả: "oxy→ox", "pince→since", "nartibicarbonat" <!-- hash:c0d31d89b9986132521ebbf933caf21348a54fcd -->
+- [ ] Trang 365 — chính tả: "oxy→ox" <!-- hash:309897946ccf55c9771cdafacc00effcf380f851 -->
+- [ ] Trang 366 — chính tả: "oxy→ox" <!-- hash:62b71d0b2ef1ea284fe8fae91d9315fa827e5056 -->
+- [ ] Trang 367 — chính tả: "lactac→lactic", "natribicacbonat" <!-- hash:e67ae1b12039eb2a4893c22c64a7c1d5f4269e0d -->
+- [ ] Trang 368 — chính tả: "oxy→ox" <!-- hash:01f0682e9e01044fe38631a983d6340f82ac7466 -->
+- [ ] Trang 371 — chính tả: "oxy→ox" <!-- hash:04c6e2752931b0327b8090e3257c12eb3b24ae83 -->
+- [ ] Trang 372 — chính tả: "oxy→ox" <!-- hash:7fd550a5b2989a9c729c1128e2556587b3b0a6e5 -->
+- [ ] Trang 376 — chính tả: "seduxen→seduce" <!-- hash:d20f62b14d73ac528caba6549f9ecb150bb76370 -->
+- [ ] Trang 380 — chính tả: "oxy→ox" <!-- hash:fdf9038aded5116ead4b841d566fd88bf5f13395 -->
+- [ ] Trang 381 — chính tả: "oxy→ox", "thiopental", "ketamin→retain", "fentanyl→fontanel", "morphin→morphine", "atracurium" <!-- hash:b5f4459c838d15ef2ca3f4e51fe91ce69ea15017 -->
+- [ ] Trang 383 — chính tả: "oxy→ox" <!-- hash:acc5a4724babe68f3ba3c380c2081d443e09ab2a -->
+- [ ] Trang 384 — chính tả: "oxy→ox" <!-- hash:86f5deba0f6965449e260889e90ec651e94d2424 -->
+- [ ] Trang 387 — chính tả: "nelaton→relation" <!-- hash:e22ba324766670acdd343c2153076ecd1af83d39 -->
+- [ ] Trang 388 — chính tả: "nelaton→relation" <!-- hash:97fb33d04a7ab8d29ac28c4f9987d14f328e2244 -->
+- [ ] Trang 390 — chính tả: "vàì", "thishc→this" <!-- hash:9951555d5ebd8dce60ae80807446b5ae33ce71de -->
+- [ ] Trang 392 — chính tả: "netter→better" <!-- hash:4cd3824a4810712c15d181c4ed76c43761f21c2a -->
+- [ ] Trang 394 — chính tả: "albu→album", "babighian", "trabalzini", "barral→barrel", "vasculaires", "des→does", "membres→members", "généraux", "urgences→urgency", "chirurgie", "vasculaire→vascular", "henretig→heretic", "sugarbaker", "krasna→krishna", "mentzer→enter", "abdominales→abdominal", "traumatiques→traumatizes", "urbano→urban", "ginès", "harirson→harrison", "harkness→darkness", "seidel→side", "dains→pains", "nephrotic→nephritic", "nephrology→nephology", "keane→kane", "fyler→flyer", "asensio→ascension", "trunkey→turnkey", "tintinalli", "cydulka", "meckler→heckler" <!-- hash:137f3317aceab8a1bacc0bccbbf0ba7b6f066f6e -->
+- [ ] Trang 395 — chính tả: "pactical→practical", "kliegman→legman", "karlsen→karen", "eduational→educational", "albertine→albertite", "mouthon→mouton", "guillevin", "sémiologie", "médicale", "première", "édition", "hémorragique", "louanne→luanne", "cassidy→classify", "magnin→again", "dystocique", "ellenby→allenby", "moshe→mosh", "simmon→summon", "pericardiocentesis", "phibbs→gibbs", "maintenace→maintenance", "eigh→high", "rhul→raul", "rignault→renault", "vasculaire→vascular", "des→does", "membres→members", "chirurgicales", "feins→veins" <!-- hash:4c90b9960cf4b26f6f81b009ceebe4453a9f25d7 -->
+- [ ] Trang 396 — chính tả: "sabiston", "schaal→shall", "foeto→feet", "pelvienne", "mécanique", "obstétricales", "schrier→scarier", "seidel→side", "mosby→mosey", "feins→veins", "nephrotic→nephritic", "izatt→matt", "yanagisawa", "zavagli" <!-- hash:aec7ae16e144b75009808688884c2e44cab0283a -->

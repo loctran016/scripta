@@ -1,0 +1,43 @@
+1	Bài 1. HỘI CHỨNG MẠCH VÀNH MẠN	1
+1	*Hoàng Văn Sỹ, Nguyễn Đình Quốc Anh* Bài 2. HỘI CHỨNG MẠCH VÀNH CẤP	43
+1	*Trương Quang Bình, Nguyễn Trường Duy* Bài 3. TĂNG HUYẾT ÁP	85
+1	*Châu Ngọc Hoa, Nguyễn Ngọc Thanh Vân* Bài 4. BỆNH CƠ TIM NGUYÊN PHÁT	114
+1	*Châu Ngọc Hoa, Nguyễn Đức Khánh* Bài 5. VIÊM CƠ TIM	143
+1	*Tạ Thị Thanh Hương, Trần Hòa* Bài 6. HẸP VAN ĐỘNG MẠCH CHỦ	165
+1	*Võ Thành Nhân* Bài 7. HỞ VAN HAI LÁ	195
+1	*Hoàng Văn Sỹ* Bài 8. HẸP VAN HAI LÁ	223
+1	*Tạ Thị Thanh Hương* Bài 9. BỆNH MÀNG NGOÀI TIM	249
+1	*Hoàng Văn Sỹ, Nguyễn Đình Quốc Anh* Bài 10. VIÊM NỘI TÂM MẠC NHIỄM KHUẨN	279
+1	*Hoàng Văn Sỹ, Trần Cao Cường* Bài 11. BỆNH TIM BẨM SINH Ở NGƯỜI LỚN	322
+1	*Hoàng Văn Sỹ, Trần Thanh Tuấn* Bài 12. SUY TIM	354
+1	*Châu Ngọc Hoa, Nguyễn Ngọc Thanh Vân* Bài 13. BỆNH LÝ ĐỘNG MẠCH CHỦ	383
+1	*Trần Hòa, Vũ Hoàng Vũ* Bài 14. BỆNH ĐỘNG MẠCH NGOẠI BIÊN	426
+1	*Hoàng Văn Sỹ* Bài 15. TĂNG ÁP PHỔI	464
+1	*Châu Ngọc Hoa, Lê Hoài Nam* Bài 16. THUYÊN TẮC HUYẾT KHỐI TĨNH MẠCH	485
+1	*Hoàng Văn Sỹ* Bài 17. U TIM	525
+1	*Hoàng Văn Sỹ, Đặng Vạn Phước* Bài 18. CÁC RỐI LOẠN NHỊP TIM THƯỜNG GẶP	549
+1	*Hoàng Văn Sỹ, Nguyễn Minh Kha* Bài 19. TỔNG QUAN VỀ CÁC THIẾT BỊ ĐIỆN TRONG ĐIỀU TRỊ BỆNH LÝ TIM MẠCH	594
+1	*Hoàng Văn Sỹ* Bài 20. CÁC THĂM DÒ GẮNG SỨC KHÔNG XÂM LẤN TRONG TIM MẠCH	620
+1	*Hoàng Văn Sỹ* Bài 21. ĐIỆN TÂM ĐỒ TRONG CÁC HỘI CHỨNG LOẠN NHỊP TIM DI TRUYỀN	672
+1	*Hoàng Văn Sỹ, Nguyễn Minh Kha* Bài 22. ĐÁNH GIÁ CHỨC NĂNG TIM BẰNG SIÊU ÂM TIM	707
+1	*Hoàng Văn Sỹ, Trần Kim Trang* Bài 23. TỔNG QUAN VỀ THÔNG TIM	753
+1	*Hoàng Văn Sỹ, Lý Quang Sang* Bài 24. PHÙ PHỔI CẤP DO TIM	781
+1	*Đinh Hiếu Nhân* Bài 25. HỒI SỨC CẤP CỨU NGƯNG TIM – NGƯNG THỞ	799
+1	*Trương Phi Hùng* Bài 26. CÁC PHƯƠNG TIỆN TRONG HỒI SỨC TIM MẠCH	821
+1	*Đặng Vạn Phước, Trần Hòa, Trương Phi Hùng* Bài 27. ĐIỀU TRỊ RỐI LOẠN LIPID MÁU	860
+1	*Trương Quang Bình, Trần Thanh Tuấn* Bài 28. THUỐC KHÁNG ĐÔNG	885
+1	*Trương Quang Bình, Trần Công Duy* Bài 29. TƯƠNG TÁC THUỐC TRONG TIM MẠCH	916
+1	*Đinh Hiếu Nhân* Bài 30. BỆNH TIM MẠCH VÀ THAI KÌ	937
+1	*Trương Phi Hùng* Bài 31. ĐÁNH GIÁ TIÊN PHẪU VÀ QUẢN LÝ CHU PHẪU NGUY CƠ TIM MẠCH TRONG PHẪU THUẬT NGOÀI TIM	970
+1	*Hồ Huỳnh Quang Trí* Bài 32. COVID-19 VÀ BỆNH LÝ TIM MẠCH	988
+1	*Hoàng Văn Sỹ, Trần Đại Cường* BẢNG TRA TỪ	1020
+1	# 6 TIM MẠCH HỌC huyết áp và nguy cơ biến cố. Điện tâm đồ gắng sức không có giá trị chẩn đoán ở người bệnh có bất thường điện tâm đồ ảnh hưởng đến sự thay đổi đoạn ST khi gắng sức như block nhánh trái, hội chứng Wolff-Parkinson-White, ST chênh xuống ≥ 0,1 mV trên điện tâm đồ lúc nghỉ, đang điều trị digitalis.⁴ **Bảng 1.3.** Giá trị của các thăm dò chẩn đoán hội chứng mạch vành mạn⁷ | Phương pháp thăm dò | Độ nhạy (%) | Độ đặc hiệu (%) | Điện tâm đồ gắng sức | 45 – 50 | 85 –	90
+1	Siêu âm tim gắng sức thể lực | 80 – 85 | 80 –	88
+1	SPECT gắng sức thể lực | 73 – 92 | 63 –	87
+1	Siêu âm tim gắng sức dobutamin | 79 – 83 | 82 –	86
+1	Cộng hưởng từ gắng sức dobutamin | 79 – 88 | 81 –	91
+1	Siêu âm tim gắng sức bằng thuốc giãn mạch | 72 – 79 | 92 –	95
+1	SPECT gắng sức bằng thuốc giãn mạch | 90 – 91 | 75 –	84
+1	Cộng hưởng từ gắng sức bằng thuốc giãn mạch | 67 – 94 | 61 –	85
+1	Chụp cắt lớp vi tính động mạch vành | 95 – 99 | 64 –	83
+1	PET gắng sức bằng thuốc giãn mạch | 81 – 97 | 74 –	91

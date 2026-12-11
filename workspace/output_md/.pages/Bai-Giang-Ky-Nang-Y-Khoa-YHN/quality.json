@@ -1,0 +1,3985 @@
+{
+  "version": 1,
+  "settings_key": "6eb51f177da40b5c0fde8c29ef51a890642c5caacbabb222149b288d1df2bd6e",
+  "pages": {
+    "1": {
+      "hash": "c8249afcbfac5a3e911aab29891cc653a23e0b9e",
+      "len": 260,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T09:59:49+00:00"
+    },
+    "2": {
+      "hash": "c464c9bb042c6ba677cb4cef3d0fc8aae1575508",
+      "len": 1416,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T09:59:49+00:00"
+    },
+    "3": {
+      "hash": "dbb5fa42ea27509f76925f280cff2a81a359ac85",
+      "len": 1172,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "4": {
+      "hash": "74344ec6e9c6a606e73eee401bec97199a875569",
+      "len": 2721,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "5": {
+      "hash": "f51f57a3feadedcc313905c1550b320d0f0cadf9",
+      "len": 2555,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "6": {
+      "hash": "427cf93bda322b88a163214b5b5131d5e4e31de0",
+      "len": 2692,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "7": {
+      "hash": "6c2d63316e27a7cf7018e553b8bd3180668aeb70",
+      "len": 3002,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "8": {
+      "hash": "8211441e8f4aee9ef1c6162ba0bf58e46c148043",
+      "len": 2679,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "9": {
+      "hash": "ceab230ca2b4b8548647634fc8ae919c052f1ebc",
+      "len": 2657,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "10": {
+      "hash": "f1d8db6ba6e4fbf4720086d697627296e043ebd6",
+      "len": 1818,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "11": {
+      "hash": "8c9fb23667dc022e993d73e170bcd0bfa9b3c23c",
+      "len": 1778,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "12": {
+      "hash": "ad32c9d923e03cd6fa9304b19e8993fa7c5c8872",
+      "len": 2584,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "uhm→uh"
+      ],
+      "checked_at": "2026-12-11T10:06:08+00:00"
+    },
+    "13": {
+      "hash": "06b5a97754ba94e44931d9b8aabbed0c8929b402",
+      "len": 2517,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "14": {
+      "hash": "00e69128680a9f22a7823b56166d6c9448b1520c",
+      "len": 2406,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "15": {
+      "hash": "72707e612f4f60f7bb8e2f713002cf023c808718",
+      "len": 3058,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "16": {
+      "hash": "287bfd1c37dd5c7f75993dc63c28b88ef0b99c32",
+      "len": 2842,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "17": {
+      "hash": "32e12772ad211cd6db6e1ec80041fb5f4063c1d1",
+      "len": 2584,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "18": {
+      "hash": "205b226b41448c74fe41a5991eaea174a19f1e68",
+      "len": 2201,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "19": {
+      "hash": "facf395e0f62830d4c3969633a2309d067a34b3d",
+      "len": 2182,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "20": {
+      "hash": "8fc5ad530b03b907f7dd08206bfa306f3c40622c",
+      "len": 3635,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "21": {
+      "hash": "205ad002a8156ae603da0e249eeab72f53d63846",
+      "len": 2804,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vaccin→vaccine"
+      ],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "22": {
+      "hash": "90cca8c5e85d7fd58bb7cd87cdab455d6aba0e33",
+      "len": 3078,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "23": {
+      "hash": "c128e76100ebb858d1c6ed4086e2bc05cc4421bf",
+      "len": 2271,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "24": {
+      "hash": "a0f56e1e460f4b2d647c4e3459cfd8c32c0ba2d4",
+      "len": 3345,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "25": {
+      "hash": "bfcd7dec4aeaaa3b5830d5e33fe2de4490780403",
+      "len": 2763,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "26": {
+      "hash": "46e7720978c29ebad29aab9361ed6953226f1962",
+      "len": 2336,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "27": {
+      "hash": "2084ca422cee9676a3dd8b933b24f1d4586e7cc9",
+      "len": 2810,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "28": {
+      "hash": "cf9a9c5a7fa916dba1a9d2cbd0b3a6f218d91ec5",
+      "len": 2635,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T10:12:36+00:00"
+    },
+    "29": {
+      "hash": "af79ab864477788b8f249687c4a58692dee090f9",
+      "len": 2940,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:23:03+00:00"
+    },
+    "30": {
+      "hash": "4959fd0caff46b5cd72231fc711c7068ba7eb05a",
+      "len": 1340,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:23:03+00:00"
+    },
+    "31": {
+      "hash": "656749dee1fd3d463cb5d42662edb18c36b3860e",
+      "len": 2025,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "32": {
+      "hash": "ebb9e372028c1880627fa24b3fb9a3927d772e3b",
+      "len": 1302,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "33": {
+      "hash": "ad3cd6d3e1435dcaf66ad3052710906eaa96f085",
+      "len": 1891,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "34": {
+      "hash": "fa94309d0477f7033ba20875f16a591b29cc067b",
+      "len": 1776,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "35": {
+      "hash": "c3b562df5eda06ec1464e4b41f103b8cf6577a7f",
+      "len": 1972,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "36": {
+      "hash": "7aa52cf16846013b3183a1f17a6b6404f673092d",
+      "len": 3415,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "37": {
+      "hash": "3a54ae3e3d63ccc73034a2a2b28015c8af819cfa",
+      "len": 2996,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "38": {
+      "hash": "522f52325813f6f7e145c813ff84378ed5542ee8",
+      "len": 1637,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "39": {
+      "hash": "c93631207a52efc0d411b93cdf692707beadfad5",
+      "len": 1311,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "40": {
+      "hash": "44738decc08a6bc5490f23d695e992f6a0248709",
+      "len": 1287,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "41": {
+      "hash": "cc4aba98f5711a70d0b561844f7668ce6d0f206a",
+      "len": 838,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "42": {
+      "hash": "c02649563ba362802a13aa257085ec1befe973cb",
+      "len": 1344,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "parabol→parasol"
+      ],
+      "checked_at": "2026-12-11T10:29:24+00:00"
+    },
+    "43": {
+      "hash": "a1d24c6bd4686a597454ba6f3e1a0876dd6a3ece",
+      "len": 1259,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "44": {
+      "hash": "22bfa569d1d60089cc04c449e9195d5c47ac460b",
+      "len": 1491,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amíp"
+      ],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "45": {
+      "hash": "a9ec7064329ab0e109f004eb92e3d83200b5e625",
+      "len": 2069,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "46": {
+      "hash": "19cb3b90f66cf0073ed2aa11d80f0a3923e90d15",
+      "len": 2039,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "47": {
+      "hash": "6912ade1f7ac7098bc9a6adab19839124e0433bc",
+      "len": 1761,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "48": {
+      "hash": "3061f3bb7f2b0236ff586a594c4409a38a7ff90a",
+      "len": 1067,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "49": {
+      "hash": "7f1aed335478b614b0722fb030056c9789f9fb8c",
+      "len": 2002,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "50": {
+      "hash": "9785e9b676a1333fd8628b16f29f93d45caa9ec2",
+      "len": 1726,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:34:58+00:00"
+    },
+    "51": {
+      "hash": "1b1ac01f6bd582795f235dab7066f476756187f5",
+      "len": 1370,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:40:17+00:00"
+    },
+    "52": {
+      "hash": "fa3f39f4151cc65e2d48963a1903b7cd361849e1",
+      "len": 2993,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:40:17+00:00"
+    },
+    "53": {
+      "hash": "b5021dee4312b276f33f33438051fc199cb84143",
+      "len": 2950,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "54": {
+      "hash": "5a7d7c1b0223d11169e29581e9e8f066d90da1de",
+      "len": 2427,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "55": {
+      "hash": "fd3cc3b5ed1fbe0043afcff1157e6e90df4d4283",
+      "len": 1952,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "56": {
+      "hash": "ed1af86908e698a763b0023071d0ad359b8b2535",
+      "len": 1430,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "57": {
+      "hash": "3ed2d4570e29746fb1b1dd59956c9ca0fcd4a984",
+      "len": 1934,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "58": {
+      "hash": "2d41dffabcf7bbae79dbdd0b3cdffaae41faff38",
+      "len": 2192,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "59": {
+      "hash": "8490b6b9d3327bb5c1e07fbaf42c5fa081582ac8",
+      "len": 2278,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "60": {
+      "hash": "20bf8cebbc415c4d7db4fffc7a5952ed61028add",
+      "len": 2291,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "61": {
+      "hash": "3f91d5f468761d7e9d16d8490bcd0721c3b97937",
+      "len": 2198,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "62": {
+      "hash": "caf738d6c6dc7d79050da5f13e8b5abf7e539dc6",
+      "len": 1631,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "63": {
+      "hash": "2c852956c25ec1b7f2f809cc60d53caa9c15bd14",
+      "len": 1959,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "64": {
+      "hash": "717aa0778d07adfddf9cd6c8bddfd3d6f966b250",
+      "len": 2015,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:46:11+00:00"
+    },
+    "65": {
+      "hash": "328095456bf8b9c9ea514c3ca46a650881771244",
+      "len": 2633,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "66": {
+      "hash": "c4bd3c2beec9c58605e9935ab166378060250315",
+      "len": 1672,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "67": {
+      "hash": "09c1acd6d6840df34379207a4f953197f59710b0",
+      "len": 2182,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "68": {
+      "hash": "e0381e417d4079f7fa4e18f3c989563f77378629",
+      "len": 2735,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "69": {
+      "hash": "15e2cb1940870b91473c3d2853dcb94e8da78c22",
+      "len": 2403,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "70": {
+      "hash": "e45ce77ecef64cc30fd16c1bd73a13b4d68922aa",
+      "len": 2212,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "71": {
+      "hash": "98f6e80de51fa59d2dc9735691199ee3967e8e6e",
+      "len": 2275,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "72": {
+      "hash": "bf7b07854f56b68994e1c2bf106c6eedc9a09420",
+      "len": 2270,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "73": {
+      "hash": "9cd083837b74efeddc2c1f8eac84707aca24553c",
+      "len": 468,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "74": {
+      "hash": "bd98f38b8ee432f57e79cd15d0759019e983953f",
+      "len": 2645,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "75": {
+      "hash": "ff8addea41abb9213c585ac6ab8530acae2b4a40",
+      "len": 2404,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "76": {
+      "hash": "8d75c970dc6452bcf4e8e7de0d3e8bd07d92b4c5",
+      "len": 2576,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "77": {
+      "hash": "3c039eaf659f1af73fbcd206c172ac5f1a33db7d",
+      "len": 2372,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "78": {
+      "hash": "2df9520e2bdfe8830225e61fa8815e6b7376114e",
+      "len": 2804,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "proten→proven",
+        "urê"
+      ],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "79": {
+      "hash": "4c4690ca3785fefdfc65b46f5444069fabbf949a",
+      "len": 2590,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "80": {
+      "hash": "f0c3090ccda1824b025cbd1a8b23d707e3eeb7d8",
+      "len": 1719,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "81": {
+      "hash": "14b10cc5933821e276dcf0a8e4d0cb7470a0416c",
+      "len": 2289,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "82": {
+      "hash": "3f79e13a47387127b8d552dbc4cc9b5ed072a59b",
+      "len": 1829,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "83": {
+      "hash": "57221708969511b6e0da5204ad6279be984fe71c",
+      "len": 1631,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "zona→zone"
+      ],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "84": {
+      "hash": "50a760528edb67b4f6e69f3b556e1e8c1d259c84",
+      "len": 1792,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "85": {
+      "hash": "654c70a69368096987cd5eb38974b669c1d538b0",
+      "len": 2398,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "86": {
+      "hash": "72f6e78f2d13c33ace20cdeb670eb518638af17c",
+      "len": 2984,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "87": {
+      "hash": "b25b6845b382559c0254e7e83c8a6b8b95fbd551",
+      "len": 2866,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "88": {
+      "hash": "b9d47181bc263b357d345030d2d89c54823fe090",
+      "len": 2345,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:56:08+00:00"
+    },
+    "89": {
+      "hash": "7f2e2ef65508ed395063d0135801e2e0322ecac9",
+      "len": 2263,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:58:27+00:00"
+    },
+    "90": {
+      "hash": "a829ee60fef94ef484413a9a7331190fbf0e5e38",
+      "len": 1651,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:58:27+00:00"
+    },
+    "91": {
+      "hash": "cacd661f1a4479923806052bf178f6d7bdad8d44",
+      "len": 1730,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lympho→lymph"
+      ],
+      "checked_at": "2026-12-11T10:58:27+00:00"
+    },
+    "92": {
+      "hash": "a0a62888da7e94911560a9bebbc17310ae590794",
+      "len": 1728,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T10:58:27+00:00"
+    },
+    "93": {
+      "hash": "bbdf1ccc0d0aba151098e8745507a645ccfc90b5",
+      "len": 2444,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "94": {
+      "hash": "f07103868888ac429b3248357839e4c159c35505",
+      "len": 1590,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lympho→lymph"
+      ],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "95": {
+      "hash": "7bf59b7069824fd1c4c29f23c61f0e314f2144e9",
+      "len": 1808,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "96": {
+      "hash": "b53cd6bbf9ed527883a2384143156a15e2aadbb7",
+      "len": 1609,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "97": {
+      "hash": "884bb9284126a27118bbec35266a83cf66d1fc89",
+      "len": 2164,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "98": {
+      "hash": "3f08ce7d59bf92ec26708816b56c16dfaf3148f6",
+      "len": 779,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "99": {
+      "hash": "4dc1adf48b5b2b5b7c478dc118b82905028622c0",
+      "len": 1592,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "100": {
+      "hash": "4e667d810fc95634d518ea909edb3046b63c7753",
+      "len": 1738,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "101": {
+      "hash": "691ed1976dbe6ba9467be584126bc60457935ff5",
+      "len": 2019,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "102": {
+      "hash": "b0e1559ed0d66383196940a8d40f0d63018add2b",
+      "len": 471,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "103": {
+      "hash": "ac00aa69484d98f81789213aead0716b0a85c350",
+      "len": 1793,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "104": {
+      "hash": "f3d58b8bc9066f633b2ea2929c043b66113ec628",
+      "len": 1677,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "105": {
+      "hash": "8b903fe520e23917fc8ed621ec0acc3e72050fbb",
+      "len": 2323,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "106": {
+      "hash": "82dcf12784e99f4f43e8cb1a54ebec755fca6ca1",
+      "len": 1105,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:06:09+00:00"
+    },
+    "107": {
+      "hash": "99898ac439a52383d800d420295545498d400069",
+      "len": 2257,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:50+00:00"
+    },
+    "108": {
+      "hash": "6ea22714e5b2d6b7fd8b06702d21bd180d5e42e6",
+      "len": 2692,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:50+00:00"
+    },
+    "109": {
+      "hash": "d2b6606388ad8d800796983a95146d86f5f26c94",
+      "len": 1381,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:50+00:00"
+    },
+    "110": {
+      "hash": "caa4a7117235b5ec4b30476b9761c0a1d5de7080",
+      "len": 3017,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xxx→six"
+      ],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "111": {
+      "hash": "500f574878d26330a63c97476b170110cae83405",
+      "len": 3134,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "112": {
+      "hash": "ecb71be36581ee1901d5b64f9dd1004112d70d51",
+      "len": 2879,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "113": {
+      "hash": "170e2354fde94f7fb282835da440c993836f2df0",
+      "len": 3246,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "macrolides",
+        "cyclin→cycling"
+      ],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "114": {
+      "hash": "86bc19b10e9eb51d347afae725c9af3122414a53",
+      "len": 2513,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "115": {
+      "hash": "8a93c30bb776f8b90756e934ab96eb74df76c0f5",
+      "len": 1816,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "116": {
+      "hash": "cc6f0b40b7c1684cc0095f766b810cf9122050a0",
+      "len": 1260,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "117": {
+      "hash": "2e5af19660035965723f60c2294c2c18103993f0",
+      "len": 2406,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "118": {
+      "hash": "8b8ee6ec0b9e6cec81c427701c912b330a6d2eec",
+      "len": 1606,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "119": {
+      "hash": "a331a80d604c0ad1556c989ac43a3df46a22af06",
+      "len": 2450,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "120": {
+      "hash": "40a22aece4f41addf81b026ff8e8f71196dcdbab",
+      "len": 2890,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "eartips→parties",
+        "clic→click",
+        "clắc"
+      ],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "121": {
+      "hash": "998251caf8406a0dd8a664a21ac772aebf876f6d",
+      "len": 1398,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:51+00:00"
+    },
+    "122": {
+      "hash": "dcecc8a5a596076ed2ca35d47bf4d17bff02dd14",
+      "len": 2617,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "milimet→millet"
+      ],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "123": {
+      "hash": "8ab7a06c8e9197d6c087447dcb857e41c089b75d",
+      "len": 1594,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "124": {
+      "hash": "301d7e96bdf755533b8ff0c9b8375052a4a21f4c",
+      "len": 1791,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "125": {
+      "hash": "bf805c4fa001dd7de142abaefd1b71b59d829b68",
+      "len": 1735,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "126": {
+      "hash": "8795304c92f9a86826bce164218e035cabe4d861",
+      "len": 1960,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "127": {
+      "hash": "fddfa1b39a51d14fddcfa06eecd7d29eee101ca5",
+      "len": 1553,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "128": {
+      "hash": "514c37b0beb8086742ae11fa86010889f18ffb55",
+      "len": 1581,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "129": {
+      "hash": "31c091ad1275a025552af5bd03c51886f4aa4d11",
+      "len": 2628,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "130": {
+      "hash": "eb8edf72437e64a6c68be2db663879421433eda7",
+      "len": 2465,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "131": {
+      "hash": "f9529a1462abb3199f922e6671623c02f639f517",
+      "len": 931,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "132": {
+      "hash": "d1a5cbb1735bcb426ae624c1d1b925bbedd557fe",
+      "len": 1870,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "133": {
+      "hash": "12fd57ab645f407d53a76b82d8c4b3361f9932a9",
+      "len": 2477,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amip→amid"
+      ],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "134": {
+      "hash": "0d88e1b0d0c64bd208719972eddd900cc35f31ba",
+      "len": 2141,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:18:52+00:00"
+    },
+    "135": {
+      "hash": "106c4f405f748ae223fe4ec0362dc51f4bd6cd1a",
+      "len": 2218,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:22+00:00"
+    },
+    "136": {
+      "hash": "deeb54e4b2a00cd0249c9ea7786a8790fe4328f0",
+      "len": 2269,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:22+00:00"
+    },
+    "137": {
+      "hash": "862657a18e96128ba914c1eb38ce7d10eae020c3",
+      "len": 1670,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:22+00:00"
+    },
+    "138": {
+      "hash": "b545fff2ccd5d11ce5adef1fad09c4fa92980eed",
+      "len": 1978,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "chevassu→crevasse"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "139": {
+      "hash": "cf53b5c5b41a75110cb93185e74a6f16745be748",
+      "len": 1121,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "sebileau",
+        "chevassu→crevasse"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "140": {
+      "hash": "82a058183c2a38b4078c47371f1a55d48b36d06e",
+      "len": 2143,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "141": {
+      "hash": "81f37c4145d4e06d5bcceb7c0046a11f26a1da36",
+      "len": 2629,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "142": {
+      "hash": "cf4d6053b6370a743e72bd4a777cdb1f2c7833eb",
+      "len": 2015,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "143": {
+      "hash": "a833ebc2d9af5382d1e9f8839f0c83bd2db7b7fb",
+      "len": 2770,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "144": {
+      "hash": "b19893dcd435a64c6f9de74d1b9e34a122611312",
+      "len": 2652,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "145": {
+      "hash": "e362a7998356a4a4257a23116fa6cfcc72361f82",
+      "len": 1317,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "146": {
+      "hash": "1fcb0ead272d421f9ffcd4c44842df4ff76c8f56",
+      "len": 1591,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "polip→polio"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "147": {
+      "hash": "d13bfce405a029b2cca998f4aa89f9ce10a80b30",
+      "len": 1626,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "148": {
+      "hash": "7bb60739955c1a72e099cb1882262639136aff19",
+      "len": 1691,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "149": {
+      "hash": "bd5f88fb50da224150c35e3e69e7f9a187866aaf",
+      "len": 2389,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "150": {
+      "hash": "f01eb5931a9f6e2c6b749072b39a9c506ea2bc35",
+      "len": 3341,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vaccin→vaccine"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "151": {
+      "hash": "1aa30d4a33d2ada9ca843a8662907de798c77e71",
+      "len": 2345,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "152": {
+      "hash": "5a7f2002b084eaa1da02cc321a9f0c68c0f3fd7b",
+      "len": 1832,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "153": {
+      "hash": "28ba3b6a58bfe72214a06e4d27feb3615b83636d",
+      "len": 1420,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "centimet→centimes"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "154": {
+      "hash": "203ac2355c8b91cdb9c8c7db9b6d7a1145ee4a73",
+      "len": 1507,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "155": {
+      "hash": "aba5ba4f7fccfc6459fb16997b572474027e6c17",
+      "len": 1692,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "156": {
+      "hash": "3cd3e02b4b19a1b968961d5d51e207da72056c1d",
+      "len": 2072,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "157": {
+      "hash": "15f023ebb7c4539fffe4272630ef1cecde2a5bec",
+      "len": 2213,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "158": {
+      "hash": "78f288b00154b171eac59c2ba7f535a6bbc3763f",
+      "len": 1888,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "159": {
+      "hash": "9c9bac6fe19a3eec3520ff84977a7825b6fa2b23",
+      "len": 2308,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "160": {
+      "hash": "79233bcd65d59fd135c640c0e8c3bb0eb1de9aca",
+      "len": 1380,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "161": {
+      "hash": "a45db3e7a7b2aec84e2ecedeca4d8ede6b5aed5d",
+      "len": 1344,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "162": {
+      "hash": "e718ff5a0eb4fa5ef1c39e70fd397d00cc8f3fa1",
+      "len": 1656,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "163": {
+      "hash": "79be3d17f45d27737f165f6acf09f17e0cb70f9b",
+      "len": 2069,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "164": {
+      "hash": "ece007df14630ec2fd29de86bf8fc34175276c64",
+      "len": 2703,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "165": {
+      "hash": "c391ef356d4d570bf7506ed5928c796cb12bf031",
+      "len": 1705,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lugol→lugo",
+        "parafin→paraffin"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "166": {
+      "hash": "7f141fdc7f67790eb341bff075cd43d03a1724fc",
+      "len": 2672,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "parafin→paraffin",
+        "polype→polyps",
+        "parafine→paraffine"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "167": {
+      "hash": "deca013bf9aaa80f91520366227f703bdde6559d",
+      "len": 2911,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "168": {
+      "hash": "48088f3333199f7dda21e8df5530f9156821c6a4",
+      "len": 1320,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "169": {
+      "hash": "6b8034a789e04ad413d1f7d7cdff79c06e621b63",
+      "len": 2977,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "170": {
+      "hash": "d8793fba42146743c2caba3e8bb7aa887ad04e90",
+      "len": 3143,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "centimet→centimes"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "171": {
+      "hash": "dcf9aa90e7037f973ab602d56211e4facdd04027",
+      "len": 3250,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "172": {
+      "hash": "0dbff8a98180aad94d3ee32980422facdbd0ad13",
+      "len": 1260,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "173": {
+      "hash": "dec6c90de5393f1bfb473af4a6285ffa8d4354c5",
+      "len": 1470,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "174": {
+      "hash": "f5c0ccbb7c7491235cf85a3159f152f12a964fca",
+      "len": 1750,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "175": {
+      "hash": "b70e5a265260ad19f9be09408b4718b56238c429",
+      "len": 2187,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "176": {
+      "hash": "3121aadcf8bd588bafa4708bba19b534fb421157",
+      "len": 2430,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "177": {
+      "hash": "84729e738c48025d0c316ee686ec77e42b0c7493",
+      "len": 2816,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "178": {
+      "hash": "3cacf40e1823741eadfae4db978bd504fa0cf23a",
+      "len": 2091,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "179": {
+      "hash": "b607abd35ad87142ebc5324f1ab068a1dfdf636a",
+      "len": 874,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "180": {
+      "hash": "9bc8bc629d93d29fe336677b64ac6d470dd9b68b",
+      "len": 1594,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "181": {
+      "hash": "9ebafa9b2c6cc4812b913adfbecf5e6db1d608c5",
+      "len": 2827,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "182": {
+      "hash": "b78dfa8497b8a6f5268f08263d3ed235fa1066af",
+      "len": 2343,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "183": {
+      "hash": "d6046b14781714de51709d4ef3726cc87476824f",
+      "len": 2812,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "184": {
+      "hash": "e5fcfe038ef5f46536930343ece8598ecf2240fc",
+      "len": 2631,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amygdale→amygdala",
+        "amidan→maidan"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "185": {
+      "hash": "8fbdda76aa052d6cb048c25672a49d49663429eb",
+      "len": 2338,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amygdale→amygdala"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "186": {
+      "hash": "9ecf26614c0495778bac83a3964f1158f09c34dc",
+      "len": 828,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "187": {
+      "hash": "b42218a76a8cec2da43c05cc18364e27638639a5",
+      "len": 1766,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "parafin→paraffin"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "188": {
+      "hash": "435156eca411aa3a400eada80c6910b4d335a786",
+      "len": 2407,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amydal→amytal"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "189": {
+      "hash": "8dc4616500f42b50c6aeea31ecc4c1d321eccca5",
+      "len": 2434,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "parafin→paraffin"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "190": {
+      "hash": "c003ec7dabffe025fa323e17a84289db433e3c7c",
+      "len": 2366,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "parafin→paraffin"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "191": {
+      "hash": "bdc84bf19d0c6a8f07b7ed0c1960fe35c2cee515",
+      "len": 1775,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "192": {
+      "hash": "5f55c1853b0c73a4a8de4664d3fece82b2fecdc8",
+      "len": 2234,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "193": {
+      "hash": "77f4717b0b3c97a5833a4175ea02a048556607dc",
+      "len": 2637,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "194": {
+      "hash": "b721203e32e571f6c0805762f7537fb0122072b4",
+      "len": 1901,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "195": {
+      "hash": "2a583331211be22ef9b1649cdd8b0900ec345354",
+      "len": 1938,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "196": {
+      "hash": "a07afb6eb4e74fe5ac62d9a9e505555d3917c3e9",
+      "len": 2689,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "197": {
+      "hash": "b19b9c5a525bd5a2715358c9cbbef397defd3a59",
+      "len": 1680,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "digoxin→dioxin"
+      ],
+      "checked_at": "2026-12-11T11:52:23+00:00"
+    },
+    "198": {
+      "hash": "9831401e53c00df0dd5af54e01821a6d98fd9218",
+      "len": 2625,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "angiotensin",
+        "bêta",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "199": {
+      "hash": "620593d1346b3b9dffaee17ba109dc1ae1069203",
+      "len": 2335,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "200": {
+      "hash": "365793ffe5655fb17d949438fcd78e56005e1c71",
+      "len": 1938,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "201": {
+      "hash": "2dd4bf73ca15729a6cc27f8c11284327f012fc80",
+      "len": 2824,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "202": {
+      "hash": "d0edba099466e3c4822d01afd50a081c6ed9a713",
+      "len": 2113,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "203": {
+      "hash": "b1dc5a75e9f3ef6562b10d6a904b6ec293d07bfd",
+      "len": 1785,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "204": {
+      "hash": "d93ed0b4877b3a449c74654c5a108dd63ebf0309",
+      "len": 2368,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "205": {
+      "hash": "bd13026aab1c9d5b71efc8ee2a85b2316eac93c1",
+      "len": 2598,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "206": {
+      "hash": "9b71483b9748ab6f1623e84f409ac0e6a9a4e788",
+      "len": 1745,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "207": {
+      "hash": "657ee9971aa9d6a54c439784477337d25d1eed32",
+      "len": 2152,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "loxemi→noemi"
+      ],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "208": {
+      "hash": "6613799908715469026e4462dbcd41916e16cce1",
+      "len": 2727,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "209": {
+      "hash": "1c5eab6d36db9a095e604dec4cfa56c6cbf8f62f",
+      "len": 2922,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lơxemi"
+      ],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "210": {
+      "hash": "08e6f56f9fed29b31fa1f1b580929604cd2de265",
+      "len": 2433,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "211": {
+      "hash": "74b6e3f1d94e948f3570d90f9fadebe2ccba33f4",
+      "len": 739,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "212": {
+      "hash": "9fdc30cfef3a46ff9519efc5869b8aadc3d9bbf9",
+      "len": 2224,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "213": {
+      "hash": "7d190f7fad2ba0d6d6bddc4e8e12f0ca3df853dc",
+      "len": 2356,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "schoenlein",
+        "lơxemi"
+      ],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "214": {
+      "hash": "659a19888c678089f55c350b7e895680f12ae5ee",
+      "len": 2700,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cafe→café"
+      ],
+      "checked_at": "2026-12-11T11:52:24+00:00"
+    },
+    "215": {
+      "hash": "0641c713ea38b6fc5a89c6c3fd7a37495184a2d8",
+      "len": 2476,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "kernig→kerning",
+        "brudzinski→brzezinski"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "216": {
+      "hash": "b121c93e6f620894d9b40eebe2797a13578b63fa",
+      "len": 2444,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "217": {
+      "hash": "442ee642e1fedda00d573bec6906979506e17cff",
+      "len": 1456,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "218": {
+      "hash": "ec57886a8e147572df43c20b0493f80e0aa69a8e",
+      "len": 1787,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "219": {
+      "hash": "3050d8af31c2b7f4d8cf569ad18efdb0790087d1",
+      "len": 1963,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "220": {
+      "hash": "3139cd206a7e64fc642ef4d4174920ae4301a679",
+      "len": 2732,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "galeal→galea"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "221": {
+      "hash": "690cbca5481d8f7d0ebce910391bf10235d96b43",
+      "len": 2519,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "222": {
+      "hash": "3b0a9dde760e21b0e2e643b4adc8490dc8a52be5",
+      "len": 1790,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "223": {
+      "hash": "21a8434278cd7f5a718f0abfd8962747df472221",
+      "len": 1193,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "224": {
+      "hash": "3c9218062a0e4207b448e7df6f74b0f8feef17d9",
+      "len": 1782,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "225": {
+      "hash": "40b317d64548b84cceb6e5f9c62589d6b321d496",
+      "len": 2378,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "226": {
+      "hash": "be80e2a5a8c9ff793a95742ea96ba8ccba41f2f1",
+      "len": 2091,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "227": {
+      "hash": "d7b13aa227a6b8ccf68d6535cd1429d810a57c7d",
+      "len": 1677,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "228": {
+      "hash": "c87ff8795ae3b4cee948768b1b9d3eb0ba0cf91d",
+      "len": 1206,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "229": {
+      "hash": "fc930990553ccacf96d9058c55ae1bb711a882f5",
+      "len": 1523,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "230": {
+      "hash": "426761e2c334a1829e5b8a9d577da7eb58ecf6ca",
+      "len": 2361,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "231": {
+      "hash": "ceb05c01fcc638a5eb034aead39411cc26cebc6b",
+      "len": 2078,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lidocain→lidocaine",
+        "xylocain"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "232": {
+      "hash": "a7d3589e85fb1ecbb5457ffbcacddf174446b276",
+      "len": 2503,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "233": {
+      "hash": "60c70307ac67a62c039cb9db14a58d08ef02d352",
+      "len": 2365,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amidan→maidan"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "234": {
+      "hash": "6cd613b4ade860a2c4b1c8d7315de3cab4a6b111",
+      "len": 1443,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "clar→car"
+      ],
+      "checked_at": "2026-12-11T11:52:25+00:00"
+    },
+    "235": {
+      "hash": "b327e8defd80ececb394dac296242e7e1c4d5777",
+      "len": 2746,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xylocain",
+        "oxymetazolin"
+      ],
+      "checked_at": "2026-12-11T11:52:26+00:00"
+    },
+    "236": {
+      "hash": "0dcf3660a55afe6a1e1632f9d6a94bcd73ee4429",
+      "len": 1862,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:26+00:00"
+    },
+    "237": {
+      "hash": "7c7be20d3e08d5b0fcd45dfd669788a0987ee7f6",
+      "len": 1238,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "xylocain",
+        "sulfarin→sulfuric"
+      ],
+      "checked_at": "2026-12-11T11:52:26+00:00"
+    },
+    "238": {
+      "hash": "b3a09e6dc99919a1c8c648ab8ec5b03d38856b4c",
+      "len": 2761,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "clar→car"
+      ],
+      "checked_at": "2026-12-11T11:52:26+00:00"
+    },
+    "239": {
+      "hash": "b3a4d867b9f367497795eda8bc57904aaa19f61a",
+      "len": 2413,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:26+00:00"
+    },
+    "240": {
+      "hash": "ab6723a3df74ed1a5aaa2c065c9d5ffe20d005da",
+      "len": 1828,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "aconitine→aconite"
+      ],
+      "checked_at": "2026-12-11T11:52:27+00:00"
+    },
+    "241": {
+      "hash": "e17e5b3bb048efd5d524ffc662b317f98d047741",
+      "len": 1845,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "aiway→away"
+      ],
+      "checked_at": "2026-12-11T11:52:27+00:00"
+    },
+    "242": {
+      "hash": "fc1f2437eb0f28b6f09567dcf248ad745d9dd2be",
+      "len": 2044,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:27+00:00"
+    },
+    "243": {
+      "hash": "7162185176b1affb923ee82792a456a106610263",
+      "len": 1435,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "uỡn",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:27+00:00"
+    },
+    "244": {
+      "hash": "be49dc42890d1b73b7acc7d78cb2a9bd61f6861f",
+      "len": 1660,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:27+00:00"
+    },
+    "245": {
+      "hash": "ba90eb47b53844ca6ba40b9922418cbcab5f4585",
+      "len": 1717,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vasopressin",
+        "lidocain→lidocaine",
+        "amiodaron",
+        "magiê"
+      ],
+      "checked_at": "2026-12-11T11:52:28+00:00"
+    },
+    "246": {
+      "hash": "f76eb0343cdaa1874d6d6acc50ba91e559d9a943",
+      "len": 2366,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:28+00:00"
+    },
+    "247": {
+      "hash": "dc3658decc40c7c9e0a0f8f104652e89a6c64962",
+      "len": 1720,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "catherter→catheter",
+        "seldinger→slinger"
+      ],
+      "checked_at": "2026-12-11T11:52:28+00:00"
+    },
+    "248": {
+      "hash": "d3fc3ca195d2ee5282cd1a897137cde878f238cc",
+      "len": 1645,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xilanh→xian",
+        "xylanh→dylan",
+        "heparine→heparin",
+        "chlorhexedine",
+        "betadine→betaine",
+        "lippincott"
+      ],
+      "checked_at": "2026-12-11T11:52:30+00:00"
+    },
+    "249": {
+      "hash": "a64a0b77138411d80b07a02396f713277a4d8c90",
+      "len": 3349,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "chlorhexidine",
+        "betadin→retain"
+      ],
+      "checked_at": "2026-12-11T11:52:31+00:00"
+    },
+    "250": {
+      "hash": "d03fd16c428960803847bcf39f02def78ad7fb45",
+      "len": 1428,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lippincott",
+        "chlorhexidine",
+        "betadin→retain"
+      ],
+      "checked_at": "2026-12-11T11:52:31+00:00"
+    },
+    "251": {
+      "hash": "ca9e68edd8e31617739de16eeec8b35756c5b322",
+      "len": 2369,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "catherter→catheter",
+        "xylanh→dylan"
+      ],
+      "checked_at": "2026-12-11T11:52:31+00:00"
+    },
+    "252": {
+      "hash": "779012876d3759492036096e7fc0f60337d9082b",
+      "len": 2534,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "catherter→catheter"
+      ],
+      "checked_at": "2026-12-11T11:52:31+00:00"
+    },
+    "253": {
+      "hash": "324cd7cf882f23cf27025e67180c92632868dd58",
+      "len": 1941,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:31+00:00"
+    },
+    "254": {
+      "hash": "6203ed323d07c6e189f8044882408953a4395fd0",
+      "len": 2062,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "benzodiazepine"
+      ],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "255": {
+      "hash": "fa971fc6724ce8793a059dbe417ace384b45c361",
+      "len": 1591,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "256": {
+      "hash": "f1b168a8c22f678b3db148481c79439d04c11bba",
+      "len": 949,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "257": {
+      "hash": "ad9557ad8e46dbfd15b31541f1c6b3bb75094d55",
+      "len": 517,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "258": {
+      "hash": "10b0635a2857fe46fa0e478be414bd61702869e8",
+      "len": 2910,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "259": {
+      "hash": "f9d2adedbb8f0cbac58a0a2614935f9ce5ff2dc3",
+      "len": 2497,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "260": {
+      "hash": "aa30896d4bdd72c38f00b5e7dd61adf9a2df992f",
+      "len": 1678,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:32+00:00"
+    },
+    "261": {
+      "hash": "b0bba71d6e41ffbfb495b3b79e9c63416f3a525c",
+      "len": 2172,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bilirubin",
+        "cephalosporin",
+        "fluoroquinolone"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "262": {
+      "hash": "e3af8ad54be1cbacf54c383f4c13f36cf3e4159f",
+      "len": 1416,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xylanh→dylan",
+        "lidocain→lidocaine",
+        "chlorhexidine"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "263": {
+      "hash": "2cb7935c538883e159731ed6be488c925a32f0f9",
+      "len": 3057,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bệnhđược",
+        "xylanh→dylan"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "264": {
+      "hash": "0f2ee00558b8bc813aaa8686301463dac20a237c",
+      "len": 1352,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "265": {
+      "hash": "0fc916f0b9be504935ec08cc4d3bfb600acc2d78",
+      "len": 2172,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "266": {
+      "hash": "fee9dcba82f71f250b7ab3994ecba1239cb32b39",
+      "len": 2117,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "267": {
+      "hash": "35a04c25c2fdb3fcf5e9286533be6c85aad5b175",
+      "len": 2366,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "268": {
+      "hash": "07eaf53696d771f78e5045265516f9163d7fab03",
+      "len": 1714,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "269": {
+      "hash": "0efbd6442980f09affd519503a97f3b142eb0263",
+      "len": 1963,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "270": {
+      "hash": "9a4dd35b3e44dd394514e32560f554a5e96e67df",
+      "len": 2182,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "271": {
+      "hash": "8e5fc133ff78fbc3bda7b4e50912d55c91326e53",
+      "len": 2553,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "272": {
+      "hash": "caddd045e1151780e75096f408c16c792fa6d5b2",
+      "len": 1092,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "273": {
+      "hash": "1eb7e52fd2739e58078dc16accd0ef9867f5d5e4",
+      "len": 1550,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "274": {
+      "hash": "83a53a2ae71d2c476975c4fcb5d1ff6399493b86",
+      "len": 2520,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "275": {
+      "hash": "41606af1f626f726c2ab6afc352068bf6912f1f6",
+      "len": 1290,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "276": {
+      "hash": "865c17203dab9e6441a3f28ed2550994d6df6804",
+      "len": 1647,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "277": {
+      "hash": "596070e9282c3fa3fda7df8ac68d8f02dd5b8af3",
+      "len": 1766,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "278": {
+      "hash": "a4f4f06a4082af43f99755d5b99bec82a791658f",
+      "len": 3003,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "279": {
+      "hash": "237ca69ec5b4f5854c0ce98e4911aeb64e5f9fd6",
+      "len": 1472,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "280": {
+      "hash": "04db78f76f917d248ae0d8016d209b5c45fa68a1",
+      "len": 2114,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "281": {
+      "hash": "362e62966b2f49e2e01c50edd899c0a23c6b62aa",
+      "len": 1628,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "282": {
+      "hash": "ca255901bca6cb36500404709cb6441ed53fc481",
+      "len": 2657,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "trívừa"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "283": {
+      "hash": "2f531a1c795c1955e15e267e3270a178f43ed82f",
+      "len": 450,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "284": {
+      "hash": "c625cb17eeb1791345feb57e46ff82eedae9ea33",
+      "len": 1521,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "285": {
+      "hash": "8a4a07aef9578535e074cd74e540b8414fa6ae8d",
+      "len": 1623,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "286": {
+      "hash": "b48daf81772d3055a93517d648c56a944db3520f",
+      "len": 2653,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "287": {
+      "hash": "d2e85a5d3c6e79d6b068a626fab6cd8a13774268",
+      "len": 1987,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "288": {
+      "hash": "07b142cad411e0bdf4877b65b9981260788a2e2f",
+      "len": 1810,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "289": {
+      "hash": "6776976892421f948161f4d6c09c4ee2aa960089",
+      "len": 2110,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "290": {
+      "hash": "db1ac9e425093006ca339b918deb63ca96f76555",
+      "len": 1403,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "291": {
+      "hash": "afaaa3717fd4228ba15649b142429844cd38a4c4",
+      "len": 2020,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô",
+        "mèche"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "292": {
+      "hash": "2c1268aea42386b1b3b67ff218f2f54f2a4de946",
+      "len": 1629,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bétadin",
+        "povidin→providing",
+        "garô"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "293": {
+      "hash": "7f1f5162d048bcc84285b58b28401814a9ef63dc",
+      "len": 2010,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "294": {
+      "hash": "08b86907eb79ef46695e6e0b53642dffd4b90869",
+      "len": 2380,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "295": {
+      "hash": "5086506bed2454d31fdef408992f029629cc8eab",
+      "len": 1650,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô",
+        "scarpa→scarp"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "296": {
+      "hash": "287ae16afc8faf1b14250a9e6e1aeec441427e98",
+      "len": 2516,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "297": {
+      "hash": "176202a75ff9803b82f918bb67e7af468fdc43b6",
+      "len": 2891,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô",
+        "garo→gary"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "298": {
+      "hash": "0c45759c8a272467b45af20b6c0564f64019f4c3",
+      "len": 2126,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "garô"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "299": {
+      "hash": "751d963f4e408587b867cacc03a508e15163907e",
+      "len": 1685,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xquang→huang"
+      ],
+      "checked_at": "2026-12-11T11:52:34+00:00"
+    },
+    "300": {
+      "hash": "1066903ce8c88a44cc8540c66d45d93d7b074273",
+      "len": 2266,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xyclocain"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "301": {
+      "hash": "eefbfcaa4bc4cf4f8e60a9e8353ec20963938398",
+      "len": 2530,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "302": {
+      "hash": "dc887fdb2f87bf81cd121acfb9b5b92bdcd89f2b",
+      "len": 3235,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cuengf→cueing"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "303": {
+      "hash": "75c2ebaaddb995c83999d163e34fdde69dcbae9e",
+      "len": 2527,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "304": {
+      "hash": "0b3f8881ad94a2f3c7c28b7e2e6132ecee310c07",
+      "len": 3235,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cucngf→cuing"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "305": {
+      "hash": "ed2c954a33364533a06cc71665a21b3178ed9448",
+      "len": 2195,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "306": {
+      "hash": "dcd217c0ac45491bf85bd0809a3d443674af3bf1",
+      "len": 2051,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "307": {
+      "hash": "e3edecab0b11fd3e7dd89f25dc5000cf858c2323",
+      "len": 2283,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "308": {
+      "hash": "d68af45ce95e6bccd7728d946ef95d571641a972",
+      "len": 2717,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "xylocain"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "309": {
+      "hash": "14e86ba8f1a0f5a207aa26372c06d92c86126b86",
+      "len": 1857,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "310": {
+      "hash": "661f514bb8e9511be2ef406d7f1cdac8a1cee802",
+      "len": 2173,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "311": {
+      "hash": "be1ac568b71a252f203ef918e6b19252f66ef7d7",
+      "len": 1945,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "312": {
+      "hash": "65ec2099910d0c8b826718e295aa75a6585224a6",
+      "len": 3237,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "syring→spring"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "313": {
+      "hash": "b9f04e8cd74edd1f5e9ebc4525d82478c7972612",
+      "len": 2656,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "syring→spring"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "314": {
+      "hash": "2e914be1387326b733fdeb44bcebff0503ca9090",
+      "len": 1134,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "syring→spring"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "315": {
+      "hash": "f9b8dd3e3608857a80d85faeb82c6917dc1bb7e9",
+      "len": 1843,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "corticoid→cricoid"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "316": {
+      "hash": "779b69f50d0b0cef34599f6164840e5e075052a2",
+      "len": 1495,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "betadine→betaine"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "317": {
+      "hash": "dc9750390ae269cd90fea64d332d49cecda3f0fd",
+      "len": 1854,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "318": {
+      "hash": "f4b814875541a5774d5c3a8ec4bada66b6020f87",
+      "len": 2508,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "319": {
+      "hash": "41043815694aeb94eb1debe7b78cf4ea733497fe",
+      "len": 480,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "320": {
+      "hash": "a938eafac5021f3e019e1587f0f6d4291b768822",
+      "len": 1897,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "321": {
+      "hash": "a6556ef51875fda6bfaa116e77ddba6410bfdbc3",
+      "len": 2355,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "322": {
+      "hash": "c0bcfbd474a9b939cfb7f72878dbd28bcbc456a2",
+      "len": 2027,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "323": {
+      "hash": "b1793a81c09769ff9851acd35ac8b4e0f16ab8a7",
+      "len": 1805,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "324": {
+      "hash": "6a56dcafb5f335a41945f30775c806efcb22ba92",
+      "len": 1566,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "325": {
+      "hash": "18e02b69e982c7c84fb57153a8880720f58b83be",
+      "len": 2640,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "326": {
+      "hash": "8a1c16623387425f244f02d27ddeb959973e4554",
+      "len": 801,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "327": {
+      "hash": "796791991a243dc7f6ba20c41ec87b9565a8df9a",
+      "len": 2416,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "328": {
+      "hash": "bdabc4b8f0cdf42d05167fb17fc8a4071a18f29e",
+      "len": 1959,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "329": {
+      "hash": "b118a84f64e2c3c8af1887af8895b686ce947ea3",
+      "len": 3122,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "330": {
+      "hash": "f27f071a61c6810c41dbdafb7eadd33a16e86f73",
+      "len": 1275,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "331": {
+      "hash": "a3b007f0b332752011b42c28b5e3ca17025eb697",
+      "len": 1705,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "332": {
+      "hash": "7e8ec04b52fb28a778d6af37f174d44433ce813b",
+      "len": 1023,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "333": {
+      "hash": "ccaf26077285744be3e931dae7a6a18772540bc8",
+      "len": 2147,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "334": {
+      "hash": "aaa36e495de6a6adf99e02d10beda47977adb68c",
+      "len": 1321,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "335": {
+      "hash": "fbfb0ab010eb080f1b40e5bc0aaec2748477312c",
+      "len": 1902,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "336": {
+      "hash": "fcb716a880bc4660c983ee15a323668da2aa1fc2",
+      "len": 2062,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bệnhcó",
+        "betadine→betaine",
+        "parafin→paraffin",
+        "lidocain→lidocaine",
+        "betadin→retain"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "337": {
+      "hash": "c6ec8ed9d66a958403085fc8816a2d823cc47963",
+      "len": 2603,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "338": {
+      "hash": "984e3e19807f2d12e1ec9bd61d72f80fb722144a",
+      "len": 2806,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lidocain→lidocaine",
+        "parafin→paraffin"
+      ],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "339": {
+      "hash": "e8ee92fa310ed88fdeab3c55e75eb67e55fccca1",
+      "len": 459,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:35+00:00"
+    },
+    "340": {
+      "hash": "1399a910615c6564b6c43c4a5622305973feac3e",
+      "len": 1888,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "ambu→ambo",
+        "canuyl→cancel"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "341": {
+      "hash": "40c9ef3750141410f2155476c9fbd73785c89acf",
+      "len": 2271,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "ambu→ambo",
+        "oxy→ox",
+        "combitube",
+        "canuyl→cancel"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "342": {
+      "hash": "9e76c35c0fa330021f60b04fadf9ce534541efc0",
+      "len": 1111,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "canuyl→cancel"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "343": {
+      "hash": "9d7f5fc2a0dbea335cf7c5eec1449b4a7e8c8bb0",
+      "len": 1414,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "ambu→ambo",
+        "canuyl→cancel"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "344": {
+      "hash": "f8c84a04c3f1b77e151f18f09afe35d484e6d97d",
+      "len": 1567,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lidocain→lidocaine",
+        "mandrin→mandarin",
+        "pince→since",
+        "canuyl→cancel",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "345": {
+      "hash": "7634d447bbf8f59ada99669201411fd24af41611",
+      "len": 1902,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "combitube"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "346": {
+      "hash": "75853736baa0942a8783665aba7021f054cd68f3",
+      "len": 981,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "347": {
+      "hash": "f28ce2128629b7f131178f4ea63dc48c3815250d",
+      "len": 1744,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "ambu→ambo",
+        "canuyl→cancel",
+        "lidocain→lidocaine",
+        "canul→canal"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "348": {
+      "hash": "6b75f69c9c74eb246d5703637219ccb680c6506b",
+      "len": 1581,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "ambu→ambo"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "349": {
+      "hash": "4839b4828b4d88e123c75f69020133c86bb68679",
+      "len": 2102,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "350": {
+      "hash": "f7b753585470d7f57277b0fa7bbcb6fda31b90be",
+      "len": 1501,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "351": {
+      "hash": "69d3532c7a6ff8a2451261690e5a268c5e1c668e",
+      "len": 1266,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "352": {
+      "hash": "018199b45e8c046d5636448025ec0beec9dc5a73",
+      "len": 647,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "353": {
+      "hash": "f1057ca19687b67cceea244b20ca8d9763ef67f6",
+      "len": 1229,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "354": {
+      "hash": "12138ec9727b4283a20a678a09f85010430fecea",
+      "len": 1865,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "355": {
+      "hash": "5470455b8610dea265bcc982e6976b93d962e543",
+      "len": 1976,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "356": {
+      "hash": "a481af790c846db711b38e8d5f8bee491afbb871",
+      "len": 2042,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "357": {
+      "hash": "a33b4517b3902e7bbdf0e6ac27867dc1abcb6b80",
+      "len": 1587,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "pince→since"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "358": {
+      "hash": "2f2f84140e96260d7be8ff1e5c43ab9dfaa8f5d6",
+      "len": 1571,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vicryl→viral",
+        "rapide→rapid"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "359": {
+      "hash": "90314d0570ccb7633ec10649effb4b1688680935",
+      "len": 1653,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "360": {
+      "hash": "f9e7857d4beb6939d2756c08c96978fc1164c2bb",
+      "len": 1434,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "361": {
+      "hash": "a089d7ca79664802d6f383d4c05cc96b70542e28",
+      "len": 1318,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "362": {
+      "hash": "48233a6aecb45deb0a55e7194d20c6108695b931",
+      "len": 2527,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "iode→code"
+      ],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "363": {
+      "hash": "36f534425aff6bdf5924618c631bbaa930aedbae",
+      "len": 2698,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:36+00:00"
+    },
+    "364": {
+      "hash": "c0d31d89b9986132521ebbf933caf21348a54fcd",
+      "len": 1832,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "pince→since",
+        "nartibicarbonat"
+      ],
+      "checked_at": "2026-12-11T11:52:37+00:00"
+    },
+    "365": {
+      "hash": "309897946ccf55c9771cdafacc00effcf380f851",
+      "len": 1972,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:37+00:00"
+    },
+    "366": {
+      "hash": "62b71d0b2ef1ea284fe8fae91d9315fa827e5056",
+      "len": 2552,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:37+00:00"
+    },
+    "367": {
+      "hash": "e67ae1b12039eb2a4893c22c64a7c1d5f4269e0d",
+      "len": 2300,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lactac→lactic",
+        "natribicacbonat"
+      ],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "368": {
+      "hash": "01f0682e9e01044fe38631a983d6340f82ac7466",
+      "len": 1344,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "369": {
+      "hash": "b837e0027df6fcb3318467e333b612c0fdac4759",
+      "len": 1715,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "370": {
+      "hash": "71fba86afcb8a3ecf8cefb69dc77248d2f42d774",
+      "len": 920,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "371": {
+      "hash": "04c6e2752931b0327b8090e3257c12eb3b24ae83",
+      "len": 1782,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "372": {
+      "hash": "7fd550a5b2989a9c729c1128e2556587b3b0a6e5",
+      "len": 1693,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "373": {
+      "hash": "9b43e3870715bc7b13bf9fac4058206774094c2c",
+      "len": 2141,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "374": {
+      "hash": "7b4529fd0411e28a53c5e9f0f4448d90dfed6699",
+      "len": 1962,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "375": {
+      "hash": "7a9507c2de9b298c4d30afa519e4f1b0029773c8",
+      "len": 1696,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:38+00:00"
+    },
+    "376": {
+      "hash": "d20f62b14d73ac528caba6549f9ecb150bb76370",
+      "len": 2013,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "seduxen→seduce"
+      ],
+      "checked_at": "2026-12-11T11:52:39+00:00"
+    },
+    "377": {
+      "hash": "dbe78635dbe8cd6ba3b58f13270ee98f0298a959",
+      "len": 2707,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:39+00:00"
+    },
+    "378": {
+      "hash": "3a3aba2d55a82f6de34cbb8ff3039f7568d874ac",
+      "len": 1632,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:39+00:00"
+    },
+    "379": {
+      "hash": "031180624f6541ba7213bd94eca8a9af3f0e0c7d",
+      "len": 1475,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:39+00:00"
+    },
+    "380": {
+      "hash": "fdf9038aded5116ead4b841d566fd88bf5f13395",
+      "len": 1902,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:39+00:00"
+    },
+    "381": {
+      "hash": "b5f4459c838d15ef2ca3f4e51fe91ce69ea15017",
+      "len": 2164,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "thiopental",
+        "ketamin→retain",
+        "fentanyl→fontanel",
+        "morphin→morphine",
+        "atracurium"
+      ],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "382": {
+      "hash": "bb95e84f35c4617228cb74f54c062e08295ac86a",
+      "len": 2561,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "383": {
+      "hash": "acc5a4724babe68f3ba3c380c2081d443e09ab2a",
+      "len": 2316,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "384": {
+      "hash": "86f5deba0f6965449e260889e90ec651e94d2424",
+      "len": 2502,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "385": {
+      "hash": "6430a8a5d3a9fbbd4b9b9d285fb18aa013d81a92",
+      "len": 1834,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "386": {
+      "hash": "4c269b145b82079824543740e58c4cefb2628972",
+      "len": 1998,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "387": {
+      "hash": "e22ba324766670acdd343c2153076ecd1af83d39",
+      "len": 2647,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "nelaton→relation"
+      ],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "388": {
+      "hash": "97fb33d04a7ab8d29ac28c4f9987d14f328e2244",
+      "len": 1118,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "nelaton→relation"
+      ],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "389": {
+      "hash": "68fb8566b71c7b125869740edfd3370db391e076",
+      "len": 1373,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:40+00:00"
+    },
+    "390": {
+      "hash": "9951555d5ebd8dce60ae80807446b5ae33ce71de",
+      "len": 2531,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vàì",
+        "thishc→this"
+      ],
+      "checked_at": "2026-12-11T11:52:41+00:00"
+    },
+    "391": {
+      "hash": "ee4b07d46a1b26101af02d5e0792537d697ab5f4",
+      "len": 2041,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:41+00:00"
+    },
+    "392": {
+      "hash": "4cd3824a4810712c15d181c4ed76c43761f21c2a",
+      "len": 2631,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "netter→better"
+      ],
+      "checked_at": "2026-12-11T11:52:41+00:00"
+    },
+    "393": {
+      "hash": "1a9f2bd78eba4dd5476391a8faa9db5e37a14e85",
+      "len": 3210,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:41+00:00"
+    },
+    "394": {
+      "hash": "137f3317aceab8a1bacc0bccbbf0ba7b6f066f6e",
+      "len": 3501,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "albu→album",
+        "babighian",
+        "trabalzini",
+        "barral→barrel",
+        "vasculaires",
+        "des→does",
+        "membres→members",
+        "généraux",
+        "urgences→urgency",
+        "chirurgie",
+        "vasculaire→vascular",
+        "henretig→heretic",
+        "sugarbaker",
+        "krasna→krishna",
+        "mentzer→enter",
+        "abdominales→abdominal",
+        "traumatiques→traumatizes",
+        "urbano→urban",
+        "ginès",
+        "harirson→harrison",
+        "harkness→darkness",
+        "seidel→side",
+        "dains→pains",
+        "nephrotic→nephritic",
+        "nephrology→nephology",
+        "keane→kane",
+        "fyler→flyer",
+        "asensio→ascension",
+        "trunkey→turnkey",
+        "tintinalli",
+        "cydulka",
+        "meckler→heckler"
+      ],
+      "checked_at": "2026-12-11T11:52:47+00:00"
+    },
+    "395": {
+      "hash": "4c90b9960cf4b26f6f81b009ceebe4453a9f25d7",
+      "len": 3269,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "pactical→practical",
+        "kliegman→legman",
+        "karlsen→karen",
+        "eduational→educational",
+        "albertine→albertite",
+        "mouthon→mouton",
+        "guillevin",
+        "sémiologie",
+        "médicale",
+        "première",
+        "édition",
+        "hémorragique",
+        "louanne→luanne",
+        "cassidy→classify",
+        "magnin→again",
+        "dystocique",
+        "ellenby→allenby",
+        "moshe→mosh",
+        "simmon→summon",
+        "pericardiocentesis",
+        "phibbs→gibbs",
+        "maintenace→maintenance",
+        "eigh→high",
+        "rhul→raul",
+        "rignault→renault",
+        "vasculaire→vascular",
+        "des→does",
+        "membres→members",
+        "chirurgicales",
+        "feins→veins"
+      ],
+      "checked_at": "2026-12-11T11:52:51+00:00"
+    },
+    "396": {
+      "hash": "aec7ae16e144b75009808688884c2e44cab0283a",
+      "len": 3009,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "sabiston",
+        "schaal→shall",
+        "foeto→feet",
+        "pelvienne",
+        "mécanique",
+        "obstétricales",
+        "schrier→scarier",
+        "seidel→side",
+        "mosby→mosey",
+        "feins→veins",
+        "nephrotic→nephritic",
+        "izatt→matt",
+        "yanagisawa",
+        "zavagli"
+      ],
+      "checked_at": "2026-12-11T11:52:53+00:00"
+    },
+    "397": {
+      "hash": "9f08cca13369cd12fe945e1bb795cf5f4c72c407",
+      "len": 3358,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:53+00:00"
+    },
+    "398": {
+      "hash": "2249465315adc1c88f601cfeeb71dbb619449595",
+      "len": 4574,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:53+00:00"
+    },
+    "399": {
+      "hash": "b6acf1e7582e832234e56a2a62ae6f005c355e84",
+      "len": 3211,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:53+00:00"
+    },
+    "400": {
+      "hash": "7472b7cbb63063c01bbc7f6140c4468da76021be",
+      "len": 1841,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-11T11:52:53+00:00"
+    }
+  }
+}

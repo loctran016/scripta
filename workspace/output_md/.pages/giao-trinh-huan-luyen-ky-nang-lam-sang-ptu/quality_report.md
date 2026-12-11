@@ -1,0 +1,86 @@
+# Báo cáo kiểm tra chất lượng
+
+Đánh dấu `[x]` sau khi đã rà soát trang tương ứng.
+
+- [ ] Trang 1 — trang ngắn <!-- hash:401865fec336dd214927cadc12a5ec05fac5ff40 -->
+- [ ] Trang 2 — chính tả: "ebook→book", "fanpage→manage", "doctorplus" <!-- hash:4544471b4e47e5f419dda13711c605d48ad9f9db -->
+- [ ] Trang 10 — chính tả: "ziczac→zigzag" <!-- hash:bc5709ee02c32ef5319d6c0932ec6dfb2ca2c756 -->
+- [ ] Trang 20 — chính tả: "bensing→sensing" <!-- hash:a12c3b5fde12f183d4fb782f8f3b29d8b8ecf198 -->
+- [ ] Trang 27 — chính tả: "haes→has", "bickley→buckley", "szilagyi" <!-- hash:124ffcb36a58e832825f9eb8136a2e23eda75842 -->
+- [ ] Trang 31 — chính tả: "oxy→ox" <!-- hash:6ea8bff275598d7bcc02a4e89a4e64e088b6d691 -->
+- [ ] Trang 32 — chính tả: "neron→neon" <!-- hash:841b0d20ebb69550dd2230571cd3c0f34dc63b67 -->
+- [ ] Trang 35 — chính tả: "folic→frolic" <!-- hash:b85d84ac2f6c6300c2cce23b9409c94ee695dea7 -->
+- [ ] Trang 36 — chính tả: "oxy→ox", "bilirubin", "caroten→carotene" <!-- hash:0fe03da571e6816a02c568b42d01321d57deee3a -->
+- [ ] Trang 37 — chính tả: "bilirubin", "tyrosin→tyrosine" <!-- hash:4b287372121e3af152fd3c2ee27c3b78a1f12f60 -->
+- [ ] Trang 38 — chính tả: "ceton→cyton", "urê" <!-- hash:69fe4a3051dac02dcea107253b37586b3ad509ef -->
+- [ ] Trang 40 — chính tả: "hypogonadism" <!-- hash:cd21d1d3f177bdcd72f81a9079f4085a69370bf0 -->
+- [ ] Trang 41 — chính tả: "oxy→ox" <!-- hash:71f98910b3ad2286505011bfc7418cfaea9f304d -->
+- [ ] Trang 42 — chính tả: "natri→nature", "angiotensin", "aldosteron→aldosterone" <!-- hash:6e578265f12ebd17bbf285a5b4ef7c2482cc117e -->
+- [ ] Trang 43 — chính tả: "histamin→histamine", "bradykinin", "cytokine→cytosine" <!-- hash:8d8b1a776eb6def00588a3b4beb6c873de04a191 -->
+- [ ] Trang 45 — chính tả: "bickley→buckley", "szilagyi" <!-- hash:3c49b8ede0647b98f71b3bece0d6924c632e57c9 -->
+- [ ] Trang 46 — chính tả: "oxy→ox" <!-- hash:68aa6c2773042ced5a75a92678e34925f1fb5b37 -->
+- [ ] Trang 47 — chính tả: "ure→are", "morphin→morphine", "cholinergic" <!-- hash:095f97cc0f68c40db634bda74a323b9c67b4338b -->
+- [ ] Trang 48 — chính tả: "chonic→chronic" <!-- hash:54d7e23f58cd11ed9f46f54241b42c42596966c2 -->
+- [ ] Trang 50 — chính tả: "histamin→histamine", "suxathonium" <!-- hash:036caa419c4fafacb3f4db14d3586c4110b4a598 -->
+- [ ] Trang 51 — chính tả: "cafein→caffein" <!-- hash:dde2ac33015da257e617d78818d52a7ea8e5378f -->
+- [ ] Trang 56 — chính tả: "papilledema", "fundal→fungal" <!-- hash:c123b20ee53ffbaaaa0e5f597c97e65cf778d33b -->
+- [ ] Trang 57 — chính tả: "cafe→café" <!-- hash:ec860fbfb491aecec230bd715b873f900a04572a -->
+- [ ] Trang 58 — chính tả: "bickley→buckley", "szilagyi" <!-- hash:0fb7116d47bc222797ea026aef9029b262ad98d9 -->
+- [ ] Trang 60 — chính tả: "amydale→amygdala" <!-- hash:39de5e394b1caa8f12deb21ff0ad74fc18350cd3 -->
+- [ ] Trang 62 — chính tả: "basedow→based" <!-- hash:3ff8b759d2945428fc0e77ccf512261f7cdcbfe7 -->
+- [ ] Trang 63 — chính tả: "hach (thiếu dấu?)", "hormon→hormone" <!-- hash:ff33c977548b4b496ad10cbfd21b11e85b05dee4 -->
+- [ ] Trang 65 — chính tả: "bickley→buckley", "szilagyi", "sabiston", "multicolumn", "textbf→text" <!-- hash:381f7abc809c84111e327dff593f178a9d2edc91 -->
+- [ ] Trang 66 — chính tả: "oxy→ox" <!-- hash:1b2a874efd4ef58f9391cc246a44dc8f9604eef8 -->
+- [ ] Trang 71 — chính tả: "buerger→burger" <!-- hash:c074a33558ad5b735d128c5b66f6c57fec5e40b6 -->
+- [ ] Trang 73 — chính tả: "trendelenburg", "garrot→carrot" <!-- hash:5757198be053f9f47f2f4084ed8e80694b4d86e1 -->
+- [ ] Trang 74 — chính tả: "garrot→carrot", "neel→need" <!-- hash:59b04532c00a464ac16645d71169c782dcd7afbf -->
+- [ ] Trang 77 — chính tả: "hormon→hormone" <!-- hash:f99c76afe839aeb031ba752f507ee13f9f9ddd8d -->
+- [ ] Trang 80 — chính tả: "xanthelasma" <!-- hash:52ab5fb4d0298683ef4e9fe0ce90efb6d0ea6a50 -->
+- [ ] Trang 85 — chính tả: "milimet→millet" <!-- hash:fa3ac12dfa3c5a3866d24e91414de2668774f85c -->
+- [ ] Trang 87 — chính tả: "neel→need" <!-- hash:1b7a6cf8c27cc7411bf993d4da610581798de697 -->
+- [ ] Trang 89 — chính tả: "oxy→ox" <!-- hash:9dc166ba0d364d1bd18eeaab3e9fed8dd28a401c -->
+- [ ] Trang 92 — chính tả: "oxy→ox", "nicotin→nicotine" <!-- hash:cf20d77357f209a5a906856fb632f2eb929c2188 -->
+- [ ] Trang 101 — chính tả: "neel→need" <!-- hash:094f099c4a50d705245610b62e06e331273b2f63 -->
+- [ ] Trang 103 — chính tả: "netter→better" <!-- hash:076d49adb54a7f70f59feae47c9bc9a98539fdaf -->
+- [ ] Trang 104 — chính tả: "gynecomastie→gynecomastia", "lympho→lymph" <!-- hash:475e59f9620f1f00525e437ba5196fa7a21122b5 -->
+- [ ] Trang 106 — chính tả: "ziczac→zigzag" <!-- hash:24f81081607effeed84d159202c7e317ebe7582b -->
+- [ ] Trang 107 — chính tả: "lympho→lymph", "netter→better" <!-- hash:0bf9d65518945ab81ffd83765fe9491b0977bdfb -->
+- [ ] Trang 109 — chính tả: "neel→need" <!-- hash:947f9de07e38ae7263a07568e52923db3a7159f9 -->
+- [ ] Trang 120 — chính tả: "amip→amid" <!-- hash:9f285c24e85bbe00852328ac7586253754afaa0d -->
+- [ ] Trang 122 — chính tả: "epigastric→epigastrium" <!-- hash:50dd2680612547637c4737a052c8ef205d930874 -->
+- [ ] Trang 124 — chính tả: "hasler→hauler" <!-- hash:3eb405915d896bec91d1ac2175033037972797d9 -->
+- [ ] Trang 133 — chính tả: "dugdale→dundalk", "internert→internet" <!-- hash:3cda4b2352f168f13fd04628fe73ba945abcd580 -->
+- [ ] Trang 135 — chính tả: "hysterie→hysteria" <!-- hash:435751b083dabe656bc665664ff08e4fae8c0a6f -->
+- [ ] Trang 141 — chính tả: "tíc" <!-- hash:47e0e25ef45627481f4e9679f93415178712f557 -->
+- [ ] Trang 142 — chính tả: "rinne→rinse" <!-- hash:6f3e4e355ff1dbe5d00daea11db0ce18a14da71a -->
+- [ ] Trang 156 — chính tả: "bilan→milan" <!-- hash:582bc53d4571c12d0f4519204c11e86eb7bfe669 -->
+- [ ] Trang 157 — chính tả: "lympho→lymph" <!-- hash:9582f05cf04dc83561d4e7ef7e672736d60b6820 -->
+- [ ] Trang 158 — chính tả: "folic→frolic", "femtolit", "thalassemie" <!-- hash:5d6f00eda9d5983b4f3b45acb32f22fb0d872f70 -->
+- [ ] Trang 159 — chính tả: "urê", "bilirubin", "urobilinogen", "cetone→acetone" <!-- hash:15e4b1592a2ee402f59fd2ead67249d122690c04 -->
+- [ ] Trang 160 — chính tả: "oxy→ox", "betadine→betaine", "microalbumin", "coli→cold", "nitrat→nitrate", "nitrit→nitric" <!-- hash:f723d2c0dc9238ca39ad43bbdb58dab22a2c7788 -->
+- [ ] Trang 161 — chính tả: "calci→cali", "acide→aside", "oxalique→oblique", "urique→unique", "urate→rate", "mmol→mom" <!-- hash:ebea158f0284eda5043a57e6249611d69978baea -->
+- [ ] Trang 162 — chính tả: "mmol→mom", "creatinin→creatinine", "neel→need" <!-- hash:82a17ebcefc2f6b23b1c84a22bdd273ec740336f -->
+- [ ] Trang 165 — chính tả: "milivolt→millivolt" <!-- hash:a8bea9f6e4b08c3051d76d4b8d5df6b44e0a881f -->
+- [ ] Trang 172 — chính tả: "yanowitz" <!-- hash:871f3c5f455e1b01d8d9aa638ed6a97be9e9ec7f -->
+- [ ] Trang 174 — chính tả: "corticoide" <!-- hash:af802f3a1437f543873b0fcbe756854c40946bf7 -->
+- [ ] Trang 175 — chính tả: "corticoide" <!-- hash:eda6f2ab23d548bb13efdbe657923e0e1fe00302 -->
+- [ ] Trang 176 — chính tả: "oxy→ox", "salbutamol", "terbutalime", "ipratropium" <!-- hash:03d16ebbf19fe053780fec8a6d85f5f56550beae -->
+- [ ] Trang 177 — chính tả: "natri→nature", "ventoline→ventolin", "bricanyl", "atrovent", "natrichloride→trichloride", "oxy→ox" <!-- hash:64a764b391c8de05c59c603de7e55989f003f30f -->
+- [ ] Trang 178 — chính tả: "surfactan→surfactant", "hydrofluoroalkane" <!-- hash:8ed255c6a159095b0d0191244a275629a9664d99 -->
+- [ ] Trang 179 — chính tả: "ventoline→ventolin" <!-- hash:074dd3dddcaf0ab044fcd8e9b368fd10da34914f -->
+- [ ] Trang 180 — chính tả: "corticoides" <!-- hash:0cd156217d927ac2d0e211bffacb9d96732c4171 -->
+- [ ] Trang 184 — chính tả: "oxy→ox" <!-- hash:df7fb577cb7c250504e62b952341c0994f5dbd49 -->
+- [ ] Trang 192 — chính tả: "shmoo→shoo" <!-- hash:f486d5557944cdded18bc549a8cc27d61d8ae8fa -->
+- [ ] Trang 195 — lặp dòng <!-- hash:d6701b681aab0d0e0185e4e64d7e7e9b1052bcba -->
+- [ ] Trang 196 — chính tả: "calci→cali", "lympho→lymph" <!-- hash:59c88642c6c66fa416d54756f84ba9cd2d947ff9 -->
+- [ ] Trang 197 — chính tả: "instrumentations→instrumentation" <!-- hash:12570bccead6b8e9cf4897112cd3dc701085c993 -->
+- [ ] Trang 198 — chính tả: "spp→spy" <!-- hash:69a7b6b82636cfe212127df025337aa6c41184f5 -->
+- [ ] Trang 200 — chính tả: "gant→want" <!-- hash:aeaf8667aad5e3c2411f70823e60b7889c40739b -->
+- [ ] Trang 202 — chính tả: "kocher→kosher" <!-- hash:a442e78623e7658ea654b84907df74fc64b72a12 -->
+- [ ] Trang 204 — chính tả: "kocher→kosher" <!-- hash:1361b5366e86cd4462a2daad045d8906c1eef248 -->
+- [ ] Trang 206 — chính tả: "györgy" <!-- hash:dd821f43a551379650c855a70c17360d7e8c5e21 -->
+- [ ] Trang 208 — chính tả: "vicryl→viral" <!-- hash:06e034409927dfe1a342c1eaf84c62d768a2e94a -->
+- [ ] Trang 209 — chính tả: "polyglycolic" <!-- hash:ab682c77186f7a03d16151dd878a80546577772d -->
+- [ ] Trang 210 — chính tả: "prolene→propene" <!-- hash:10f3dea8d3ace1ad83c2056caa208d1a531236d6 -->
+- [ ] Trang 218 — trang ngắn <!-- hash:492133e0af185494a0b030a9c62badd32299e8c1 -->
+- [ ] Trang 221 — chính tả: "cnxuatbanyhoc", "gmail→mail" <!-- hash:6b7cff35a88569cca84cc885ed6854e67f747ab7 -->
