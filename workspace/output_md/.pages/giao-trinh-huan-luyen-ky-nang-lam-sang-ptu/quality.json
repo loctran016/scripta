@@ -2196,6 +2196,30 @@
         "gmail→mail"
       ],
       "checked_at": "2026-12-11T12:32:15+00:00"
+    },
+    "183": {
+      "hash": "dd14cbf7843513c2433ee9c690cea9df6d2c48a7",
+      "len": 1938,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "clic→click",
+        "symbicort→symbiont",
+        "nebulizers→nebulizer",
+        "laberge→large",
+        "gauthier→gautier",
+        "lapierre→pierre",
+        "girouard",
+        "malasthmatique",
+        "intensifs→intensify",
+        "pediatriques",
+        "pharmacologie→pharmacologic",
+        "pendiatrique",
+        "pediatrie→pediatric",
+        "salomon→salmon"
+      ],
+      "checked_at": "2026-12-12T01:37:55+00:00"
     }
   }
 }

@@ -624,3 +624,53 @@
 - [ ] Trang 972 — chính tả: "clopidogrel", "statin→station", "catecholamin" <!-- hash:824b53e249d54c7046119d760711491c86024b9a -->
 - [ ] Trang 973 — chính tả: "procainamid", "adenosin→adenosine", "digoxin→dioxin", "ibutilid", "flecainid", "verapamil", "propafenon", "sotalol→stall" <!-- hash:461a12060059ff1cb42b444103842c1fdcdfeb0c -->
 - [ ] Trang 974 — chính tả: "digoxin→dioxin", "verapamil", "sotalol→stall", "flecanid", "procainamid", "catecholamin" <!-- hash:e7327c211ef51cf50ff1852ad340bad68b653943 -->
+- [ ] Trang 975 — chính tả: "labetalol", "valsartan", "aliskiren", "ramipril" <!-- hash:18723f9d976e23972cf326c219b438fe0c9314fb -->
+- [ ] Trang 976 — chính tả: "bromocriptin", "mineralocorticoid", "hydralazin", "isosorbid", "dinitrat→denitrate" <!-- hash:23168c8d3ef77524d8672f1ed123f03bbbb09604 -->
+- [ ] Trang 977 — chính tả: "bauersachs", "der→her", "pathophysiology", "peripartum", "regitz→region", "zagrosek", "eurheartj", "ramlakhan", "cantwell→cantrell", "creanga→crania", "duvekot→duvet", "hemodynamic→aerodynamic", "obstet→lobster", "ruys→guys", "shiozaki", "preeclampsia", "haematological→hematological", "angueira" <!-- hash:f669debee2173b038bda87df4bcca887ff208699 -->
+- [ ] Trang 978 — chính tả: "preeclampsia", "hofmeyr→homey", "cochrane→cochran", "labetalol", "nifedipine", "pre→are", "sulphate→sulfate", "randomised→randomized", "pathophysiology", "peripartum", "haghikia", "habib→habit", "eurheartj", "vaidya→vaisya", "arrhythmias→arrhythmia" <!-- hash:d01477c8192b7d9447fa3157122937a2e333d6f6 -->
+- [ ] Trang 980 — chính tả: "semiurgent", "troponin→tropeolin" <!-- hash:eb967165e6cbc4bbf838658462e444d30ba30986 -->
+- [ ] Trang 981 — chính tả: "troponin→tropeolin", "creatinin→creatinine", "µmol", "nitrat→nitrate" | còn 2 ký tự § <!-- hash:01f7e93c80ee18322821ffb634297d5be82aff1e -->
+- [ ] Trang 983 — chính tả: "tim²" <!-- hash:c5b39f9b53b4b414e27a4a234b6b2e6ff2f64e1c -->
+- [ ] Trang 984 — chính tả: "angiotensin", "statin→station" <!-- hash:5c52bb077b2f4d90576590b0744b377ce1c5c907 -->
+- [ ] Trang 985 — chính tả: "angiotensin", "statin→station", "troponin→tropeolin", "noncardiac" <!-- hash:738fb8e7b16d92757235eb83234af9d5b709e7d1 -->
+- [ ] Trang 986 — chính tả: "oxy→ox", "textit→text" <!-- hash:cf68e13ce28d55309c41f8d8880afb53345c09c2 -->
+- [ ] Trang 987 — chính tả: "acenocoumarol", "enoxaparin", "dabigatran", "rivaroxaban", "apixaban", "edoxaban" <!-- hash:ca5d81d0622a0becd92d82c9d8ad72055c408d20 -->
+- [ ] Trang 988 — chính tả: "apixaban", "dabigatran", "rivaroxaban", "edoxaban", "idarucizumab" <!-- hash:99d83425cc538f6856bb8632f175e1eaf346eba0 -->
+- [ ] Trang 989 — chính tả: "dabigatran" <!-- hash:740aa96e8c52eb91360eb3bc76c4d55c5d212c64 -->
+- [ ] Trang 990 — chính tả: "serie→serve", "dabigatran" <!-- hash:d561791a01bbc840baaa804a1d8392e4120bf3b0 -->
+- [ ] Trang 991 — chính tả: "statin→station", "troponin→tropeolin", "oxy→ox", "timt→time" <!-- hash:83567bc552508252d703d50ff6c8df37c780fbb9 -->
+- [ ] Trang 992 — chính tả: "dabigatran" <!-- hash:35c119906237552963884bdc73a00809ba1c2d25 -->
+- [ ] Trang 993 — chính tả: "dobutamin", "carbomedics" <!-- hash:202c23da6237a4725fbde73af9ad5f8eb368bcb0 -->
+- [ ] Trang 994 — chính tả: "dabigatran", "weiser→wiser", "duceppe→dieppe", "perioperative→preoperative", "noncardiac", "botto→bottom", "sabate→abate", "agarwal", "circ→circa", "smilowitz", "fleisher→fleischer" <!-- hash:7f3c16bcbfb9725ce15843638229c3d6dc704585 -->
+- [ ] Trang 995 — chính tả: "rodseth", "natriuretic", "noncardiac", "rohde→rode", "transthoracic", "sheth→seth", "carliner→carline", "sgura→sura", "perioperative→preoperative", "beattie→bettie", "anesth→nest", "devereaux→devereux", "wijeysundera", "coriat→coria", "angiotensin", "schirmer→charmer", "anesthesist→anesthetist", "statin→station", "cochrane→cochran", "rosuvastatin" <!-- hash:011c8f092cb72d07528ed8cda5cba15d8d4a5096 -->
+- [ ] Trang 996 — chính tả: "revascularization", "devereaux→devereux", "perioperative→preoperative", "noncardiac", "ruetzler→rustler", "thygesen", "rinfret→minaret", "jacc→jack", "vahanian→bahamian", "eurheartj", "steffel→steel", "europace→europe", "pinski→pinsk", "schoenfeld", "mulpuru→multure", "cardioverter", "dabigatran", "randomised→randomized", "parashar→parashah", "smilowitz", "halvorsen", "org→or" <!-- hash:8c2bb5b7fb54fcba21c63a449f18906ae7601ef0 -->
+- [ ] Trang 999 — chính tả: "cytokinin", "oxy→ox", "corticoid→cricoid" <!-- hash:c4f6d430c091bb6497727b7f43ddb66d6f06daa7 -->
+- [ ] Trang 1000 — chính tả: "angiotensin", "cytokine→cytosine", "lympho→lymph", "cytokin→cyton" <!-- hash:33e2e77d9b63d4e90b01780a2d27f4e0b99dc826 -->
+- [ ] Trang 1001 — chính tả: "remdesivir", "lympho→lymph", "dexamethason→dexamethasone", "oxy→ox", "troponin→tropeolin", "creatinin→creatinine" <!-- hash:f61451143065f4ebeec9cd76494f5e7eaa703f3f -->
+- [ ] Trang 1002 — chính tả: "bilirubin", "ceton→seton" <!-- hash:71c97ecf716f5d3c99a4e2e71575e342d7788b70 -->
+- [ ] Trang 1003 — chính tả: "troponin→tropeolin", "cytokin→cyton", "oxy→ox" <!-- hash:14c480b07cbb2a05e9c08464dff3cf8244828b64 -->
+- [ ] Trang 1004 — chính tả: "troponin→tropeolin", "oxy→ox", "cytokinin", "cytokine→cytosine", "catecholamin", "corticoid→cricoid" <!-- hash:9f155eff05b69ad6d923e627a82a1855ac5cf214 -->
+- [ ] Trang 1005 — chính tả: "plasminogen", "iii→wii" <!-- hash:2c1119cb30496be96d6f397eceba1f25ae746b84 -->
+- [ ] Trang 1006 — chính tả: "dexamethason→dexamethasone", "oxy→ox", "corticoid→cricoid" <!-- hash:0cf8d92ba668ed83b43dccf37549f699adbfbf99 -->
+- [ ] Trang 1007 — chính tả: "tocilizumab", "corticoid→cricoid", "colchicin→colchicine", "ivermectin", "cytokin→cyton" <!-- hash:8ec7b2ee6c8b9bd96f43f1dd4f15f4b13b62d9cd -->
+- [ ] Trang 1008 — chính tả: "arslan→asian", "sulodexid", "oxy→ox", "enoxaparin" <!-- hash:141d50e60a12660e3823c779a30cf077170c68ca -->
+- [ ] Trang 1009 — chính tả: "rivaroxaban" <!-- hash:f092711f180886221e1d458aea08f9f2862ea189 -->
+- [ ] Trang 1010 — chính tả: "rivaroxaban", "apixaban", "phosphatidylserine", "oxy→ox" <!-- hash:6f47eb8edb65352d4b2f42c09645eb3cf7488eab -->
+- [ ] Trang 1012 — chính tả: "fondaparinaux", "enoxaparin", "oxy→ox", "rivaroxaban" <!-- hash:b1646f35b767e7cb482e73323f46da6aaa09a22a -->
+- [ ] Trang 1013 — chính tả: "betrixaban", "apixaban", "rivaroxaban", "dabigatran", "enoxaparin" <!-- hash:24a022e796c7f1cad86e70e607d5d7397d16e986 -->
+- [ ] Trang 1015 — chính tả: "anticoagulation→anticoagulating" <!-- hash:8dac590f387996d4677523096879a34d77101915 -->
+- [ ] Trang 1016 — chính tả: "troponin→tropeolin", "oxy→ox" <!-- hash:fbd1e13eb781340f1fc1f21451df70bb14fcc3a7 -->
+- [ ] Trang 1017 — chính tả: "troponin→tropeolin", "oxy→ox", "da⁶" <!-- hash:abceb658d5c92d2bee0d0f2010eb7abc2e835646 -->
+- [ ] Trang 1022 — chính tả: "rituximab" <!-- hash:93db34e720c4f6e4aab9e7ab2a09e667639b42ff -->
+- [ ] Trang 1023 — chính tả: "troponin→tropeolin" <!-- hash:bc505349618b5ec5d8ca1eac143a795468e7ac01 -->
+- [ ] Trang 1024 — chính tả: "inotrop→intros", "prednisolon", "corticoid→cricoid", "oxy→ox", "amiodaron", "cytokin→cyton" <!-- hash:8ef22f34b2fb61541dd7cfb18ab86bde2a8da319 -->
+- [ ] Trang 1025 — chính tả: "colchicin→colchicine", "ivermectin", "histamin→histamine", "tocilizumab", "enoxaparin" <!-- hash:4b3cdb1e692a200156d78b8a67e2bf4d5cb075d5 -->
+- [ ] Trang 1026 — chính tả: "enoxaparin", "eurheartj", "cenko→cento", "cvr→car", "coronavirus", "int→in", "ijcard→card" <!-- hash:6a483e1995a55e018a354611c5d9b0d409588d82 -->
+- [ ] Trang 1027 — chính tả: "extrapulmonary", "circ→circa", "circresaha", "chieffo→chief", "eurheartj", "cameli→camel", "fcvm→from", "iba→ba", "paz→pay", "coronavirus", "jaha→aha", "cano→can", "cuker→cuter", "anticoagulation→anticoagulating", "thromboprophylaxis", "fcimb→climb", "rentsch→rents", "bmj→bmw", "arslan→asian", "phlebology→phrenology", "sulodexide", "thromb→throb", "ramacciotti", "rivaroxaban", "hospitalisation→hospitalization", "multicentre", "randomised→randomized" <!-- hash:2d9d353605b5782e001d27d396ec13be346272f3 -->
+- [ ] Trang 1028 — chính tả: "tejerina→teresina", "borowiec", "thachil→rhachis", "jth→eth", "mehandru", "flaumenhaft", "engelen→engels", "semin→semen", "eswaran→saran", "thromboembolic→thromboembolism", "res→rest", "moores→moors", "jaffe→jaffa", "sep (thiếu dấu?)", "jacc→jack", "pavord→avoid", "klok→kook", "heymans→humans" <!-- hash:99051de9c6164721aa7077d5c3cc9d86f44a3f11 -->
+- [ ] Trang 1029 — chính tả: "amiodaron" <!-- hash:5c5c5f78e8f8cc1a124422e8c03fc06df57ea44c -->
+- [ ] Trang 1030 — chính tả: "pleth→plath", "bicarbonat→bicarbonate", "calci→cali", "amiodaron", "lidocain→lidocaine", "vasopressin", "introducer→introduce", "cytokin→cyton", "digoxin→dioxin" <!-- hash:5e4c8fab40356cb71d2158200433e23e33a8fa8c -->
+- [ ] Trang 1031 — chính tả: "flecainid", "propafenon", "carcinoid→carcinoma", "holter→hotter", "marfan→marian" <!-- hash:d2da6586f9680709f4d3474fad0fb8a0a4daf97d -->
+- [ ] Trang 1032 — chính tả: "oxy→ox" <!-- hash:90dc29be011c7119b64879f8ee8b647c39939798 -->
+- [ ] Trang 1033 — chính tả: "calci→cali", "statin→station", "angiotensin" <!-- hash:785edc3122f61ef3323dbee5a2444a9ac131b690 -->
+- [ ] Trang 1035 — chính tả: "vnuhp", "vnuhcm", "edu→du" <!-- hash:1e69079cf642117e8acd6f414dc07d9858be3dfb -->

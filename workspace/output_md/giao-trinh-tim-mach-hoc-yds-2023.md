@@ -19472,3 +19472,1716 @@ Tất cả các loại thuốc chống loạn nhịp tim hiện có đều đi q
 **Nhịp chậm xoang:** hiếm gặp, thường liên quan tới hội chứng tụt huyết áp do nằm ngửa ở phụ nữ có thai. Trong trường hợp nhịp chậm xoang có triệu chứng, hướng dẫn người mẹ nên nằm nghiêng sang bên trái. Nếu triệu chứng không cải thiện và dai dẳng có thể xem xét đặt máy tạo nhịp tạm thời.$^2$
 
 **Block nhĩ thất:** block nhĩ thất bẩm sinh đặc biệt là block nhĩ thất hoàn toàn có phức bộ QRS hẹp ở phụ nữ có thai thường có tiên lượng tốt trong quá trình thai nghén. Không cần thiết phải đặt máy tạo nhịp tạm thời trong khi chuyển dạ ở người bệnh bị block nhĩ thất hoàn toàn nhưng không có triệu chứng lâm sàng. Tuy nhiên, phụ nữ có thai bị block nhĩ thất có triệu chứng nên được đặt máy tạo nhịp tạm thời để tránh nguy cơ nhịp quá chậm và ngất.$^2$
+
+## 11. KẾT LUẬN
+
+Bệnh tim mạch trong thai kì là một vấn đề ngày càng gia tăng, có thể gây ra những hậu quả lâu dài cho sức khỏe của cả người mẹ và thai nhi. Bệnh tim mạch là nguyên nhân gây tử vong mẹ hàng đầu. Trong tương lai, phụ nữ mang thai có nhiều khả năng mắc các bệnh đi kèm và các yếu tố nguy cơ tim mạch hơn, do đó, sẽ có nguy cơ mắc bệnh tim mạch và tử vong cao hơn so với dân số đang mang thai hiện tại. Do đó, cần chú ý nhiều hơn để thúc đẩy lối sống lành mạnh. Thích nghi về mặt huyết động, chuyển hóa và các hormone trong thời kỳ mang thai gây ra gánh nặng sinh lý đáng kể cho hệ thống tim mạch. Gánh nặng này khiến phụ nữ trong thời kỳ mang thai và thời kỳ sau sinh đặc biệt dễ bị ảnh hưởng bởi sự phát triển của bệnh tim mạch hoặc làm trầm trọng thêm bệnh tim mạch không có triệu chứng trước đó. Ngoài ra, sinh lý thay đổi của thai kì có thể che dấu các triệu chứng của bệnh, cản trở việc chẩn đoán bệnh kịp thời. Nghi ngờ dựa trên các dấu hiệu lâm sàng là điều cần thiết để nhận biết sớm các biến chứng tim mạch và chẩn đoán hình ảnh học trong thai kì nên được chỉ định khi cần thiết. Phương pháp tiếp cận đa chuyên khoa bao gồm bác sĩ đa khoa, bác sĩ Tim mạch, bác sĩ Gây mê, bác sĩ Sản khoa và bác sĩ chuyên khoa Sơ sinh là cần thiết để xử trí thành công những biến chứng này.
+
+## CÂU HỎI LƯỢNG GIÁ
+
+1. Thay đổi huyết động nào sau đây phù hợp trong thai kì?
+   A. Giảm kháng lực mạch máu trong suốt giai đoạn thai kì
+   B. Tăng thể tích tuần hoàn, có thể lên đến $45\%$ khi đủ tháng
+   C. Cung lượng tim tăng $10-20\%$
+   D. Tăng sức cản mạch máu tuần hoàn tử cung – bánh nhau
+2. Tiêu chuẩn nào sau đây KHÔNG phù hợp để chẩn đoán tiền sản giật?
+   A. Tăng huyết áp xuất hiện sau tuần 20 của thai kì
+   B. Tỉ số protein niệu/creatinine niệu $>30\text{ mg/mmol}$
+   C. Tiểu cầu $>100\text{ G/L}$
+   D. Triệu chứng rối loạn thần kinh
+3. Thuốc nào sau đây có thể sử dụng điều trị tăng huyết áp thai kì?
+   A. Labetalol
+   B. Valsartan
+   C. Aliskiren
+   D. Ramipril
+4. Người bệnh nữ, 29 tuổi nhập viện vì khó thở cấp, người bệnh đang mang thai tuần thứ 18. Lúc nhập viện ghi nhận người bệnh tỉnh, đừ, huyết áp $80/50\text{ mmHg}$, mạch $110\text{ lần/phút}$, $\text{SpO}_2\text{ }88\%$, chi lạnh. Người bệnh được chụp CT-scan ngực có cản quang và phát hiện huyết khối lớn gây tắc hoàn toàn động mạch phổi phải và tắc bán phần động mạch phổi trái. Xử trí nào sau đây là phù hợp trên người bệnh này?
+
+A. Phẫu thuật lấy huyết khối
+
+B. Điều trị tiêu sợi huyết nếu không có chống chỉ định
+
+C. Không nên truyền UFH vì tăng nguy cơ chảy máu
+
+D. Tiêu sợi huyết qua đường ống thông
+
+5. Cơ chế bệnh cơ tim chu sinh?
+
+A. Tăng nồng độ STAT3
+
+B. Viêm cơ tim do virus
+
+C. Tăng prolactin-23kDa gây tổn thương cơ tim
+
+D. Giảm hoạt tính men prolactin-cleaving protease cathepsin D
+
+6. Chế độ điều trị với bromocriptin nào sau đây phù hợp với người mắc bệnh cơ tim chu sinh với LVEF < 25%?
+
+A. 2,5 mg/ngày × 7 ngày
+
+B. 2,5 mg × 2 lần/ngày suốt đời, kèm theo kháng đông dự phòng
+
+C. 2,5 mg × 2 lần/ngày trong 14 ngày; sau đó 2,5 mg/ngày trong 42 ngày, kèm kháng đông dự phòng
+
+D. Bắt đầu với 2,5 mg × 2 lần/ngày, tăng liều dần đến 10 – 20 mg/ngày, kèm kháng đông dự phòng
+
+7. Quản lý nào sau đây phù hợp ở phụ nữ mang thai mắc hội chứng động mạch vành cấp?
+
+A. Chỉ nên can thiệp mạch vành qua da thì đầu ở người bệnh bị nhồi máu cơ tim có ST chênh lên
+
+B. Điều trị nội khoa bảo tồn nên được cân nhắc ở người bệnh nhồi máu cơ tim cấp không ST chênh lên với nguy cơ thấp
+
+C. Vẫn có thể cho con bú nếu dùng kháng kết tập tiểu cầu kép
+
+D. Chống chỉ định dùng thuốc tiêu sợi huyết
+
+8. Điều trị suy tim mạn ổn định ở phụ nữ mang thai, câu nào sau đây KHÔNG ĐÚNG?
+
+A. Có thể xem xét ngưng nuôi con bằng sữa mẹ sau sinh nếu suy tim nặng
+
+B. Chống chỉ định dùng thuốc ức chế men chuyển, ức chế thụ thể và đối kháng thụ thể mineralocorticoid trong và sau khi sinh
+
+C. Điều trị lợi tiểu nên chú ý đến tác động lên lưu lượng tưới máu nhau thai
+
+D. Có thể dùng hydralazin và isosorbid dinitrat để giảm hậu tải
+
+9. Điều trị hẹp van hai lá ở phụ nữ mang thai?
+
+A. Hạn chế hoạt động thể lực
+
+B. Nong van hai lá qua da tốt nhất là thực hiện khi thai > 20 tuần
+
+C. Nên sinh ngả âm đạo ở người bệnh hẹp van hai lá nhẹ hoặc hẹp van hai lá với suy tim NYHA I/II không có tăng áp phổi
+
+D. Tất cả đều đúng
+
+10. Quản lý kháng đông điều trị thuyên tắc huyết khối tĩnh mạch hậu sản sau nào sau đây là đúng?
+A. Nên chuyển sang sử dụng NOACs sau khi sinh
+B. Khởi động lại heparin trước sinh 6 giờ sau khi sinh qua ngả âm đạo
+C. Chống chỉ định dùng kháng vitamin K do thuốc qua sữa mẹ
+D. Điều trị heparin 3 – 5 ngày, sau đó chuyển sang dùng kháng vitamin K
+
+**ĐÁP ÁN:** 1.B 2.C 3.A 4.B 5.B 6.C 7.B 8.B 9.D 10.B
+
+## TÀI LIỆU THAM KHẢO
+
+1. Bauersachs J, König T, van der Meer P, et al. Pathophysiology, diagnosis and management of peripartum cardiomyopathy: a position statement from the Heart Failure Association of the European Society of Cardiology Study Group on peripartum cardiomyopathy. *Eur. J Heart Fail.* 2019.
+2. Regitz-Zagrosek V, Roos-Hesselink JW, Bauersachs J, et al. 2018 ESC Guidelines for the management of cardiovascular diseases during pregnancy: The Task Force for the Management of Cardiovascular Diseases during Pregnancy of the European Society of Cardiology (ESC). *European Heart Journal.* 2018;39(34):3165-3241. doi:10.1038/eurheartj/ehy340.
+3. Ramlakhan KP, Johnson MR, Roos-Hesselink JW. Pregnancy and cardiovascular disease. *Nature Reviews Cardiology.* 2020/11/01 2020;17(11):718-731. doi:10.1038/s41569-020-0390-z.
+4. Cantwell R Fau - Clutton-Brock T, Clutton-Brock T Fau - Cooper G, Cooper G Fau - Dawson A, et al. Saving Mothers' Lives: Reviewing maternal deaths to make motherhood safer: 2006-2008 The Eighth Report of the Confidential Enquiries into Maternal Deaths in the United Kingdom. *BJOG* 118 (Suppl 1). 2011:1–203.
+5. Creanga AA, Syverson C Fau - Seed K, Seed K Fau - Callaghan WM, Callaghan WM. Pregnancy-Related Mortality in the United States, 2011-2013. *Obstet Gynecol.* 2017:366-373.
+6. Duvekot JJ, Peeters LL. Maternal cardiovascular hemodynamic adaptation to pregnancy. *Obstet Gynecol Surv.* 1994.
+7. Ruys TP, Roos-Hesselink JW, Hall R, et al. Heart failure in pregnant women with cardiac disease: data from the ROPAC. *Heart.* 2014;100(3):231-238.
+8. Shiozaki A, Matsuda Y, Satoh S, Saito S. Comparison of risk factors for gestational hypertension and preeclampsia in Japanese singleton pregnancies. *Journal of Obstetrics and Gynaecology Research.* 2013; 39(2):492-499.
+9. Rodger M, Sheppard D, Gándara E, Tinmouth A. Haematological problems in obstetrics. *Best Practice & Research Clinical Obstetrics & Gynaecology.* 2015; 29(5):671-684.
+10. Angueira AR, Ludvik AE, Reddy TE, Wicksteed B, Lowe Jr WL, Layden BT. New insights into gestational glucose metabolism: lessons learned from 21st century approaches. *Diabetes.* 2015; 64(2):327-334.
+11. Say L, Chou D, Gemmill A, et al. Global causes of maternal death: a WHO systematic analysis. *The Lancet global health.* 2014; 2(6):e323-e333.
+
+12. Van Doorn R, Mukhtarova N, Flyke IP, et al. Dose of aspirin to prevent preterm preeclampsia in women with moderate or high-risk factors: A systematic review and meta-analysis. PLOS ONE. 2021;16(3):e0247782. doi:10.1371/journal.pone.0247782
+
+13. Hofmeyr GJ, Lawrie TA, Atallah Á, Duley L, Torloni MR. Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems. Cochrane Database of Systematic Reviews. 2014; (6)doi:10.1002/14651858.CD001059.pub4
+
+14. Xu H, Perez-Cuevas R Fau - Xiong X, Xiong X Fau - Reyes H, et al. An international trial of antioxidants in the prevention of preeclampsia (INTAPP). Obstet Gynecol. 2010:220-239.
+
+15. Clark SM, Dunn HE, Hankins GDV. A review of oral labetalol and nifedipine in mild to moderate hypertension in pregnancy. Seminars in Perinatology. 2015/11/01/2015; 39(7):548-555. doi:https://doi.org/10.1053/j.semperi.2015.08.011
+
+16. Altman D Fau - Carroli G, Carroli G Fau - Duley L, Duley L Fau - Farrell B, et al. Do women with pre-eclampsia, and their babies, benefit from magnesium sulphate? The Magpie Trial: a randomised placebo-controlled trial. Lancet. 2022:1877-1890.
+
+17. Hoes MF, Arany Z, Bauersachs J, et al. Pathophysiology and risk factors of peripartum cardiomyopathy. Nature Reviews Cardiology. 2022/01/11 2022;doi:10.1038/s41569-021-00664-8
+
+18. Haghikia A, Stapel B, Hoch M, Hilfiker-Kleiner D. STAT3 and cardiac remodeling. Heart Failure Reviews. 2011/01/01 2011;16(1):35-47. doi:10.1007/s10741-010-9170-x.
+
+19. Habib G, Lancellotti P, Antunes MJ, et al. 2015 ESC Guidelines for the management of infective endocarditis: The Task Force for the Management of Infective Endocarditis of the European Society of Cardiology (ESC) Endorsed by: European Association for Cardio-Thoracic Surgery (EACTS), the European Association of Nuclear Medicine (EANM). European Heart Journal. 2015; 36(44):3075-3128. doi:10.1093/eurheartj/ehv319.
+
+20. Vaidya VR, Arora S, Patel N, et al. Burden of arrhythmia in pregnancy. Circulation. 2017;135(6):619-621.
+
+21. Li JM, Nguyen C, Joglar JA, Hamdan MH, Page RL. Frequency and outcome of arrhythmias complicating admission during pregnancy: Experience from a high-volume and ethnically-diverse obstetric service. Clinical Cardiology: An International Indexed and Peer-Reviewed Journal for Advances in the Treatment of Cardiovascular Disease. 2008; 31(11):538-541.
+
+## ĐÁNH GIÁ TIỀN PHẪU VÀ QUẢN LÝ CHU PHẪU NGUY CƠ TIM MẠCH TRONG PHẪU THUẬT NGOÀI TIM
+
+PGS.TS.BS. Hồ Huỳnh Quang Trí
+
+## MỤC TIÊU HỌC TẬP
+
+1. Đánh giá được nguy cơ tim mạch trước mổ và theo dõi sau mổ trong phẫu thuật lớn ngoài tim chương trình theo hướng dẫn 2017 của Hội Tim mạch Canada.
+2. Quản lý được người bệnh có sử dụng thuốc kháng đông chu phẫu.
+3. Trình bày các biện pháp giảm thiểu nhiễu điện từ trong mổ ở người mang máy tạo nhịp tim cấy trong người.
+4. Phân tích các biện pháp giảm nguy cơ tim mạch trong phẫu thuật lớn ngoài tim và nguyên tắc điều trị tổn thương cơ tim sau phẫu thuật ngoài tim.
+
+## NỘI DUNG BÀI GIẢNG
+
+### 1. MỞ ĐẦU
+
+Theo một nghiên cứu do Tổ chức Y tế Thế giới tài trợ được công bố năm 2008, hằng năm ước tính có 234,2 (KTC 95% 187,2 – 281,2) triệu ca phẫu thuật lớn ngoài tim được thực hiện trên toàn cầu.$^1$ Phẫu thuật lớn được định nghĩa là phẫu thuật cần có gây tê vùng hoặc gây mê toàn thân hoặc an thần sâu để kiểm soát đau và người bệnh phải nằm lại qua đêm trong bệnh viện.$^{1,2}$ Theo thời gian, ngày càng có nhiều người cần được phẫu thuật ngoài tim và song song đó, tuổi trung bình cũng như số yếu tố nguy cơ tim mạch của người bệnh được phẫu thuật cũng ngày càng tăng. Khảo sát đa quốc gia của Botto và cộng sự cho thấy trong số hơn 200 triệu ca phẫu thuật lớn ngoài tim được thực hiện hằng năm trên toàn cầu, có hơn 10 triệu người bị một tai biến tim nặng (như chết do nguyên nhân tim, nhồi máu cơ tim hoặc tổn thương cơ tim, ngưng tim) trong 30 ngày sau cuộc mổ.$^3$ Các tai biến tim nặng sau mổ không chỉ tăng tử vong/tật bệnh mà còn kéo dài thời gian nằm viện, tăng chi phí điều trị và ảnh hưởng đến tiên lượng trung hạn lẫn dài hạn của người bệnh.
+
+Bên cạnh đó, hiện nay có nhiều người bệnh mang các dụng cụ/thiết bị trong hệ tim mạch (như van tim nhân tạo cơ học, stent động mạch vành, máy tạo nhịp hoặc máy phá rung cấy trong người) cần được chăm sóc chuyên biệt quanh phẫu thuật ngoài tim.
+
+Trong bối cảnh đó, việc đánh giá tiền phẫu và quản lý chu phẫu nguy cơ tim mạch trong các phẫu thuật lớn ngoài tim có ý nghĩa rất quan trọng và cần được tiến hành một cách có hệ thống.
+
+### 2. ĐÁNH GIÁ NGUY CƠ TIM MẠCH TRƯỚC PHẪU THUẬT NGOÀI TIM
+
+Đánh giá đúng nguy cơ tim mạch trước phẫu thuật ngoài tim rất hữu ích vì cung cấp thông tin giúp: (1) ước tính nguy cơ và lợi ích của cuộc mổ để từ đó đưa ra chỉ định phẫu thuật,
+
+(2) hướng dẫn việc chọn lựa biện pháp can thiệp (ví dụ mổ hở hay can thiệp nội mạch), (3) nhận diện những người bệnh có nguy cơ cao bị tai biến tim nặng cần được theo dõi sát trong và sau mổ.
+
+Trên thực tế, đối với bác sĩ Nội khoa, có hai nhóm người bệnh cần được quan tâm đặc biệt khi đánh giá nguy cơ tim mạch trước phẫu thuật ngoài tim. Nhóm thứ nhất là người tuổi từ 45 trở lên. Nhóm thứ hai là những người $18 - 44$ tuổi đã biết có bệnh tim mạch đáng kể (bệnh mạch vành, tiền sử đột quỵ hoặc cơn thiếu máu cục bộ não thoáng qua, bệnh động mạch ngoại biên, suy tim, tăng áp phổi nặng hoặc bất thường gây tắc nghẽn nặng trong tim như hẹp van động mạch chủ, hẹp van hai lá, bệnh cơ tim phì đại tắc nghẽn). Hai nhóm đối tượng này có xác suất bị tai biến tim nặng sau mổ cao hơn có ý nghĩa so với dân số còn lại.3-6
+
+Theo hướng dẫn 2017 của Hội Tim mạch Canada, phẫu thuật ngoài tim có thể phân thành ba loại: (1) phẫu thuật cấp cứu (emergency surgery) nhằm giải quyết tình trạng đe dọa tính mạng hoặc đe dọa chi (ví dụ chấn thương nặng, vỡ phình động mạch chủ), (2) phẫu thuật khẩn (urgent surgery) (ví dụ, phẫu thuật giải quyết tắc ruột cấp hoặc gãy cổ xương đùi) hoặc bán khẩn (semiurgent surgery) (ví dụ, phẫu thuật khối u ác tính có tiềm năng di căn) và (3) phẫu thuật chương trình.2 Quy trình đánh giá nguy cơ tim mạch trước mổ và theo dõi sau mổ theo Hội Tim mạch Canada được nêu trên **Lưu đồ 31.1**.
+
+Các bệnh lý tim mạch sau đây là những chống chỉ định của phẫu thuật lớn ngoài tim chương trình: hội chứng mạch vành cấp, suy tim mất bù cấp, rối loạn nhịp nhanh hoặc rối loạn nhịp chậm gây tụt huyết áp hoặc phải điều trị khẩn (ví dụ nhanh thất hoặc block nhĩ thất độ cao), hẹp van động mạch chủ nặng có triệu chứng (chênh áp trung bình qua van $> 40\text{ mmHg}$ hoặc vận tốc dòng máu qua van $> 4\text{ m/giây}$).7
+
+**Sơ đồ: Lưu đồ 31.1. Đánh giá nguy cơ tim mạch trước mổ và theo dõi sau mổ trong phẫu thuật lớn ngoài tim (Hội Tim mạch Canada, 2017)2**
+- Người bệnh --> Người bệnh $\ge 45$ tuổi hoặc $18 - 44$ tuổi đã biết có bệnh tim mạch đáng kể cần phẫu thuật lớn ngoài tim
+- Loại phẫu thuật --> Phẫu thuật cấp cứu --> Tiến hành cuộc mổ, không cần đánh giá tim mạch tiền phẫu
+- Loại phẫu thuật --> Phẫu thuật khẩn/bán khẩn --> Tiến hành mổ, chỉ đánh giá tim mạch tiền phẫu nếu tình trạng tim không ổn định hoặc nghi là áp phổi nặng hoặc bệnh tim tắc nghẽn --> Nếu người bệnh $\ge 65$ tuổi, RCRI $\ge 1$ hoặc $45 - 64$ tuổi và có bệnh tim mạch đáng kể --> Đo NT-proBNP $\ge 300\text{ pg/L}$ hoặc BNP $\ge 92\text{ pg/L}$ --> Đo troponin mỗi ngày $\times 48 - 72\text{ giờ}$
+- Loại phẫu thuật --> Phẫu thuật chương trình --> Đánh giá nguy cơ tim chu phẫu --> Phân tầng nguy cơ bằng RCRI --> Nếu người bệnh $\ge 65$ tuổi, RCRI $\ge 1$ hoặc $45 - 64$ tuổi và có bệnh tim mạch đáng kể --> đo NT-proBNP/BNP
+- Loại phẫu thuật --> Phẫu thuật chương trình --> Đánh giá nguy cơ tim chu phẫu --> Phân tầng nguy cơ bằng RCRI --> Nếu người bệnh $\ge 65$ tuổi, RCRI $\ge 1$ hoặc $45 - 64$ tuổi và có bệnh tim mạch đáng kể --> NT-proBNP $\ge 300\text{ pg/L}$ hoặc BNP $\ge 92\text{ pg/L}$ --> Đo troponin mỗi ngày $\times 48 - 72\text{ giờ}$
+- Loại phẫu thuật --> Phẫu thuật chương trình --> Đánh giá nguy cơ tim chu phẫu --> Phân tầng nguy cơ bằng RCRI --> Nếu người bệnh $\ge 65$ tuổi, RCRI $\ge 1$ hoặc $45 - 64$ tuổi và có bệnh tim mạch đáng kể --> Không đo được NT-proBNP và BNP --> Đo troponin mỗi ngày $\times 48 - 72\text{ giờ}$
+- Loại phẫu thuật --> Phẫu thuật chương trình --> Đánh giá nguy cơ tim chu phẫu --> Phân tầng nguy cơ bằng RCRI --> Nếu người bệnh $\ge 65$ tuổi, RCRI $\ge 1$ hoặc $45 - 64$ tuổi và có bệnh tim mạch đáng kể --> NT-proBNP $< 300\text{ pg/L}$ hoặc BNP $< 92\text{ pg/L}$ --> Không cần theo dõi hậu phẫu bổ sung thường quy
+- Theo dõi hậu phẫu --> Đo troponin mỗi ngày $\times 48 - 72\text{ giờ}$ --> Ghi ECG tại phòng hồi tỉnh --> Xem xét chăm sóc trong bệnh viện bởi ê-kíp nhiều chuyên khoa*
+
+*Ghi chú: RCRI = Revised Cardiac Risk Index; *Ê-kíp nhiều chuyên khoa chăm sóc người bệnh sau mổ gồm bác sĩ phẫu thuật viên, bác sĩ Nội tim mạch, bác sĩ Hồi sức
+
+### 2.1. Đánh giá nguy cơ tim mạch dựa vào các chỉ số lâm sàng
+
+Có ba bộ chỉ số nguy cơ lâm sàng được nghiên cứu nhiều là RCRI (Revised Cardiac Risk Index), NSQIP MICA (National Surgical Quality Improvement Program – Myocardial Infarction and Cardiac Arrest) và ACS NSQIP (American College of Surgeons – National Surgical Quality Improvement Program).$^{2,8}$ Bộ chỉ số nguy cơ lâm sàng RCRI được đánh giá cao hơn hai bộ chỉ số nguy cơ lâm sàng còn lại vì chẩn đoán nhồi máu cơ tim cấp trong RCRI dựa vào việc đo nồng độ troponin tim (cTn) trong máu (trong các nghiên cứu xây dựng NSQIP MICA và ACS NSQIP, nồng độ cTn trong máu không được đo một cách hệ thống).$^{2}$ Ngoài ra, NSQIP MICA và ACS NSQIP cũng không được thẩm định ngoại kiểm như RCRI.$^2$
+
+Trên **Bảng 31.1** là các biến thành phần của RCRI. Trên **Bảng 31.2** là ước tính nguy cơ bị biến cố (nhồi máu cơ tim, ngưng tim hoặc chết) trong 30 ngày sau phẫu thuật ngoài tim theo tổng điểm RCRI. Ưc tính này dựa vào phân tích gộp số liệu của hàng loạt nghiên cứu thẩm định ngoại kiểm được thực hiện trong suốt 15 năm. Các trị số được ước tính cao hơn so với trong nghiên cứu gốc xây dựng RCRI vì các nghiên cứu thẩm định ngoại kiểm dựa vào cTn để chẩn đoán nhồi máu cơ tim và có bao gồm người bệnh được phẫu thuật cấp cứu, trong khi đó nghiên cứu gốc dựa vào CK-MB để chẩn đoán nhồi máu cơ tim và loại trừ những người bệnh được phẫu thuật cấp cứu.
+
+**Bảng 31.1.** Các biến thành phần của bộ chỉ số nguy cơ lâm sàng RCRI
+
+| Biến | Điểm |
+| :--- | :--- |
+| Tiền sử bệnh tim thiếu máu cục bộ* | 1 |
+| Tiền sử suy tim sung huyết† | 1 |
+| Tiền sử bệnh mạch máu não‡ | 1 |
+| Đái tháo đường điều trị bằng insulin | 1 |
+| Creatinin huyết thanh trước mổ > 177 µmol/L (> 2,0 mg/dL) | 1 |
+| Phẫu thuật nguy cơ cao§ | 1 |
+
+*\*Tiền sử bệnh tim thiếu máu cục bộ: tiền sử nhồi máu cơ tim, nghiệm pháp gắng sức dương tính, hiện bị đau ngực kiểu thiếu máu cục bộ hoặc đang dùng nitrat, ECG có sóng Q bệnh lý; người bệnh sau phẫu thuật bắc cầu chủ vành hoặc can thiệp mạch vành qua da đáp ứng tiêu chuẩn nếu có những chỉ dấu này sau phẫu thuật/thủ thuật*
+*†Tiền sử suy tim sung huyết: tiền sử suy tim, phù phổi hoặc khó thở kích phát ban đêm; tiếng ngựa phi T3 hoặc ran ẩm hai bên hoặc X-quang ngực cho thấy tăng tuần hoàn phổi thụ động*
+*‡Tiền sử bệnh mạch máu não: đột quỵ hoặc cơn thiếu máu cục bộ não thoáng qua*
+*§Phẫu thuật nguy cơ cao: phẫu thuật trong phúc mạc, trong lồng ngực hoặc phẫu thuật mạch máu trên bẹn*
+
+**Bảng 31.2.** Ước tính nguy cơ bị nhồi máu cơ tim, ngưng tim hoặc chết trong 30 ngày sau phẫu thuật ngoài tim
+
+| Tổng điểm RCRI | Nguy cơ ước tính (%) | KTC 95% của nguy cơ ước tính (%) |
+| :--- | :--- | :--- |
+| 0 | 3,9 | 2,8 – 5,4 |
+| 1 | 6,0 | 4,9 – 7,4 |
+| 2 | 10,1 | 8,1 – 12,6 |
+| ≥ 3 | 15,0 | 11,1 – 20,0 |
+
+### 2.2. Đánh giá nguy cơ tim mạch dựa vào các khảo sát cận lâm sàng
+
+#### 2.2.1. BNP và NT-proBNP
+
+Một phân tích gộp số liệu của 18 nghiên cứu (2.179 người tham gia) cho thấy nồng độ BNP hoặc NT-proBNP đo trước mổ có liên quan độc lập với biến cố chính (chết hoặc nhồi máu cơ tim không chết) trong 30 ngày sau phẫu thuật ngoài tim (OR hiệu chỉnh 3,40; KTC 95% 2,57 – 4,47; $P < 0,001$).$^9$ Các chuyên gia thuộc Hội Tim mạch Canada khuyến cáo lấy ngưỡng BNP trước mổ $\ge 92\text{ mg/L}$ hoặc NT-proBNP trước mổ $\ge 300\text{ mg/L}$ để nhận diện những người có nguy cơ tim mạch cao.$^2$ Những người có nồng độ BNP/NT-proBNP trước mổ cao hơn các ngưỡng này có xác suất chết/nhồi máu cơ tim tăng rõ rệt trong 30 ngày sau phẫu thuật ngoài tim (**Bảng 31.3**).
+
+Bảng 31.3. Nguy cơ chết hoặc nhồi máu cơ tim không chết trong 30 ngày sau phẫu thuật ngoài tim dựa trên nồng độ BNP/NT-proBNP đo trước mổ$^9$
+
+| | Nguy cơ ước tính (%) | KTC 95% của nguy cơ ước tính (%) |
+|---|---|---|
+| - NT-proBNP < 300 mg/L hoặc BNP < 92 mg/L | 4,9 | 3,9 – 6,1 |
+| - NT-proBNP $\ge 300\text{ mg/L}$ hoặc BNP $\ge 92\text{ mg/L}$ | 21,8 | 19,0 – 24,8 |
+
+#### 2.2.2. Siêu âm tim lúc nghỉ: trong hai nghiên cứu có cỡ mẫu tương đối nhỏ, phân suất tống máu thất trái thấp đo bằng siêu âm tim có giá trị ở mức giới hạn trong việc dự báo các biến cố tim mạch nặng sau phẫu thuật ngoài tim.$^{10, 11}$ Một nghiên cứu có cỡ mẫu lớn trên 1.923 người bệnh cho thấy phân suất tống máu thất trái đo bằng siêu âm tim < 50% không tăng giá trị dự báo các biến cố tim nặng sau phẫu thuật ngoài tim trên nền của điểm RCRI.$^{12}$ Nói chung, siêu âm tim lúc nghỉ không được khuyến cáo thường quy trước phẫu thuật ngoài tim. Tuy nhiên, trước các phẫu thuật khẩn/bán khẩn hoặc chương trình, nếu khi khám lâm sàng bác sĩ nghi ngờ người bệnh có bệnh tắc nghẽn trong tim nặng (hẹp van động mạch chủ, hẹp van hai lá, bệnh cơ tim phì đại có tắc nghẽn) hoặc tăng áp phổi nặng chưa được chẩn đoán thì nên cho làm siêu âm tim khẩn trước mổ. Siêu âm tim trong những trường hợp này cung cấp cho ê-kip phẫu thuật những thông tin quan trọng về kiểu sang thương tim, mức độ nặng của sang thương và ảnh hưởng tiềm năng trên huyết động trong quá trình gây mê/phẫu thuật.
+
+#### 2.2.3. Chụp cắt lớp điện toán động mạch vành: VISION CCTA là một nghiên cứu đoàn hệ tiền cứu đa trung tâm thực hiện trên 955 người được phẫu thuật tim với mục tiêu là đánh giá giá trị của chụp cắt lớp điện toán động mạch vành (coronary computed coronary angiography – CCTA) trong việc dự báo các biến cố chết do nguyên nhân tim mạch hoặc nhồi máu cơ tim không chết trong 30 ngày sau mổ.$^{13}$ Kết quả VISION CCTA cho thấy so với dùng RCRI đơn thuần, CCTA cải thiện việc dự báo biến cố ở những người sẽ bị biến cố nhưng lại ước tính xác suất biến cố cao hơn thực tế rất nhiều ở những người không bị biến cố.$^{13}$ Ước tính xác suất biến cố cao hơn thực tế có nhiều hậu quả xấu: (1) hoãn hoặc hủy bỏ cuộc mổ (trong khi cuộc mổ có lợi đối với người bệnh); (2) người bệnh được cho đi chụp động mạch vành
+
+cản quang rồi lên chương trình tái tưới máu mạch vành (trong khi thủ thuật này không có lợi đối với người bệnh); (3) kéo dài thời gian theo dõi hậu phẫu một cách không cần thiết. Từ kết quả của nghiên cứu VISION CCTA, các chuyên gia khuyến cáo không thực hiện CCTA một cách thường quy trước phẫu thuật ngoài tim.²
+
+2.2.4. Điện tim gắng sức: cho đến nay, chỉ có một số nghiên cứu với cỡ mẫu tương đối nhỏ đánh giá giá trị của điện tim gắng sức trong việc dự báo các tai biến tim nặng sau phẫu thuật ngoài tim. Kết quả các nghiên cứu này cho thấy không có liên quan giữa những thay đổi của điện tim khi gắng sức với kết cục sau mổ.14-16
+
+2.2.5. Siêu âm tim với stress và xạ hình tim với stress: cho đến nay, chỉ có một vài nghiên cứu quan sát với cỡ mẫu nhỏ và số biến cố rất ít đánh giá giá trị của siêu âm tim với stress và xạ hình tim với stress trong việc dự báo các tai biến tim nặng sau phẫu thuật ngoài tim. Đa số nghiên cứu không có hiệu chỉnh theo các yếu tố nguy cơ phẫu thuật khác và cũng không có nghiên cứu nào đánh giá giá trị cộng thêm của các khảo sát cận lâm sàng này trên nền của thang điểm RCRI.¹⁷
+
+Bảng 31.4 tóm tắt các khuyến cáo của Hội Tim mạch Canada về việc thực hiện các khảo sát cận lâm sàng để đánh giá nguy cơ tim mạch trước phẫu thuật ngoài tim. Điện tim 12 chuyển đạo thông thường không được đề cập trong các khuyến cáo này, tuy nhiên, khảo sát cận lâm sàng này nên được làm thường quy trước các phẫu thuật lớn ngoài tim.
+
+**Bảng 31.4.** Hướng dẫn của Hội Tim mạch Canada về đánh giá nguy cơ tim mạch trước phẫu thuật ngoài tim²
+
+- Khuyến cáo đo BNP hoặc NT-proBNP trước mổ cho người $\geq 65$ tuổi, người 45 – 64 tuổi có bệnh tim mạch đáng kể và người có điểm RCRI $\geq 1$
+- Khuyến cáo không làm siêu âm tim lúc nghỉ một cách thường quy
+- Khuyến cáo không chụp cắt lớp điện toán động mạch vành một cách thường quy
+- Khuyến cáo không làm điện tim gắng sức một cách thường quy
+- Khuyến cáo không làm siêu âm tim với stress hoặc xạ hình tim với stress một cách thường quy
+
+## 3. CÁC BIỆN PHÁP GIẢM NGUY CƠ TIM MẠCH TRONG PHẪU THUẬT NGOÀI TIM
+
+### 3.1. Dùng aspirin trong giai đoạn chu phẫu
+
+Thử nghiệm lâm sàng POISE-2 được thực hiện trên 10.010 người được phẫu thuật ngoài tim (loại trừ những người bệnh được phẫu thuật bóc lớp áo trong động mạch cảnh, người bệnh được đặt stent động mạch vành bằng kim loại trần trong 6 tuần trước hoặc stent động mạch vành phủ thuốc trong 12 tháng trước) nhằm đánh giá lợi ích của việc bắt đầu aspirin trước mổ. Kết quả POISE-2 cho thấy bắt đầu aspirin trước mổ không giảm nguy cơ chết hoặc nhồi máu cơ tim trong 30 ngày sau mổ nhưng lại tăng có ý nghĩa nguy cơ chảy máu nặng.¹⁸ Các chuyên gia khuyến cáo ngưng aspirin 3 ngày trước phẫu thuật lớn ngoài tim nếu như người bệnh có chỉ định dùng aspirin dài hạn, bắt đầu lại aspirin 8 - 10 ngày sau cuộc mổ (điều này không áp dụng cho người bệnh mới đặt stent động mạch vành, được phẫu thuật bóc lớp áo trong động mạch cảnh, bị thiếu máu cục bộ chi cấp hay được phẫu thuật ghép màng mô tự do - aspirin cần được tiếp tục chu phẫu trong những trường hợp này). Nếu người bệnh bị tổn thương cơ tim hoặc biến cố thiếu máu cục bộ sau cuộc mổ mà không có chảy máu, xem xét bắt đầu aspirin lại sớm hơn thời hạn 8 - 10 ngày.7
+
+3.2. Dùng thuốc chẹn beta trong giai đoạn chu phẫu
+
+Một phân tích gộp số liệu của 14 thử nghiệm lâm sàng trên hơn 10.000 người bệnh cho thấy bắt đầu thuốc chẹn beta trong 24 giờ trước cuộc mổ giảm nguy cơ nhồi máu cơ tim không chết nhưng lại tăng có ý nghĩa nguy cơ chết, đột quỵ không chết, tụt huyết áp và nhịp chậm chu phẫu.19 Ở người đang uống thuốc chẹn beta dài hạn chưa có thử nghiệm lâm sàng đánh giá lợi ích của việc tiếp tục thuốc chẹn beta. Kết quả của một nghiên cứu quan sát lớn gợi ý là ở người đang uống thuốc chẹn beta dài hạn, tiếp tục thuốc chẹn beta trong giai đoạn chu phẫu giúp giảm tử vong.20 Trong thực hành, nếu người bệnh có huyết áp tâm thu thấp (< 100 mmHg), nên giảm liều hoặc tạm ngưng thuốc chẹn beta trước mổ.
+
+3.3. Tiếp tục thuốc ức chế men chuyển/chẹn thụ thể angiotensin trong giai đoạn chu phẫu
+
+Có ba thử nghiệm lâm sàng (tổng cộng 188 người bệnh) đánh giá ảnh hưởng của việc tiếp tục thuốc ức chế men chuyển hoặc chẹn thụ thể angiotensin trong giai đoạn chu phẫu. Cả ba nghiên cứu đều cho thấy tiếp tục các thuốc này trong giai đoạn chu phẫu làm tăng nguy cơ tụt huyết áp trong lúc mổ.21-23 Trong 24 giờ đầu sau mổ, người bệnh có thể bị tụt huyết áp do mất máu hay thiếu dịch. Do vậy, muốn dùng lại thuốc ức chế men chuyển hay chẹn thụ thể angiotensin sau mổ thì nên bắt đầu kể từ ngày hậu phẫu 2, khi huyết động người bệnh đã ổn định.
+
+3.4. Dùng statin trong giai đoạn chu phẫu
+
+Phân tích gộp số liệu của ba thử nghiệm lâm sàng do Sanders và cộng sự thực hiện không cho thấy lợi ích của việc khởi trị bằng statin trước phẫu thuật mạch máu.24 Ở người đang dùng statin dài hạn có một thử nghiệm lâm sàng phân nhóm ngẫu nhiên trên 550 người bệnh và một nghiên cứu đoàn hệ trên 180.478 người bệnh cho thấy tiếp tục statin trong giai đoạn chu phẫu giúp giảm tử vong và nhồi máu cơ tim chu phẫu.25, 26
+
+3.5. Tái tưới máu mạch vành trước phẫu thuật ngoài tim
+
+Nghiên cứu CARP được tiến hành trên 510 người đã biết có bệnh mạch vành đáng kể (hẹp $\ge$ 70% một động mạch vành lớn ở thượng tâm mạc có thể tái tưới máu được, loại trừ người bệnh có hẹp thân chung trái) được lên chương trình phẫu thuật mạch máu. Người bệnh được phân ngẫu nhiên vào nhóm tái tưới máu mạch vành (bằng can thiệp qua da hoặc phẫu thuật bắc cầu chủ vành) hoặc không tái tưới máu mạch vành trước phẫu thuật mạch máu. Sau thời gian theo dõi trung vị 2,7 năm; tử vong của nhóm tái tưới máu mạch vành là 22% và của nhóm không tái tưới máu mạch vành là 23% ($P = 0,92$).27
+
+Bảng 31.5 tóm tắt các khuyến cáo của Hội Tim mạch Canada về các biện pháp giảm nguy cơ tim mạch trong phẫu thuật ngoài tim.
+
+Bảng 31.5. Hướng dẫn của Hội Tim mạch Canada về các biện pháp giảm nguy cơ tim mạch trong phẫu thuật ngoài tim$^2$
+
+- Khuyến cáo không bắt đầu aspirin trước mổ nhằm ngăn ngừa các biến cố tim chu phẫu
+- Khuyến cáo không tiếp tục aspirin nhằm ngăn ngừa các biến cố tim chu phẫu, trừ ở người bệnh được phẫu thuật bóc lớp áo trong động mạch cảnh và người bệnh mới đặt stent động mạch vành (trong vòng 6 tuần nếu là stent kim loại trần và 3 – 12 tháng nếu là stent phủ thuốc, tùy thế hệ stent)
+- Khuyến cáo không khởi trị bằng thuốc chẹn beta trong 24 giờ trước phẫu thuật ngoài tim
+- Khuyến cáo tiếp tục thuốc chẹn beta trong giai đoạn chu phẫu ở người đang uống thuốc chẹn beta
+- Khuyến cáo ngưng thuốc ức chế men chuyển/chẹn thụ thể angiotensin 24 giờ trước phẫu thuật ngoài tim ở người đang uống các thuốc này
+- Khuyến cáo tiếp tục statin trong giai đoạn chu phẫu ở người đang uống statin
+- Khuyến cáo không tái tưới máu mạch vành phòng ngừa trước mổ ở người bệnh mạch vành mạn ổn định được phẫu thuật ngoài tim
+
+## 4. THEO DÕI CÁC BIẾN CỐ TIM CHU PHẪU
+
+### 4.1. Đo troponin tim
+
+Đa số các trường hợp nhồi máu cơ tim chu phẫu xảy ra trong 48 giờ đầu sau mổ, khi người bệnh vẫn còn dưới tác dụng của thuốc giảm đau làm che giấu các triệu chứng của thiếu máu cục bộ tim.$^{28}$ Điều này giải thích vì sao gần 2/3 số người bệnh nhồi máu cơ tim chu phẫu không có triệu chứng và cho thấy sự cần thiết của việc đo troponin tim (cTn) để phát hiện nhồi máu cơ tim trong giai đoạn chu phẫu. Dựa trên giá trị tiên lượng của cTn, các chuyên gia đưa ra một định nghĩa lâm sàng mới là "tổn thương cơ tim sau phẫu thuật ngoài tim" (*myocardial injury after noncardiac surgery*).$^{2,29}$ Tổn thương cơ tim sau phẫu thuật ngoài tim bao gồm nhồi máu cơ tim và các trường hợp tổn thương cơ tim do thiếu máu cục bộ không đáp ứng "Định nghĩa Toàn cầu nhồi máu cơ tim – Universal Definition of Myocardial Infarction" (tổn thương cơ tim với tăng hoặc giảm cTn trên bách phân vị thứ 99 của giới hạn tham chiếu trên và ít nhất một điều kiện sau: triệu chứng thiếu máu cục bộ, thay đổi điện tim kiểu thiếu máu cục bộ mới, xuất hiện sóng Q bệnh lý mới trên điện tim, bằng chứng hình ảnh học của thiếu máu cục bộ tim hoặc bằng chứng huyết khối trong mạch vành khi chụp mạch cản quang hoặc khi mổ xác).$^{30}$ Tiêu chuẩn chẩn đoán tổn thương cơ tim sau phẫu thuật ngoài tim được nêu trên Bảng 31.6. Trên Bảng 31.7 là ngưỡng cTn có giá trị tiên lượng. Người bệnh sau phẫu thuật lớn ngoài tim có cTn tăng cao hơn ngưỡng này có tử vong trong 30 ngày tăng đáng kể (9,8% so với 1,1% nếu cTn dưới ngưỡng này).$^3$
+
+Các chuyên gia Canada khuyến cáo đo cTn mỗi ngày trong 48 – 72 giờ đầu sau phẫu thuật lớn ngoài tim ở người có nguy cơ cao bị tai biến tim nặng sau mổ: có tăng BNP/NT-proBNP trước mổ hoặc nếu không có do BNP/NT-proBNP trước mô thì có RCRI $\geq 1$, tuổi 45 – 64 và bệnh tim mạch đáng kể hoặc tuổi $\geq 65$ (xem Hình 31.1).$^2$ Hướng dẫn 2022 của Hội Tim Châu Âu khuyến cáo đo hs-cTn trước mổ và vào ngày 1 và 2 sau mổ. Nếu mức tăng hs-cTn vào ngày 1 hoặc 2 sau mổ so với trước mổ ($\Delta\text{hs-cTn}$) $\geq$ giới hạn trên của bình thường hoặc $\Delta\text{hs-cTn}$ của ngày 2 so với ngày 1 $\geq$ giới hạn trên của bình thường hoặc hs-cTn của ngày 1 tăng rất cao (> 5 lần giới hạn trên) thì người bệnh được xác định là có tổn thương cơ tim sau phẫu thuật ngoài tim.$^{43}$
+
+**Bảng 31.6.** Tiêu chuẩn chẩn đoán tổn thương cơ tim sau phẫu thuật ngoài tim$^{29}$
+
+- Tăng cTn sau mổ với ít nhất một trị số cao hơn bách phân vị thứ 99 của giới hạn tham chiếu trên của test cTn, kèm dạng tăng/giảm điển hình của tổn thương cơ tim cấp*
+- Xảy ra trong 30 ngày đầu (điển hình là 72 giờ đầu) sau mổ
+- Tổn thương cơ tim được cho là do cơ chế thiếu máu cục bộ (bất xứng cung - cầu oxy hoặc huyết khối xơ vữa) và không có sự hiện diện của một yếu tố thúc đẩy không phải thiếu máu cục bộ (ví dụ thuyên tắc phổi)
+- Các triệu chứng lâm sàng có thể bị che giấu bởi thuốc an thần - giảm đau trong bối cảnh chu phẫu, do đó không yêu cầu phải có biểu hiện thiếu máu cục bộ (như triệu chứng thiếu máu cục bộ, thay đổi điện tim)
+
+$*$\textit{Ở người bệnh có mức cTn nền đã cao sẵn, tổn thương cơ tim được xem là cấp nếu có tăng cTnI hoặc cTnT $\geq$ 20\% sau phẫu thuật ngoài tim, tăng tuyệt đối $\text{hs-cTnT}\geq 14\text{ ng/L}$ so với mức trước mổ hoặc tăng $\text{hs-cTnT}\geq 5\text{ ng/L}$ so với trị số trước đó và đạt đỉnh $> 20\text{ ng/L}$.}
+
+**Bảng 31.7.** Ngưỡng cTnT có giá trị tiên lượng trong tổn thương cơ tim sau phẫu thuật ngoài tim$^{29}$
+
+| Ngưỡng cTnT có liên quan với tiên lượng xấu bất kể có hay không dấu hiệu và triệu chứng của thiếu máu cục bộ bộ tim | |
+| :--- | :--- |
+| cTnT thế hệ 4 | $\geq 30\text{ ng/L}$ |
+| cTnT độ nhạy cao ($\text{hs-cTnT}$) | $\geq 20 - < 65\text{ ng/L}$ với mức thay đổi tuyệt đối $\geq 5\text{ ng/L}$ hoặc mọi mức tăng $\geq 65\text{ ng/L}$ hoặc một mức tăng tuyệt đối $\geq 14\text{ ng/L}$ |
+
+**4.2. Ghi điện tim:** nghiên cứu của Rinfret và cộng sự trên 3.570 người được phẫu thuật lớn ngoài tim cho thấy sự xuất hiện của các dấu hiệu thiếu máu cục bộ mới trên điện tim sau mổ là một yếu tố dự báo độc lập các tai biến tim nặng (OR hiệu chỉnh 2,2; KTC 95% 1,1 - 3,7; $\text{P} = 0,009$).$^{31}$ Sau các phẫu thuật lớn ngoài tim, nên ghi điện tim ít nhất một lần tại phòng hồi sức, đặc biệt là ở những người có nguy cơ cao bị tai biến tim nặng sau mổ (tăng $\text{BNP/NT-proBNP}$ trước mổ hoặc nếu không có đo $\text{BNP/NT-proBNP}$ trước mổ thì có $\text{RCRI}\geq 1$, tuổi $45 - 64$ và bệnh tim mạch đáng kể hoặc tuổi $\geq 65$). Nếu nghi ngờ nhồi máu cơ tim hoặc thiếu máu cục bộ tim tiến triển, cần ghi điện tim lặp lại.
+
+**4.3. Catheter động mạch phổi:** trước đây, catheter động mạch phổi (catheter Swan-Ganz) được dùng phổ biến để theo dõi huyết động trong gây mê hồi sức các ca phẫu thuật lớn. Một phân tích gộp số liệu của nhiều thử nghiệm lâm sàng phân nhóm ngẫu nhiên công bố năm 2005 cho thấy catheter động mạch phổi hoàn toàn không mang lại lợi ích lâm sàng gì xét về mặt giảm tai biến tim nặng chu phẫu.$^{32}$ Hiện catheter động mạch phổi được sử dụng rất hạn chế, chủ yếu với mục đích nghiên cứu.
+
+## 5. XỬ TRÍ CHÓNG ĐÔNG QUANH PHẪU THUẬT NGOÀI TIM
+
+### 5.1. Xử trí chống đông trước và sau phẫu thuật ngoài tim ở người mang van tim nhân tạo cơ học
+
+Điều trị chống đông ở người mang van tim nhân tạo cơ học được đề cập chi tiết trong các hướng dẫn xử trí bệnh van tim năm 2020 của Trường môn Tim/Hiệp hội Tim Hoa Kỳ và năm 2021 của Hội Tim Châu Âu.33, 34 Có thể tóm tắt các khuyến cáo về xử trí chống đông quanh phẫu thuật ngoài tim ở người mang van tim nhân tạo cơ học từ hai hướng dẫn này như sau:
+
+- Tiểu phẫu với nguy cơ chảy máu thấp và chảy máu dễ kiểm soát nếu xảy ra (ví dụ nhổ răng đơn giản, mổ đục thủy tinh thể, rạch da): không cần ngưng thuốc kháng vitamin K (KVK) trước mổ
+
+- Phẫu thuật lớn ở người mang van động mạch chủ cơ học loại 2 nửa đĩa có tính sinh huyết khối thấp (Carbomedics, Medtronic Hall, ATS, Medtronic Open-Pivot, St Jude Medical, Sorin Bicarbon, On-X): ngưng thuốc KVK 2 - 4 ngày trước cuộc mổ và không cần bắc cầu chống đông. Bắt đầu lại thuốc KVK sớm sau cuộc mổ nếu không có chảy máu hậu phẫu, thường là sau 24 giờ
+
+- Phẫu thuật lớn ở người mang van động mạch chủ cơ học có tính sinh huyết khối trung bình – cao hoặc có kèm yếu tố nguy cơ của thuyên tắc huyết khối (rung nhĩ, tiền sử thuyên tắc huyết khối, phân suất tống máu thất trái < 35%, tình trạng tăng đông) hoặc mang van hai lá cơ học: ngưng thuốc KVK trước cuộc mổ (5 ngày nếu đang uống warfarin, 3 ngày nếu đang uống acenocoumarol) và bắc cầu chống đông với heparin không phân đoạn truyền tĩnh mạch hoặc enoxaparin tiêm dưới da khi INR giảm xuống dưới ngưỡng điều trị (2,0 hoặc 2,5 tùy loại van). Ngưng heparin không phân đoạn đoàn 6 giờ trước cuộc mổ, ngưng enoxaparin 12 giờ trước cuộc mổ. Nếu không có chảy máu hậu phẫu, bắt đầu lại heparin không phân đoạn 12 giờ và thuốc KVK 24 giờ sau cuộc mổ, dùng song song hai thuốc trong 3 ngày và ngưng heparin không phân đoạn khi INR đạt ngưỡng điều trị (ở ngày hậu phẫu thứ 2 có thể chuyển từ heparin không phân đoạn sang enoxaparin)
+
+- Phẫu thuật hoặc thủ thuật xâm lấn khẩn/cấp cứu: ngưng thuốc KVK và truyền huyết tương tươi rã đông. Khi INR giảm xuống $\le 1,5$ có thể phẫu thuật an toàn.
+
+### 5.2. Xử trí chống đông quanh phẫu thuật ngoài tim trong các tình huống khác
+
+#### 5.2.1. Người bệnh đang uống thuốc KVK vì các chỉ định ngoài van tim nhân tạo cơ học (hẹp van hai lá rung nhĩ, van tim sinh học rung nhĩ, rung nhĩ với $CHA_2DS_2\text{-VASc} \ge 3$ ở nữ hoặc $\ge 2$ ở nam, thuyên tắc huyết khối tĩnh mạch mới) cần phải phẫu thuật lớn ngoài tim: ngưng thuốc KVK trước cuộc mổ và bắc cầu chống đông.
+
+#### 5.2.2. Người bệnh đang uống thuốc kháng đông không phải KVK (non-vitamin K antagonist oral anticoagulant - NOAC): các NOAC hiện đang lưu hành gồm dabigatran, rivaroxaban, apixaban và edoxaban. Năm 2021, Hiệp hội Nhịp học Châu Âu (European Heart Rhythm Association – EHRA) đưa ra hướng dẫn chi tiết về cách dùng NOAC trong thực hành.35 Theo hướng dẫn này, các phẫu thuật/thủ thuật xâm lấn được phân thành ba nhóm dựa trên nguy cơ chảy máu (xem Bảng 31.8).
+
+## Bài 31. Đánh giá tiền phẫu và quản lý chu phẫu nguy cơ tim mạch trong phẫu thuật ngoài tim 979
+
+Đối với phẫu thuật/thủ thuật có nguy cơ chảy máu không đáng kể (cột đầu tiên của **Bảng 31.8**): có thể tiến hành $12 - 24$ giờ sau liều cuối của NOAC (12 giờ nếu đang uống apixaban hoặc dabigatran, 24 giờ nếu đang uống rivaroxaban hoặc edoxaban). Ngay sau phẫu thuật/thủ thuật hoặc ngày hôm sau cho uống NOAC lại.
+
+Đối với phẫu thuật/thủ thuật có nguy cơ chảy máu thấp (cột thứ 2, **Bảng 31.8**) và cao (cột thứ 3, **Bảng 31.8**): ngưng NOAC trước nhưng không cần bắc cầu chống đông (vì NOAC bắt đầu tác dụng sớm khi uống và hết tác dụng nhanh khi ngưng). Thời hạn ngưng NOAC trước cuộc mổ tùy thuộc vào chức năng thận của người bệnh và nguy cơ chảy máu là thấp hay cao (**Bảng 31.9**). Trong tình huống không có chảy máu hậu phẫu, bắt đầu lại NOAC 24 giờ sau nếu nguy cơ chảy máu thấp hoặc $48 - 72$ giờ sau nếu nguy cơ chảy máu cao.
+
+Quy trình xử trí chống đông khi phải phẫu thuật ngoài kế hoạch cho người bệnh đang uống NOAC được nêu trên **Lưu đồ 31.2**. Thuốc hóa giải dabigatran là idarucizumab.
+
+**Bảng 31.8.** Xếp loại phẫu thuật/thủ thuật dựa trên nguy cơ chảy máu (EHRA, 2021)
+
+| Nguy cơ không đáng kể (chảy máu hiếm xảy ra và ít ảnh hưởng về lâm sàng) | Nguy cơ thấp (chảy máu hiếm xảy ra, ảnh hưởng không nghiêm trọng) | Nguy cơ cao (chảy máu thường xảy ra và/hoặc có ảnh hưởng nghiêm trọng) |
+| :--- | :--- | :--- |
+| - Can thiệp trên răng (nhỏ $1 - 3$ răng, mổ cạnh chân răng, đặt implant, cạo vôi răng)<br>- Mổ mắt (mổ đục thủy tinh thể, glaucoma)<br>- Nội soi không kèm sinh thiết hay cắt mô<br>- Mổ nông (áp-xe, ngoài da)<br>- Đặt máy tạo nhịp hoặc ICD<br>- Khảo sát điện sinh lý hoặc triệt phá bằng catheter (trừ thủ thuật phức tạp)<br>- Can thiệp động mạch vành hoặc động mạch ngoại biên qua da chương trình (trừ thủ thuật phức tạp)<br>- Tiêm bắp (ví dụ vaccine) | - Thủ thuật răng phức tạp<br>- Nội soi kèm sinh thiết đơn giản<br>- Tiểu phẫu chỉnh hình (bàn chân, bàn tay, nội soi khớp) | - Phẫu thuật tim<br>- Phẫu thuật động mạch (phình động mạch chủ, bắc cầu động mạch ngoại biên)<br>- Can thiệp tim mạch phức tạp (rút bỏ điện cực, hủy nhịp nhanh thất)<br>- Phẫu thuật thần kinh<br>- Gây tê tủy sống hoặc ngoài màng cứng; chọc dịch não tủy chẩn đoán<br>- Nội soi phức tạp (cắt polyp lớn/nhiều, ERCP kèm cắt cơ vòng)<br>- Phẫu thuật ngực<br>- Phẫu thuật bụng (gồm sinh thiết gan)<br>- Đại phẫu niệu, sinh thiết thận<br>- Tán sỏi thận<br>- Phẫu thuật chỉnh hình lớn |
+
+Ghi chú: ERCP = chụp mật tụy nội soi ngược dòng
+
+Bảng 31.9. Thời hạn ngưng NOAC trước cuộc mổ tùy theo chức năng thận của người bệnh và nguy cơ chảy máu (EHRA, 2021)
+
+| | Dabigatran | | Rivaroxaban – Apixaban – Edoxaban | |
+| :--- | :---: | :---: | :---: | :---: |
+| | Nguy cơ thấp | Nguy cơ cao | Nguy cơ thấp | Nguy cơ cao |
+| $\text{CrCl} \ge 80\text{ mL/phút}$ | $\ge 24\text{ giờ}$ | $\ge 48\text{ giờ}$ | | |
+| $\text{CrCl } 50 - 79\text{ mL/phút}$ | $\ge 36\text{ giờ}$ | $\ge 72\text{ giờ}$ | $\ge 24\text{ giờ}$ | $\ge 48\text{ giờ}$ |
+| $\text{CrCl } 30 - 49\text{ mL/phút}$ | $\ge 48\text{ giờ}$ | $\ge 96\text{ giờ}$ | | |
+| $\text{CrCl } 15 - 29\text{ mL/phút}$ | Không dùng | Không dùng | $\ge 36\text{ giờ}$ | |
+| $\text{CrCl} < 15\text{ mL/phút}$ | | Không dùng | | |
+
+**Sơ đồ: Sơ đồ 31.2. Xử trí khi phải phẫu thuật ngoài kế hoạch cho người bệnh đang uống NOAC (EHRA, 2021)**
+- Phẫu thuật ngay lập tức (phải mổ trong vài phút) --> Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa)
+- Phẫu thuật khẩn (phải mổ trong vài giờ) --> Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa)
+- Phẫu thuật sớm (phải mổ trong vài ngày) --> Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa)
+- Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa) --> Hóa giải NOAC (nếu cần/có thuốc hóa giải được phê duyệt) [với nhánh CÓ]
+- Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa) --> Hoãn cuộc mổ 12 – 24 giờ có an toàn? [với nhánh KHÔNG]
+- Xét nghiệm đông máu toàn bộ (bao gồm PT, aPTT, anti-Xa) --> Có thể hoãn cuộc mổ thành chương trình? [với nhánh KHÔNG]
+- Có thể hoãn cuộc mổ thành chương trình? --> Tiền hành như phẫu thuật chương trình [với nhánh CÓ]
+- Hoãn cuộc mổ 12 – 24 giờ có an toàn? --> Hóa giải NOAC (nếu cần/có thuốc hóa giải được phê duyệt) [với nhánh CÓ]
+- Hoãn cuộc mổ 12 – 24 giờ có an toàn? --> Lặp lại xét nghiệm đông máu [với nhánh CÓ]
+- Lặp lại xét nghiệm đông máu --> Tác dụng tồn dư đáng kể?
+- Tác dụng tồn dư đáng kể? --> Hóa giải NOAC (nếu cần/có thuốc hóa giải được phê duyệt) [với nhánh CÓ]
+- Tác dụng tồn dư đáng kể? --> Phẫu thuật [với nhánh KHÔNG]
+- Hóa giải NOAC (nếu cần/có thuốc hóa giải được phê duyệt) --> Phẫu thuật
+- Phẫu thuật --> Lặp lại xét nghiệm đông máu
+- Lặp lại xét nghiệm đông máu --> Can thiệp cầm máu hướng mục tiêu dựa trên xét nghiệm đông máu và bệnh cảnh lâm sàng
+
+## 6. QUẢN LÝ CHU PHẪU NGƯỜI BỆNH MANG MÁY TẠO NHỊP TIM
+
+Dao mổ điện hiện được sử dụng khá phổ biến, dùng dòng điện $100\text{ kHz}$ đến $4\text{ MHz}$ để rạch, đốt và làm đông mô. Với dao mổ điện hai cực, dòng điện chỉ đi qua vùng mô kẹp giữa hai điện cực dương và âm được gắn ở đầu dao mổ. Với dao mổ điện một cực, dòng điện đi từ điện cực hoạt động xuyên qua phẫu trường đến một bản điện cực thu hồi, thường được dán ở đùi hoặc lưng của người bệnh. Dòng điện từ dao mổ điện đi vào điện cực của máy tạo nhịp có thể gây ra nhiễu điện tử, khiến cho kênh thất của máy tạo nhịp nhận diện nhầm là một hoạt
+
+# Bài 31. Đánh giá tiền phẫu và quản lý chu phẫu nguy cơ tim mạch trong phẫu thuật ngoài tim
+
+động điện nội sinh và ngưng phát nhịp, hậu quả là người bệnh bị nhịp chậm hoặc vô tâm thu. Nhiễu điện từ liên quan với dao mổ điện còn có thể gây ra hiện tượng chuyển chế độ (mode) không phù hợp, thay đổi các thông số tạo nhịp, hư hỏng bộ phận phát nhịp, rối loạn nhịp nhĩ hoặc thất và tổn thương mô ở chỗ tiếp giáp với điện cực tạo nhịp.36, 37 Nguy cơ nhiễu điện từ tùy thuộc vào vị trí phẫu trường và vị trí dán bản điện cực thu hồi: nguy cơ cao nhất trong phẫu thuật tim và lồng ngực, kế đến là trong phẫu thuật đầu và cổ, vai/chi trên và bụng – chậu. Nhiễu điện từ không xảy ra trong phẫu thuật khớp háng và chi dưới với bản điện cực thu hồi được dán ở chân.38
+
+Ở người mang máy tạo nhịp cấy trong người, trước cuộc mổ, cần tìm hiểu và ghi nhận lại các thông tin ở lần kiểm tra máy gần nhất: loại máy (hãng sản xuất, kiểu, số serie), điện cực, chế độ tạo nhịp, các thông số tạo nhịp (đặc biệt là ngưỡng kích thích và ngưỡng dò). Cần xác định là người bệnh có phụ thuộc vào máy tạo nhịp hay không (tiền sử ngất khiến phải đặt máy tạo nhịp, triệt đốt nút nhĩ thất kèm tạo nhịp thất).39
+
+Các biện pháp giảm thiểu nhiễu điện từ trong khi mổ gồm: (1) dùng dao mổ điện hai cực bất cứ khi nào có thể; (2) nếu dùng dao mổ điện một cực thì đốt điện trong thời gian ngắn dưới 5 giây, xen kẽ với khoảng > 5 giây giữa hai lần đốt điện; (3) dán bản điện cực thu hồi để hướng dòng điện tránh xa hộp máy tạo nhịp và điện cực.38 Ở người bệnh phụ thuộc máy, nếu phẫu trường nằm dưới rốn thì dán bản điện cực thu hồi ở chân và không cần tái lập trình máy tạo nhịp. Nếu phẫu trường ở trên rốn thì phải lập trình máy tạo nhịp về chế độ không đồng bộ (VOO, AOO hoặc DOO).
+
+Lưu ý đến các yếu tố chu phẫu ảnh hưởng đến hoạt động của máy tạo nhịp: hạ kali/máu nặng và nhồi máu cơ tim vùng đặt điện cực khiến cho kích thích tạo nhịp không dẫn được, run trong giai đoạn hồi tỉnh hoặc co giật mạnh cũng có thể ức chế sự phát nhịp của máy.
+
+Sau mổ phải cho người bệnh đi kiểm tra lại hoạt động của máy tạo nhịp tim. Nếu trước mổ máy đã được lập trình về chế độ không đồng bộ thì phục hồi lại lập trình như ban đầu.
+
+## 7. XỬ TRÍ TỔN THƯƠNG CƠ TIM SAU PHẪU THUẬT NGOÀI TIM
+
+Cho đến nay, chưa có nhiều nghiên cứu về các biện pháp điều trị tổn thương cơ tim sau phẫu thuật ngoài tim. Liệu pháp có nhiều chứng cứ nhất là liệu pháp chống huyết khối. Phân tích hồi cứu số liệu của thử nghiệm lâm sàng POISE trên 415 người bị tổn thương cơ tim sau phẫu thuật ngoài tim cho thấy dùng aspirin khi xuất viện có liên quan với giảm nguy cơ tử vong sau 30 ngày (OR hiệu chỉnh 0,54; KTC 95% 0,29 – 0,99).28 Trong thử nghiệm lâm sàng MANAGE, 1.754 người tuổi $\geq$ 45 bị tổn thương cơ tim sau phẫu thuật ngoài tim nghĩ do nguyên nhân thiếu máu cục bộ được phân ngẫu nhiên cho dùng dabigatran 110 mg $\times$ 2/ngày hoặc placebo.40 Tất cả người tham gia có tăng cTn sau mổ và thỏa tiêu chuẩn “Định nghĩa Toàn cầu nhồi máu cơ tim” và có thể được cho dùng aspirin hoặc thuốc kháng tiểu cầu khác tùy theo bác sĩ điều trị. Kết quả MANAGE cho thấy dabigatran giảm 28% (p = 0,012) tại biến huyết khối (chết do nguyên nhân mạch máu, nhồi máu cơ tim, đột quỵ dạng thiếu máu cục bộ, huyết khối động mạch ngoại biên, đoạn chi, chuyển tắc huyết khối tĩnh mạch có triệu chứng) và không tăng tần suất chảy máu nặng.40
+
+Hiện chưa có thử nghiệm lâm sàng đánh giá lợi ích của statin trong điều trị tổn thương cơ tim sau phẫu thuật ngoài tim. Phân tích hồi cứu số liệu của nghiên cứu POISE cho thấy ở người bệnh có tổn thương cơ tim sau phẫu thuật ngoài tim, dùng statin khi xuất viện có liên quan với giảm 74% tử vong sau 30 ngày.28
+
+Vai trò của các thăm dò tim không xâm lấn hiện còn chưa được xác định rõ. Nên cho người bệnh làm siêu âm tim để đánh giá cấu trúc và chức năng tim, đo phân suất tống máu thất trái, nhận diện các rối loạn vận động vùng của thất trái và loại trừ bệnh van tim nặng. Nếu không giải thích được nguyên nhân tăng cTn, xem xét làm các thăm dò tim không xâm lấn như siêu âm tim với stress hoặc xạ hình tim với stress hoặc CCTA.
+
+Chụp động mạch vành cản quang có thể được xem xét ở người bệnh tổn thương cơ tim sau phẫu thuật ngoài tim có nguy cơ cao (có tăng cTn rõ hoặc thỏa tiêu chuẩn “Định nghĩa Toàn cầu nhồi máu cơ tim” với triệu chứng thiếu máu cục bộ, thay đổi điện tim dai dẳng hoặc có rối loạn vận động vùng của thất trái mới xuất hiện). Một nghiên cứu quan sát đơn trung tâm trên 1.093 người có nhồi máu cơ tim sau phẫu thuật ngoài tim được chụp động mạch vành cản quang cho thấy có $26\%$ người bệnh sau đó được can thiệp mạch vành qua da và $7\%$ người bệnh sau đó được phẫu thuật bắc cầu chủ vành.41 Phân tích bằng phương pháp propensity matching từ một đoàn hệ 34.650 người bệnh nhồi máu cơ tim sau phẫu thuật ở Hoa Kỳ gợi ý là tái tưới máu mạch vành có liên quan với tử vong trong viện thấp hơn so với điều trị nội khoa bảo tồn (OR 0,44; KTC $95\%$ 0,41 – 0,47).42
+
+**Sơ đồ: Tổn thương cơ tim sau phẫu thuật ngoài tim**
+- Tổn thương cơ tim sau phẫu thuật ngoài tim --> Xem xét làm các khảo sát tim mạch bổ sung:
+  - Đo troponin bổ sung
+  - Ghi điện tim nhiều lần lặp lại
+  - Siêu âm tim qua thành ngực
+  - Nghiệm pháp stress không xâm lấn
+  - Chụp động mạch vành cản quang
+
+| Nghi nứt vỡ mảng xơ vữa động mạch | Nghi bất xứng cung – cầu oxy cho timt |
+| :--- | :--- |
+| **Điều trị NMCT cấp dựa theo hướng dẫn:**<br>- Tái tưới máu mạch vành (CTQD hoặc PTBCCV)<br>- Aspirin + thuốc ức chế P2Y12<br>- Statin hoạt lực cao<br>- Chẹn beta, ức chế men chuyển/chẹn thụ thể AT | **Điều trị tối ưu chưa rõ ràng\***<br>**Xem xét các chiến lược xử trí sau:**<br>- Thuốc chống huyết khối<br>- Statin<br>- Thăm dò tim không xâm lấn |
+
+Ngưng hút thuốc, kiểm soát các yếu tố nguy cơ tim mạch (huyết áp, đường huyết), tham vấn dinh dưỡng
+
+**Lưu đồ 31.3.** Xử trí tổn thương cơ tim sau phẫu thuật ngoài tim29
+
+*Ghi chú: CTQĐ = can thiệp qua da; PTBCCV = phẫu thuật bắc cầu chủ vành. *Chỉ có một thử nghiệm lâm sàng ủng hộ dùng dabigatran ở người bị tổn thương cơ tim sau phẫu thuật ngoài tim; †Bao gồm nhồi máu cơ tim type 2 và tổn thương cơ tim trên nền bệnh mạch vành ổn định.*
+
+Lưu đồ 31.3 là quy trình xử trí tổn thương cơ tim sau phẫu thuật ngoài tim được các chuyên gia thuộc Hiệp hội Tim Hoa Kỳ đề nghị.^[29]
+
+## 8. KẾT LUẬN
+
+Trước phẫu thuật lớn ngoài tim cần khai thác bệnh sử chi tiết, khám lâm sàng và đo BNP/NT-proBNP khi có chỉ định để đánh giá nguy cơ tai biến tim nặng sau mổ. Sau mổ, ghi điện tim và theo dõi cTn trong 48 – 72 giờ đầu ở những đối tượng nguy cơ cao. Xử trí chống đông quanh phẫu thuật ngoài tim một cách phù hợp để tránh cả nguy cơ huyết khối lẫn nguy cơ chảy máu nặng. Người mang máy tạo nhịp cấy cần có biện pháp chăm sóc đặc biệt trong giai đoạn chu phẫu. Nếu xảy ra tổn thương cơ tim sau phẫu thuật ngoài tim, cần xác định nguyên nhân và điều trị tích cực để cải thiện tiên lượng ngắn hạn lẫn dài hạn của người bệnh.
+
+## CÂU HỎI LƯỢNG GIÁ
+
+1. Lợi ích của việc đánh giá nguy cơ tim mạch trước phẫu thuật ngoài tim?
+- A. Giúp ước tính nguy cơ và lợi ích của cuộc mổ để từ đó đưa ra chỉ định phẫu thuật
+- B. Giúp hướng dẫn việc chọn lựa biện pháp can thiệp (ví dụ mổ hở hay can thiệp nội mạch)
+- C. Giúp nhận diện những người bệnh có nguy cơ cao bị tai biến tim nặng cần được theo dõi sát trong và sau mổ
+- D. Cả ba điều trên
+
+2. Các biến sau đây là những biến thành phần của bộ chỉ số nguy cơ lâm sàng RCRI, ngoại trừ?
+- A. Tiền sử suy tim sung huyết
+- B. Tiền sử bệnh mạch máu não
+- C. Tăng huyết áp
+- D. Đái tháo đường điều trị bằng insulin
+
+3. Không nên bỏ qua việc đánh giá nguy cơ tim mạch trước phẫu thuật ngoài tim trong tình huống nào sau đây?
+- A. Người nam 28 tuổi, không có tiền sử bệnh tim, mổ cận thị
+- B. Người nam 66 tuổi, đã được đặt stent động mạch vành 3 năm trước, mổ cắt túi mật qua nội soi chương trình
+- C. Người nam 50 tuổi, không rõ tiền sử bệnh tim, bị chấn thương sọ não phải phẫu thuật mở nắp sọ giảm áp
+- D. Người nữ 47 tuổi, không có tiền sử bệnh tim, mổ viêm ruột thừa cấp
+
+4. Khảo sát cận lâm sàng nào được khuyến cáo thực hiện trước phẫu thuật lớn ngoài tim cho người có RCRI $\geq 1$?
+A. Điện tim gắng sức trên thảm lăn
+B. Siêu âm tim lúc nghỉ để đo phân suất tống máu thất trái
+C. Siêu âm tim stress với dobutamin
+D. NT-proBNP
+
+5. Hội Tim mạch Canada khuyến cáo như thế nào về các biện pháp giảm nguy cơ tim mạch trong phẫu thuật ngoài tim?
+A. Khuyến cáo không bắt đầu aspirin trước mổ nhằm ngăn ngừa các biến cố tim chu phẫu
+B. Khuyến cáo khởi trị bằng thuốc chẹn beta trong 24 giờ trước phẫu thuật ngoài tim
+C. Khuyến cáo tiếp tục thuốc ức chế men chuyển buổi sáng ngày mổ ở những người đang uống các thuốc này
+D. Khuyến cáo tái tưới máu mạch vành bằng can thiệp qua da trước mổ một cách thường quy cho những người bệnh mạch vành mạn ổn định
+
+6. Trường hợp nào dưới đây không cần bắc cầu kháng đông khi phẫu thuật ngoài tim chương trình?
+A. Van cơ học St Jude ở vị trí van hai lá, người bệnh nhịp xoang và có phân suất tống máu thất trái $60\%$
+B. Van cơ học carbomedics ở vị trí van động mạch chủ, người bệnh nhịp xoang và có phân suất tống máu thất trái $55\%$
+C. Van cơ học On-X ở vị trí van động mạch chủ, người bệnh rung nhĩ và có phân suất tống máu thất trái $45\%$
+D. Van cơ học ATS ở vị trí van động mạch chủ, người bệnh nhịp xoang và có phân suất tống máu thất trái $28\%$
+
+7. Các biện pháp giảm thiểu nhiễu điện từ trong khi mổ gồm?
+A. Dùng dao mổ điện hai cực bất cứ khi nào có thể
+B. Nếu dùng dao mổ điện một cực thì đốt điện trong thời gian ngắn dưới 5 giây, xen kẽ với khoảng $> 5$ giây giữa hai lần đốt điện
+C. Dán bản điện cực thu hồi để hướng dòng điện tránh xa hộp máy tạo nhịp và điện cực
+D. Tất cả các biện pháp trên
+
+8. Ở người bị tổn thương cơ tim sau phẫu thuật ngoài tim, ngưỡng hs-cTnT nào sau đây được xem là có ý nghĩa tiên lượng?
+A. $\geq 20 - < 65\text{ ng/L}$ với mức thay đổi tuyệt đối $\geq 5\text{ ng/L}$
+B. $\geq 14 - < 20\text{ ng/L}$ với mức thay đổi tuyệt đối $\geq 5\text{ ng/L}$
+C. Mọi mức tăng $\geq 20\text{ ng/L}$
+D. Một mức tăng tuyệt đối $\geq 5\text{ ng/L}$
+
+9. Người bệnh nữ 59 tuổi, tăng huyết áp, đã từng bị đột quỵ 3 năm trước với di chứng yếu nửa người phải, được phát hiện K đại tràng và lên chương trình mổ cắt bỏ khối u. Người bệnh
+
+không khó thở khi gắng sức và có nhịp xoang trên điện tim. Nên thực hiện khảo sát cận lâm sàng nào để đánh giá nguy cơ tim mạch của người bệnh trước mổ?
+
+A. Điện tim gắng sức
+B. NT-proBNP
+C. CCTA
+D. Chụp động mạch vành cản quang
+
+10. Người bệnh nam 66 tuổi, tăng huyết áp, đái tháo đường type 2, rung nhĩ, đang uống dabigatran $150\text{ mg} \times 2$/ngày để ngừa đột quỵ. Người bệnh được lên chương trình mổ thay khớp gối phải (do thoái hóa khớp nặng). $\text{CrCl} = 41\text{ mL/phút}$. Cần ngưng dabigatran ít nhất bao lâu trước cuộc mổ?
+
+A. 24 giờ
+B. 48 giờ
+C. 72 giờ
+D. 96 giờ
+
+ĐÁP ÁN: 1.D 2.C 3.B 4.D 5.A 6.B 7.D 8.A 9.1.B 9.2.C 10.C
+
+## TÀI LIỆU THAM KHẢO
+
+1. Weiser TG, Regenbogen SE, Thompson KD, et al. An estimation of the global volume of surgery: a modelling strategy based on available data. *Lancet* 2008; 372:139-144.
+2. Duceppe E, Parlow J, MacDonald P, et al. Canadian Cardiovascular Society guidelines on perioperative cardiac risk assessment and management for patients who undergo noncardiac surgery. *Can J Cardiol* 2017; 33:17-32.
+3. Botto F, Alonso-Coello P, Chan MT, et al. Myocardial injury after noncardiac surgery: a large, international, prospective cohort study establishing diagnostic criteria, characteristics, predictors, and 30-day outcomes. *Anesthesiology* 2014; 120:564-578.
+4. Sabate S, Mases A, Guilera N, et al. Incidence and predictors of major perioperative adverse cardiac and cerebrovascular events in non-cardiac surgery. *Br J Anesth* 2011; 107:879-890.
+5. Gupta PK, Gupta H, Sundaram A, et al. Development and validation of a risk calculator for prediction of cardiac risk after surgery. *Circulation* 2011; 124:381-387.
+6. Agarwal S, Rajamanickam A, Bajaj NS, et al. Impact of aortic stenosis on postoperative outcomes after noncardiac surgeries. *Circ Cardiovasc Qual Outcomes* 2013; 6:193-200.
+7. Smilowitz NR, Berger JS. Perioperative cardiovascular risk assessment and management for noncardiac surgery: A review. *JAMA* 2020; 324:279-290.
+8. Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA guideline on perioperative cardiovascular evaluation and management of patients undergoing noncardiac surgery. *Circulation* 2014; 130:e278-e333.
+
+9. Rodseth RN, Biccard BM, Le Manach Y, et al. The prognostic value of preoperative and postoperative B-type natriuretic peptides in patients undergoing noncardiac surgery: B-type natriuretic peptide and N-terminal fragment of pro-B-type natriuretic peptide: a systematic review and individual patient data meta-analysis. *J Am Coll Cardiol* 2014; 63:170-180.
+10. Halm EA, Browner WS, Tubau JF et al. Echocardiography for assessing cardiac risk in patients having noncardiac surgery. Study of Perioperative Ischemia Research Group. *Ann Intern Med* 1996; 125:433-441.
+11. Rohde LE, Polanczyk CA, Goldman L, et al. Usefulness of transthoracic echocardiography as a tool for risk stratification of patients undergoing major noncardiac surgery. *Am J Cardiol* 2001; 87:505-509.
+12. Park SJ, Choi JH, Cho SJ, et al. Comparison of transthoracic echocardiography with N-terminal pro-brain natriuretic peptide as a tool for risk stratification of patients undergoing major noncardiac surgery. *Korean Circ J* 2011; 41:505-511.
+13. Sheth T, Chan M, Butler C, et al. Prognostic capabilities of coronary computed tomographic angiography before non-cardiac surgery: prospective cohort study. *BMJ* 2015; 350:h1907.
+14. Carliner NH, Fisher ML, Plotnick GD, et al. Routine preoperative exercise testing in patients undergoing major noncardiac surgery. *Am J Cardiol* 1985; 56:51-58.
+15. McPhail N, Calvin JE, Shariatmadar A, et al. The use of preoperative exercise testing to predict cardiac complications after arterial reconstruction. *J Vasc Surg* 1988; 7:60-68.
+16. Sgura FA, Kopecky SL, Grill JP, et al. Supine exercise capacity identifies patients at low risk for perioperative cardiovascular events and predicts long-term survival. *Am J Med* 2000; 108:334-336.
+17. Beattie WS, Abdelnaem E, Wijeysundera DN, Buckley DN. A meta-analytic comparison of preoperative stress echocardiography and nuclear scintigraphy imaging. *Anesth Analg* 2006;102:8-16.
+18. Devereaux PJ, Mrkobrada M, Sessler DI, et al. for the POISE-2 Investigators. Aspirin in patients undergoing noncardiac surgery. *N Engl J Med* 2014; 370:1494-1503.
+19. Wijeysundera DN, Duncan D, Nkonde-Price C, et al. Perioperative beta blockade in noncardiac surgery: a systematic review for the 2014 ACC/AHA Guideline on perioperative cardiovascular evaluation and management of patients undergoing noncardiac surgery. *Circulation* 2014; 130:2246-2264.
+20. Wallace AW, Au S, Cason BA, et al. Association of the pattern of use of perioperative beta-blockade and postoperative mortality. *Anesthesiology* 2010; 113:794-805.
+21. Coriat P, Richer C, Douraki T, et al. Influence of chronic angiotensin-converting enzyme inhibition on anesthetic induction. *Anesthesiology* 1994; 81:299-307.
+22. Bertrand M, Godet G, Meerchaert K, et al. Should the angiotensin II antagonists be discontinued before surgery? *Anesth Analg* 2001; 92:26-30.
+23. Schirmer U, Schurmann W. Preoperative administration of angiotensin-converting enzyme inhibitors. *Anesthesist* 2007; 56:557-561.
+24. Sanders RD, Nicholson A, Lewis SR, et al. Perioperative statin therapy for improving outcomes during and after noncardiac vascular surgery. *Cochrane Database Syst Rev* 2013:CD009971.
+25. Xia J, Qu Y, Yin C, Xu D. Preoperative rosuvastatin protects patients with coronary artery disease undergoing noncardiac surgery. *Cardiology* 2015; 131:30-37.
+26. London MJ, Schwartz GG, Hur K, Henderson WG. Association of perioperative statin use with mortality and morbidity after major noncardiac surgery. *JAMA Intern Med* 2017; 177:231-242.
+
+27. McFalls EO, Ward HB, Moritz TE, et al. Coronary-artery revascularization before elective major vascular surgery. *N Engl J Med* 2004; 351:2795-2804.
+
+28. Devereaux PJ, Xavier D, Pogue J, et al. Characteristics and short-term prognosis of perioperative myocardial infarction in patients undergoing noncardiac surgery: a cohort study. *Ann Intern Med* 2011; 154:523-528.
+
+29. Ruetzler K, Smilowitz NR, Berger JS, et al. Diagnosis and management of patients with myocardial injury after noncardiac surgery. A scientific statement from the American Heart Association. *Circulation* 2021; 144:e287-e305.
+
+30. Thygesen K, Alpert JS, Jaffe AS, et al; Executive Group on behalf of the Joint ESC/ACC/AHA/ WHF Task Force for the Universal Definition of Myocardial Infarction. Fourth Universal Definition of Myocardial Infarction (2018). *Circulation* 2018; 138:e618-e651.
+
+31. Rinfret S, Goldman L, Polanczyk CA, et al. Value of immediate postoperative electrocardiogram to update risk stratification after major noncardiac surgery. *Am J Cardiol* 2004; 94:1017-1022.
+
+32. Shah MR, Hasselblad V, Stevenson LW, et al. Impact of the pulmonary artery catheter in critically ill patients: meta-analysis of randomized clinical trials. *JAMA* 2005; 294:1664-1670.
+
+33. Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA Guideline for the management of patients with valvular heart disease. *J Am Coll Cardiol* 2020, https://doi.org/10.1016/j. jacc.2020.11.018.
+
+34. Vahanian A, Beyersdorf F, Praz F, et al. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. *Eur Heart J*, 2021. DOI: 10.1093/eurheartj/ehab395.
+
+35. Steffel J, Collins R, Antz M, et al. 2021 European Heart Rhythm Association practical guide on the use of non-vitamin K antagonist oral anticoagulants in patients with atrial fibrillation. *Europace* 2021. DOI: 10.1093/europace/euab065.
+
+36. Pinski SL, Trohman RG. Interference in implanted cardiac devices, part II. *Pacing Clin Electrophysiol* 2002; 25:1496-1509.
+
+37. Schoenfeld MH. Contemporary pacemaker and defibrillator device therapy: Challenges confronting the general cardiologist. *Circulation* 2007; 115:638-653.
+
+38. Mulpuru SK, Madhavan M, McLeod CJ, et al. Cardiac pacemakers: Function, troubleshooting, and management. *J Am Coll Cardiol* 2017; 69:189-210.
+
+39. Practice advisory for the perioperative management of patients with cardiac implantable electronic devices: Pacemakers and implantable cardioverter-defibrillators 2020: An updated report by the American Society of Anesthesiology Task Force on perioperative management of patients with cardiac implantable electronic devices. *Anesthesiology* 2020; 132:938.
+
+40. Devereaux PJ, Duceppe E, Guyatt G, et al; MANAGE Investigators. Dabigatran in patients with myocardial injury after non-cardiac surgery (MANAGE): an international, randomised, placebo-controlled trial. *Lancet* 2018; 391:2325-2334.
+
+41. Parashar A, Agarwal S, Krishnaswamy A, et al. Percutaneous intervention for myocardial infarction after noncardiac surgery: patient characteristics and outcomes. *J Am Coll Cardiol* 2016; 68:329-338.
+
+42. Smilowitz NR, Gupta N, Guo Y, et al. Perioperative acute myocardial infarction associated with non-cardiac surgery. *Eur Heart J* 2017; 38:2409-2417.
+
+43. Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. *Eur Heart J* 2022, https://doi. org/10.1093/eurheartj/ehac270.
+
+## COVID-19 VÀ BỆNH LÝ TIM MẠCH
+
+*PGS.TS.BS. Hoàng Văn Sỹ, ThS.BSNT. Trần Đại Cường*
+
+## MỤC TIÊU HỌC TẬP
+
+1. Phân tích được sinh lý bệnh của tình trạng tăng đông và hiện tượng viêm trong bệnh COVID-19.
+2. Đánh giá được các bệnh tim mạch liên quan nhiễm SARS-CoV-2.
+3. Lựa chọn điều trị kháng đông trong bệnh COVID-19.
+4. Quản lý được các bệnh tim mạch ở người bệnh COVID-19
+
+## NỘI DUNG BÀI GIẢNG
+
+### 1. MỞ ĐẦU
+
+Đại dịch COVID-19 được ghi nhận bằng trường hợp nhiễm SARS-CoV-2 đầu tiên tại thành phố Vũ Hán, tỉnh Hồ Bắc, Trung Quốc vào tháng 12/2019, sau đó lan rộng khắp thế giới với số ca nhiễm và tử vong rất nhanh và cao, đặc biệt trước khi các vaccine được nghiên cứu. Dịch đã trải qua nhiều làn sóng với nhiều biến chủng khác nhau, nhất là giai đoạn tháng 5 đến tháng 10 năm 2021, số ca nhiễm cũng như tử vong kỷ lục tại Việt Nam, mà tâm điểm dịch là Thành phố Hồ Chí Minh với biến chủng Delta.
+
+Với những hiểu biết qua các đợt dịch, có thể thấy SARS-CoV-2 không chỉ tác động lên hệ hô hấp gây hội chứng nguy kịch hô hấp cấp (ARDS) mà virus còn tác động lên các cơ quan khác, đặc biệt là hệ tim mạch với những ảnh hưởng nghiêm trọng như tình trạng tổn thương tim, viêm cơ tim hay gia tăng tình trạng thuyên tắc huyết khối gây tử vong. Nhiều nghiên cứu trong đại dịch cũng đã chỉ ra rằng người bệnh có bệnh lý tim mạch cũng là đối tượng nguy cơ diễn tiến nặng và tử vong cao khi nhiễm SARS-CoV-2, nhất là khi những đối tượng này chưa được tiêm ngừa vaccine.
+
+Ngoài ra, khi tình hình dịch bệnh COVID-19 diễn tiến phức tạp, việc quản lý và điều trị bệnh mạn tính như các bệnh lý tim mạch – chuyển hóa cũng gặp nhiều khó khăn do các chính sách phòng chống dịch cũng như tâm lý lo ngại khám chữa bệnh và việc thiếu hụt về nhân lực, vật lực trong tình hình bùng phát diện rộng. Tất cả những vấn đề này đã tác động rất lớn đến việc điều trị cũng như theo dõi người bệnh tim mạch. Nhiều người bệnh không tiếp cận được với nhân viên y tế, thuốc men kịp thời và đầy đủ, vì vậy, bệnh có thể diễn tiên nặng cũng như dẫn đến các biến chứng nguy hiểm.
+
+Tuy nhiên, đại dịch COVID-19 cũng đã cho chúng ta nhiều thành tựu trong y khoa. Những nghiên cứu được thúc đẩy tối đa trong thời gian ngắn để tìm hiểu về cơ chế, phương pháp điều trị cũng như phát triển vaccine phòng ngừa trong thời gian thần tốc. Thật sự, vaccine đã cho thấy hiệu quả cao trong việc giảm biến cố tử vong cũng như tình trạng nặng của nhiễm SARS-CoV-2, nhất là trên người bệnh nguy cơ cao.
+
+Vì vậy, khi chúng tôi hoàn tất bài viết này, sách đến tay các bạn đọc, có thể đại dịch COVID-19 đã qua đi, tuy nhiên, nhìn nhận lại về mối liên quan của COVID-19 và bệnh lý tim mạch nhằm rút ra những kinh nghiệm cũng là việc cần thiết để có thể giúp ích hơn trong tương lai. Bài viết này sẽ đề cập đến ba vấn đề chính: (1) bệnh lý tim mạch liên quan nhiễm SARS-CoV-2, (2) quản lý người bệnh tim mạch trong đại dịch COVID-19 và (3) một số bệnh lý tim mạch liên quan đến vaccine ngừa COVID-19.
+
+## 2. BỆNH LÝ TIM MẠCH LIÊN QUAN NHIỄM SARS-CoV-2
+
+[Hình: Hình 32.1. Gánh nặng tim mạch ở người bệnh COVID-193]
+
+### 2.1. Ảnh hưởng của bệnh COVID-19 lên tử vong
+
+Nhiều nghiên cứu đã cho thấy bệnh nền tim mạch có liên quan đến gia tăng nguy cơ diễn tiến nặng và tử vong cao hơn khi nhiễm SARS-CoV-2 (Hình 32.1). Phân tích gộp của Figliozzi và cộng sự ghi nhận tiền căn bệnh lý tim mạch làm gia tăng nguy cơ bệnh COVID-19 nặng lên gấp ba lần (OR 3,15; KTC 95% 2,26 – 4,41), trong đó, bệnh nặng được định nghĩa là tử vong, nhiễm COVID-19 nặng cần nằm phòng hồi sức và/hoặc cần thở máy.1,2 Suy tim sung huyết được cho là yếu tố nguy cơ gia tăng tình trạng nặng cũng như tử vong khi mắc COVID-19 cũng như có thể là hậu quả của COVID-19. Ssentongo và cộng sự trong một phân tích gộp nhận thấy tình trạng suy tim làm tăng nguy cơ tử vong do COVID-19 lên gấp đôi (OR 2,03; KTC 95% 1,28 – 3,21).1,2 Tăng huyết áp cũng là một trong những bệnh nền phổ biến ở người bệnh COVID-19. Nhiều phân tích gộp đã đưa ra kết luận rằng sự hiện diện của tăng huyết áp làm gia tăng đáng kể nguy cơ bệnh nặng và/hoặc tử vong do COVID-19. Ngoài ra, tình trạng nhiễm SARS-CoV-2 diễn tiến nặng và tử vong cũng được thấy ở những người bệnh có bệnh lý đái tháo đường, béo phì, bệnh thận mạn, người cao tuổi. Đây cũng chính là những yếu tố hoặc bệnh lý đồng mắc thường gặp ở người bệnh tim mạch. Độ lọc cầu thận càng thấp, nguy cơ tử vong liên quan COVID-19 càng cao.$^1$ Điều này cũng đã được thấy ở Việt Nam khi làn sóng dịch diễn ra ở Đà Nẵng với dân số phơi nhiễm là những người mắc bệnh thận mạn mà đa số là suy thận mạn giai đoạn cuối đang điều trị thay thế thận, do đó, gây tỉ lệ tử vong cao. Tử vong cao nhất ở nhóm người bệnh cao tuổi, đặc biệt là ở nhóm trên 80 tuổi có tỉ lệ tử vong gấp 6 lần nhóm trẻ tuổi.
+
+### 2.2. Cơ chế tác động của virus SARS-CoV-2 lên hệ tim mạch
+
+COVID-19 ngoài việc tác động trực tiếp lên hệ hô hấp còn gây ra tác động toàn thân thông qua việc kích hoạt phản ứng viêm của cơ thể, các cytokinin, từ đó, gây ảnh hưởng đến nhiều hệ cơ quan khác nhau, đặc biệt trong bệnh cảnh cơn bão cytokinin (**Bảng 32.1**).
+
+**Bảng 32.1.** Cơ chế tổn thương tim mạch liên quan COVID-19
+
+- Tác động trực tiếp: gắn kết ACE2 gây tổn thương tim phổi cấp
+- Đáp ứng viêm toàn thân: cơn bão cytokinin dẫn đến suy đa tạng
+- Thay đổi cung – cầu oxy cơ tim: tổn thương cơ tim cấp liên quan tăng nhu cầu (chuyển hóa, nhiễm khuẩn,...) và giảm cung (suy hô hấp)
+- Tình trạng viêm, tổn thương tế bào nội mạc mạch máu: hình thành huyết khối, vỡ mảng xơ vữa có thể gây nhồi máu cơ tim cấp, rối loạn nhịp tim
+- Các biện pháp điều trị thuốc kháng virus, corticoid và các biện pháp khác có nguy cơ ảnh hưởng tim
+- Rối loạn điện giải trong bệnh cảnh toàn thân nặng: có thể gây khởi kích rối loạn nhịp, nhất là trên người bệnh có bệnh nền tim mạch, thường gặp là tình trạng hạ kali máu do liên quan tác động hệ RAA
+- Tình trạng tăng đông, rối loạn đông cầm máu, giảm tiểu cầu,... dễ hình thành các huyết khối, không chỉ động mạch mà còn huyết khối thuyên tắc tĩnh mạch, trong đó, nặng nề nhất là bệnh cảnh thuyên tắc phổi cũng như thuyên tắc huyết khối nhiều nơi, vi huyết khối,...
+
+[^1]: [không rõ]
+
+**Sơ đồ: Hình 32.2. Sinh bệnh học của nhiễm SARS-CoV-2**
+- Cơ chế xâm nhập lan truyền của SAR-CoV-2
+  - SARS-CoV-2 --> Protein gai --> Vùng gắn thụ thể của protein gai vào ACE2 --> TMPRSS2 --> ACE2 --> Tế bào chủ
+- Tác động độc tế bào trực tiếp
+  - ACE2 --> Tác động độc tế bào trực tiếp
+- Rối loạn điều hòa hệ RAAS
+  - Angiotensin I --> Angiotensin 1-9
+  - Angiotensin II --> Angiotensin 1-7
+  - Thu thụ thể Angiotensin type 1 --> Giảm biểu hiện ACE2
+- Tôn thương tế bào nội mô và viêm huyết khối
+  - Tôn thương tế bào nội mô và chất tế bào theo chương trình --> Viêm tế bào nội mô + Tiêu fibrin + Tăng xuất thrombin
+- Đáp ứng miễn dịch bị rối loạn điều hòa
+  - Giảm tế bào lymphocyte
+  - SARS-CoV-2 ức chế con đường tín hiệu của interferon
+  - Tăng hoại tử mãm dịch tự nhiên
+  - Hội chứng phóng thích cytokine
+
+SARS-CoV-2 xâm nhập vào tế bào kí chủ thông qua sự tương tác của protein đột biến của nó và thụ thể xâm nhập ACE2 với sự hiện diện của TMPRSS2 (**Hình 32.2**). Các cơ chế đề xuất đối với COVID-19 do nhiễm SARS-CoV-2 bao gồm: (1) tổn thương tế bào trực tiếp qua trung gian virus; (2) rối loạn điều hòa RAAS do hậu quả của việc giảm điều hòa ACE2 liên quan đến sự xâm nhập của virus, dẫn đến sự phân cắt của angiotensin I và angiotensin II; (3) tổn thương tế bào nội mô và viêm huyết khối và (4) rối loạn điều hòa phản ứng miễn dịch và quá trình viêm do virus ức chế tín hiệu interferon, sự suy giảm lympho bào T, sản xuất các cytokin tiền viêm, đặc biệt là IL-6 và TNF-$\alpha$.
+
+Để có thể thấy rõ hơn tác động của SARS-CoV-2 lên người bệnh, chúng ta có thể xem diễn tiến của nhiễm SARS-CoV-2 qua các giai đoạn khác nhau như **Hình 32.3**. Có thể thấy ở giai đoạn đầu, người bệnh có thể chỉ có những triệu chứng giống như trường hợp nhiễm các siêu vi khác như sốt, đau cơ, ho khan, sổ mũi, tiêu chảy, đau đầu đi kèm là giảm bạch cầu; trong khi đó, giai đoạn tiếp theo là tình trạng kích hoạt phản ứng viêm với sự gia tăng các dấu ấn viêm như CRP, LDH, IL-6, ferritin, D-dimer và tổn thương chủ yếu diễn ra ở phổi; sau đó, tình trạng viêm có thể thành bão cytokine cũng như gây ra tình trạng tăng đông, rối loạn đông cầm máu, tổn thương đa tạng và có thể dẫn đến tử vong. Hai đặc điểm nổi bật của tình trạng nhiễm SARS-CoV-2 so với các virus khác là phản ứng viêm quá mức – cơn bão cytokine và tình trạng tăng đông – rối loạn đông cầm máu. Đây cũng là một trong những nguyên nhân được cho là làm gia tăng tử vong ở người bệnh tim mạch cũng như tăng các bệnh lý tim mạch ở người bệnh sau nhiễm SARS-CoV-2.
+
+**Sơ đồ: DIỄN TIẾN CỦA BỆNH COVID-19**
+- Giai đoạn 1 (Nhiễm sớm)
+  - Giai đoạn xâm nhập
+  - Điều trị: Remdesivir, Huyết tương hồi phục, Kháng thể đơn dòng
+  - Biểu hiện lâm sàng: Sốt, đau cơ, mất mùi, mất vị, ho khan, tiêu chảy, đau đầu
+  - Cận lâm sàng: Giảm lympho
+- Giai đoạn 2 (Giai đoạn phổi)
+  - Giai đoạn đáp ứng viêm của vật chủ
+  - Điều trị: Dexamethason, Kháng đông
+  - Biểu hiện lâm sàng: Khó thở, bệnh lí não, giảm oxy máu, thâm nhiễm phổi hai bên
+  - Cận lâm sàng: Tổn thương tế bào gan, Tăng các dấu ấn viêm (CRP, LDH, IL-6, D-dimer, ferritin)
+- Giai đoạn 3 (Giai đoạn viêm - huyết khối)
+  - Giai đoạn đáp ứng viêm của vật chủ
+  - Điều trị: Chăm sóc hỗ trợ
+  - Biểu hiện lâm sàng: Thuyên tắc phổi, Giảm oxy máu kháng trị, viêm cơ tim, sốc
+  - Cận lâm sàng: Tăng D-dimer rất cao, Suy đa cơ quan (tăng troponin, creatinin, lactate)
+- Dòng thời gian: Ngày trước khi có triệu chứng (-5), Khởi phát triệu chứng (0), Ngày 1, Ngày 2 (Phát mũi PCR dương tính), Ngày 3, Ngày 4, Ngày 5, Ngày 6, Ngày 7 (Nhập viện), Ngày 8, Ngày 9, Ngày 10 (ARDS), Ngày 11, Ngày 12 (Thở máy), Ngày 13, Ngày 14, Ngày 15 (Tổn thương thận cấp, Tổn thương cơ tim cấp), Ngày 16 (Sốc nhiễm trùng), Ngày 17, Ngày 18, Ngày 19, Ngày 20 (Tử vong)
+
+[Hình: Hình 32.3. Diễn tiến tự nhiên các giai đoạn của COVID-19 (Nguồn: WM Brode MD, G Lazuta)]
+
+Thật vậy, bên cạnh độc tính trực tiếp của virus, việc tác động lên các thụ thể như ACE2 gây rối loạn chức năng của hệ RAA, tăng phản ứng viêm, tổn thương tế bào nội mô, từ đó tổn thương trực tiếp tế bào cơ tim, tăng sản xuất thrombin, bất thường chức năng tiêu cầu,... (**Hình 32.4**) đã làm cho COVID-19 không chỉ ảnh hưởng lên hô hấp mà còn tác động lên nhiều cơ quan khác, trong đó có tim mạch.
+
+[Hình: Sơ đồ tổn thương đa cơ quan ngoài phổi trong nhiễm SARS-CoV-2]
+- Thần kinh: Đau đầu, Chóng mặt, Bệnh lí não, Guillain-Barré, Mất vị giác, Đau cơ, Mất mùi, Đột quỵ
+- Thận: Tổn thương thận cấp, Tiểu đạm, Tiểu máu
+- Gan: Tăng men gan, Tăng bilirubin
+- Tiêu hóa: Tiêu chảy, Buồn nôn/Nôn ói, Đau bụng, Chán ăn
+- Thuyên tắc huyết khối: Huyết khối tĩnh mạch sâu, Thuyên tắc phổi, Huyết khối liên quan catheter
+- Tim: Bệnh cơ tim Takotsubo, Tổn thương cơ tim, Viêm cơ tim, Rối loạn nhịp tim, Sốc tim, Thiếu máu cơ tim, Phù phổi cấp
+- Nội tiết: Tăng đường huyết, Toan ceton do đái tháo đường
+- Da: Chấm xuất huyết, Ban hình lưới, Sẩn hồng ban, Mày đay, Bỏng nước, Tổn thương dạng cước
+
+**Hình 32.4.** Tổn thương đa cơ quan ngoài phổi trong nhiễm SARS-CoV-2^[4]
+
+## 3. BIỂU HIỆN LÂM SÀNG TIM MẠCH Ở NGƯỜI BỆNH COVID-19
+
+### 3.1. Các biểu hiện tim mạch trên lâm sàng liên quan bệnh COVID-19
+
+Các bệnh lý tim mạch có thể xuất hiện trong giai đoạn cấp nhiễm SARS-CoV-2 cũng như giai đoạn hậu COVID-19 (**Bảng 32.2**). Biểu hiện lâm sàng tổn thương tim mạch khá đa dạng.
+
+Bảng 32.2. Biểu hiện tim mạch trên lâm sàng ở người bệnh COVID-19$^{5}$
+
+> **Biểu hiện tim mạch cấp**
+> - Suy tim cấp: $3 - 33\%$
+> - Sốc tim: $9 - 17\%$
+> - Nhồi máu cơ tim hoặc thiếu máu cơ tim: $0,9 - 11\%$
+> - Rối loạn chức năng thất trái: $10 - 41\%$
+> - Bệnh thất phải: $33 - 47\%$
+> - Bệnh hai thất: $3 - 15\%$
+> - Bệnh tim do stress: $2 - 5,6\%$
+> - Loạn nhịp: $9 - 17\%$
+> - Thuyên tắc huyết khối tĩnh mạch: $23 - 27\%$
+> **Biểu hiện tim mạch sau COVID-19 (hội chứng hậu COVID-19)**
+> - Xơ hóa hoặc viêm cơ tim: $9 - 78\%$
+> - Đau ngực không đặc hiệu: $17\%$
+> - Hồi hộp: $20\%$
+> - Khó thở và suy kiệt: $36\%$
+
+Hiện tượng đáp ứng viêm quá mức và tình trạng tăng đông là hai cơ chế quan trọng ở người bệnh nhiễm SARS-CoV-2, đưa tới tổn thương cơ tim cũng như bệnh cảnh tắc động mạch và tĩnh mạch (**Hình 32.4**).
+
+[Hình: Sơ đồ cơ chế bệnh sinh tổn thương tim mạch do SARS-CoV-2]
+
+**Sơ đồ: Hình 32.5. Tổn thương tim trong nhiễm SARS-CoV-2$^{6}$**
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Tôn thương huyết khối/ huyết khối mạch máu
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Bệnh cơ tim do stress
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Bão cytokin
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Viêm cơ tim do virus
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Hạ huyết áp + Shock
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Loạn nhịp thất hoặc nhĩ
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Giảm oxy máu
+- Tổn thương cơ tim cấp trưng bởi nồng độ troponin bất thường --> Bệnh lý tim mạch có từ trước
+
+3.2. Các hội chứng tim mạch ở người bệnh COVID-19
+
+Trong tình hình đại dịch COVID-19 lan rộng và đặc biệt khi vấn đề vaccine chưa được tiếp cận rộng rãi, khi tiếp nhận người bệnh với các triệu chứng có thể liên quan đến tim mạch, thầy thuốc còn phải lưu tâm đến những chẩn đoán khác liên quan đến nhiễm SARS-CoV-2 (Bảng 32.3). Việc xét nghiệm nhiễm SARS-CoV-2 bằng các xét nghiệm kháng nguyên hoặc kháng thể, trong đó, xét nghiệm PCR được xem là tiêu chuẩn vàng trong chẩn đoán, ngoài ra, tiêu chuẩn xác định nhiễm SARS-CoV-2 cũng thay đổi và phụ thuộc vào nguồn nhân lực, vật lực trong mỗi giai đoạn dịch sẽ không trình bày trong bài này.
+
+Bảng 32.3. Các hội chứng tim mạch có thể liên quan đến bệnh COVID-19
+
+| Hội chứng mạch vành cấp | Đau ngực, tăng men troponin, rối loạn vận động vùng, ST chênh xuống hoặc chênh lên, thay đổi sóng T | - Phản ứng viêm làm gia tăng nguy cơ vỡ mảng xơ vữa, tăng tạo huyết khối <br> - Mất cân bằng cung - cầu oxy cơ tim |
+| :--- | :--- | :--- |
+| Tổn thương cơ tim cấp không tắc nghẽn mạch vành | Tăng men troponin, có thể có các triệu chứng đi kèm | |
+| Rối loạn nhịp tim | Rối loạn nhịp nhĩ, nhanh thất, rung thất, block nhĩ thất | |
+| Suy tim, choáng tim | - Viêm màng ngoài tim, viêm cơ tim <br> - Bệnh cơ tim do stress <br> - Bệnh cơ tim liên quan bão cytokinin <br> - Suy tim liên quan rối loạn nhịp <br> - Suy tim cấp/mạn <br> - Suy tim phân suất bảo tồn | - Viêm cơ tim có thể do tác động trực tiếp virus hoặc tác động gián tiếp qua phản ứng viêm toàn thân, cytokine,... <br> - Bệnh cơ tim do stress có thể do tình trạng nhiễm trùng, rối loạn tâm thần dẫn đến tăng tiết catecholamin |
+| Tràn dịch màng ngoài tim | Có thể có chèn ép tim cấp | |
+| Thuyên tắc huyết khối | Huyết khối động mạch, huyết khối nội sọ, huyết khối tĩnh mạch sâu chi dưới, thuyên tắc phổi, vi huyết khối,... | Tình trạng tăng đông liên quan bệnh lý, bất động, rối loạn đông cầm máu,... |
+
+## 4. ĐIỀU TRỊ BỆNH TIM MẠCH DO COVID-19
+
+Điều trị nhiễm SARS-CoV-2 đã được nghiên cứu dựa trên những giai đoạn diễn tiến của bệnh (Hình 32.6):
+
+(1) Ngăn ngừa, giảm thiểu ảnh hưởng của virus xâm nhập vào tế bào: vai trò của vaccine.
+
+(2) Tiêu diệt sớm, giảm tải lượng virus từ khi giai đoạn đầu: vai trò của các thuốc kháng virus, kháng thể đơn dòng.
+
+(3) Giai đoạn có phản ứng viêm, tình trạng rối loạn đông máu: vai trò của kháng đông, kháng viêm, corticoid.
+
+Khi người bệnh chuyển sang giai đoạn nặng nề hơn với suy đa tạng thì nguy cơ tử vong rất cao: điều trị có thể bao gồm thở máy, vận mạch, lọc máu liên tục, thậm chí là hỗ trợ tuần hoàn ngoài cơ thể với ECMO VV hoặc VA tùy trường hợp.
+
+Việc đánh giá đúng giai đoạn bệnh và điều trị đúng ngay từ giai đoạn sớm là chìa khóa để giảm số trường hợp chuyển nặng cũng như tử vong do nhiễm SARS-CoV-2. Ở đây, xin được trình bày hai loại điều trị trong COVID-19: kháng viêm và kháng đông. Phần trình bày về chẩn đoán cũng như điều trị các bệnh cảnh tổn thương tim mạch ở người bệnh mắc COVID-19 sẽ được đề cập ở phần kế tiếp.
+
+[Hình: Diễn tiến của rối loạn đông cầm máu trong COVID-19]
+
+**Sơ đồ: Diễn tiến của rối loạn đông cầm máu trong COVID-19**
+- GIAI ĐOẠN 1
+  - D-dimer --> Gấp 2 – 3 lần giới hạn trên
+  - Số lượng tiểu cầu --> Bình thường
+  - PT (aPTT) --> Bình thường
+  - Fibrinogen --> Tăng
+  - Tình trạng viêm --> Khu trú
+  - DIC --> Không
+  - Hoạt tính plasminogen --> Tăng
+  - Thời gian tiến triển và nơi điều trị --> Khoa Nội
+  - Điều trị thử nghiệm --> LMWH liều dự phòng vs LMWH liều dựa trên cân nặng vs LMWH liều điều trị
+- GIAI ĐOẠN 2
+  - D-dimer --> Gấp 3 – 6 lần giới hạn trên
+  - Số lượng tiểu cầu --> $100 - 150 \times 10^9/\text{L}$
+  - PT (aPTT) --> Tăng nhẹ
+  - Fibrinogen --> Tăng
+  - Tình trạng viêm --> Hệ thống
+  - DIC --> Không
+  - Hoạt tính plasminogen --> Tăng trung bình
+  - Thời gian tiến triển và nơi điều trị --> Khoa Nội/Khoa HDU/Khoa ICU
+  - Điều trị thử nghiệm --> LMWH liều dự phòng thông thường vs liều dự phòng gấp đôi vs LMWH liều điều trị Bất hoại sự kích hoạt hệ thống liên lạc
+- GIAI ĐOẠN 3
+  - D-dimer --> Gấp > 6 lần giới hạn trên
+  - Số lượng tiểu cầu --> $< 100 \times 10^9/\text{L}$
+  - PT (aPTT) --> Tăng cao
+  - Fibrinogen --> Giảm
+  - Tình trạng viêm --> Quá mức
+  - DIC --> Có thể có
+  - Hoạt tính plasminogen --> Thiếu [không rõ] Tăng nguy cơ chảy máu và tử vong
+  - Thời gian tiến triển và nơi điều trị --> Thở máy xâm lấn & khoa ICU & ECMO
+  - Điều trị thử nghiệm --> LMWH liều dự phòng và [không rõ] điều trị. Tiêu sợi huyết!
+
+- Kích hoạt đông máu tại chỗ --> D-dimer $\uparrow$ --> "CAC" --> "Nguy cơ của CAC" --> 1 trong 5 yếu tố 1-5 kèm theo 1 trong các yếu tố sau: i) Fibrinogen $\uparrow$, ii) VWF $\uparrow$, iii) Có kháng thể kháng lupus và/hoặc hiệu giá kháng thẻ kháng phospholipid cao
+- Kích hoạt đông máu hệ thống --> CAC --> Ít nhất hai yếu tố sau: 1) Tiểu cầu $\downarrow$, 2) D-dimer $\uparrow$, 3) Prothrombin time $\uparrow$, 4) Fibrinogen $\downarrow$, 5) Có huyết khối lớn và/hoặc vi huyết khối
+- Bệnh lý đông máu do tiêu thụ --> DIC --> Tiêu chuẩn DIC rõ ràng
+
+Hình 32.6. Diễn tiến của rối loạn đông cầm máu trong COVID-19
+
+### 4.1. Kháng viêm trong điều trị COVID-19
+#### 4.1.1. Corticosteroid
+
+Nghiên cứu RECOVERY công bố vào tháng 02/2021 trên tạp chí NEJM về việc sử dụng dexamethason ở người bệnh COVID-19 nhập viện đã cho thấy trên tổng cộng 6.425 người bệnh tham gia nghiên cứu với 1.007 người bệnh cần thở máy, 3.883 người bệnh cần hỗ trợ oxy, dexamethasone đã làm giảm rõ rệt tỉ lệ tử vong 28 ngày cũng như các tiêu chí phụ như thời gian nằm viện, tử vong hoặc cần thở máy với OR 0,83 (KTC 95% 0,75 – 0,93), nhóm thở máy xâm lấn là 0,64 (KTC 95% 0,51 – 0,81), nhóm cần hỗ trợ oxy là 0,82 (KTC 95% 0,72 – 0,94), sự khác biệt này đều có ý nghĩa thống kê với p < 0,001. Từ nghiên cứu RECOVERY đã cho thấy vai trò của corticoid trong việc điều hòa miễn dịch, giảm phản ứng viêm qua các cơ chế minh họa ở **Hình 32.7**.
+
+[Hình: Sơ đồ minh họa cơ chế tác động của corticoid trong nhiễm COVID-19]
+
+**Hình 32.7.** Cơ chế tác động của corticoid trong nhiễm COVID-19$^{11}$
+
+Vì vậy, corticoid đã được khuyến cáo sử dụng trong điều trị người bệnh COVID-19 (**Bảng 32.4**).
+
+**Bảng 32.4.** Chỉ định điều trị corticoid ở người bệnh COVID-19$^{12, 13}$
+
+| Phác đồ điều trị COVID-19 của Bộ Y tế 28/01/2022 |
+| :--- |
+| **Khuyến cáo sử dụng corticosteroid toàn thân trong những trường hợp sau:** |
+| - Người bệnh mắc COVID-19 mức độ vừa, nặng hoặc nguy kịch |
+| - Hội chứng viêm hệ thống ở trẻ em liên quan tới COVID-19 |
+| - Những trường hợp COVID-19 có bệnh nền cần đang điều trị bằng corticosteroid phải tiếp tục điều trị bệnh nền bằng corticosteroid |
+| **Khuyến cáo của Viện Sức khỏe Quốc gia Hoa Kỳ cập nhật tháng 9 năm 2021** |
+| **Chỉ định điều trị corticosteroid trong COVID-19:** |
+| - Người bệnh ngoại trú: xuất viện từ phòng cấp cứu và cần phải thở oxy |
+| - Người bệnh nội trú: cần thở oxy/ECMO |
+
+#### 4.1.2. Tocilizumab
+
+Tocilizumab là kháng thể đơn dòng kháng IL-6 cũng được chứng minh hiệu quả trong nhiều nghiên cứu như RECOVERY, REMAP-CAP, COVACTA, TOCIBRAS, EMPACTA, BACC-Bay, CORIMUNO-TOCI-1 và được khuyến cáo bởi IDSA, NIH, NICE, được FDA phê duyệt sử dụng. Tocilizumab phải dùng kết hợp corticoid, được chỉ định ở người bệnh nhập viện trong vòng 3 ngày, nhập phòng hồi sức trong 24 giờ và cần thở máy xâm lấn, thở máy không xâm lấn hoặc thở HFNC với lưu lượng $> 30$ L/phút, $\text{FiO}_2$ 40% hoặc không nhập phòng hồi sức nhưng phải thở máy không xâm lấn hoặc HFNC và CRP 75 mg/L trở lên. Thuốc chống chỉ định trong trường hợp suy giảm miễn dịch, mang thai, $\text{ALT} > 5$ lần giới hạn bình thường, nhiễm trùng huyết, nhiễm nấm huyết, neutrophil $< 500/\text{uL}$, tiểu cầu $< 50.000/\text{uL}$.
+
+#### 4.1.3. Các thuốc khác
+
+Các thuốc khác như colchicin, ivermectin không được khuyến cáo sử dụng vì không có bằng chứng về hiệu quả.
+
+### 4.2. Kháng đông trong điều trị COVID-19
+
+Như đã trình bày ở trên, trong cơ chế sinh bệnh học của nhiễm SARS-CoV-2 có tình trạng rối loạn đông cầm máu và hoạt hóa các cytokin, kích hoạt quá trình đông máu cũng như hoạt tính viêm. Nhiều báo cáo đã cho thấy gia tăng các biến cố thuyên tắc huyết khối ở người bệnh COVID-19, nhất là ở các người bệnh nặng - nguy kịch nằm phòng hồi sức, với tỉ lệ thuyên tắc huyết khối lên đến 49%, trong đó nhiều nhất là thuyên tắc phổi 87% và tỉ lệ tử vong gia tăng ở người bệnh có thuyên tắc huyết khối. Chính vì vậy, nhiều nghiên cứu cũng đã cho thấy vai trò của kháng đông với liều dự phòng cũng như liều điều trị ở những người bệnh chọn lọc (**Bảng 32.5**).
+
+#### 4.2.1. Kháng đông trong trường hợp người bệnh COVID-19 nhập viện
+
+Hiện tại chưa có nhiều thử nghiệm lâm sàng ngẫu nhiên có đối chứng được công bố về kết quả của việc sử dụng kháng đông trong bệnh COVID-19. Thời điểm bắt đầu, liều lượng, loại thuốc và thời gian dùng thuốc kháng đông ở người bệnh COVID-19 chủ yếu dựa trên các hướng dẫn được công bố trên phạm vi quốc tế trên cơ sở các tuyên bố đồng thuận và ý kiến chuyên gia.
+
+Ở người bệnh nhiễm COVID-19 cấp tính, nguy cơ huyết khối tăng dần theo tiến triển của bệnh. Nhằm ngăn ngừa huyết khối và giảm tăng đông, liệu pháp kháng đông chủ yếu được nghiên cứu trong giai đoạn cấp của bệnh. Theo hướng dẫn của Hội Huyết học Hoa Kỳ (ASH: American Society of Hematology), điều trị kháng đông được chỉ định ở người bệnh COVID-19 mức độ trung bình hoặc mức độ nặng, với ưu tiên kháng đông liều điều trị ở người bệnh mức độ trung bình và kháng đông liều dự phòng ở người bệnh mức độ nặng$^1$. Như vậy, kháng đông được chỉ định ở giai đoạn giữa và cuối của bệnh, khi nguy cơ huyết khối của người bệnh tăng cao, việc điều trị kháng đông trong giai đoạn này có lợi vì cải thiện được kết cục cho người bệnh. Tuy nhiên, vẫn chưa có bằng chứng rõ ràng có nên điều trị kháng đông ở giai đoạn sớm hơn nhằm ngăn ngừa ngay từ ban đầu chuỗi hiệu ứng tiền đông ở người bệnh COVID-19 cấp tính, từ đó giảm gánh nặng các biến cố thuyên tắc huyết khối về sau.
+
+____________________
+$^1$ [không rõ]
+
+Việc điều trị kháng đông sớm ở người bệnh COVID-19 đã được giả thuyết là có thể hạn chế tình trạng tăng đông kéo dài sau đợt nhiễm cấp vì tác động vào cơ chế bệnh sinh của tình trạng này. $^{15}$ Trong một nghiên cứu quan sát gồm 4.297 người bệnh COVID-19 nhập viện, cho thấy việc bắt đầu điều trị kháng đông liều dự phòng trong vòng 24 giờ sau khi nhập viện làm giảm 27% tỉ lệ tử vong trong 30 ngày mà không làm tăng nguy cơ xuất huyết, bằng chứng về lợi ích là mạnh nhất ở những người bệnh không nhập ICU trong vòng 24 giờ sau khi nhập viện. $^{16}$ Arslan và cộng sự phát hiện ra rằng những người bệnh được điều trị sớm với LMWH trong giai đoạn đầu của bệnh khi không có chống chỉ định, có thời gian nằm viện ngắn hơn so với những người không được điều trị LMWH; lợi ích này rõ ràng ở nhóm người bệnh lớn tuổi, có nhiều bệnh đi kèm (như tăng huyết áp, bệnh mạch vành và ung thư) và các dấu ấn viêm tăng cao. $^{17}$
+
+Sulodexid là thuốc kháng đông có nguy cơ chảy máu thấp hơn so với các thuốc kháng đông đường uống khác. Ngoài hiệu quả chống đông máu, sulodexid còn phục hồi chức năng của hàng rào nội mô. Một nghiên cứu trên những người bệnh COVID-19 mức độ nhẹ điều trị ngoại trú, cho thấy điều trị sớm với sulodexid có hiệu quả giảm số lần nhập viện và nhu cầu điều trị oxy. Người bệnh được điều trị bằng sulodexid cũng có CRP, D-dimer, các dấu ấn viêm và tình trạng tiền huyết khối thấp hơn. $^{18}$
+
+Một số nghiên cứu về kháng đông nội viện đã công bố kết quả:
+
+Nghiên cứu INSPIRATION (Intermediate vs Standard-Dose Prophylactic Anticoagulation in Critically-ill Patients With COVID-19: An Open Label Randomized Controlled) bao gồm 562 người bệnh COVID-19 nặng cần nằm ICU, so sánh enoxaparin liều trung bình (1 mg/kg/ngày) với liều dự phòng chuẩn (40 mg/ngày). Kết quả không có sự khác biệt quan trọng về kết cục huyết khối động mạch hay tĩnh mạch, sự cần thiết phải ECMO hay tử vong trong 30 ngày giữa hai nhóm sử dụng liều thuốc kháng đông khác nhau (OR: 1,06; KTC 95%: 0,76 – 1,48; p = 0,70); trong khi đó, tỉ lệ chảy máu nội sọ và tử vong cao hơn trong nhóm liều enoxaparin trung bình.
+
+Nghiên cứu RAPID ((Therapeutic Anti-coagulation versus Standard Care as a Rapid Response to the COVID-19 Pandemic) bao gồm 465 người bệnh COVID-19 mức độ trung bình nhập viện, so sánh kháng đông heparin liều điều trị với liều dự phòng. Kết quả cho thấy không có sự khác biệt về kết cục tử vong, thở máy xâm lấn, thở máy không xâm lấn hay cần nhập ICU tại thời điểm 28 ngày (OR: 0,69; KTC 95%: 0,43 – 1,10; p = 0,12).
+
+Nghiên cứu HEP-COVID (Systemic Anticoagulation with Full-Dose LMWH versus Prophylactic or Intermediate-Dose LMWH/Unfractionated Heparin in High-Risk COVID-19 Patients) bao gồm 257 người bệnh nhập viện do COVID-19, hầu hết (67,2%) không cần nhập ICU, so sánh enoxaparin liều điều trị so với heparin liều dự phòng tiêu chuẩn hoặc liều trung gian. Kết quả heparin liều điều trị giảm 32% kết cục thuyên tắc huyết khối tĩnh mạch hoặc động mạch hoặc tử vong do bất kỳ nguyên nhân nào (RR: 0,68; KTC 95%: 0,49 – 0,96; p = 0,03). Kết quả này chủ yếu do giảm huyết khối tắc mạch (RR: 0,37; 95% CI: 0,21 – 0,66; p < 0,001).
+
+Nghiên cứu nhãn mở ACTION ((Full Anticoagulation Versus Prophylaxis in COVID-19: COALIZAO ACTION Trial) bao gồm 615 người bệnh COVID-19 nhập viện có D-dimer tăng, so sánh chế độ heparin liều phòng ngừa (enoxaparin hoặc heparin không phân đoạn) với
+
+**1000 TIM MẠCH HỌC**
+
+kháng đông liều điều trị (90% người bệnh điều trị rivaroxaban 20 mg hay 15 mg). Kết quả chính về hiệu quả (thời gian đến khi chết, thời gian nằm viện hoặc thời gian bổ sung oxygen đến ngày thứ 30) không khác nhau giữa các nhóm liều kháng đông điều trị và liều kháng đông dự phòng, với tỉ lệ thắng (*win ratio*) lần lượt là 28.899 (34,8%) và 34.288 (41,3%) (tỉ lệ thắng: 0,86; KTC 95%: 0,59 – 1,22; p = 0,40). Nghiên cứu đưa ra kết luận rằng rivaroxaban hay các thuốc kháng đông đường uống trực tiếp khác không nên sử dụng cho người bệnh COVID-19 nhập viện trừ khi có bằng chứng chỉ định sử dụng kháng đông đường uống.
+
+Nghiên cứu lớn nhất được báo cáo cho đến nay là dữ liệu tổng hợp từ ba thử nghiệm ngẫu nhiên (ATTACC – Antithrombotic Therapy to Ameliorate Complications of COVID-19), REMAP-CAP (Randomized, Embedded, Multifactorial Adaptive Platform Trial for Community-Acquired Pneumonia) và The National and the National Institutes of Health-sponsored ACTIV-4a) bao gồm các người bệnh COVID-19 nặng (1.098 người bệnh cần nằm ICU) và không nặng (2.119 người bệnh không cần nằm ICU) nhập viện, so sánh kháng đông (heparin trọng lượng phân tử thấp hoặc heparin không phân đoạn) liều điều trị so với liều dự phòng thường quy. Trong nhóm người bệnh COVID-19 nặng, heparin liều điều trị không cải thiện kết cục sống còn mà không cần hỗ trợ các cơ quan, hơn nữa, có xu hướng tăng chảy máu nặng so với nhóm sử dụng heparin liều dự phòng. Ngược lại, ở nhóm người bệnh COVID-19 trung bình, tỉ lệ người bệnh sống còn qua 21 ngày không cần hỗ trợ các cơ quan cao hơn trong nhóm heparin liều điều trị so với liều dự phòng (80,2% so với 76,4%; sự khác biệt tuyệt đối có điều chỉnh là 4,0%; 95% CI: 0,5% – 7,2%). Chảy máu nặng xảy ra ở 1,9% trong nhóm heparin liều điều trị và 0,9% nhóm liều phòng ngừa. Kết quả của nghiên cứu này không ủng hộ việc sử dụng heparin liều điều trị để ngăn ngừa huyết khối ở những người bệnh COVID-19 nặng; việc sử dụng heparin liều điều trị hay liều trung gian để phòng ngừa huyết khối có hiệu quả và an toàn ở những người mắc bệnh COVID-19 trung bình vẫn là một câu hỏi quan trọng và cần nghiên cứu thêm.
+
+Tóm lại, người bệnh bị COVID-19 mức độ trung bình đến nặng cần nhập viện có hay không sự hỗ trợ chăm sóc tích cực tại ICU, kháng đông dự phòng có lợi hơn không có kháng đông và heparin không phân đoạn hay heparin trong trọng lượng phân tử thấp thích hợp hơn kháng đông uống vì kháng đông tiêm tĩnh mạch hay tiêm dưới da có thời gian bán hủy ngắn, hiệu quả kháng đông nhanh và có thể đảo ngược, đồng thời ít tương tác thuốc hơn.
+
+#### 4.2.2. Kháng đông trong trường hợp người bệnh COVID-19 ngoại viện
+
+Hai thử nghiệm nghiên cứu về việc sử dụng thuốc kháng đông ở người bệnh COVID-19 trong bối cảnh ngoại viện.
+
+Bằng chứng về hiệu quả của chiến lược điều trị kháng đông ngoại viện ở người bệnh COVID-19 sau ra viện gần đây đã được chứng minh rõ hơn qua công trình nghiên cứu MICHELLE (Medically III hospitalized Patients for COVID - THrombosis Extended ProphyLaxis with rivaroxaban THerapy). Đây là nghiên cứu nhân mở, đa trung tâm, ngẫu nhiên, có đối chứng, thực hiện với 320 người bệnh COVID-19 nhập viện có tăng nguy cơ thuyên tắc huyết khối tĩnh mạch (thang điểm IMPROVE $\ge$ 4 hoặc 2 – 3 điểm kèm D-dimer > 500 ng/mL), tất cả các người bệnh này đều được điều trị heparin liều dự phòng trong thời gian nội viện. Tại thời điểm xuất viện, người bệnh được phân ngẫu nhiên thành hai nhóm: một nhóm được điều trị với rivaroxaban 10 mg/ngày, một nhóm không được điều trị kháng đông; theo dõi trong 35 ngày. Kết quả nghiên cứu cho thấy nhóm sử dụng kháng đông rivaroxaban có tỉ lệ thuyên tắc huyết khối tĩnh mạch có triệu chứng, tử vong liên quan đến thuyên tắc huyết khối tĩnh mạch, thuyên tắc huyết khối tĩnh mạch hai chi dưới không triệu chứng, thuyên tắc huyết khối động mạch có triệu chứng và tử vong do nguyên nhân tim mạch thấp hơn có ý nghĩa thống kê so với nhóm không điều trị kháng đông (3% so với 9%; RR: 0,33 (0,12 – 0,9); p = 0,0293); không có biến cố xuất huyết nghiêm trọng ở cả hai nhóm. Do đó, kết quả nghiên cứu này đã gợi ý rằng việc kéo dài kháng đông dự phòng sau ra viện có thể cải thiện được các kết cục lâm sàng liên quan đến huyết khối ở giai đoạn hậu COVID-19, ở nhóm người bệnh đã nhập viện trước đó và có nguy cơ cao thuyên tắc huyết khối tĩnh mạch.19
+
+Nghiên cứu ACTIV-4B (Accelerating COVID-19 Therapeutic Interventions and Vaccines) bao gồm 657 người bệnh COVID-19 ngoại trú có triệu chứng nhẹ, so sánh kháng đông uống liều điều trị (apixaban 5 mg $\times$ 2 lần/ngày) với apixaban liều dự phòng (apixaban 2,5 mg $\times$ 2 lần/ngày) hoặc với giả dược. Nghiên cứu đã bị dừng sớm sau khi tuyển được 9% tổng số người tham gia, do tỉ lệ biến cố huyết khối mạch rất thấp và không khác biệt có ý nghĩa giữa các nhóm. Tử vong do mọi nguyên nhân, thuyên tắc huyết khối tĩnh mạch hoặc động mạch có triệu chứng, nhồi máu cơ tim, đột quỵ hoặc nhập viện vì nguyên nhân tim mạch hoặc hô hấp tại thời điểm 45 ngày là 0,7% (1 người bệnh) trong nhóm giả dược và 1,4% (2 người bệnh) trong nhóm apixaban liều điều trị.
+
+Tóm lại, người bệnh COVID-19 không cần nhập viện đủ bằng chứng mạnh về việc sử dụng kháng đông thường quy để phòng ngừa thuyên tắc huyết khối động mạch hay tĩnh mạch.
+
+#### 4.2.3. Kháng đông giai đoạn hậu COVID-19
+
+Sự tồn tại dai dẳng của virus,20 sự bộc lộ của chất tiền đông phosphatidylserine (PS) khi tế bào nội mô của mạch máu và các tế bào máu trong tuần hoàn bị tổn thương bởi virus, thiếu oxy máu mạn hậu quả của tăng áp động mạch phổi, thuyên tắc phổi và xơ phổi thường gặp trong hội chứng hậu COVID-19 dẫn đến suy giảm chức năng phổi,21,22 tình trạng viêm kéo dài do rối loạn điều hòa miễn dịch,23 tổn thương và rối loạn chức năng tế bào nội mô kéo dài24 là những yếu tố đưa tới nguy cơ tăng động hậu COVID-19.
+
+Tác giả Pin Li và cộng sự thực hiện một nghiên cứu đoàn hệ tiến cứu trên 2.832 người bệnh COVID-19 nhằm đánh giá tỉ lệ và các yếu tố nguy cơ của thuyên tắc huyết khối động và tĩnh mạch sau ra viện trong vòng 90 ngày. Kết quả cho thấy, tỉ lệ thuyên tắc huyết khối (thuyên tắc huyết khối tĩnh mạch) và động mạch tương ứng là 1,3% và 0,5%; điều đáng chú ý là tỉ lệ thuyên tắc huyết khối tĩnh mạch giảm dần theo thời gian trong khi thuyên tắc huyết khối động mạch thì không đổi. Các yếu tố nguy cơ cao dự đoán biến cố thuyên tắc huyết khối tĩnh mạch (thuyên tắc huyết khối tĩnh mạch) sau ra viện bao gồm: người bệnh có tiền căn thuyên tắc huyết khối tĩnh mạch trước đó, D-dimer > 3 $\mu$g/mL, CRP trước ra viện > 10 mg/dL. Điều trị kéo dài kháng đông sau ra viện liên quan có ý nghĩa đến giảm tỉ lệ biến cố thuyên tắc huyết khối tĩnh mạch.15
+
+Một số nghiên cứu cho thấy, việc kéo dài điều trị kháng đông dự phòng thuyên tắc huyết khối tĩnh mạch sau khi ra viện có thể có lợi nhưng lợi ích chỉ giới hạn ở những người bệnh có nguy cơ cao thuyên tắc huyết khối tĩnh mạch do COVID-19. Nghiên cứu Engelen và cộng sự phân tích trên 146 người bệnh COVID-19 nhập viện (39% người bệnh có nhập khoa ICU). Kết quả cho thấy có 28% người bệnh được chỉ định kháng đông dự phòng huyết khối sau khi ra viện, chỉ định này chủ yếu ở người bệnh đã nhập ICU và người bệnh có nồng độ D-dimer và CRP tăng cao trong thời gian nội viện. Sau 6 tuần theo dõi, chỉ có 1 người bệnh có huyết khối tĩnh mạch sâu không triệu chứng (0,7%) và 1 người bệnh thuyên tắc phổi có triệu chứng (0,7%), không ghi nhận biến cố xuất huyết.$^{25}$ Do đó, chiến lược điều trị kháng đông dự phòng kéo dài sau khi ra viện có vẻ an toàn và hiệu quả khi chỉ định chọn lọc ở những người bệnh có nguy cơ thuyên tắc huyết khối cao.
+
+Bằng chứng về hiệu quả của chiến lược điều trị này ở người bệnh COVID-19 sau ra viện gần đây đã được chứng minh rõ ràng thông qua công trình nghiên cứu MICHELLE như đã trình bày ở trên. Kết quả nghiên cứu này đã gợi ý rằng việc kéo dài kháng đông dự phòng sau ra viện có thể cải thiện được các kết cục lâm sàng liên quan đến huyết khối ở giai đoạn hậu COVID-19, ở nhóm người bệnh đã nhập viện trước đó và có nguy cơ cao thuyên tắc huyết khối tĩnh mạch.$^{19}$
+
+Vì tỉ lệ biến cố thuyên tắc huyết khối không quá cao trong giai đoạn hậu COVID-19, việc kéo dài kháng đông dự phòng sau ra viện có thể giảm nguy cơ huyết khối nhưng có thể làm gia tăng nguy cơ xuất huyết, do đó, chiến lược này không được khuyến cáo thường quy ở tất cả người bệnh. Tuy nhiên, Eswaran và cộng sự cho rằng việc người bệnh COVID-19 có nguy cơ cao huyết khối tắc mạch được tiếp tục dùng kháng đông dự phòng sau khi ra viện có thể góp phần làm cho tỉ lệ chung của biến cố thuyên tắc huyết khối ở giai đoạn hậu COVID-19 thấp.$^{26}$ Mặc dù điều trị kháng đông sau khi ra viện có thể có lợi và giảm được tỉ lệ tử vong do thuyên tắc huyết khối tĩnh mạch nhưng tính chắc chắn của bằng chứng là thấp. Trong khi đó, ở người bệnh COVID-19, không có bằng chứng trực tiếp chất lượng cao nào cho thấy kháng đông làm tăng nguy cơ biến cố chảy máu nghiêm trọng. Tuy nhiên, đối với người bệnh không nhiễm COVID-19, lại có bằng chứng gián tiếp chất lượng cao cho thấy nguy cơ chảy máu nghiêm trọng tăng lên khi sử dụng thuốc kháng đông sau khi ra viện. Do đó, việc kéo dài điều trị kháng đông dự phòng thuyên tắc huyết khối tĩnh mạch sau ra viện có thể hợp lý ở nhóm người bệnh có nguy cơ huyết khối cao và nguy cơ chảy máu thấp.$^{14}$
+
+#### 4.2.4. Khuyến cáo sử dụng thuốc kháng đông ở người bệnh COVID-19
+
+Đã có nhiều hướng dẫn của các hiệp hội trên thế giới đề cập đến sự cần thiết của điều trị kháng đông sau khi ra viện. Trong hướng dẫn năm 2021, ASH đề nghị không điều trị kháng đông ngoại viên để dự phòng thuyên tắc huyết khối ở người bệnh COVID-19 sau ra viện mà không có thuyên tắc huyết khối tĩnh mạch hoặc một chỉ định nào khác để điều trị kháng đông (khuyến cáo có điều kiện, mức bằng chứng thấp).$^{14}$
+
+Hướng dẫn của CHEST cũng khuyến cáo chỉ điều trị kháng đông dự phòng ở người bệnh COVID-19 nhập viện, không kéo dài kháng đông sau khi ra viện. Các hướng dẫn khác (Bảng 32.6) đều cho rằng việc kéo dài điều trị kháng đông sau khi ra viện cần cân nhắc về cả nguy cơ huyết khối và nguy cơ chảy máu.$^{27}$ Với các bằng chứng hiện hành, việc điều trị kháng đông dự phòng sau khi ra viện cần phải thận trọng.
+
+Ý kiến đồng thuận của các chuyên gia:
+
+- Thuốc kháng đông đường tiêm được chỉ định cho người bệnh COVID-19 nặng nhập viện. Do đó, thuốc được chỉ định trong các bệnh COVID-19 vừa, nặng và nguy kịch
+- LMWH/fondaparinaux được ưa chuộng hơn UFH, do nhân viên y tế tiếp xúc với người bệnh ít hơn và không cần theo dõi aPTT. Enoxaparin là LMWH được ưa thích nhất
+- Liều lượng thuốc chống đông máu:
+  + Bệnh trung bình (người bệnh nguy cơ chuẩn): liều dự phòng điều chỉnh theo cân nặng chuẩn (enoxaparin $40\text{ mg} \times 1\text{ lần/ngày}$ cho người lớn $70\text{ kg}$ với $\text{CrCl} > 30\text{ mL/phút}$)
+  + Bệnh nặng và nguy kịch (người bệnh nguy cơ cao: cần thông khí xâm nhập/thở áp lực dương liên tục (CPAP)/thông khí không xâm nhập (NIV)/oxy mũi dòng cao): LMWH liều trung gian (ví dụ, enoxaparin $40\text{ mg} \times 2\text{ lần/ngày}$ cho một người lớn $70\text{ kg}$ với $\text{CrCl} > 30\text{ mL/phút}$)
+  + Bệnh huyết khối lớn được chẩn đoán/nghi ngờ cao (PE/DVT): liều điều trị (enoxaparin $1\text{ mg/kg}$ tiêm dưới da $12\text{ giờ}$ một lần hoặc $1,5\text{ mg/kg}$ tiêm dưới da $\times 1\text{ lần/ngày}$)
+  + Suy thận: enoxaparin giảm liều được ưu tiên hơn các thuốc LMWH/fondaparinaux khác. UFH với theo dõi aPTT được chỉ định ở mức $\text{eGFR} < 15\text{ mL/phút}$.
+
+Dự phòng sau xuất viện trong COVID-19:
+
+- Dự phòng huyết khối sau xuất viện sau khi dùng COVID-19 vẫn còn là một vấn đề còn nhiều tranh luận. Không khuyến cáo sử dụng thường quy thuốc kháng đông đường uống ở tất cả người bệnh mắc COVID-19 tại thời điểm xuất viện
+- Các quyết định liên quan đến kháng đông dự phòng sau xuất viện nên được cá nhân hóa. Dựa trên các khuyến nghị hiện tại cũng như các thử nghiệm trước đây và đang diễn ra liên quan đến việc sử dụng thuốc kháng đông, chúng tôi có thể kết luận rằng những người bệnh từ trung bình đến nặng và đáp ứng bất kỳ một trong các tiêu chí sau sẽ là ứng cử viên lý tưởng cho điều trị dự phòng huyết khối sau xuất viện:
+  + Điểm IMPROVE VTE điều chỉnh $(\text{MIV}) \ge 4$
+  + $\text{MIV} \ge 2$ với giá trị D-dimer $> 2$ lần giới hạn trên giới hạn bình thường
+  + Tuổi $\ge 75\text{ tuổi}$
+  + Tuổi $> 60$ với giá trị D-dimer $> 2$ lần giới hạn trên của giới hạn bình thường
+  + Tuổi từ $40 - 60$ với giá trị D-dimer $> 2$ lần giới hạn trên của giới hạn bình thường và tiền sử VTE hoặc có bệnh lý ác tính được chẩn đoán.
+
+Do đó, cần đánh giá về nguy cơ VTE bằng thang điểm MIV và cân bằng với nguy cơ chảy máu bằng thang điểm VTE BLEED hoặc HASBLED. Nếu người bệnh không có nguy cơ chảy máu, có thể cho kháng đông dự phòng sau xuất viện. Xét nghiệm định kỳ D-dimer không có vai trò trong quá trình theo dõi sau xuất viện. DOAC không yêu cầu giám sát INR và do đó, được ưu tiên hơn VKA về mặt này. Các DOAC được ưu tiên bao gồm rivaroxaban
+
+(10 mg $\times$ 1 lần/ngày), betrixaban (160 mg vào ngày đầu tiên, sau đó là 80 mg $\times$ 1 lần/ngày) và apixaban ($2,5\text{ mg} \times 2$ lần/ngày) theo nghiên cứu.
+
+Trong suy thận, warfarin được ưu tiên hơn DOAC với theo dõi INR. Tuy nhiên, với eGFR $30 - 15\text{ mL/phút}$, có thể sử dụng apixaban $2,5\text{ mg} \times 2$ lần/ngày. Ở mức $\text{eGFR} < 15\text{ mL/phút}$ và người bệnh bị ESRD đang lọc máu, tốt hơn hết là tránh dùng DOAC. FDA đã phê duyệt apixaban $2,5\text{ mg} \times 2$ lần/ngày với $\text{eGFR} < 15\text{ mL/phút}$ và $5\text{ mg} \times 2$ lần/ngày ở người bệnh ESRD đang thẩm tách vì nó có thể lọc được một phần. Tuy nhiên, các hướng dẫn của châu Âu chưa đồng thuận việc sử dụng DOAC ở $\text{eGFR} < 15\text{ mL/phút}$.
+
+Về thời gian, FDA khuyến cáo sử dụng rivaroxaban ($10\text{ mg}$ mỗi ngày) trong 31 đến 39 ngày và betrixaban (160 mg vào ngày đầu tiên, sau đó là 80 mg mỗi ngày một lần) trong 35 đến 42 ngày. ACC đề nghị điều trị dự phòng huyết khối kéo dài bằng LMWH hoặc DOAC trong thời gian tối đa là 45 ngày trong trường hợp có nguy cơ cao về VTE, chẳng hạn như mức D-dimer hơn hai lần giới hạn trên của mức bình thường hoặc hiện diện của ung thư đang hoạt động. SCC-ISTH đề xuất thời gian từ $14 - 30$ ngày để điều trị dự phòng huyết khối.
+
+Theo hướng dẫn chẩn đoán và điều trị COVID-19 của Bộ Y tế Việt Nam, việc kéo dài kháng đông được xem xét ở nhóm người bệnh có nguy cơ huyết khối cao (IMPROVE-VTE hiệu chỉnh $\ge 4$ điểm; IMPROVE-VTE hiệu chỉnh $\ge 2$ điểm kèm D-dimer tăng $> 2$ lần giá trị bình thường; $\ge 75$ tuổi; $\ge 60$ tuổi kèm D-dimer tăng $> 2$ lần giá trị bình thường; $40 - 60$ tuổi kèm D-dimer tăng $> 2$ lần giá trị bình thường và có tiền sử huyết khối hoặc ung thư) với thời gian điều trị từ $2 - 6$ tuần sau ra viện. Hoặc ở nhóm người bệnh có bằng chứng huyết khối trên hình ảnh học, với thời gian điều trị là $3 - 6$ tháng. Các lựa chọn có thể là rivaroxaban $10\text{ mg}$ ngày, apixaban $5\text{ mg/ngày}$ hoặc dabigatran $110\text{ mg/ngày}$.$^{13}$
+
+**Bảng 32.5.** Hướng dẫn sử dụng kháng đông điều trị người bệnh COVID-19 của Bộ Y tế$^{13}$
+
+> - Đối với trường hợp không làm được xét nghiệm và người bệnh mức độ vừa, nặng, nguy kịch được chỉ định điều trị dự phòng enoxaparin $1\text{ mg/kg/24 giờ}$
+> - Đối với trường hợp làm được xét nghiệm (D-dimer, fibrinogen) thì đánh giá nguy cơ huyết khối:
+> - Nguy cơ thấp: D-dimer $< 1.000\text{ ng/mL}$, fibrinogen $< 5\text{ g/L}$ dùng enoxaparin $40\text{ mg/24 giờ}$ nếu $\text{BMI} < 20$, $20 - 29$; còn nếu $\text{BMI}$ từ 30 trở lên thì dùng liều $40\text{ mg/12 giờ}$.
+> - Nguy cơ trung bình: D-dimer $1.000 - 2.900\text{ ng/mL}$, fibrinogen từ $5\text{ ng/L}$ trở lên dùng liều enoxaparin $40\text{ mg/24 giờ}$ nếu $\text{BMI} < 20$, $20 - 29$ dùng liều enoxaparin $40\text{ mg/12 giờ}$
+> - Nguy cơ cao: D-dimer $> 3.000\text{ ng/mL}$, fibrinogen từ $8\text{ ng/L}$ trở lên, DIC Score từ 4 điểm trở lên, thở máy, ECMO hoặc nguy cơ cao thuyên tắc phổi dùng liều enoxaparin $1\text{ mg/kg/12 giờ}$ nếu dưới $150\text{ kg}$, nếu trên $150\text{ kg}$ chuyển dùng heparin chỉnh theo aPTT
+
+**Bảng 32.6.** Khuyến cáo của các hướng dẫn hiện hành về dự phòng huyết khối sau ra viện ở người bệnh COVID-19$^{15}$
+
+| Hướng dẫn | Dân số thích hợp để điều trị kháng đông sau ra viện | Khuyến cáo điều trị kháng đông sau ra viện |
+| :--- | :--- | :--- |
+| ASH | Nghi ngờ hoặc xác định thuyên tắc huyết khối tĩnh mạch hoặc có chỉ định điều trị kháng đông khác. | Không điều trị kháng đông ngoại viện để dự phòng thuyên tắc huyết khối ở người bệnh COVID-19 sau ra viện mà không có thuyên tắc huyết khối tĩnh mạch hoặc một chỉ định nào khác để điều trị kháng đông. Hậu quả không mong muốn có thể lớn hơn hiệu quả mong muốn. |
+| CHEST | Dự phòng sau ra viện sẽ mang lại lợi ích lâm sàng ròng nếu nguy cơ thuyên tắc huyết khối tĩnh mạch có triệu chứng là $> 1,8\%$ trong vòng 35 đến 42 ngày sau khi ra viện. | Dự phòng huyết khối chỉ được khuyến cáo cho người bệnh COVID-19 nhập viện, thay vì điều trị ở giai đoạn nội viện và tiếp tục điều trị dự phòng huyết khối kéo dài sau khi ra viện. |
+| SSC-ISTH | Người bệnh nhập viện COVID-19 với các tiêu chí nguy cơ cao thuyên tắc huyết khối tĩnh mạch (bao gồm tuổi cao, nhập ICU, ung thư, tiền sử thuyên tắc huyết khối tĩnh mạch trước đó, hội chứng tăng đông, bất động, D-dimer cao hoặc thang điểm IMPROVE $\ge 4$ điểm). | Dự phòng huyết khối kéo dài sau ra viện nên được xem xét cho tất cả người bệnh COVID-19 nhập viện đáp ứng các tiêu chí nguy cơ cao thuyên tắc huyết khối tĩnh mạch. |
+| ACC | Người bệnh tăng nguy cơ thuyên tắc huyết khối tĩnh mạch (bao gồm những người bị hạn chế vận động và có tiền sử thuyên tắc huyết khối tĩnh mạch trước đó hoặc có bệnh ác tính đang hoạt động). | Sau khi xuất viện, điều trị dự phòng kéo dài bằng LWMH hoặc DOAC có thể làm giảm nguy cơ thuyên tắc huyết khối tĩnh mạch nhưng làm tăng các biến cố chảy máu, bao gồm cả chảy máu nghiêm trọng. Mặc dù không có dữ liệu cụ thể riêng cho nhóm người bệnh COVID-19 nhưng sẽ hợp lý nếu thực hiện phân tầng nguy cơ huyết khối và xuất huyết cho từng người bệnh, tiếp theo là xem xét điều trị dự phòng kéo dài (lên đến 45 ngày) cho những người bệnh có nguy cơ cao thuyên tắc huyết khối tĩnh mạch. |
+| ACF | Người bệnh có nguy cơ cao bị thuyên tắc huyết khối tĩnh mạch (chẳng hạn như tuổi cao, ung thư, béo phì, mang thai, suy tim sung huyết hoặc tiền sử thuyên tắc huyết khối tĩnh mạch trước đó). | Không cần thiết phải điều trị dự phòng thuyên tắc huyết khối tĩnh mạch kéo dài cho tất cả người bệnh COVID-19 đã ra viện. Một cuộc thảo luận đa ngành tại thời điểm hoặc gần khi ra viện được khuyến cáo để xác định xem liệu người bệnh có các yếu tố nguy cơ thuyên tắc huyết khối tĩnh mạch dai dẳng hay không, liệu điều trị dự phòng thuyên tắc huyết khối tĩnh mạch kéo dài sau ra viện có thể có lợi hay không. |
+
+1006 TIM MẠCH HỌC
+
+| Hướng dẫn | Dân số  thích hợp để  điều trị kháng  đông sau ra  viện | Khuyến cáo  điều trị kháng  đông sau ra  viện |
+| :--- | :--- | :--- |
+| Hướng  dẫn lâm  sàng của  Bi | Người bệnh  tăng nguy cơ  thuyên tắc huyết  khối tĩnh mạch  (chẳng hạn như  nhập ICU, huyết  khối đã biết,  béo phì, sử  dụng estrogen liều  cao, bất động,  suy tim, suy  hô hấp, > 70  tuổi, ung thư  đang hoạt động,  tiền sử cá  nhân hoặc gia  đình bị thuyên  tắc huyết khối  tĩnh mạch và/hoặc  có phẫu thuật  lớn trong vòng  3 tháng gần  đây). | Nếu có  các yếu tố  nguy cơ khác  của thuyên tắc  huyết khối tĩnh  mạch, khuyến cáo  kéo dài thời  gian điều trị  dự phòng huyết  khối từ 4  đến 6 tuần  sau khi ra  viện. |
+
+ASH: American Society of Hematology; SCC: Scientific and Standardization Committee Communication; ACC: American College of Cardiology; ACF: Anticoagulation Forum; SCC-ISTH: Scientific and Standardization Committee of International Society of Thrombosis and Haemostasis.
+
+**5. QUẢN LÝ NGƯỜI BỆNH TIM MẠCH TRONG ĐẠI DỊCH COVID-19**
+
+Chính vì SARS-CoV-2 có thể tác động lên tim, do đó, việc quản lý người bệnh tim mạch trong đại dịch COVID-19 cũng có một số điểm thay đổi.[1,2]
+
+Trước tiên, ở nhóm người bệnh đã có bệnh lý tim mạch, việc tiếp tục được theo dõi và điều trị là rất cần thiết; song song đó, cũng cần tránh nguy cơ phơi nhiễm SARS-CoV-2 ở nhóm này vì nguy cơ tử vong sẽ gia tăng. Một số biện pháp có thể triển khai như thăm khám bệnh từ xa, tham vấn ý kiến của bác sĩ qua điện thoại hoặc với sự hỗ trợ của các thiết bị điện tử cũng có thể giúp ích. Và những người bệnh này cần được tiếp cận sớm và đầy đủ với vaccine để giảm gánh nặng bệnh tật liên quan nhiễm SARS-CoV-2.
+
+Vấn đề thứ hai cần đặt ra liên quan đến việc chẩn đoán. Nhiều bệnh lý tim mạch có thể gặp ở người bệnh nhiễm SARS-CoV-2 nhẹ hoặc không triệu chứng hoặc những trường hợp COVID-19 nặng, nguy kịch lại biểu hiện triệu chứng tương tự các bệnh lý tim mạch dẫn đến khó khăn trong việc chẩn đoán và điều trị. Vì vậy, việc sàng lọc COVID-19 trong giai đoạn dịch bùng phát và việc chủng ngừa chưa được triển khai rộng rãi là cần thiết để đánh giá bệnh lý chính dẫn đến nhập viện của người bệnh cũng như tránh lây nhiễm cho những người bệnh khác. Ở đây xin phép đề cập đặc điểm một số bệnh lý tim mạch thường gặp: hội chứng mạch vành cấp, suy tim, tăng huyết áp.
+
+Vấn đề thứ ba liên quan đến việc điều trị các bệnh lý tim mạch, nguyên tắc đầu tiên là phải xem tất cả người bệnh đều là đối tượng nguy cơ nhiễm SARS-CoV-2 trong bối cảnh dịch bùng phát, vì vậy, việc trang bị phương tiện phòng hộ thích hợp và đầy đủ là cần thiết, bên cạnh đó, việc sàng lọc nhanh để xử trí kịp thời những trường hợp cấp cứu cũng như cần nhắc các thủ thuật xâm lấn vì nguy cơ phơi nhiễm cao và việc khử khuẩn nếu can thiệp trên người bệnh COVID-19 cũng là những vấn đề cần lưu ý. Vì vậy, đối với các bệnh cảnh hội chứng mạch vành cấp, suy tim, rối loạn nhịp tim,... ngoài các điều trị thông thường như trước đại dịch, cần lưu ý sàng lọc, phân loại người bệnh sớm.
+
+### 5.1. Hội chứng mạch vành cấp
+
+Trong giai đoạn dịch COVID-19 bùng phát, tỉ lệ hội chứng mạch vành cấp được chẩn đoán giảm trên thế giới, có thể do người bệnh ít được nhập viện hoặc do chẩn đoán không chính xác. Có sự gia tăng nguy cơ tổn thương tim và nhồi máu cơ tim ở người bệnh COVID-19, đặc biệt ở người bệnh có bệnh mạch vành, đái tháo đường, tăng huyết áp, béo phì, do đó, vấn đề chẩn đoán phân biệt hội chứng mạch vành cấp hay tổn thương tim do SARS-CoV-2, viêm cơ tim, bệnh cơ tim do stress,... cũng cần lưu ý (Hình 32.8).
+
+**Sơ đồ: Tiếp cận tổn thương tim ở người bệnh COVID-19**
+- Thiếu máu cơ tim không rõ ràng
+- Tăng nồng độ troponin > bách phân vị thứ 99 giới hạn trên ở những người bệnh xác định
+  - Delta < 20%
+    - Tổn thương cơ tim mạn tính
+      - Ví dụ:
+        - Suy tim mạn
+        - Bệnh cơ tim
+        - Tăng huyết áp
+        - Bệnh thận mạn/Bệnh thận mạn giai đoạn cuối
+  - Tổn thương cơ tim --> Tổn thương cơ tim cấp tính không do thiếu máu cục bộ
+    - Nguyên nhân chính do bệnh tim
+      - Ví dụ:
+        - Viêm cơ tim
+        - Tổn thương trực tiếp do SARS-CoV-2
+        - Bệnh cơ tim do stress
+        - Suy tim cấp
+    - Nguyên nhân chính không do bệnh tim
+      - Ví dụ:
+        - Bệnh lí nặng trầm trọng
+        - Nhiễm trùng huyết
+        - Thuyên tắc phổi
+  - Thiếu máu cơ tim rõ ràng --> Nhồi máu cơ tim cấp
+    - Nhồi máu cơ tim type 1
+      - Nứt vỡ cấp tính mảng xơ vữa
+    - Nhồi máu cơ tim type 2
+      - Ví dụ:
+        - Suy hô hấp kèm giảm oxy mô
+        - Rối loạn nhịp nhanh
+        - Hạ huyết áp
+
+**Lưu đồ 32.1.** Tiếp cận tổn thương tim ở người bệnh COVID-19
+
+**Lưu đồ 32.1** đề cập một số vấn đề liên quan chẩn đoán đối với mức độ tăng men tim. Ngoài ra, việc theo dõi động học men tim, điện tâm đồ cũng như thực hiện các xét nghiệm, chẩn đoán hình ảnh khác như siêu âm tim, CT-scan, kể cả MRI tim cũng cần thiết trong một số trường hợp.
+
+Bảng 32.7. Tăng men tim trong đại dịch COVID-19⁶
+
+> - Tăng men tim troponin T/I có thể liên quan tổn thương cơ tim, mức độ gia tăng liên quan đến độ nặng của bệnh
+> - Tăng nhẹ < 2 – 3 lần giới hạn trên, nhất là người bệnh lớn tuổi có bệnh nền tim mạch nếu không có kèm đau thắt ngực và/hoặc thay đổi điện tâm đồ thường không phải là nhồi máu cơ tim type 1
+> - Tăng rõ rệt > 5 lần giới hạn trên có thể liên quan đến tình trạng nặng như ARDS, choáng, giảm oxy hệ thống, viêm cơ tim, Takotsubo hoặc nhồi máu cơ tim type 1. Nếu không phù hợp nhồi máu cơ tim type 1 dựa trên lâm sàng/ECG, cần tiến hành siêu âm tim để tìm nguyên nhân
+
+Các hướng dẫn của Hội Tim Châu Âu, Hội Tim Hoa Kỳ¹,²⁶ đều cho thấy đối với người bệnh nhồi máu cơ tim cấp ST chênh lên cần cân nhắc sử dụng tiêu sợi huyết sớm nếu có chỉ định cũng như sàng lọc COVID-19, nếu kết quả dương tính thì người bệnh nên được cách ly và xem xét can thiệp ở phòng thông tim dành riêng cho người bệnh COVID-19. Trong khi đó, người bệnh nhồi máu cơ tim cấp không ST chênh lên, cần cân nhắc chẩn đoán phân biệt liên quan COVID-19 và phân tầng nguy cơ, chỉ xem xét can thiệp cấp cứu khi nguy cơ rất cao, cao, dĩ nhiên là vẫn phải sàng lọc COVID-19 và trang bị phương tiện phòng hộ. Bảng 32.8 đề cập đến chiến lược can thiệp mạch vành.
+
+Bảng 32.8. Chiến lược can thiệp mạch vành qua da⁶
+
+| Tình trạng lâm sàng | Cấp cứu (không thể trì hoãn) | Khẩn cấp (tính bằng ngày) | Ưu tiên thấp (trong vòng 3 tháng) | Chọn lọc (có thể trì hoãn hơn 3 tháng) |
+| :--- | :--- | :--- | :--- | :--- |
+| Bệnh tim thiếu máu cục bộ | - Nhồi máu cơ tim cấp ST chênh lên<br>- Hội chứng mạch vành cấp không ST chênh lên nguy cơ cao và rất cao<br>- Choáng tim | - Hội chứng mạch vành cấp không ST chênh lên nguy cơ trung bình<br>- Đau thắt ngực không ổn định<br>- Can thiệp thân chung động mạch vành trái<br>- Suy tim mất bù do bệnh tim thiếu máu cục bộ<br>- Đau thắt ngực CCS IV<br>- CABG ở người bệnh hội chứng mạch vành cấp không ST chênh lên không phù hợp can thiệp | - Bệnh mạch vành tiến triển với đau thắt ngực CCS III hoặc triệu chứng NYHA III<br>- Không phải can thiệp sang thương thủ phạm ở người bệnh nhồi máu cơ tim ST chênh lên huyết động ổn định và không phải tổn thương > 90% đoạn gần<br>- Can thiệp đoạn gần nhánh liên thất trước | - Can thiệp sang thương tắc mạn tính<br>- Đau thắt ngực CCS II hoặc triệu chứng NYHA II |
+| Suy tim cấp/mạn | Hỗ trợ tuần hoàn cơ học trong choáng tim (< 65 tuổi) | Ghép tim khẩn | Dụng cụ hỗ trợ thất trái | |
+
+Tại Việt Nam, khuyến cáo từ Hội Tim mạch can thiệp Việt Nam về can thiệp mạch vành ở hội chứng mạch vành cấp theo ba nguyên tắc được trình bày ở **Bảng 32.9**.
+
+**Bảng 32.9.** Khuyến cáo can thiệp mạch vành của Hội Tim mạch can thiệp Việt Nam
+
+> **Nguyên tắc số 1:** Ưu tiên hàng đầu là can thiệp trì hoãn hoặc can thiệp chương trình. Chỉ thực hiện can thiệp tại phòng thông tim thông thường sau khi người bệnh đã được loại trừ nhiễm COVID-19 hoặc đã qua thời gian cách ly COVID-19
+> - Người bệnh nhồi máu cơ tim cấp không ST chênh lên vào viện với bệnh cảnh ổn định
+> - Người bệnh nhồi máu cơ tim ST chênh lên vào viện với bệnh cảnh ổn định và đã qua thời gian vàng
+> - Người bệnh nhồi máu cơ tim ST chênh lên đã điều trị tiêu sợi huyết thành công
+>
+> **Nguyên tắc số 2:** Ưu tiên xử trí tái tưới máu cơ tim cấp bằng biện pháp không can thiệp tại khoa cách ly
+> - Người bệnh nhồi máu cơ tim cấp không ST chênh lên vào viện với bệnh cảnh ổn định, xem xét điều trị nội khoa tích cực trước tại khoa cách ly. Chụp và can thiệp sau khi đã loại trừ nhiễm COVID-19 hoặc qua giai đoạn cách ly COVID-19
+> - Người bệnh nhồi máu cơ tim ST chênh lên vào viện trong thời gian vàng sẽ ưu tiên biện pháp tái tưới máu bằng thuốc tiêu sợi huyết trước tại khoa cách ly. Tiến hành chụp và can thiệp sau khi đã loại trừ hoặc qua giai đoạn cách ly COVID-19
+> - Người bệnh nhồi máu cơ tim ST chênh lên vào viện với bệnh cảnh không ổn định, rối loạn huyết động học hoặc choáng tim: đây là bệnh cảnh nặng nề, thông thường sẽ được chỉ định can thiệp mạch vành cấp cứu, tuy nhiên, trong thời gian dịch COVID-19 nếu không thể thực hiện được can thiệp cấp cứu thì nên xem xét thêm dùng liệu pháp tiêu sợi huyết tại phòng cách ly
+>
+> **Nguyên tắc số 3:** Chỉ tiến hành can thiệp mạch vành cấp cứu khi không có biện pháp nào khác và phải thực hiện tại phòng thông tim cách ly
+> - Người bệnh nhồi máu cơ tim ST chênh lên vào viện với bệnh cảnh không ổn định, rối loạn huyết động hoặc choáng tim
+> - Người bệnh nhồi máu cơ tim ST chênh lên vào viện trong thời gian vàng có chống chỉ định thuốc tiêu sợi huyết
+> - Người bệnh nhồi máu cơ tim cấp không ST chênh lên vào viện với bệnh cảnh không ổn định, rối loạn huyết động hoặc choáng tim
+>
+> Khi xem xét chọn lựa biện pháp can thiệp mạch vành cấp cứu ngay cho người bệnh nhiễm hoặc nghi ngờ nhiễm COVID-19 phải xét thật kỹ hai điều: phòng thông tim có đủ chuẩn cách ly và cân nhắc thận trọng giữa nguy cơ phơi nhiễm nhân viên y tế/lây lan dịch bệnh với nguy cơ người bệnh phải gánh chịu khi trì hoãn can thiệp và bắt buộc phải trang bị phòng hộ đầy đủ.
+
+### 5.2. Suy tim
+
+Suy tim cấp có thể là biến chứng trong bệnh cảnh COVID-19, cũng có thể thúc đẩy bởi COVID-19 ở người bệnh có bệnh lý tim mạch trước đó. Suy tim cấp khởi nguồn từ thiếu máu cục bộ cơ tim cấp, viêm cơ tim, ARDS, suy thận cấp và quá tải thể tích, bệnh cơ tim do stress, rối loạn nhịp tim,... Một số người bệnh suy tim không được tiếp cận điều trị trong giai đoạn dịch bùng phát cũng làm gia tăng tỉ lệ tử vong cũng như tỉ lệ nhập viện cao trong các bệnh cảnh nặng nề như choáng tim sau khi dịch bệnh được kiểm soát phần nào.
+
+Việc tiếp cận điều trị người bệnh suy tim cũng tương tự ở nhóm nhiễm SARS-CoV-2 và nhóm không nhiễm, lưu ý có thể cần các biện pháp hỗ trợ cơ học hoặc VA ECMO.
+
+### 5.3. Tăng huyết áp
+
+Tăng huyết áp được xem là một trong những yếu tố nguy cơ gia tăng tình trạng nặng khi nhiễm SARS-CoV-2, điều này cũng thấy rõ ở nhóm người bệnh lớn tuổi. Tuy nhiên, trong đại dịch, một lượng lớn người bệnh tăng huyết áp không tiếp tục điều trị và đây cũng là yếu tố làm bệnh diễn tiến nặng.$^1$ Ngoài ra, việc tiêm chủng quy mô lớn cũng giúp phát hiện nhiều trường hợp tăng huyết áp trong cộng đồng.
+
+Việc điều trị kiểm soát huyết áp với các nhóm thuốc liên quan hệ RAS như ACEi, ARB qua các nghiên cứu đoàn hệ cũng như hai nghiên cứu RCT là BRACE CORONA và REPLACE COVID cũng không ghi nhận sự khác biệt về kết cục lâm sàng giữa nhóm tiếp tục hoặc ngưng dùng nhóm thuốc này. Vì vậy, Hội Tim Châu Âu kết luận không có bằng chứng cho thấy ARB hay ACEi gia tăng nguy cơ liên quan COVID-19 và không có lý do để ngưng dùng nhóm này liên quan COVID-19.$^1$
+
+## 6. MỘT SỐ BỆNH LÝ TIM MẠCH LIÊN QUAN ĐẾN VACCINE NGỪA COVID-19
+
+Có thể nói trong việc kiểm soát đại dịch COVID-19, vai trò của vaccine là rất quan trọng. Khi vaccine được đưa vào sử dụng, tỉ lệ tử vong và chuyển nặng của những trường hợp nhiễm SARS-CoV-2 giảm rõ rệt và tình hình dịch bệnh được kiểm soát. Tuy nhiên, bất kì một vaccine nào cũng có tác dụng phụ. Một số tác dụng phụ thường gặp như đau chỗ tiêm, sốt, đau cơ, đau đầu, chảy mũi,... Các tác dụng phụ nguy hiểm của vaccine ngừa COVID-19 có thể gặp đã được ghi nhận là choáng phản vệ, thuyên tắc huyết khối, viêm cơ tim, hội chứng Guillain-Barre. Ở đây, chúng tôi trình bày hai bệnh cảnh liên quan đến tim mạch là thuyên tắc huyết khối và viêm cơ tim liên quan vaccine.
+
+### 6.1. Thuyên tắc huyết khối liên quan vaccine (VIPIT)
+
+Thuyên tắc huyết khối liên quan vaccine có thể được gọi bằng những thuật ngữ khác nhau như VITT, TTS hay VIPIT và lần đầu tiên được báo cáo vào cuối tháng 02 năm 2021, mô phỏng như hội chứng giảm tiểu cầu kèm huyết khối tự phát do heparin nhưng được kích hoạt bởi vaccine ngừa COVID-19 dựa trên vector adenovirus, thường gặp sau tiêm vaccine của Astrazeneca và Johnson & Johnson, thông thường 4 – 28 ngày sau tiêm vaccine. Tỉ lệ mắc VIPIT chưa được xác định nhưng được cho là rất hiếm, 1/26.000 – 1/263.000 mũi tiêm. Nguyên nhân của tình trạng này là do hệ thống miễn dịch tạo ra kháng thể IgG bất thường kháng lại yếu tố 4 tiểu cầu (PF4) dẫn đến kích hoạt tiểu cầu quá mức, từ đó đưa đến giảm tiểu cầu, gây ra cả đông máu và chảy máu bất thường. Một số yếu tố nguy cơ được đề cập đến là tiêm vaccine loại vector adenovirus, nữ giới dưới 60 tuổi. Về triệu chứng lâm sàng, tình trạng huyết khối thường gặp hơn xuất huyết, có thể huyết khối động mạch, huyết khối tĩnh mạch, thường xuất hiện nhiều vị trí, nhất là các vị trí ít phổ biến. Biểu hiện lâm sàng tùy thuộc vị trí huyết khối như huyết khối tĩnh mạch não và xoang tĩnh mạch màng cứng có thể gây đau đầu dai dẳng, nôn, giảm thị giác, dấu thần kinh định vị, trong khi đó, huyết khối tĩnh mạch tạng có thể gây đau lưng, đau bụng, huyết khối tĩnh mạch chi dưới gây đau, phù chân, đột tử có thể xảy ra khi huyết khối gây tắc động mạch vành, thuyên tắc phổi hoặc nhồi máu não. Về cận lâm sàng, có thể thấy giảm tiểu cầu, phết máu ngoại biên không thấy kết cụm tiểu cầu, fibrinogen có thể bình thường hoặc giảm nhẹ giai đoạn đầu, giảm rất thấp ở những trường hợp nặng, D-dimer tăng cao, hình ảnh học giúp xác định có huyết khối. Xét nghiệm khẳng định có kháng thể là quan trọng trong chẩn đoán, sự hiện diện kháng thể kháng PF4 mà không có điều trị heparin trước đó rất gợi ý cho bệnh canh này. Độ nhạy, độ đặc hiệu, giá trị tùy vào kĩ thuật xét nghiệm (Bảng 32.10).29
+
+**Bảng 32.10. Xét nghiệm HIT assay**29
+
+- Xét nghiệm kháng thể kháng PF4 tiểu cầu bằng phương pháp mật độ quang:
+  - Dương tính --> có khả năng VIPIT
+  - Âm tính --> không loại trừ được VIPIT
+- Xét nghiệm HIT ELISA:
+  - Dương tính --> VIPIT
+  - Âm tính --> Loại trừ VIPIT
+- Xét nghiệm chức năng tiểu cầu khi có heparin
+  - Dương tính --> VIPIT
+
+Về chẩn đoán, Hướng dẫn của Bộ Y tế tháng 4/2021 được trình bày ở Bảng 32.11 kèm theo Lưu đồ 32.1.
+
+**Bảng 32.11. Chẩn đoán VIPIT**30
+
+| Nghi ngờ VIPIT | Số lượng tiểu cầu <100 G/L VÀ một trong hai (2) D-dimer tăng (≥ 5 lần giới hạn trên của bình thường) HOẶC (3) fibrinogen giảm |
+| --- | --- |
+| Có khả năng bị VIPIT | Người nghi ngờ VIPIT VÀ bị biến cố huyết khối |
+| Có thể bị VIPIT | Người nghi ngờ VIPIT VÀ không bị huyết khối |
+| Rất ít khả năng VIPIT | Số lượng tiểu cầu >150 G/L, D-dimer không tăng VÀ fibrinogen bình thường |
+| Chưa loại trừ VIPIT | Số lượng tiểu cầu từ 100 đến 150 G/L |
+| Ít khả năng bị VIPIT | Số lượng tiểu cầu từ 100 đến 150 G/L |
+| Ủng hộ chẩn đoán VIPIT một cách mạnh mẽ | Người nghi ngờ VIPIT, có kết quả xét nghiệm “HIT” ELISA dương tính hoặc xét nghiệm chức năng “HIT” đều dương tính |
+| Chẩn đoán xác định VIPIT | Người nghi ngờ VIPIT, có kết quả xét nghiệm “HIT” ELISA VÀ xét nghiệm chức năng “HIT” đều dương tính |
+| Không ủng hộ cho chẩn đoán VIPIT | Người nghi ngờ VIPIT, có kết quả xét nghiệm “HIT” ELISA VÀ/HOẶC xét nghiệm chức năng “HIT” đều âm tính |
+| Có thể bị VIPIT | Người nghi ngờ VIPIT và có xét nghiệm “HIT” ELISA dương tính nhưng xét nghiệm chức năng “HIT” âm tính |
+
+**Sơ đồ: Hướng dẫn chẩn đoán VIPIT**
+- Sau tiêm vaccine COVID-19: 4 – 28 ngày
+  - Tuyến xã/phường, TTYT huyện/quận hoặc tương đương hạng IV --> Chuyển tuyến --> Bệnh viện huyện/quận hoặc tương đương hạng III --> Chuyển tuyến --> Bệnh viện tỉnh/thành phố hoặc tương đương hạng II --> Chuyển tuyến --> Bệnh viện trung ương hoặc tương đương hạng I, hạng đặc biệt
+  - Các triệu chứng nhẹ: Đau đầu dai dẳng; đau bụng; đau, phù chi dưới; chảy máu, xuất huyết dưới da,... --> Xét nghiệm: số lượng tiểu cầu, đông máu cơ bản, D-dimer (nếu có); siêu âm/Doppler mạch, X-quang, CT (nếu có); thăm dò khác tìm nguyên nhân,... --> Tham vấn chuyên gia (nếu cần) --> Bất thường --> Chuyển tuyến --> Xét nghiệm: số lượng tiểu cầu, đông máu cơ bản, D-dimer, siêu âm/Doppler mạch, CT, MRI,... thăm dò khác tìm nguyên nhân --> Chẩn đoán, điều trị theo hướng dẫn Bộ Y tế (Phụ lục 1, 2, 3) --> Nếu vượt quá khả năng: tham vấn chuyên gia hoặc chuyển tuyến --> Nhận các trường hợp nặng của tuyến dưới --> Chẩn đoán và điều trị theo hướng dẫn Bộ Y tế (Phụ lục 1, 2, 3) --> Tham vấn ý kiến chuyên gia
+  - Các triệu chứng nặng: Đau đầu dữ dội; khó thở, co giật, đau bụng dữ dội, dấu hiệu thần kinh khu trú, nhìn mờ, nhìn đôi; xuất huyết tạng,... --> Theo dõi hằng ngày --> Bình thường --> Theo dõi hằng ngày
+
+Lưu đồ 32.2. Hướng dẫn chẩn đoán VIPIT$^{30}$
+
+Về điều trị, các điều trị nền tảng được trình bày trong **Bảng 32.12**, lưu ý những trường hợp huyết khối nguy hiểm như thuyên tắc phổi nguy cơ cao có chỉ định điều trị tương tự các trường hợp thuyên tắc phổi do huyết khối thông thường với vai trò của tái thông bằng tiêu sợi huyết toàn thân/tại chỗ hoặc hút huyết khối, phẫu thuật,... Các trường hợp này cần tiếp tục kháng đông trong ít nhất 3 tháng hoặc cho đến khi không còn phát hiện được kháng thể PF4 cũng như tránh truyền tiểu cầu và dùng heparin.
+
+**Bảng 32.12.** Các điều trị trong VIPIT³¹
+
+- Điều hòa miễn dịch
+  - Immunoglobulin tĩnh mạch đóng vai trò quan trọng
+  - Tự kháng thể tồn tại nhiều tuần
+  - Ức chế hoạt hóa chức năng tiểu cầu
+  - Thay huyết tương trong các trường hợp nặng
+  - Corticosteroid, rituximab có thể hỗ trợ điều trị
+- Kháng đông non-heparin
+- Điều trị nâng đỡ và biến chứng (chảy máu)
+- Theo dõi và quản lý
+
+### 6.2. Viêm cơ tim liên quan vaccine
+
+Viêm cơ tim liên quan vaccine được báo cáo sau tiêm vaccine mRNA (Pfizer-BioNTech, Moderna), thường xảy ra trong vòng 1 tuần sau tiêm vaccine. Yếu tố nguy cơ chủ yếu là nam, tuổi thanh thiếu niên, thường xảy ra ở mũi hai.³² Tuy về mặt chẩn đoán và điều trị viêm cơ tim liên quan vaccine hầu hết không khác gì so với các trường hợp viêm cơ tim khác, chủ yếu là điều trị nâng đỡ, hầu hết trường hợp đáp ứng tốt và sớm khi điều trị. Điều quan trọng là phải loại trừ các nguyên nhân tiềm ẩn khác của viêm cơ tim và viêm màng ngoài tim. Trong đại dịch COVID-19, chúng ta cần phải phân biệt viêm cơ tim do virus thông thường, tổn thương tim do SARS-CoV-2 và viêm cơ tim do vaccine COVID-19 (Bảng 32.13).
+
+**Bảng 32.13.** Các dạng viêm cơ tim trong thời dịch COVID-19³²
+
+| Loại viêm cơ tim | Tần suất mới mắc | Sống còn (%) | Cơ chế |
+| :--- | :--- | :--- | :--- |
+| Viêm cơ tim do virus "thông thường" | 1 – 10/100.000 người mỗi năm | > 80 | - Tổn thương cơ tim<br>- Di truyền<br>- Phản ứng chéo miễn dịch<br>- Các yếu tố liên quan đến giới tính |
+| Viêm cơ tim và tổn thương cơ tim do COVID-19 | 1.000 – 4.000/100.000 người nhiễm SARS-CoV-2 | 30 – 80 | - Tổn thương nội mô và vi huyết khối<br>- Di truyền<br>- Nhiễm trùng huyết và sốc |
+| Viêm cơ tim do vaccine COVID-19 | 0,3 – 5,0/100.000 người được tiêm chủng | > 99 | - Phản ứng tăng cảm<br>- Di truyền<br>- Phản ứng chéo miễn dịch<br>- Các yếu tố liên quan đến giới tính |
+
+1014 TIM MẠCH HỌC
+
+Hướng dẫn chẩn đoán viêm cơ tim và viêm màng ngoài tim sau tiêm vaccine mRNA COVID-19 – Chính phủ Úc, 2021
+
+**Sơ đồ: Hướng dẫn chẩn đoán viêm cơ tim và viêm màng ngoài tim sau tiêm vaccine mRNA COVID-19**
+- $\ge 1$ triệu chứng tim mạch --> Đau ngực cấp, đánh trống ngực, vả mồ hôi, khó thở (sau gắng sức, khi nghỉ hoặc khi nằm), ngất, ngưng tim
+- Phết xét nghiệm COVID --> Xem xét viêm màng ngoài tim và/hoặc viêm cơ tim
+- $\ge 2$ triệu chứng không đặc hiệu KHÔNG DO nguyên nhân khác sau khi đánh giá lâm sàng --> Mệt mỏi, đau bụng, chóng mặt, phù, ho khan
+- Thăm khám lâm sàng --> Tiếng cọ màng ngoài tim, mạch nghịch, tiếng tim mờ
+- Thăm khám lâm sàng --> Triệu chứng của chèn ép tim: tần số tim nhanh, thở nhanh, tụt huyết áp, tĩnh mạch cổ nổi, gan to
+- ECG --> Viêm màng ngoài tim
+  - ST chênh lên lan tỏa kiểu cong lõm
+  - ST chênh xuống ở aVR
+  - PR chênh xuống khắp các chuyển đạo (rõ nhất ở DII và V3) mà không có thay đổi ST soi gương (chênh xuống)
+- ECG --> Viêm cơ tim
+  - Rối loạn nhịp thất hoặc nhĩ kịch phát/dai dẳng
+  - Chậm dẫn truyền qua nút nhĩ thất hoặc rối loạn dẫn truyền nội thất
+  - Ngoại tâm thu nhĩ, thất
+- ECG --> Chỉ thay đổi ECG không đặc hiệu? Làm thêm CRP (và tốc độ máu lắng nếu có) (tăng marker viêm và thay đổi ECG không đặc hiệu có thể gợi ý viêm cơ tim)
+- Troponin --> Troponin tăng
+- Nếu lâm sàng nặng hoặc xét nghiệm trên bất thường --> X-quang ngực, siêu âm tim tại giường
+- X-quang ngực, siêu âm tim tại giường --> Bằng chứng của tràn dịch màng tim
+  - X-quang ngực: bóng tim to
+  - Siêu âm tim: xác định tràn dịch
+
+**Lưu đồ 32.3.** Hướng dẫn chẩn đoán viêm cơ tim sau tiêm vaccine mRNA COVID-19
+
+Việc điều trị nhìn chung không khác biệt với các trường hợp viêm cơ tim khác, bao gồm:
+
+- Nghi ngơi, tránh gắng sức tối thiểu trong 6 tháng
+- Xử trí rối loạn chức năng thất như khuyến cáo điều trị suy tim
+- Đặt máy tạo nhịp tạm thời cho các trường hợp block nhĩ thất hoàn toàn
+- Nhịp chậm xoang, QRS giãn rộng, gia tăng rối loạn vận động vùng trên siêu âm tim hay men tim troponin tăng cao/kéo là các dấu hiệu cho thấy nguy cơ rối loạn nhịp đe dọa tính mạng
+- Chỉ định ICD có thể trì hoãn vì viêm cơ tim có thể hồi phục hoàn toàn
+- Xử trí các rối loạn nhịp ngoài giai đoạn cấp theo các khuyến cáo về điều trị rối loạn nhịp
+
+- Trường hợp huyết động không ổn định: bên cạnh các thuốc vận mạch, inotrop, cần chú ý các dụng cụ hỗ trợ tim phổi như IABP, VAD, đặc biệt là ECMO.
+- ECMO có thể giúp hỗ trợ cả hô hấp và tuần hoàn, là cầu nối chờ hồi phục/ghép tim.
+
+Bộ Y tế cũng có Hướng dẫn chẩn đoán và điều trị viêm cơ tim sau tiêm chủng vaccine phòng COVID-19 tháng 7/2021 (**Hình 32.8**).
+
+| Điều trị kháng viêm | Hỗ trợ hô hấp tuần hoàn |
+| --- | --- |
+| - **NSAIDs**: đến khi hết triệu chứng<br>- Aspirin liều $500 - 1.000\text{ mg} \times 1 - 3\text{ lần/ngày}$<br>- Ibuprofen $600\text{ mg} \times 1 - 3\text{ lần/ngày}$<br>- Indomethacin $25 - 50\text{ mg} \times 1 - 3\text{ lần/ngày}$<br>- **Colchicin**: thay thế hay kết hợp với NSAIDs đến khi hết triệu chứng<br>- $0,5\text{ mg} \times 1 - 2\text{/ngày}$<br>- **Corticoid**: nếu dùng thì nên dùng sớm, liều cao, ngắn ngày: methyl prednisolon $1 - 2\text{ mg/kg/ngày}$ trong $2 - 3\text{ ngày}$.<br>- **IVIG**: $1 - 1,5\text{ g/kg}$ được chỉ định trong các trường hợp kháng điều trị với corticoid. | - Có suy tim, huyết động ổn định: lợi tiểu quai, UCMC, chẹn beta liều thấp.<br>- Suy tim có phù phổi: ưu tiên lợi tiểu quai TM, thở oxy, thông khí hỗ trợ.<br>- Suy tim có suy sụp huyết động, sốc tim: ưu tiên các thuốc vận mạch, hỗ trợ tuần hoàn cơ học (ECMO, LVAD),...<br>- Có rối loạn nhịp chậm: đặt máy tạo nhịp tạm thời.<br>- Có rối loạn nhịp nhĩ hoặc thất trầm trọng: ưu tiên sử dụng amiodaron.<br>- Tràn dịch màng tim ép tim: dẫn lưu khoang màng ngoài tim. |
+
+Phác đồ Bộ Y tế Hướng dẫn chẩn đoán và điều trị viêm cơ tim sau tiêm chủng vaccine phòng COVID-19 (ngày 08/7/2021)
+
+**Hình 32.8.** Hướng dẫn điều trị viêm cơ tim sau tiêm chủng vaccine phòng COVID-19$^{33}$
+
+## 7. KẾT LUẬN
+
+COVID-19 đã có nhiều ảnh hưởng trong việc chẩn đoán và điều trị bệnh lý tim mạch. Nhiễm SARS-CoV-2 gây ra nhiều ảnh hưởng lên các cơ quan, trong đó có hệ tim mạch. Phản ứng viêm qua các cytokin cũng như tình trạng tăng đông liên quan đến những rối loạn trong cơ chế đông cầm máu là những đặc điểm chính trong sinh bệnh học của SARS-CoV-2. Trong tiếp cận, bên cạnh tối ưu hóa điều trị cho người bệnh, vấn đề phòng hộ và bảo vệ nhân viên y tế cũng rất quan trọng. Ngoài ra, cũng cần lưu ý những bệnh lý tim mạch liên quan vaccine ngừa COVID-19.
+
+## CÂU HỎI LƯỢNG GIÁ
+
+1. Tiền căn bệnh lý tim mạch có thể làm gia tăng nguy cơ bệnh COVID-19 nặng lên bao nhiêu lần?
+
+A. Không thay đổi
+B. Tăng gấp 2 lần
+
+C. Tăng gấp 3 lần
+D. Tăng gấp 5 lần
+
+2. Suy tim có thể làm gia tăng nguy cơ tử vong do COVID-19 lên bao nhiêu lần?
+A. Không thay đổi
+B. Tăng gấp 2 lần
+C. Tăng gấp 3 lần
+D. Tăng gấp 5 lần
+
+3. Nghiên cứu RECOVERY cho thấy vai trò của thuốc nào trong việc điều trị người bệnh COVID-19?
+A. Corticosteroid
+B. Colchicin
+C. Ivermectin
+D. Kháng histamin
+
+4. Chỉ định điều trị corticosteroid toàn thân đối với người bệnh COVID-19 của Bộ Y tế Việt Nam bao gồm?
+A. Người bệnh mắc COVID-19 mức độ vừa, nặng hoặc nguy kịch
+B. Hội chứng viêm hệ thống ở trẻ em liên quan tới COVID-19
+C. Những trường hợp COVID-19 có bệnh nền cần đang điều trị bằng corticosteroid phải tiếp tục điều trị bệnh nền bằng corticosteroid
+D. Cả A, B và C
+
+5. Tocilizumab là thuốc nhóm gì?
+A. Kháng thể đơn dòng kháng IL-1
+B. Kháng thể đơn dòng kháng IL-3
+C. Kháng thể đơn dòng kháng IL-6
+D. Kháng histamin
+
+6. Tỉ lệ thuyên tắc huyết khối ở người bệnh COVID-19 nặng – nguy kịch nằm phòng hồi sức là bao nhiêu?
+A. gần 10%
+B. gần 30%
+C. gần 50%
+D. gần 70%
+
+7. Hướng dẫn sử dụng kháng đông điều trị người bệnh COVID-19 của Bộ Y tế Việt Nam trường hợp không làm được xét nghiệm, câu nào sau đây đúng?
+A. Dùng liều enoxaparin 1 mg/kg/12 giờ
+B. Dùng liều enoxaparin 0,75 mg/kg/12 giờ
+C. Dùng liều enoxaparin 1 mg/kg/24 giờ
+
+D. Dùng liều enoxaparin $0,75\text{ mg/kg}/24\text{ giờ}$
+8. Nhìn chung, trong bối cảnh đại dịch COVID-19 lan rộng, việc tiếp cận chẩn đoán người bệnh tim mạch cần lưu ý gì?
+   A. Các triệu chứng có thể liên quan bệnh lý tim mạch cũng có thể do COVID-19 hoặc do tác dụng phụ liên quan vaccine ngừa COVID-19
+   B. Việc sàng lọc khi dịch COVID-19 lan rộng và các đối tượng chưa được chủng ngừa đầy đủ để phân loại, tránh lây nhiễm chéo là cần thiết
+   C. Cần trang bị các phương tiện phòng hộ đầy đủ cho nhân viên y tế khi làm việc để tránh phơi nhiễm và lây nhiễm chéo
+   D. Cả A, B và C
+9. Thuyên tắc huyết khối liên quan vaccine ngừa COVID-19 được ghi nhận đối với loại vaccine nào?
+   A. Vaccine của hãng Pfizer-Biotech
+   B. Vaccine của hãng Moderna
+   C. Vaccine của hãng AstraZeneca
+   D. Vaccine của Cuba
+10. Viêm cơ tim liên quan vaccine ngừa COVID-19 thường gặp ở đối tượng nào?
+   A. Nữ, lớn tuổi
+   B. Nam, lớn tuổi
+   C. Nam, tuổi thanh thiếu niên
+   D. Nữ, tuổi thanh thiếu niên
+
+**ĐÁP ÁN:** 1.C 2.B 3.A 4.D 5.C 6.C 7.C 8.D 9.C 10.C
+
+## TÀI LIỆU THAM KHẢO
+
+1. Task Force for the management of COVID-19 of the European Society of Cardiology. ESC guidance for the diagnosis and management of cardiovascular disease during the COVID-19 pandemic: part 2-care pathways, treatment, and follow-up [published correction appears in Eur Heart J. 2021 Dec 20]. *Eur Heart J*. 2022; 43(11):1059-1103. doi:10.1093/eurheartj/ehab697.
+2. Cenko E, Badimon L, Bugiardini R, et al. Cardiovascular disease and COVID-19: a consensus paper from the ESC Working Group on Coronary Pathophysiology & Microcirculation, ESC Working Group on Thrombosis and the Association for Acute CardioVascular Care (ACVC), in collaboration with the European Heart Rhythm Association (EHRA). *Cardiovasc Res*. Dec 17 2021; 117(14):2705-2729. doi:10.1093/cvr/cvab298.
+3. Tan W, Aboulhosn J. The cardiovascular burden of coronavirus disease 2019 (COVID-19) with a focus on congenital heart disease. *Int J Cardiol*. Jun 15 2020; 309:70-77. doi:10.1016/j.ijcard.2020.03.063.
+
+4. Gupta A, Madhavan MV, Sehgal K, et al. Extrapulmonary manifestations of COVID-19. *Nature Medicine*. 2020/07/01 2020; 26(7):1017-1032. doi:10.1038/s41591-020-0968-3.
+
+5. Chung MK, Zidar DA, Bristow MR, et al. COVID-19 and Cardiovascular Disease: From Bench to Bedside. *Circ Res*. Apr 16 2021; 128(8):1214-1236. doi:10.1161/circresaha.121.317997.
+
+6. Chieffo A, Stefanini GG, Price S, et al. EAPCI Position Statement on Invasive Management of Acute Coronary Syndromes during the COVID-19 pandemic. *Eur Heart J*. May 14 2020; 41(19):1839-1851. doi:10.1093/eurheartj/ehaa381.
+
+7. Cameli M, Pastore MC, Mandoli GE, et al. COVID-19 and Acute Coronary Syndromes: Current Data and Future Implications. Review. *Frontiers in Cardiovascular Medicine*. 2021-January-28 2021; 7doi:10.3389/fcvm.2020.593496.
+
+8. Iba T, Warkentin TE, Thachil J, Levi M, Levy JH. Proposal of the Definition for COVID-19-Associated Coagulopathy. *J Clin Med*. Jan 7 2021; 10(2)doi:10.3390/jcm10020191.
+
+9. Ortega-Paz L, Capodanno D, Montalescot G, Angiolillo DJ. Coronavirus Disease 2019-Associated Thrombosis and Coagulopathy: Review of the Pathophysiological Characteristics and Implications for Antithrombotic Management. *J Am Heart Assoc*. Feb 2 2021; 10(3):e019650. doi:10.1161/jaha.120.019650.
+
+10. Group TRC. Dexamethasone in Hospitalized Patients with COVID-19. *New England Journal of Medicine*. 2020; 384(8):693-704. doi:10.1056/NEJMoa2021436.
+
+11. Cano EJ, Fonseca Fuentes X, Corsini Campioli C, et al. Impact of Corticosteroids in Coronavirus Disease 2019 Outcomes: Systematic Review and Meta-analysis. *Chest*. Mar 2021; 159(3):1019-1040. doi:10.1016/j.chest.2020.10.054.
+
+12. Panel C-TG. Coronavirus Disease 2019 (COVID-19) Treatment Guidelines. 2022.
+
+13. Bộ Y tế. Quyết định số 250/QĐ-BYT Hướng dẫn chẩn đoán và điều trị COVID-19 (2022).
+
+14. Cuker A, Tseng EK, Nieuwlaat R, et al. American Society of Hematology living guidelines on the use of anticoagulation for thromboprophylaxis in patients with COVID-19: January 2022 update on the use of therapeutic-intensity anticoagulation in acutely ill patients. *Blood Advances*. 2022/05/05/2022;doi:https://doi.org/10.1182/bloodadvances.2022007561
+
+15. Wang C, Yu C, Jing H, et al. Long COVID: The Nature of Thrombotic Sequelae Determines the Necessity of Early Anticoagulation. Review. *Frontiers in Cellular and Infection Microbiology*. 2022-April-05 2022;12doi:10.3389/fcimb.2022.861703.
+
+16. Rentsch CT, Beckman JA, Tomlinson L, et al. Early initiation of prophylactic anticoagulation for prevention of coronavirus disease 2019 mortality in patients admitted to hospital in the United States: cohort study. *Bmj*. Feb 11 2021; 372:n311. doi:10.1136/bmj.n311.
+
+17. Arslan Y, Yilmaz G, Dogan D, et al. The effectiveness of early anticoagulant treatment in COVID-19 patients. *Phlebology*. Jun 2021; 36(5):384-391. doi:10.1177/0268355520975595.
+
+18. Gonzalez-Ochoa AJ, Raffetto JD, Hernández AG, et al. Sulodexide in the Treatment of Patients with Early Stages of COVID-19: A Randomized Controlled Trial. *Thromb Haemost*. Jul 2021; 121(7):944-954. doi:10.1055/a-1414-5216.
+
+19. Ramacciotti E, Barile Agati L, Calderaro D, et al. Rivaroxaban versus no anticoagulation for post-discharge thromboprophylaxis after hospitalisation for COVID-19 (MICHELLE): an open-label, multicentre, randomised, controlled trial. *Lancet*. Jan 1 2022; 399(10319):50-59. doi:10.1016/s0140-6736(21)02392-8.
+
+20. Tejerina F, Catalan P, Rodriguez-Grande C, et al. Post-COVID-19 syndrome. SARS-CoV-2 RNA detection in plasma, stool, and urine in patients with persistent symptoms after COVID-19. BMC Infectious Diseases. 2022/03/03 2022; 22(1):211. doi:10.1186/s12879-022-07153-4.
+
+21. Borowiec BM, Angelova Volponi A, Mozdziak P, Kempisty B, Dyszkiewicz-Konwińska M. Small Extracellular Vesicles and COVID19-Using the "Trojan Horse" to Tackle the Giant. Cells. Dec 1 2021; 10(12)doi:10.3390/cells10123383.
+
+22. Thachil J. Hypoxia-An overlooked trigger for thrombosis in COVID-19 and other critically ill patients. J Thromb Haemost. Nov 2020; 18(11):3109-3110. doi:10.1111/jth. 15029.
+
+23. Mehandru S, Merad M. Pathological sequelae of long-haul COVID. Nature Immunology. 2022/02/01 2022; 23(2):194-202. doi:10.1038/s41590-021-01104-y.
+
+24. Flaumenhaft R, Enjoyji K, Schmaier AA. Vasculopathy in COVID-19. Blood. Jan 5 2022; doi:10.1182/blood.2021012250.
+
+25. Engelen MM, Vandenbrieile C, Balthazar T, et al. Venous Thromboembolism in Patients Discharged after COVID-19 Hospitalization. Semin Thromb Hemost. Jun 2021; 47(4):362-371. doi:10.1055/s-0041-1727284.
+
+26. Eswaran H, Jarmul JA, Shaheen AW, et al. Vascular thromboembolic events following COVID-19 hospital discharge: Incidence and risk factors. Res Pract Thromb Haemost. Feb 2021; 5(2):292-295. doi:10.1002/rth2.12485.
+
+27. Moores LK, Tritschler T, Brosnahan S, et al. Prevention, Diagnosis, and Treatment of VTE in Patients With Coronavirus Disease 2019: CHEST Guideline and Expert Panel Report. Chest. 2020/09//2020; 158(3):1143-1163. doi:10.1016/j.chest.2020.05.559.
+
+28. Sandoval Y, Januzzi JL, Jr., Jaffe AS. Cardiac Troponin for Assessment of Myocardial Injury in COVID-19: JACC Review Topic of the Week. J Am Coll Cardiol. Sep 8 2020; 76(10):1244-1258. doi:10.1016/j.jacc.2020.06.068.
+
+29. Pavord S, Scully M, Hunt BJ, et al. Clinical Features of Vaccine-Induced Immune Thrombocytopenia and Thrombosis. New England Journal of Medicine. 2021; 385(18):1680-1689. doi:10.1056/NEJMoa2109908.
+
+30. Bộ Y tế. Quyết định số 1966/QĐ-BYT Hướng dẫn chẩn đoán và điều trị hội chứng giảm tiểu cầu huyết khối sau tiêm vaccine COVID-19 (2021).
+
+31. Klok FA, Pai M, Huisman MV, Makris M. Vaccine-induced immune thrombotic thrombocytopenia. Lancet Haematol. Jan 2022; 9(1):e73-e80. doi:10.1016/s2352-3026(21)00306-9.
+
+32. Heymans S, Cooper LT. Myocarditis after COVID-19 mRNA vaccination: clinical observations and potential mechanisms. Nat Rev Cardiol. Feb 2022; 19(2):75-77. doi:10.1038/s41569-021-00662-w.
+
+33. Bộ Y tế. Quyết định 3348/QĐ-BYT Hướng dẫn chẩn đoán và điều trị viêm cơ tim sau tiêm chủng vaccine phòng COVID-19 (2021).
+
+## BẢNG TRA TỪ
+
+**A**
+Amiodaron, 923
+Amyloidosis (di truyền/mắc phải), 133
+
+**B**
+Bảng câu hỏi Rose, 431
+Bảng câu hỏi về đau cách hồi Edin-burgh, 431
+Bảng câu hỏi về đau cách hồi San Diego, 431
+Bệnh Barlow, 198, 207
+Bệnh Buerger, 432, 756, 831
+Bệnh cơ tim, 3, 7, 18, 19, 23, 25, 26, 114-141, 143, 145, 147, 151-153, 155-158, 197, 198, 201, 213-215, 217, 229, 245, 253, 265, 272, 273, 332, 337, 356, 357, 368, 372, 528, 559, 569, 575, 587, 595, 621, 622, 650, 651, 666, 672, 694-697, 699, 703, 735, 740, 746, 767, 771, 772, 941, 955-960, 967, 1007, 1009
+Bệnh cơ tim chu sinh, 136, 795, 956, 957
+Bệnh cơ tim đơn độc không do thiếu máu cục bộ, 114
+Bệnh cơ tim do tia xạ (mắc phải), 133
+Bệnh cơ tim do ứ sắt (di truyền/mắc phải), 133
+Bệnh cơ tim do viêm mạn tính, 145
+Bệnh cơ tim giãn nở, 114, 124-129, 131, 140, 152, 155, 197, 198, 217
+Bệnh cơ tim hạn chế, 114, 132, 133-136, 197, 198, 217, 245, 272, 273, 767, 771, 772
+Bệnh cơ tim nguyên phát, 114, 119, 214, 215, 337
+bệnh cơ tim di truyền, 114
+bệnh cơ tim hỗn hợp, 114
+bệnh cơ tim mắc phải, 114
+Bệnh cơ tim phì đại, 3, 7, 18, 19, 25, 26, 114-124, 141, 197, 198, 575, 650, 651
+Bệnh cơ tim phì đại có tắc nghẽn, 118, 120-122, 651
+Bệnh cơ tim thất phải gây rối loạn nhịp, 694
+Bệnh COVID-19, 514, 515, 894, 988-990, 993, 995, 997-1008, 1015, 1016
+Bệnh động mạch ngoại biên, 4, 426, 450, 905
+Bệnh động mạch vành, 1-13, 21, 25, 27-29, 31-35, 88, 91, 98, 127, 170, 216, 237, 259, 335, 336, 446, 448, 455, 588, 620, 623, 626-630, 650, 654, 657-660, 666, 753, 755, 756, 759, 863
+Bệnh dự trữ glycogen (di truyền), 133
+Bệnh Ebstein, 324, 330, 559
+Bệnh Fabry (di truyền), 133
+Bệnh Gaucher (di truyền), 133
+Bệnh Hunter (di truyền), 133
+Bệnh Hurler (di truyền), 133
+Bệnh Kawasaki, 342, 962
+Bệnh lý động mạch chủ, 383, 420
+Bệnh lý huyết khối, 885, 909
+Bệnh tim do thấp, 223, 224
+Bệnh tim mạch và thai kỳ, 937
+Bệnh van tim trong thai kỳ, 947
+Biến chứng của hội chứng mạch vành cấp, 76
+biến chứng choáng tim, 76
+biến chứng cơ học, 79, 795
+vỡ thành tự do tâm thất, 79
+vỡ thủng vách liên thất, 79
+Biến chứng rối loạn nhịp tim, 77
+Nhịp chậm xoang và block nhĩ - thất, 78
+Rối loạn nhịp thất, 78, 610, 625, 701, 756, 774, 963
+Rung nhĩ, 77, 122, 175, 183, 212, 232, 233, 549, 550, 551, 574, 590, 645, 648, 649, 682, 733, 747, 901
+Biến chứng suy bơm tim, 76
+viêm màng ngoài tim, 79, 249, 251, 253, 255-258, 261-263, 270, 273, 275, 276, 532, 533, 649, 693, 776, 784, 995
+tràn dịch màng ngoài tim, 80, 149, 255-257, 263, 264, 266, 267, 269, 270, 400, 422, 471, 472, 545, 832, 833, 995
+viêm màng ngoài tim muộn, 79, 80
+viêm màng ngoài tim sớm, 79
+Biến chứng thuyên tắc huyết khối ở người bệnh COVID-19, 894
+
+Block nhĩ thất, 175, 332, 576, 580, 581-583, 607, 609, 610, 617, 632, 662, 733, 965
+Bóng đối xung động mạch chủ, 847
+
+## C
+
+Các dạng sóng trên monitor, 822
+- dạng sóng ECG, 823
+- dạng sóng $\text{ETCO}_2$ (Capnogram), 823
+- dạng sóng huyết áp, 823
+- dạng sóng pleth, 822
+- dạng sóng thở, 823
+
+Các thuốc sử dụng trong cấp cứu ngưng tim, 804
+- Các thuốc khác, 805
+  - bicarbonat, 805
+  - calci, 805
+  - steroid, 805
+- Dịch truyền, 806
+- Thuốc chống loạn nhịp, 805
+  - amiodaron và lidocain, 805
+  - magnesium, 805
+- Thuốc vận mạch, 804
+  - epinephrin, 804
+  - vasopressin, 804
+
+Can thiệp MitraClip, 211
+Cấp cứu ngưng hô hấp tuần hoàn cơ bản, 800
+Cấp cứu ngưng hô hấp tuần hoàn nâng cao, 802
+Catheter tĩnh mạch trung tâm, 826
+- catheter động mạch phổi, 828
+- catheter lọc máu, 827
+- catheter tĩnh mạch trung tâm từ ngoại biên, 828
+- catheter trong hạ thân nhiệt, 828
+- ống dẫn (sheath introducer), 827
+
+Chăm sóc sau ngưng tim, 812
+Chế độ ăn Địa Trung Hải, 874
+Chỉ số cổ chân – cánh tay, 437
+Chỉ số công cơ tim, 773
+Chỉ số đánh giá mức độ cảm nhận gắng sức, 641
+Chỉ số đáp ứng tần số tim, 648
+Chỉ số khối cơ thể (BMI), 3
+Chỉ số mạch đập động mạch phổi, 773
+Chỉ số tim, 772
+Chọc dịch màng ngoài tim, 832
+Chuyển vị đại động mạch, 324, 330, 348
+Cơ chế tương tác thuốc, 918
+- tương tác liên quan đến dược động học, 920
+- tương tác liên quan đến dược lực học, 919
+- tương tác thuốc về hành vi, 919
+- tương tác về dược liệu, 919
+
+Cơn bão cytokin, 514, 990, 991
+Con đường đông máu nội sinh, 886, 889, 890, 903
+Công thức Bazett, 679, 682
+Công thức Poiseuille, 430
+Còn ống động mạch, 324, 329, 348, 941
+Cơn tăng huyết áp, 107
+- tăng huyết áp cấp cứu, 107, 831
+- tăng huyết áp khẩn trương, 107
+
+COVID-19, 990
+Cung lượng tim, 242, 374, 725, 772, 938, 966
+
+## D
+
+Dấu Brugada, 571
+Dấu hiệu Kussmaul, 133
+Đấu Josephson, 571
+Dây chằng và cơ nhú van hai lá, 196
+Digoxin, 924
+Dòng thác đông máu, 886
+
+## Đ
+
+Đau ngực kiểu hội chứng mạch vành cấp, 147
+Đau ngực kiểu siết chặt quanh tim, 147
+Đau ngực sau xương ức, 44
+Đau thắt ngực, 1, 2, 3, 4, 6, 7, 8, 11, 13-16, 18, 19, 21, 22, 24, 25, 27-29, 31, 33, 34, 43, 44, 52, 94, 98, 116, 119, 120, 127, 171, 185, 431, 455, 469, 569, 580, 581, 614, 621, 625, 628, 629, 633, 640, 646, 647, 651, 661, 865, 868, 935, 1008
+Đau thắt ngực điển hình, 2, 3, 6, 8, 36
+Đau thắt ngực không điển hình, 3, 633
+Đau thắt ngực không ổn định, 19, 43, 44, 614, 625, 629, 651, 661, 865
+Đau thắt ngực ổn định, 1, 15, 25, 27, 29, 31, 868
+Đau thắt ngực Prinzmetal, 4, 24
+Đề kháng heparin, 892
+
+## Bảng tra từ
+
+Điểm Wilkins, 234, 235
+Điện tâm đồ (ECG), 128
+Đo huyết áp theo từng đoạn, 435
+
+**E**
+
+ECG dạng Brugada, 686, 687, 688
+ECG dạng Brugada type 1, 687, 688
+ECG dạng Brugada type 2, 688
+ECG dạng Brugada type 3, 688
+
+**F**
+
+Flecainid và propafenon, 924
+
+**G**
+
+Ghi thể tích mạch, 438
+Giảm tiểu cầu do heparin, 891
+
+**H**
+
+Hạ thân nhiệt chỉ huy, 814, 850, 852
+Hậu quả của tương tác thuốc, 918
+Hẹp eo động mạch chủ, 324, 327, 349, 419, 433, 941
+Hẹp van động mạch chủ, 165, 169
+Hẹp van động mạch phổi, 328, 329
+Hẹp van hai lá, 223, 224, 225, 227, 229, 230, 231, 242-246, 766, 771, 941, 947
+Hẹp van hai lá đo thấp, 223, 229, 233, 234, 236, 237, 241, 242, 243, 244
+Hiệu ứng tiền đông tăng trong và sau khi sinh, 959
+Hội chứng Brugada, 674, 683, 685, 687, 692, 702
+Hội chứng carcinoid (mắc phải), 133
+Hội chứng Carvajal, 694
+Hội chứng đau siết ngực, 147
+Hội chứng Ehlers-Danlos, 200, 201
+Hội chứng Eisenmenger, 324, 325, 327, 333, 339, 340, 342
+Hội chứng giảm tưới máu, 401
+Hội chứng Loeys-Dietz, 398, 418
+Hội chứng mạch vành cấp, 1, 4, 28, 30, 32-35, 43-45, 47, 48, 50-58, 60-65, 73, 75, 76, 81, 143, 147, 150, 297, 373, 378, 400, 494, 621, 648, 746, 760, 807, 809, 849, 868, 876, 891, 896, 899, 905, 961, 962, 1006-1009
+Hội chứng mạch vành mạn, 1, 3, 5-14, 25, 27-
+
+31, 33-39
+Hội chứng Marfan, 200, 201, 324, 342, 348, 398, 402, 418, 649, 941
+Hội chứng McArdle, 432, 433
+Hội chứng nhịp nhanh – chậm, 579
+Hội chứng Ortner, 228
+Hội chứng QT dài, 610, 649, 674, 675, 676, 702
+Hội chứng QT ngắn, 674, 681
+Hội chứng sau ngưng tim, 812
+Hội chứng sóng J, 691
+Hội chứng tái cực sớm, 688, 693, 703
+Hội chứng tăng bạch cầu ái toan (mắc phải), 133
+Hội chứng tim mạch ở người bệnh COVID-19, 995
+Hội chứng Wolff-Parkinson-White, 638
+Holter điện tâm đồ 24 giờ, 128
+Hở van hai lá, 195, 197, 198, 199, 203, 204, 205, 207, 209, 213, 214, 215, 217, 218, 219, 220, 235, 237, 247, 733, 766, 948
+Hở van hai lá cấp, 198, 199, 203
+Huyết khối tắc mạch, 136, 139
+
+**K**
+
+Kháng đông, 56, 122, 232, 345, 507, 508, 546, 748, 885, 959, 998, 1000, 1001, 1013
+Kháng lực động mạch phổi và hệ thống, 773
+Kháng viêm trong điều trị COVID-19, 997
+Kiểm soát tần số thất, 77, 130, 135, 554, 555
+
+**L**
+
+Lá van hai lá, 196
+Loét động mạch chủ xuyên thấu, 416
+Lực Starling, 782
+Lưu đồ YEARS, 494
+
+**M**
+
+Marfan, 198, 200, 201, 324, 341, 342, 383, 390, 393, 397, 398, 402, 418, 649, 746, 832, 941
+Máu trụ trong thành động mạch chủ, 413
+MRI tim, 128
+
+**N**
+
+Nghiệm pháp gắng sức, 128
+Nghiệm pháp gắng sức bằng thảm lăn, 437, 457
+Ngưng hô hấp tuần hoàn, 799
+
+Nguyên lý Fick, 772
+Nguyên nhân có thể đảo ngược và vai trò của siêu âm tim, 806
+Nhịp nhanh kịch phát trên thất, 558, 559, 560, 566, 567, 571, 837
+Nhịp nhanh thất, 119, 123, 332, 568- 569, 570, 572, 595, 615, 640, 645, 649, 688, 698-700, 703, 759, 941
+Nhồi máu cơ tim, 1, 4, 5, 11-13, 21, 22, 27-34, 43-47, 49, 50, 52, 54, 57-70, 72-79, 81, 87, 98, 99, 105, 107, 121, 128, 134, 150, 159, 166, 170, 201, 205, 252, 255, 256, 264, 265, 368, 372, 400, 402, 405, 421, 444-450, 455, 469, 485, 489, 494, 552, 569, 572, 576, 580, 585, 590, 596, 598, 602, 611, 612, 615, 617, 626-630, 639, 640, 646, 649, 650, 651, 653, 656-662, 664, 667, 669, 693, 746, 748, 760, 761, 767, 773, 785, 786, 818, 834, 848, 849, 863, 865, 868, 882, 897, 905, 961, 962, 967, 972-977, 981, 982, 990, 1001, 1007-1009
+Nong van động mạch chủ bằng bóng, 184
+Nong van hai lá tim với phẫu thuật tim hở, 237
+Nong van hai lá với phẫu thuật tim đông, 237
+
+## O
+Oxy hóa màng ngoài cơ thể, 852
+
+## P
+Phân độ CCS, 3, 37
+Phân độ EHRA, 551
+Phân độ Killip, 49
+Phân loại Carpentier, 200, 205
+Phân loại Carpentier hở van hai lá, 200
+Phân loại De Bakey, 396, 406
+Phân loại Fontaine, 435
+Phân suất co ngắn thất trái, 722
+Phân suất tống máu thất trái, 205, 372, 722, 797
+Phân tầng nguy cơ trong hội chứng mạch vành cấp không ST chênh lên, 50
+Phân tầng nguy cơ trong nhồi máu cơ tim có ST chênh lên, 49
+Phình động mạch chủ, 389- 394, 402, 849
+Phình động mạch chủ bụng, 390
+Phình động mạch chủ ngực, 391, 392, 402
+Phình động mạch chủ ngực – bụng, 392
+Phương pháp Endo – Bentall, 413
+Phương pháp Fick, 765, 769, 772
+Phương pháp hai bình diện, 723
+Phương pháp Simpson, 177, 723
+Phương pháp Sones, 758
+Phương pháp Teicholz, 723, 724
+Phù phổi cấp, 52, 79, 126, 147, 198, 199, 202, 373, 551, 782-789, 791-793, 795-798, 835, 944
+Phù phổi cấp do tim, 783, 796
+
+## Q
+Quản lý đường thở nâng cao, 806
+Quy trình Balke, 636
+Quy trình Bruce, 636
+Quy trình Bruce cải tiến, 636
+Quy trình Cornell, 636
+Quy trình Naughton, 636
+Quy trình Ramp, 636
+
+## R
+Rối loạn chức năng nút xoang, 573, 609, 616, 625
+Rối loạn lipid máu, 860
+Rối loạn nhịp, 66, 77, 78, 254, 331, 342, 464, 549, 573, 587, 597, 610, 624, 625, 632, 640, 645, 648, 649, 672, 697, 701, 756, 761, 774, 784, 795, 839, 963, 995
+
+## S
+Sarcoidosis (mắc phải), 133
+Siêu âm tim, 128
+Siêu âm tim gắng sức, 6, 9, 37, 118, 128, 176, 182, 649-652, 656, 657, 663, 669, 670
+Siêu lọc liên tục chậm, 846
+Siêu lọc máu TM – TM liên tục, 846
+Sốc điện chuyển nhịp, 837
+Sốc điện khử rung, 802, 808
+Sóng áp lực nhĩ phải, 770
+Sóng áp lực tâm thu và tâm trương thất phải, 771
+Suy tim, 66, 90, 97, 105, 129, 141, 147, 180, 182, 198, 214, 215, 217, 232, 288, 298, 299, 313-315, 331, 337, 342, 348, 354, 355, 358, 372, 374, 400, 483, 490, 503, 552, 624, 632, 649, 658, 756, 759, 783, 784, 855, 947, 948,
+
+## Bảng tra từ
+
+956-959, 989, 994, 995, 1008, 1009, 1016
+
+T
+
+Tăng áp động mạch phổi, 209, 226, 464, 474, 481, 482, 520, 941, 943
+Tăng áp phổi, 332, 342, 464, 480, 481
+Tăng huyết áp, 89, 98
+Tăng huyết áp, 85, 97, 101, 104, 106, 107
+Tăng huyết áp ẩn giấu, 105
+Tăng huyết áp áo choàng trắng, 105
+Tăng huyết áp kháng trị, 106
+Tăng huyết áp không kèm bệnh đồng mắc, 91
+Tăng huyết áp không phân loại được trước sinh, 945
+Tăng huyết áp thai kỳ, 106, 943, 944
+tăng huyết áp không phân loại được trước sinh, 945
+tăng huyết áp mạn tính, 944
+tăng huyết áp thai kì, 944
+tăng huyết áp thai kì có tiểu đạm, 944
+tiền sản giật, 944
+Tăng huyết áp và bệnh đồng mắc, 104
+tăng huyết áp – bệnh mạch vành, 105
+tăng huyết áp – bệnh thận mạn, 104
+tăng huyết áp – đái tháo đường, 104
+tăng huyết áp – đột quỵ hay cơn thoáng thiếu máu não, 105
+tăng huyết áp – suy tim, 104
+Tần số tim tối đa dự đoán theo tuổi, 641
+Tần suất tương tác thuốc, 917
+Tạo nhịp qua da, 599
+Tạo nhịp qua thực quản, 600
+Tạo nhịp tạm thời, 585, 594, 597, 598, 599, 840
+Tạo nhịp tạm thời thông qua đường tĩnh mạch, 598
+Tạo nhịp tim thượng tâm mạc tạm thời, 600
+Thấm tách máu TM – TM liên tục, 846
+Thấm tách – siêu lọc máu TM – TM liên tục, 846
+Thang điểm Borg, 641
+Thang điểm Borg cải tiến, 641
+Thang điểm Geneva, 493
+Thang điểm GERAADA, 408
+Thang điểm GRACE, 51
+Thang điểm PESI, 502
+Thang điểm PESI giản lược, 503
+Thang điểm phân tầng nguy cơ $CHA_2DS_2$-VASc, 552
+Thang điểm Schwartz, 679
+Thang điểm SCORE, 7, 868
+Thang điểm thảm lăn Duke, 9
+Thang điểm Wells, 491, 492, 493
+Thấp khớp cấp, 223
+Thay đổi lối sống, 89
+Thay van, 237
+Thay van động mạch chủ, 184
+Thay van động mạch chủ qua ống thông, 189
+Thiếu máu cục bộ cơ tim, 4, 5, 13, 14, 15, 16, 25, 27, 28, 29, 116, 120, 124, 125, 180, 201, 297, 363, 609, 622, 625, 656, 658, 659, 759, 962, 1009
+Thiếu xương, 892
+Thông liên nhĩ, 326
+thông liên nhĩ lỗ nguyên phát, 326
+thông liên nhĩ lỗ thứ phát, 326
+thông liên nhĩ ở xoang tĩnh mạch, 327
+Thông tim, 119, 135, 177, 229, 273, 274, 283, 336, 344, 470, 472, 473, 696, 753, 755, 756, 767, 773
+Thông tim phải, 217, 332, 468, 473, 475, 753, 761, 766-770, 772, 827
+Thông tim trái, 135, 177, 755, 756
+Thuốc chẹn beta, 923
+Thuốc chẹn kênh calci, 923
+Thuốc giảm đau, 929
+opioid, 929
+paracetamol, 929
+thuốc chống viêm không steroid, 929
+Thuốc kháng sinh, 930
+Thuốc trị nấm và thuốc tim mạch, 930
+Thuốc uống chống đông máu, 925
+các chất đối kháng vitamin K khác, 925
+statin, 927
+thuốc hạ lipid máu khác, 927
+thuốc kháng đông máu đường uống không đổi kháng vitamin K (NOACs, DOACs), 926
+thuốc ức chế bơm proton, 928
+thuốc ức chế men chuyển (ACEI) và thuốc chẹn thụ thể angiotensin II (ARB), 928 tương tác thuốc – thuốc theo cơ chế dược lực học liên quan đến thuốc kháng đông đường uống, 926
+warfarin, 925
+Thuyên tắc huyết khối tĩnh mạch trong thai kỳ, 953
+Thuyên tắc phổi, 485, 494, 505, 511-513, 604, 624, 632, 806, 855, 953
+Tiền sản giật, 944
+Tiếp cận mạch máu, 600, 804, 821
+Tiếp cận mạch máu bằng ống thông, 824
+Tiêu chuẩn Brugada, 571
+Tiêu chuẩn Dallas, 151
+Tiêu chuẩn Lake Louise, 149, 151
+Tiêu chuẩn Vereckei, 571
+Toán đồ Duke, 647, 648
+Tổn thương cơ tim, 43, 49, 114, 125, 145, 151, 152, 158, 344, 693, 956, 957, 967, 977, 990, 1008, 1013
+Tràn dịch màng ngoài tim, 80, 149, 255, 256, 257, 263, 264, 266, 267, 269, 270, 400, 471, 472, 545, 832, 833, 995
+Tứ chứng Fallot, 324, 329, 398, 941
+Tương tác ảnh hưởng đến thuốc chống loạn nhịp tim, 923
+Tương tác liên quan đến dược động học, 920
+Tương tác liên quan đến dược lực học, 919
+Tương tác thuốc, 916
+Tương tác thuốc – thảo dược, thực phẩm chức năng, 917
+Tương tác thuốc – thuốc, 917, 926
+Tương tác thuốc và thảo dược cổ truyền, thực phẩm chức năng trong chuyên ngành tim mạch, 931
+Tương tác thuốc về hành vi, 919
+Tương tác về dược liệu, 919
+
+## U
+U tim, 525
+U trung biểu mô ác tính, 540
+U xơ nội mạc tim (di truyền), 133
+
+## V
+V-A ECMO (ECMO tĩnh mạch – động mạch), 854
+Van động mạch chủ bẩm sinh, 166
+Van động mạch chủ hai mảnh, 166, 168, 179, 181, 327, 398, 941
+Van động mạch chủ hậu thấp, 167
+Van động mạch chủ vôi hóa, 165
+Viêm cơ tim, 114, 126, 143-148, 150, 152, 154, 157, 158, 160, 200, 596, 624, 649, 702, 784, 956, 967, 995, 1013, 1017
+Viêm cơ tim bán cấp, 145
+Viêm cơ tim cấp, 143, 145, 152, 160, 624, 702, 784
+Viêm cơ tim khởi phát do siêu vi, 145
+Viêm cơ tim mạn, 145, 158
+Viêm cơ tim tế bào khổng lồ, 144
+Viêm cơ tim tối cấp, 145, 147, 160
+Viêm cơ tim trực tiếp do siêu vi, 145
+viêm động mạch Takayasu, 432
+Viêm màng ngoài tim cấp, 249, 256, 261, 262, 693
+Viêm màng ngoài tim co thắt, 263, 270, 273, 533, 772, 776
+viêm màng ngoài tim co thắt mạn tính, 270
+viêm màng ngoài tim co thắt thoáng qua, 270
+Viêm màng ngoài tim co thắt – tràn dịch, 270
+Viêm nội tâm mạc nhiễm khuẩn, 180, 192, 198, 201, 204, 283, 284, 291, 297, 312, 313, 315, 318, 332, 333, 348, 595, 746, 960, 961
+Vòng van hai lá, 195, 197, 588
+V-V ECMO (ECMO tĩnh mạch – tĩnh mạch), 855
+
+## X
+Xơ hóa nội mạc cơ tim (đa yếu tố), 133
+Xơ vữa động mạch, 31, 33, 87, 125, 391, 395, 397, 398, 414, 416, 422, 426, 432, 438, 439, 442, 447, 552, 758, 863, 864
+X-quang phổi, 128
+Xuất huyết, 891
+
+GIÁO TRÌNH SAU ĐẠI HỌC – TIM MẠCH HỌC
+
+Chủ biên: Hoàng Văn Sỹ – Châu Ngọc Hoa – Trương Quang Bình
+Bộ môn Nội Tổng quát, Đại học Y Dược TP. HCM
+
+NHÀ XUẤT BẢN ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH
+
+Phòng 501, Nhà Điều hành ĐHQG-HCM, P. Linh Trung, TP Thủ Đức, TP.HCM.
+ĐT: 028 62726361
+E-mail: vnuhp@vnuhcm.edu.vn
+Website: www.vnuhcmpress.edu.vn
+
+*Chịu trách nhiệm xuất bản và nội dung*
+TS ĐỖ VĂN BIÊN
+
+*Biên tập*
+NGUYỄN THỊ NGỌC ANH
+
+*Sửa bản in*
+VIỄN KHUYÊN
+
+*Trình bày bìa*
+GIANG HƯƠNG
+
+*Đối tác liên kết*
+BỘ MÔN NỘI TỔNG QUÁT, ĐẠI HỌC Y DƯỢC TP. HCM
+
+Xuất bản lần thứ 1. Số lượng in: 1000 cuốn, khổ 19.5 x 26 cm. Số XNĐKXB: 3467-2023/CXBIPH/2-62/ĐHQGTPHCM. QĐXB số: 238/QĐ-NXB cấp ngày 12/10/2023. In tại: Công ty TNHH Cơ khí In Ấn Pháp. Địa chỉ: 111/28/71 Phạm Văn Chiêu, phường 14, Quận Gò Vấp, TP. Hồ Chí Minh. Nộp lưu chiểu: Năm 2023. ISBN: 978-604-479-233-0.
+
+Bản quyền tác phẩm đã được bảo hộ bởi Luật Xuất bản và Luật Sở hữu trí tuệ Việt Nam. Nghiêm cấm mọi hình thức xuất bản, sao chụp, phát tán nội dung khi chưa có sự đồng ý của Tác giả và Nhà xuất bản.
+
+**ĐỂ CÓ SÁCH HAY, CẦN CHUNG TAY BẢO VỆ TÁC QUYỀN!**

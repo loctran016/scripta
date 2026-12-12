@@ -11710,6 +11710,881 @@
         "catecholamin"
       ],
       "checked_at": "2026-12-11T15:37:40+00:00"
+    },
+    "975": {
+      "hash": "18723f9d976e23972cf326c219b438fe0c9314fb",
+      "len": 2413,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "labetalol",
+        "valsartan",
+        "aliskiren",
+        "ramipril"
+      ],
+      "checked_at": "2026-12-12T01:44:37+00:00"
+    },
+    "976": {
+      "hash": "23168c8d3ef77524d8672f1ed123f03bbbb09604",
+      "len": 1864,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bromocriptin",
+        "mineralocorticoid",
+        "hydralazin",
+        "isosorbid",
+        "dinitrat→denitrate"
+      ],
+      "checked_at": "2026-12-12T01:44:40+00:00"
+    },
+    "977": {
+      "hash": "f669debee2173b038bda87df4bcca887ff208699",
+      "len": 2728,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bauersachs",
+        "der→her",
+        "pathophysiology",
+        "peripartum",
+        "regitz→region",
+        "zagrosek",
+        "eurheartj",
+        "ramlakhan",
+        "cantwell→cantrell",
+        "creanga→crania",
+        "duvekot→duvet",
+        "hemodynamic→aerodynamic",
+        "obstet→lobster",
+        "ruys→guys",
+        "shiozaki",
+        "preeclampsia",
+        "haematological→hematological",
+        "angueira"
+      ],
+      "checked_at": "2026-12-12T01:44:46+00:00"
+    },
+    "978": {
+      "hash": "d01477c8192b7d9447fa3157122937a2e333d6f6",
+      "len": 2389,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "preeclampsia",
+        "hofmeyr→homey",
+        "cochrane→cochran",
+        "labetalol",
+        "nifedipine",
+        "pre→are",
+        "sulphate→sulfate",
+        "randomised→randomized",
+        "pathophysiology",
+        "peripartum",
+        "haghikia",
+        "habib→habit",
+        "eurheartj",
+        "vaidya→vaisya",
+        "arrhythmias→arrhythmia"
+      ],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "979": {
+      "hash": "8ddb4208b4f11659b58d6e8150f5d773568d9397",
+      "len": 2370,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "980": {
+      "hash": "eb967165e6cbc4bbf838658462e444d30ba30986",
+      "len": 4088,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "semiurgent",
+        "troponin→tropeolin"
+      ],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "981": {
+      "hash": "01f7e93c80ee18322821ffb634297d5be82aff1e",
+      "len": 2776,
+      "repeat": false,
+      "unclear": false,
+      "section": 2,
+      "spell": [
+        "troponin→tropeolin",
+        "creatinin→creatinine",
+        "µmol",
+        "nitrat→nitrate"
+      ],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "982": {
+      "hash": "8fb418efd5cfcaa91904500373dc5617ad5f14e2",
+      "len": 3018,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "983": {
+      "hash": "c5b39f9b53b4b414e27a4a234b6b2e6ff2f64e1c",
+      "len": 2742,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "tim²"
+      ],
+      "checked_at": "2026-12-12T01:44:48+00:00"
+    },
+    "984": {
+      "hash": "5c52bb077b2f4d90576590b0744b377ce1c5c907",
+      "len": 3083,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "angiotensin",
+        "statin→station"
+      ],
+      "checked_at": "2026-12-12T01:44:49+00:00"
+    },
+    "985": {
+      "hash": "738fb8e7b16d92757235eb83234af9d5b709e7d1",
+      "len": 2992,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "angiotensin",
+        "statin→station",
+        "troponin→tropeolin",
+        "noncardiac"
+      ],
+      "checked_at": "2026-12-12T01:44:49+00:00"
+    },
+    "986": {
+      "hash": "cf68e13ce28d55309c41f8d8880afb53345c09c2",
+      "len": 3138,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "textit→text"
+      ],
+      "checked_at": "2026-12-12T01:44:50+00:00"
+    },
+    "987": {
+      "hash": "ca5d81d0622a0becd92d82c9d8ad72055c408d20",
+      "len": 3010,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "acenocoumarol",
+        "enoxaparin",
+        "dabigatran",
+        "rivaroxaban",
+        "apixaban",
+        "edoxaban"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "988": {
+      "hash": "99d83425cc538f6856bb8632f175e1eaf346eba0",
+      "len": 2537,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "apixaban",
+        "dabigatran",
+        "rivaroxaban",
+        "edoxaban",
+        "idarucizumab"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "989": {
+      "hash": "740aa96e8c52eb91360eb3bc76c4d55c5d212c64",
+      "len": 2892,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dabigatran"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "990": {
+      "hash": "d561791a01bbc840baaa804a1d8392e4120bf3b0",
+      "len": 3359,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "serie→serve",
+        "dabigatran"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "991": {
+      "hash": "83567bc552508252d703d50ff6c8df37c780fbb9",
+      "len": 2508,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "statin→station",
+        "troponin→tropeolin",
+        "oxy→ox",
+        "timt→time"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "992": {
+      "hash": "35c119906237552963884bdc73a00809ba1c2d25",
+      "len": 2126,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dabigatran"
+      ],
+      "checked_at": "2026-12-12T01:44:53+00:00"
+    },
+    "993": {
+      "hash": "202c23da6237a4725fbde73af9ad5f8eb368bcb0",
+      "len": 2216,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dobutamin",
+        "carbomedics"
+      ],
+      "checked_at": "2026-12-12T01:44:54+00:00"
+    },
+    "994": {
+      "hash": "7f3c16bcbfb9725ce15843638229c3d6dc704585",
+      "len": 2203,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dabigatran",
+        "weiser→wiser",
+        "duceppe→dieppe",
+        "perioperative→preoperative",
+        "noncardiac",
+        "botto→bottom",
+        "sabate→abate",
+        "agarwal",
+        "circ→circa",
+        "smilowitz",
+        "fleisher→fleischer"
+      ],
+      "checked_at": "2026-12-12T01:44:56+00:00"
+    },
+    "995": {
+      "hash": "011c8f092cb72d07528ed8cda5cba15d8d4a5096",
+      "len": 3557,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "rodseth",
+        "natriuretic",
+        "noncardiac",
+        "rohde→rode",
+        "transthoracic",
+        "sheth→seth",
+        "carliner→carline",
+        "sgura→sura",
+        "perioperative→preoperative",
+        "beattie→bettie",
+        "anesth→nest",
+        "devereaux→devereux",
+        "wijeysundera",
+        "coriat→coria",
+        "angiotensin",
+        "schirmer→charmer",
+        "anesthesist→anesthetist",
+        "statin→station",
+        "cochrane→cochran",
+        "rosuvastatin"
+      ],
+      "checked_at": "2026-12-12T01:44:59+00:00"
+    },
+    "996": {
+      "hash": "8c2bb5b7fb54fcba21c63a449f18906ae7601ef0",
+      "len": 3477,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "revascularization",
+        "devereaux→devereux",
+        "perioperative→preoperative",
+        "noncardiac",
+        "ruetzler→rustler",
+        "thygesen",
+        "rinfret→minaret",
+        "jacc→jack",
+        "vahanian→bahamian",
+        "eurheartj",
+        "steffel→steel",
+        "europace→europe",
+        "pinski→pinsk",
+        "schoenfeld",
+        "mulpuru→multure",
+        "cardioverter",
+        "dabigatran",
+        "randomised→randomized",
+        "parashar→parashah",
+        "smilowitz",
+        "halvorsen",
+        "org→or"
+      ],
+      "checked_at": "2026-12-12T01:45:04+00:00"
+    },
+    "997": {
+      "hash": "7d24b0ae9c2e5fa204d42310af360e44cbeb5895",
+      "len": 2313,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:04+00:00"
+    },
+    "998": {
+      "hash": "4d00a2000faeae0a5165e42cdcdb55d8fd0de33c",
+      "len": 1644,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:04+00:00"
+    },
+    "999": {
+      "hash": "c4f6d430c091bb6497727b7f43ddb66d6f06daa7",
+      "len": 2153,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "cytokinin",
+        "oxy→ox",
+        "corticoid→cricoid"
+      ],
+      "checked_at": "2026-12-12T01:45:05+00:00"
+    },
+    "1000": {
+      "hash": "33e2e77d9b63d4e90b01780a2d27f4e0b99dc826",
+      "len": 2515,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "angiotensin",
+        "cytokine→cytosine",
+        "lympho→lymph",
+        "cytokin→cyton"
+      ],
+      "checked_at": "2026-12-12T01:45:05+00:00"
+    },
+    "1001": {
+      "hash": "f61451143065f4ebeec9cd76494f5e7eaa703f3f",
+      "len": 1718,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "remdesivir",
+        "lympho→lymph",
+        "dexamethason→dexamethasone",
+        "oxy→ox",
+        "troponin→tropeolin",
+        "creatinin→creatinine"
+      ],
+      "checked_at": "2026-12-12T01:45:06+00:00"
+    },
+    "1002": {
+      "hash": "71c97ecf716f5d3c99a4e2e71575e342d7788b70",
+      "len": 1061,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bilirubin",
+        "ceton→seton"
+      ],
+      "checked_at": "2026-12-12T01:45:06+00:00"
+    },
+    "1003": {
+      "hash": "14c480b07cbb2a05e9c08464dff3cf8244828b64",
+      "len": 1666,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "troponin→tropeolin",
+        "cytokin→cyton",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-12T01:45:06+00:00"
+    },
+    "1004": {
+      "hash": "9f155eff05b69ad6d923e627a82a1855ac5cf214",
+      "len": 2366,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "troponin→tropeolin",
+        "oxy→ox",
+        "cytokinin",
+        "cytokine→cytosine",
+        "catecholamin",
+        "corticoid→cricoid"
+      ],
+      "checked_at": "2026-12-12T01:45:07+00:00"
+    },
+    "1005": {
+      "hash": "2c1119cb30496be96d6f397eceba1f25ae746b84",
+      "len": 2688,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "plasminogen",
+        "iii→wii"
+      ],
+      "checked_at": "2026-12-12T01:45:07+00:00"
+    },
+    "1006": {
+      "hash": "0cf8d92ba668ed83b43dccf37549f699adbfbf99",
+      "len": 1776,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "dexamethason→dexamethasone",
+        "oxy→ox",
+        "corticoid→cricoid"
+      ],
+      "checked_at": "2026-12-12T01:45:07+00:00"
+    },
+    "1007": {
+      "hash": "8ec7b2ee6c8b9bd96f43f1dd4f15f4b13b62d9cd",
+      "len": 3073,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "tocilizumab",
+        "corticoid→cricoid",
+        "colchicin→colchicine",
+        "ivermectin",
+        "cytokin→cyton"
+      ],
+      "checked_at": "2026-12-12T01:45:08+00:00"
+    },
+    "1008": {
+      "hash": "141d50e60a12660e3823c779a30cf077170c68ca",
+      "len": 3380,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "arslan→asian",
+        "sulodexid",
+        "oxy→ox",
+        "enoxaparin"
+      ],
+      "checked_at": "2026-12-12T01:45:09+00:00"
+    },
+    "1009": {
+      "hash": "f092711f180886221e1d458aea08f9f2862ea189",
+      "len": 3426,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "rivaroxaban"
+      ],
+      "checked_at": "2026-12-12T01:45:09+00:00"
+    },
+    "1010": {
+      "hash": "6f47eb8edb65352d4b2f42c09645eb3cf7488eab",
+      "len": 3391,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "rivaroxaban",
+        "apixaban",
+        "phosphatidylserine",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-12T01:45:10+00:00"
+    },
+    "1011": {
+      "hash": "e3689cad99b0b68e3a9278f8df4697b0b8e47a17",
+      "len": 3336,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:10+00:00"
+    },
+    "1012": {
+      "hash": "b1646f35b767e7cb482e73323f46da6aaa09a22a",
+      "len": 2776,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "fondaparinaux",
+        "enoxaparin",
+        "oxy→ox",
+        "rivaroxaban"
+      ],
+      "checked_at": "2026-12-12T01:45:11+00:00"
+    },
+    "1013": {
+      "hash": "24a022e796c7f1cad86e70e607d5d7397d16e986",
+      "len": 3109,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "betrixaban",
+        "apixaban",
+        "rivaroxaban",
+        "dabigatran",
+        "enoxaparin"
+      ],
+      "checked_at": "2026-12-12T01:45:12+00:00"
+    },
+    "1014": {
+      "hash": "c6d610c061b00ddfe5cb3be7c83803fc8ee95f8c",
+      "len": 2725,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:12+00:00"
+    },
+    "1015": {
+      "hash": "8dac590f387996d4677523096879a34d77101915",
+      "len": 3031,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "anticoagulation→anticoagulating"
+      ],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1016": {
+      "hash": "fbd1e13eb781340f1fc1f21451df70bb14fcc3a7",
+      "len": 1887,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "troponin→tropeolin",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1017": {
+      "hash": "abceb658d5c92d2bee0d0f2010eb7abc2e835646",
+      "len": 2482,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "troponin→tropeolin",
+        "oxy→ox",
+        "da⁶"
+      ],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1018": {
+      "hash": "343c727602d9951c0ce66a80d0613c551f315d85",
+      "len": 2855,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1019": {
+      "hash": "8818b72444ceb1fc5e4567a3086427a6658f84bc",
+      "len": 3239,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1020": {
+      "hash": "3d50ed7140ca03d14a771b2349d77f7af6041518",
+      "len": 2329,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1021": {
+      "hash": "3c2c98f0f0ede239f3a25259735f317f8005a6a8",
+      "len": 1832,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1022": {
+      "hash": "93db34e720c4f6e4aab9e7ab2a09e667639b42ff",
+      "len": 1846,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "rituximab"
+      ],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1023": {
+      "hash": "bc505349618b5ec5d8ca1eac143a795468e7ac01",
+      "len": 2277,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "troponin→tropeolin"
+      ],
+      "checked_at": "2026-12-12T01:45:13+00:00"
+    },
+    "1024": {
+      "hash": "8ef22f34b2fb61541dd7cfb18ab86bde2a8da319",
+      "len": 2416,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "inotrop→intros",
+        "prednisolon",
+        "corticoid→cricoid",
+        "oxy→ox",
+        "amiodaron",
+        "cytokin→cyton"
+      ],
+      "checked_at": "2026-12-12T01:45:14+00:00"
+    },
+    "1025": {
+      "hash": "4b3cdb1e692a200156d78b8a67e2bf4d5cb075d5",
+      "len": 1276,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "colchicin→colchicine",
+        "ivermectin",
+        "histamin→histamine",
+        "tocilizumab",
+        "enoxaparin"
+      ],
+      "checked_at": "2026-12-12T01:45:14+00:00"
+    },
+    "1026": {
+      "hash": "6a483e1995a55e018a354611c5d9b0d409588d82",
+      "len": 2043,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "enoxaparin",
+        "eurheartj",
+        "cenko→cento",
+        "cvr→car",
+        "coronavirus",
+        "int→in",
+        "ijcard→card"
+      ],
+      "checked_at": "2026-12-12T01:45:15+00:00"
+    },
+    "1027": {
+      "hash": "2d9d353605b5782e001d27d396ec13be346272f3",
+      "len": 3423,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "extrapulmonary",
+        "circ→circa",
+        "circresaha",
+        "chieffo→chief",
+        "eurheartj",
+        "cameli→camel",
+        "fcvm→from",
+        "iba→ba",
+        "paz→pay",
+        "coronavirus",
+        "jaha→aha",
+        "cano→can",
+        "cuker→cuter",
+        "anticoagulation→anticoagulating",
+        "thromboprophylaxis",
+        "fcimb→climb",
+        "rentsch→rents",
+        "bmj→bmw",
+        "arslan→asian",
+        "phlebology→phrenology",
+        "sulodexide",
+        "thromb→throb",
+        "ramacciotti",
+        "rivaroxaban",
+        "hospitalisation→hospitalization",
+        "multicentre",
+        "randomised→randomized"
+      ],
+      "checked_at": "2026-12-12T01:45:20+00:00"
+    },
+    "1028": {
+      "hash": "99051de9c6164721aa7077d5c3cc9d86f44a3f11",
+      "len": 2673,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "tejerina→teresina",
+        "borowiec",
+        "thachil→rhachis",
+        "jth→eth",
+        "mehandru",
+        "flaumenhaft",
+        "engelen→engels",
+        "semin→semen",
+        "eswaran→saran",
+        "thromboembolic→thromboembolism",
+        "res→rest",
+        "moores→moors",
+        "jaffe→jaffa",
+        "sep (thiếu dấu?)",
+        "jacc→jack",
+        "pavord→avoid",
+        "klok→kook",
+        "heymans→humans"
+      ],
+      "checked_at": "2026-12-12T01:45:24+00:00"
+    },
+    "1029": {
+      "hash": "5c5c5f78e8f8cc1a124422e8c03fc06df57ea44c",
+      "len": 2627,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "amiodaron"
+      ],
+      "checked_at": "2026-12-12T01:45:24+00:00"
+    },
+    "1030": {
+      "hash": "5e4c8fab40356cb71d2158200433e23e33a8fa8c",
+      "len": 2490,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "pleth→plath",
+        "bicarbonat→bicarbonate",
+        "calci→cali",
+        "amiodaron",
+        "lidocain→lidocaine",
+        "vasopressin",
+        "introducer→introduce",
+        "cytokin→cyton",
+        "digoxin→dioxin"
+      ],
+      "checked_at": "2026-12-12T01:45:24+00:00"
+    },
+    "1031": {
+      "hash": "d2da6586f9680709f4d3474fad0fb8a0a4daf97d",
+      "len": 2518,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "flecainid",
+        "propafenon",
+        "carcinoid→carcinoma",
+        "holter→hotter",
+        "marfan→marian"
+      ],
+      "checked_at": "2026-12-12T01:45:26+00:00"
+    },
+    "1032": {
+      "hash": "90dc29be011c7119b64879f8ee8b647c39939798",
+      "len": 2769,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-12T01:45:26+00:00"
+    },
+    "1033": {
+      "hash": "785edc3122f61ef3323dbee5a2444a9ac131b690",
+      "len": 2626,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "calci→cali",
+        "statin→station",
+        "angiotensin"
+      ],
+      "checked_at": "2026-12-12T01:45:26+00:00"
+    },
+    "1034": {
+      "hash": "e48bde4479263bb4644ebda49deda8a80ab0c458",
+      "len": 2421,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-12T01:45:26+00:00"
+    },
+    "1035": {
+      "hash": "1e69079cf642117e8acd6f414dc07d9858be3dfb",
+      "len": 1118,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "vnuhp",
+        "vnuhcm",
+        "edu→du"
+      ],
+      "checked_at": "2026-12-12T01:45:26+00:00"
     }
   }
 }

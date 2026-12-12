@@ -69,6 +69,7 @@
 - [ ] Trang 178 — chính tả: "surfactan→surfactant", "hydrofluoroalkane" <!-- hash:8ed255c6a159095b0d0191244a275629a9664d99 -->
 - [ ] Trang 179 — chính tả: "ventoline→ventolin" <!-- hash:074dd3dddcaf0ab044fcd8e9b368fd10da34914f -->
 - [ ] Trang 180 — chính tả: "corticoides" <!-- hash:0cd156217d927ac2d0e211bffacb9d96732c4171 -->
+- [ ] Trang 183 — chính tả: "clic→click", "symbicort→symbiont", "nebulizers→nebulizer", "laberge→large", "gauthier→gautier", "lapierre→pierre", "girouard", "malasthmatique", "intensifs→intensify", "pediatriques", "pharmacologie→pharmacologic", "pendiatrique", "pediatrie→pediatric", "salomon→salmon" <!-- hash:dd14cbf7843513c2433ee9c690cea9df6d2c48a7 -->
 - [ ] Trang 184 — chính tả: "oxy→ox" <!-- hash:df7fb577cb7c250504e62b952341c0994f5dbd49 -->
 - [ ] Trang 192 — chính tả: "shmoo→shoo" <!-- hash:f486d5557944cdded18bc549a8cc27d61d8ae8fa -->
 - [ ] Trang 195 — lặp dòng <!-- hash:d6701b681aab0d0e0185e4e64d7e7e9b1052bcba -->
