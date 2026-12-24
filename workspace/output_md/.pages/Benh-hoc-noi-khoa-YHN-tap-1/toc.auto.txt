@@ -1,0 +1,56 @@
+1	Lời nói đầu	5
+1	**Chương I. HÔ HẤP**	9
+1	Viêm phế quản cấp	9
+1	Áp xe phổi	15
+1	Bệnh phổi tắc nghẽn mạn tính	29
+1	Hen phế quản	51
+1	Hội chứng ngừng thở khi ngủ	64
+1	Viêm phổi bệnh viện	70
+1	Viêm phổi cộng đồng	75
+1	Lao phổi	90
+1	Giãn phế quản	102
+1	Tâm phế mạn	114
+1	Tràn dịch màng phổi	125
+1	Tràn khí màng phổi	137
+1	Hội chứng trung thất	148
+1	Ung thư phổi	159
+1	Ho ra máu	171
+1	**CHƯƠNG II. TIM MẠCH**	183
+1	Hẹp van hai lá	197
+1	Tăng huyết áp	215
+1	Hội chứng động mạch vành mạn	274
+1	Hội chứng động mạch chủ cấp	297
+1	Suy tim	320
+1	Viêm nội tâm mạc nhiễm khuẩn	340
+1	Bệnh màng ngoài tim	358
+1	Xử trí một số rối loạn nhịp tim thường gặp	370
+1	Rung nhĩ	375
+1	Cơn nhịp nhanh kịch phát trên thất	385
+1	Ngoại tâm thu thất	390
+1	Cơn nhịp nhanh thất	395
+1	Xoắn đỉnh (torsades de points)	400
+1	Một số rối loạn nhịp chậm	402
+1	Huyết khối tĩnh mạch sâu chi dưới	410
+1	Đại cương bệnh tim bẩm sinh	426
+1	# CHƯƠNG III. THẬN - TIẾT NIỆU	439
+1	- Đại cương về bệnh lý cầu thận	439
+1	- Viêm cầu thận cấp sau nhiễm liên cầu	457
+1	- Hội chứng thận hư	464
+1	- Bệnh thận lupus (viêm thận lupus - lupus nephritis)	474
+1	- Bệnh thận IgA	487
+1	- Nhiễm khuẩn tiết niệu	496
+1	- Định hướng chẩn đoán và xử trí đái máu	510
+1	- Bệnh thận đa nang	519
+1	- Sỏi tiết niệu	526
+1	- Tổn thương thận cấp (Acute kidney injury)	543
+1	- Bệnh thận mạn và suy thận mạn tính định nghĩa và chẩn đoán	564
+1	- Bệnh thận mạn - điều trị bảo tồn và thay thế thận suy	578
+1	# CHƯƠNG IV. BỆNH HỌC NGƯỜI CAO TUỔI	599
+1	- Khám bệnh ở người cao tuổi	599
+1	- Sa sút trí tuệ	616
+1	- Suy tĩnh mạch mạn tính	632
+1	- Phì đại lành tính tuyến tiền liệt	648
+1	- Đột quỵ não	656
+1	- Đánh giá lão khoa toàn diện	673
+1	- Hội chứng dễ bị tổn thương (Frailty)	689
+1	- Đại cương về ngã ở người cao tuổi	701

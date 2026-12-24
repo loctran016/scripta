@@ -1,0 +1,79 @@
+1	Lời nói đầu	5
+1	# Chương V. TIÊU HÓA	11
+1	Viêm gan virus B mạn tính	11
+1	Viêm gan virus C	22
+1	Xơ gan	35
+1	Ung thư biểu mô tế bào gan	48
+1	Loét dạ dày, tá tràng	56
+1	Xuất huyết tiêu hoá do tăng áp lực tĩnh mạch cửa	63
+1	Xuất huyết tiêu hoá do loét dạ dày, tá tràng	68
+1	Áp xe gan	76
+1	Viêm tụy cấp	86
+1	Bệnh gan do rượu	98
+1	Bệnh trĩ	106
+1	Hướng dẫn chẩn đoán và điều trị táo bón	110
+1	Hội chứng ruột kích thích bệnh đại tràng chức năng	114
+1	# Chương VI. CƠ XƯƠNG KHỚP	123
+1	Viêm khớp dạng thấp	123
+1	Lupus ban đỏ hệ thống	140
+1	Xơ cứng bì	154
+1	Viêm đa cơ và viêm da cơ tự miễn	163
+1	Viêm cột sống dính khớp và nhóm bệnh lý cột sống huyết thanh âm tính	170
+1	Bệnh viêm khớp tự phát thiếu niên	182
+1	Bệnh gút (Gout - Goutte)	193
+1	Thoái hóa khớp	214
+1	Loãng xương	223
+1	Bệnh nhược cơ	235
+1	Loạn dưỡng cơ (Muscular dystrophy)	242
+1	Nhiễm khuẩn cơ xương khớp	251
+1	Viêm cơ nhiễm khuẩn	261
+1	Viêm đĩa đệm đốt sống do vi khuẩn	268
+1	Định hướng chẩn đoán một trường hợp đau xương khớp mạn tính	275
+1	Đau vùng thắt lưng và đau thần kinh hông to (đau thần kinh tọa) do thoát vị đĩa đệm	285
+1	Viêm quanh khớp vai	300
+1	Viêm khớp phản ứng	311
+1	Bệnh lý phần mềm cạnh khớp (soft tissue rheumatic disorders)	316
+1	# Chương VII. NỘI TIẾT	327
+1	Đái tháo nhạt	327
+1	Hội chứng Sheehan	335
+1	Bệnh to các viễn cực	346
+1	Bướu nhân tuyến giáp	355
+1	Bệnh cường giáp	367
+1	Bệnh suy giáp	379
+1	Đái tháo đường	387
+1	Hạ glucose huyết	410
+1	Hội chứng Cushing	415
+1	Suy thượng thận mạn tính	426
+1	Cường aldosteron	441
+1	U tuỷ thượng thận (pheochromocytoma)	446
+1	# Chương VIII. HUYẾT HỌC	461
+1	Thiếu máu: phân loại và điều trị thiếu máu	461
+1	Thiếu máu tan máu	471
+1	Suy tủy xương	485
+1	Giảm tiểu cầu miễn dịch nguyên phát	491
+1	Bệnh hemophilia	496
+1	Hội chứng rối loạn sinh tủy	505
+1	Lơ xê mi cấp	514
+1	Bệnh lơ-xê-mi kinh dòng bạch cầu hạt	526
+1	Bệnh đa hồng cầu nguyên phát	532
+1	Tăng tiểu cầu tiên phát	536
+1	Bệnh đa u tủy xương	542
+1	U lympho ác tính	546
+1	Một số xét nghiệm huyết học và ứng dụng lâm sàng	553
+1	An toàn truyền máu	563
+1	# Chương IX. HỒI SỨC CẤP CỨU	575
+1	Phù phổi cấp	575
+1	Chẩn đoán và xử trí sốc	584
+1	Nguyên tắc xử trí ngộ độc cấp	597
+1	Một số ngộ độc cấp thường gặp	605
+1	Ngộ độc cấp barbiturat	605
+1	Ngộ độc cấp phospho hữu cơ	611
+1	Ngộ độc paracetamol	615
+1	Ngộ độc ma túy nhóm ôpi	620
+1	Rối loạn thăng bằng toan kiềm	627
+1	Rối loạn nước và natri	637
+1	Rối loạn kali máu	645
+1	Chẩn đoán và xử trí rắn độc cắn	653
+1	Điện giật	665
+1	Ngạt nước	669
+1	Cấp cứu ngừng tuần hoàn	676
