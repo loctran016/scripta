@@ -15222,6 +15222,39 @@ Cũng như hồng cầu khi về già, tiểu cầu và bạch cầu bị tiêu 
 ### 1.2. Các thành phần huyết tương
 Huyết tương chứa các chất vận chuyển, các hormon, các vitamin, muối khoáng, các chất dinh dưỡng, các yếu tố điều hoà nội môi và đặc biệt là các yếu tố đông máu.
 
+- Protein: albumin chiếm quá nửa, là thành phần quan trọng trong truyền huyết tương nhất là những người giảm protein, giảm albumin máu, giảm áp lực keo của máu.
+
+- Globulin, đặc biệt là globulin miễn dịch, hiện nay đã được một số trung tâm chiết tách riêng.
+
+- Các yếu tố đông máu: tuỳ theo yếu tố, có đời sống khác nhau, nhìn chung ở điều kiện bảo quản máu thông thường các yếu tố đông máu nhanh chóng bị phân huỷ.
+
+## 2. MỘT SỐ HỆ THỐNG NHÓM HỒNG CẦU
+
+### 2.1. Nhóm máu hệ ABO
+
+- Kháng nguyên: hệ nhóm máu ABO được đặc trưng là kháng nguyên A và kháng nguyên B. Tên của nhóm máu là tên của kháng nguyên có mặt trên hồng cầu.
+
+- Kháng thể: đặc điểm của hệ nhóm máu ABO là có kháng thể tự nhiên, đó là kháng thể tự nhiên có mà không qua miễn dịch, tồn tại một cách liên tục ở trong huyết thanh của người không có kháng nguyên tương ứng. Ví dụ người nhóm máu B (không có kháng nguyên A) sẽ có kháng thể chống A.
+
+- Dựa trên sự có mặt của kháng nguyên trên hồng cầu và kháng thể trong huyết thanh có thể tóm tắt 4 nhóm máu hệ ABO như sau:
+
+| Nhóm  máu | Kháng  nguyên  trên  hồng  cầu | Kháng  thể  trong  huyết  thanh |
+| --- | --- | --- |
+| Nhóm  A | A | Chống  B |
+| Nhóm  B | B | Chống  A |
+| Nhóm  AB | A  và  B | Không  có  kháng  thể |
+| Nhóm  O | Không  có  kháng  nguyên | Chống  A  và  chống  B |
+
+- Một số đặc điểm khác của nhóm ABO
+
++ Nhóm A1, A2. Ngoài kháng nguyên A bình thường (còn gọi A1) còn có kháng nguyên A2. Người mang nhóm A2 nếu được truyền máu A1 có thể sinh kháng thể chống A1 (đó là kháng thể miễn dịch), ngoài ra còn nhóm A3, Am.
+
++ Nhóm B biến tướng. Ngoài nhóm B bình thường, một số người có nhóm B "biến tướng", hồng cầu mang kháng nguyên B3, Bend.
+
++ Người nhóm máu O tuy không có kháng nguyên A, kháng nguyên B nhưng thực tế là có kháng nguyên H. Kháng nguyên H có mặt ở những người nhóm A, B, AB và nhiều nhất là ở người nhóm O. Người không có kháng nguyên H đã được phát hiện lần đầu tiên tại Bombay nên gọi là nhóm Bombay. Người nhóm Bombay có kháng thể chống H tự nhiên chống lại hồng cầu những người nhóm O và nhóm A, B, AB.
+
++ Kháng nguyên hệ ABO có mặt trên hồng cầu, bạch cầu, tiểu cầu và các tế bào khác của cơ thể. Ngoài ra còn có chất kháng nguyên A, B hoà tan ở trong dịch tiết (ở người tiết).
+
 + Ngoài kháng thể tự nhiên nêu trên còn có kháng thể miễn dịch chống A và chống B ở người đã tiếp xúc với kháng nguyên mình không có (chửa đẻ nhiều lần, truyền nhầm nhóm máu).
 
 – Quy định về truyền máu dựa trên hệ nhóm ABO.

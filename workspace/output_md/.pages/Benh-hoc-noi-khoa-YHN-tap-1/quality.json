@@ -8791,6 +8791,62 @@
         "fpt"
       ],
       "checked_at": "2026-12-24T18:59:38+00:00"
+    },
+    "119": {
+      "hash": "bd5d01f5b935494820183fb4488eeca18c4d27fe",
+      "len": 2200,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-25T15:49:02+00:00"
+    },
+    "160": {
+      "hash": "35d8a2ebad286b5cd5a288c8ece58de66bf7694b",
+      "len": 2058,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "carcinoid→carcinoma",
+        "rottman→rotten",
+        "benzopyrenes",
+        "nitrosamines→nitrosamine",
+        "silice→slice",
+        "chloro→color",
+        "hydrocarbure",
+        "amiăng"
+      ],
+      "checked_at": "2026-12-25T15:49:04+00:00"
+    },
+    "306": {
+      "hash": "bf87f50fe86cb78c152820cab9bed57e29186c5a",
+      "len": 2056,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-25T15:49:04+00:00"
+    },
+    "323": {
+      "hash": "36e3b7e184ce2d5f28162cd865108dcae7eeb64b",
+      "len": 2701,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "natri→nature",
+        "arginin→arginine",
+        "vasopressin",
+        "angiotensin",
+        "ôxy",
+        "peptid→peptic",
+        "bradykinin",
+        "prostaglandin"
+      ],
+      "checked_at": "2026-12-25T15:49:06+00:00"
     }
   }
 }

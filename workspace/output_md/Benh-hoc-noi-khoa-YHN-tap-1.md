@@ -3455,6 +3455,34 @@ Gồm cơ chế tiên phát và cơ chế thứ phát.
 
 #### 5.1.3. Triệu chứng của các bệnh lý khác: tuỳ theo căn nguyên gây tâm phế mạn mà có biểu hiện triệu chứng khác nhau.
 
+**5.1.4.** **Giai đoạn tăng áp** **lực động mạch phổi**
+
+ Rất khó phát hiện tăng áp lực động mạch phổi giai đoạn sớm. Giai đoạn muộn, bệnh nhân thường có biểu hiện suy hô hấp mạn tính như khó thở khi gắng sức; móng tay khum, có thể chẩn đoán xác định được suy hô hấp bằng cách đo phân áp oxy trong máu động mạch ($\text{PaO}_2$) nhất là sau nghiệm pháp gắng sức.
+
+ **5.1.5.** **Các thăm dò cận** **lâm sàng**
+
+ - X-quang: thấy hình ảnh của tim dài và thõng xuống, cung động mạch phổi nổi, đường kính nhánh dưới động mạch phổi phải > 16mm. Có tác giả cho rằng cung động mạch phổi nổi và đập mạnh là dấu hiệu để chẩn đoán sớm tâm phế mạn.
+ - Siêu âm Doppler, đo chênh áp qua van 3 lá, từ đó gián tiếp đánh giá áp lực động mạch phổi, tuy nhiên kết quả không chính xác.
+ - Xác định giai đoạn tăng áp lực động mạch phổi sớm bằng phương pháp thông tim phải: áp lực động mạch phổi tăng 25 - 30mmHg nhất là sau khi gắng sức.
+
+ **5.2.** **Giai đoạn suy thất** **phải**
+
+ **5.2.1. Triệu chứng** **cơ năng**
+
+ - Khó thở: lúc đầu khó thở khi gắng sức, khi làm việc nhẹ về sau khó thở cả khi nghỉ ngơi, có thể có cơn phù phổi cấp do tăng tính thấm của mao mạch phổi, do thiếu oxy và ứ trệ $\text{CO}_2$.
+ - Đau vùng gan: dấu hiệu không cố định và thường xuất hiện muộn. Bệnh nhân có cảm giác nặng hoặc căng vùng gan, có khi đau thắt lại, nếu gắng sức thì đau hơn, khi nghỉ ngơi lại hết. Đau xuất phát từ vùng thượng vị hoặc hạ sườn phải lan xuống bụng ra sau lưng hoặc lên xương ức. Thường có dấu hiệu báo trước như hồi hộp, đánh trống ngực, đầy bụng, buồn nôn.
+
+ **5.2.2. Triệu chứng ngoại** **biên**
+
+ - Gan to và đau: đau khi sờ nắn, mật độ hơi chắc, mặt nhẵn, có khi thấy gan to trong thời kỳ tâm thu.
+ - Tĩnh mạch cảnh đập theo nhịp tim, phản hồi gan-tĩnh mạch cổ dương tính.
+ - Phù: bệnh nhân thấy tăng cân, phù chân, phù toàn thân, có khi có cổ trướng, tràn dịch màng phổi.
+ - Tím: là dấu hiệu muộn của bệnh, tím môi và đầu chi có khi tím toàn thân (tím xuất hiện khi hemoglobin khử > 5g%).
+ - Mắt lồi và đỏ do tăng mạch máu màng tiếp hợp trông như mắt ếch.
+ - Đái ít: lượng nước tiểu > 500ml trong 24 giờ.
+ - Đo áp lực tĩnh mạch trung tâm (CVP): tăng trên 25cm $\text{H}_2\text{O}$.
+ - Ngón tay dùi trống.
+
 #### 5.2.3. Triệu chứng tim mạch
 - Nhịp tim đập nhanh, có khi loạn nhịp hoàn toàn.
 - Mỏm tim đập dưới mũi ức (dấu hiệu Harzer).
@@ -4617,6 +4645,46 @@ Phân loại mô bệnh học các u phổi năm 1999 của TCYTTG:
 
 1. Ung thư biểu mô dạng biểu bì.
 2. Ung thư biểu mô tế bào nhỏ.
+
+3. Ung thư biểu mô tuyến.
+
+4. Ung thư biểu mô tế bào lớn.
+
+5. Ung thư biểu mô tuyến-dạng biểu bì.
+
+6. Ung thư biểu mô với các thành phần đa hình thể, sarcoma.
+
+7. U carcinoid.
+
+8. Ung thư biểu mô dạng tuyến nước bọt.
+
+9. Ung thư biểu mô không xếp loại.
+
+Đa số các ung thư phế quản thuộc vào 4 nhóm đầu tiên.
+
+### 2.2. Nguyên nhân và yếu tố nguy cơ
+
+- Thuốc lá, thuốc lào
+
+Rottman (1898) nghiên cứu các ca ung thư phổi trên công nhân nhà máy thuốc lá ở Leipzig đã đề cập tới vai trò gây bệnh của thuốc lá. Mối liên quan nguyên nhân và hậu quả giữa hút thuốc và ung thư phổi được thấy rõ từ những năm 1950 bằng các nghiên cứu dịch tễ học bệnh - chứng và khẳng định từ những năm 1960 bởi Hội Y học Hoàng gia Anh và Hội phẫu thuật tổng quát Hoa Kỳ.
+
+Trong khói thuốc lá có chứa hơn 4000 hoá chất, trong đó có trên 40 chất có khả năng gây ung thư chủ yếu là các hợp chất thơm có vòng đóng như benzopyrenes, các nitrosamines, các kim loại như arsenic, nickel, chrome, các đồng vị phóng xạ... Các chất này làm hư biến niêm mạc, biến đổi tế bào dẫn đến ác tính hoá.
+
+Người hút thuốc có nguy cơ mắc ung thư phổi cao hơn so với người không hút thuốc từ 6 đến 30 lần tuỳ theo tuổi bắt đầu hút và số lượng thuốc hút tính bằng đơn vị bao năm (bao năm = số bao thuốc hút mỗi ngày x số năm hút).
+
+Nghiên cứu thống kê dịch tễ cho thấy, 86% ung thư phổi ở nam giới và 46% ung thư phổi ở nữ giới có liên quan đến thuốc lá.
+
+Hút thuốc thụ động cũng làm tăng nguy cơ mắc ung thư phổi lên gấp 1,5 lần so với người không tiếp xúc với khói thuốc.
+
+- Yếu tố nghề nghiệp
+
+Công nhân làm việc trong môi trường có phơi nhiễm với một trong các yếu tố sau đây có nguy cơ mắc ung thư phổi:
+
++ Tia xạ ion hoá (Radon): trong các hầm mỏ, một số công trình xây dựng dân dụng, tình trạng ô nhiễm khí radon từ các vật liệu.
+
++ Chrome, sắt, arsenic, nickel, silice, chloro-methyl-ether, các hydrocarbure thơm đa vòng.
+
++ Amiăng: khi con người tiếp xúc với bụi amiăng thì nguy cơ mắc ung thư phổi tăng lên gấp 10 lần, đặc biệt nếu người đó có hút thuốc lá kèm theo, nguy cơ sẽ tăng lên gấp 100 lần.
 
 - Yếu tố không liên quan với nghề nghiệp:
 + Tia xạ: khí moutard (trong thế chiến thứ nhất), bom nguyên tử, xạ trị cho bệnh nhân u lympho Hodgkin.
@@ -8501,6 +8569,29 @@ Bảng 2.23. Các yếu tố dự báo nguy cơ biến cố ở bệnh nhân có
 
 Tỷ lệ sống còn sau 5 năm bệnh nhân huyết khối trong thành ĐM chủ khoảng 43 - 90%.
 
+### 2.4. Chỉ định phẫu thuật và can thiệp nội mạch động mạch chủ
+Chiến lược điều trị huyết khối trong thành ĐM chủ tương tự tách thành ĐM chủ.
+
+**a. Huyết khối trong thành ĐM chủ type A**
+- Tụ máu trong thành ĐM chủ: cần phẫu thuật cấp cứu trong các trường hợp có biến chứng (trán máu màng tim, tụ máu quanh ĐM chủ, ĐM chủ giãn lớn...) và phẫu thuật khẩn trương trong vòng 24 giờ với đa số các trường hợp khác.
+- Nếu bệnh nhân nguy cơ phẫu thuật cao (già yếu, nhiều bệnh phổi hợp) có thể điều trị nội khoa bảo tồn và theo dõi sát, đặc biệt nếu đường kính động mạch chủ lên < 50 mm, độ dày phần máu tụ < 11 mm.
+
+**b. Huyết khối trong thành ĐM chủ type B **
+- Điều trị nội khoa là lựa chọn ban đầu, can thiệp nội mạch hoặc phẫu thuật chỉ định cho các trường hợp có biến chứng cũng giống như tách thành ĐM chủ type B cấp.
+- Trường hợp bệnh nhân huyết khối trong thành ĐM chủ có giãn động mạch chủ hoặc có các ổ loét thành ĐM chủ cần theo dõi sát nếu có triệu chứng dai dẳng hoặc tái phát hoặc giãn nhanh động mạch chủ cần được can thiệp đặt stent Graft sớm.
+
+**3. LOÉT XUYÊN THÀNH ĐỘNG MẠCH CHỦ**
+
+**3.1. Định nghĩa**
+Là tình trạng loét mảng xơ vữa trong lòng ĐM chủ lan tới lớp chun trong (internal elastic lamina) của áo giữa thành mạch.
+
+**3.2. Tiến triển tự nhiên, thay đổi hình thái và biến chứng**
+- Loét xuyên thành ĐM chủ có thể tiến triển thành huyết khối trong thành ĐM chủ, giả phình ĐM chủ, tách thành ĐM chủ cấp, vỡ ĐM chủ.
+- Tiến triển tự nhiên của tổn thương này đặc trưng bởi sự giãn rộng của khối phình và đặc biệt tăng nhanh ở bệnh nhân type A. Loét xuyên thành ĐM chủ có thể xuất phát từ các tổn thương xơ vữa thành ĐM chủ với hình thái, kích thước và độ sâu trên thành ĐM chủ khác nhau. Loét xuyên thành ĐM chủ thường gặp ở đoạn giữa và đoạn dưới của động mạch chủ xuống (type B), ít xuất hiện ở quai động mạch chủ hoặc ĐM chủ bụng và đặc biệt hiểm gặp ở ĐM chủ lên.
+
+**3.3. Chẩn đoán hình ảnh**
+Chụp cắt lớp vi tính đa dãy giúp tái tạo hình ảnh theo các trục ngang và trục dọc giúp xác định vị trí ổ loét qua lớp áo trong của thành ĐM chủ.
+
 [Hình: Hình ảnh ổ loét xuyên thành động mạch chủ]
 
 **Hình 2.48.** Hình ảnh ổ loét xuyên thành động mạch chủ
@@ -8884,7 +8975,35 @@ a. Hệ thần kinh giao cảm: khi suy tim, hệ thần kinh giao cảm đượ
 
 b. Tăng hoạt động của hệ thống thần kinh giao cảm ngoại vi: cường giao cảm sẽ làm co mạch ngoại vi ở da, thận và về sau ở khu vực các tạng trong ổ bụng và ở các cơ nhằm thích nghi để ưu tiên máu cho các cơ quan trọng yếu.
 
-c. Tăng hoạt động hệ Renin-Angiotensin-Aldosteron (RAAS): việc tăng cường hoạt hóa hệ thần kinh giao cảm và giảm tưới máu thận (do co mạch) sẽ làm tăng nồng độ renin trong máu. Renin sẽ hoạt hóa angiotensinogen và các phản ứng tiếp theo để tăng tổng hợp angiotensin II. Chính angiotensin II là một chất gây co mạch rất mạnh, đồng thời nó lại tham gia vào kích thích sinh tổng hợp và giải phóng Nor-adrenalin ở đầu tận cùng các sợi thần kinh giao cảm hậu hạch và adrenalin từ tủy thượng thận. Cũng chính angiotensin II còn kích thích vỏ thượng thận tiết ra aldosteron, từ đó làm tăng tái mao mạch phổi sẽ làm thể tích khí ở các phế nang bị giảm xuống, sự trao đổi ôxy ở phổi sẽ kém đi làm bệnh nhân khó thở. Đặc biệt khi áp lực mao mạch phổi tăng đến một mức nào đó sẽ phá vỡ hàng rào phế nang - mao mạch phổi và huyết tương sẽ có thể tràn vào các phế nang, gây ra hiện tượng phù phổi.
+c. Tăng hoạt động hệ Renin-Angiotensin-Aldosteron (RAAS): việc tăng cường hoạt hóa hệ thần kinh giao cảm và giảm tưới máu thận (do co mạch) sẽ làm tăng nồng độ renin trong máu. Renin sẽ hoạt hóa angiotensinogen và các phản ứng tiếp theo để tăng tổng hợp angiotensin II. Chính angiotensin II là một chất gây co mạch rất mạnh, đồng thời nó lại tham gia vào kích thích sinh tổng hợp và giải phóng Nor-adrenalin ở đầu tận cùng các sợi thần kinh giao cảm hậu hạch và adrenalin từ tủy thượng thận. Cũng chính angiotensin II còn kích thích vỏ thượng thận tiết ra aldosteron, từ đó làm tăng tái hấp thu natri và nước ở ống thận, với mục tiêu ban đầu là duy trì cung lượng tim và ưu tiên các cơ quan sống còn. Tuy nhiên, khi suy tim tiến triển, cơ chế này trở nên có hại. Do vậy, các thuốc ức chế hệ RAAS, có tác dụng rất đáng kể trong điều trị suy tim.
+
+d. Hệ arginin-vasopressin: trong suy tim ở giai đoạn muộn hơn, vùng dưới đồi - tuyến yên được kích thích để tiết ra arginin - vasopressin, làm tăng thêm tác dụng co mạch ngoại vi của angiotensin II, đồng thời làm tăng tái hấp thu nước ở ống thận. Cả 3 hệ thống co mạch này đều nhằm mục đích duy trì cung lượng tim, nhưng lâu ngày chúng lại làm tăng tiền gánh và hậu gánh, tăng ứ nước và natri, tăng công và mức tiêu thụ ôxy của cơ tim, tạo nên một "vòng luẩn quần" bệnh lý và làm cho suy tim ngày một nặng hơn.
+
+e. ANP và BNP: ANP và BNP là những chất nội tiết peptid được bài tiết ra khi có sự kích thích do sự căng/giãn của tâm thất và tâm nhĩ dưới gánh nặng thể tích hoặc áp lực. ANP và BNP là những chất có tác dụng gây giãn mạch và tăng bài tiết natri, một cơ chế điều hòa có lợi trong suy tim. Tuy vậy, cơ chế điều hòa này yếu và ít có tác dụng một khi suy tim xảy ra. Trong thực tế lâm sàng BNP và các chất biến thể của nó (VD. NT-BNP; NT-proBNP...) là những maker rất có giá trị trong chẩn đoán và theo dõi cũng như tiên lượng bệnh nhân suy tim.
+
+f. Một số yếu tố khác: trong suy tim, nhằm cố gắng bù đắp lại việc co mạch khu trú hay toàn bộ nói trên, các hệ thống giãn mạch với bradykinin, các prostaglandin ($PGI_2$, $PGE_2$) và chất giãn mạch NO cũng tăng tiết. Các yếu tố này đóng vai trò khiêm tốn trong quá trình suy tim.
+
+- Hậu quả của suy tim
+
+Khi các cơ chế bù trừ (cơ chế thích ứng nói trên trong giai đoạn đầu bị vượt qua ngưỡng có thể thì sẽ xảy ra suy tim với các hậu quả như sau:
+
+Giảm cung lượng tim
+
+Cung lượng tim giảm sẽ gây:
+
+- Giảm vận chuyển ôxy trong máu và giảm cung cấp ôxy cho các tổ chức ngoại vi.
+
+- Có sự phân phối lại lưu lượng máu đến các cơ quan trong cơ thể: lưu lượng máu giảm bớt ở da, ở các cơ, ở thận và cuối cùng ở một số tạng khác để ưu tiên máu cho não và động mạch vành. Do vậy, các triệu chứng lâm sàng thường gặp trong suy tim như da xanh tái, mệt mỏi, vã mồ hôi...
+
+- Nếu cung lượng tim rất thấp thì lưu lượng nước tiểu được lọc ra khỏi ống thận cũng sẽ rất ít và có thể có biểu hiện thiểu niệu...
+
+Tăng áp lực tĩnh mạch ngoại vi
+
+- Suy tim phải: tăng áp lực cuối tâm trương ở thất phải sẽ làm tăng áp lực ở nhĩ phải rồi từ đó làm tăng áp lực ở các tĩnh mạch ngoại vi và làm cho tĩnh mạch cổ nổi, gan to, phù, tím tái...
+
+- Suy tim trái: tăng áp lực cuối tâm trương ở thất trái sẽ làm tăng áp lực nhĩ trái, rồi tiếp đến làm tăng áp lực ở tĩnh mạch phổi và mao mạch phổi. Khi máu ứ căng ở các
+
+mao mạch phổi sẽ làm thể tích khí ở các phế nang bị giảm xuống, sự trao đổi ôxy ở phổi sẽ kém đi làm bệnh nhân khó thở. Đặc biệt khi áp lực mao mạch phổi tăng đến một mức nào đó sẽ phá vỡ hàng rào phế nang - mao mạch phổi và huyết tương sẽ có thể tràn vào các phế nang, gây ra hiện tượng phù phổi.
 
 ## 2. CHẨN ĐOÁN VÀ PHÂN ĐỘ
 

@@ -87,6 +87,7 @@
 - [ ] Trang 116 — chính tả: "oxy→ox" <!-- hash:78914c45b2031a82502722e337c56afe6abc96cb -->
 - [ ] Trang 117 — chính tả: "oxy→ox" <!-- hash:2293ee59e3b44408a12cf02f3072b8ba430d2f5a -->
 - [ ] Trang 118 — chính tả: "oxy→ox" <!-- hash:51056346109bcd6c46828176df0b2438be4b86c5 -->
+- [ ] Trang 119 — chính tả: "oxy→ox" <!-- hash:bd5d01f5b935494820183fb4488eeca18c4d27fe -->
 - [ ] Trang 120 — chính tả: "oxy→ox" <!-- hash:a54afe58da43f1d17a82f4e3f156944810322306 -->
 - [ ] Trang 121 — chính tả: "oxy→ox", "hematocrit", "tiffeneau" <!-- hash:1435fca9f5e9d402a57a82a13f1e9b13b56005f7 -->
 - [ ] Trang 122 — chính tả: "clavulanic", "cephalosporin", "quinolon→quillon", "corticoid→cricoid", "beclomethason", "becotide→betide", "budesonid", "inflammid→inflamed", "pulmicort" <!-- hash:cd3b69d1bedcd3a12c3d6652b1aef082ca440cd0 -->
@@ -116,6 +117,7 @@
 - [ ] Trang 155 — chính tả: "baryt→bart" <!-- hash:c1cff238cd576b03485e619b9b66a4ab8aea8b4a -->
 - [ ] Trang 156 — chính tả: "baryt→bart", "silic→silica" <!-- hash:c4dc2d33958cbba714712c1e9f74e69e209daddb -->
 - [ ] Trang 157 — chính tả: "oxy→ox", "furosemid", "corticoid→cricoid", "prostigmin", "rifampicin", "ethambutol", "cephalosporine", "aminoglycosid", "prednisolon" <!-- hash:516a5d0bb8ec718a27797908297bf204cf325ed0 -->
+- [ ] Trang 160 — chính tả: "carcinoid→carcinoma", "rottman→rotten", "benzopyrenes", "nitrosamines→nitrosamine", "silice→slice", "chloro→color", "hydrocarbure", "amiăng" <!-- hash:35d8a2ebad286b5cd5a288c8ece58de66bf7694b -->
 - [ ] Trang 161 — chính tả: "moutard→mustard", "lympho→lymph" <!-- hash:a27be186fe70bd237d6dcae55c04971593a6279c -->
 - [ ] Trang 163 — chính tả: "hormon→hormone", "natri→nature" <!-- hash:ca3d76f0bf4cd99b3c3e7e3a777989bb7bca0bce -->
 - [ ] Trang 164 — chính tả: "forr→for" <!-- hash:0fa2e69617a6a4dfe798f37560aa57f992ab0ae9 -->
@@ -210,6 +212,7 @@
 - [ ] Trang 320 — chính tả: "ôxy" <!-- hash:b6ae8e8d1599bcfc4ef0510af041469205729db7 -->
 - [ ] Trang 321 — chính tả: "ôxy" <!-- hash:6f7276a3b2d2cdeabb3305b1ee63425ea6fdec2d -->
 - [ ] Trang 322 — chính tả: "ôxy", "catecholamine", "bêta", "angiotensinogen", "angiotensin", "aldosteron→aldosterone" <!-- hash:11e6e84d20e9b17d0bf3dfcb57abf912c4f5f183 -->
+- [ ] Trang 323 — chính tả: "natri→nature", "arginin→arginine", "vasopressin", "angiotensin", "ôxy", "peptid→peptic", "bradykinin", "prostaglandin" <!-- hash:36e3b7e184ce2d5f28162cd865108dcae7eeb64b -->
 - [ ] Trang 324 — chính tả: "ôxy" <!-- hash:da32a2778b8b5820bf5c0d94b2732d4f84853b8c -->
 - [ ] Trang 329 — chính tả: "peptid→peptic" <!-- hash:607851c062c99f2d203f9288edf76e8c2a060faa -->
 - [ ] Trang 330 — chính tả: "peptid→peptic", "troponin→tropeolin" <!-- hash:b21a79776a45b46404c2a2a95e5a69e225438f37 -->
