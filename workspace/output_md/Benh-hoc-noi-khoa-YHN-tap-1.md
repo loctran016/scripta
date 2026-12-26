@@ -6224,6 +6224,31 @@ Dựa vào giá trị huyết áp đo được theo quy trình. Chẩn đoán TH
 | Phân độ huyết áp | HA tâm thu (mmHg) | | HA tâm trương (mmHg) |
 | Huyết áp tối ưu | < 120 | và | < 80 |
 
+Chương II. Tim mạch
+
+Dựa vào phân độ huyết áp, số lượng các yếu tố nguy cơ tim mạch (YTNCTM) và biến cố tim mạch để có chiến lược quản lý, theo dõi và điều trị lâu dài.
+
+**Bảng 2.6.** Thái độ và chiến lược điều trị THA (Chiến lược điều trị theo độ tăng huyết áp)
+
+| Bệnh cảnh | Huyết áp Bình thường | Tiền Tăng huyết áp | Tăng huyết áp Độ 1 | Tăng huyết áp Độ 2 | Tăng huyết áp Độ 3 |
+| --- | --- | --- | --- | --- | --- |
+| | Huyết áp tâm thu 120 - 129 mmHg và Huyết áp tâm trương 80 - 84 mmHg | Huyết áp tâm thu 130 - 139 mmHg và/hoặc Huyết áp tâm trương 85 - 89 mmHg | Huyết áp tâm thu 140 - 159 mmHg và/hoặc Huyết áp tâm trương 90 - 99 mmHg | Huyết áp tâm thu 160 - 179 mmHg và/hoặc Huyết áp tâm trương 100 - 109 mmHg | Huyết áp tâm thu $\ge 180\text{ mmHg}$ và/hoặc Huyết áp tâm trương $\ge 110\text{ mmHg}$ |
+| Không có yếu tố nguy cơ tim mạch nào | Theo dõi huyết  áp định  kỳ | Theo dõi huyết  áp định  kỳ | Tích cực thay  đổi lối  sống Kiểm soát YTNCTM  vài tháng <br> + <br> Dùng thuốc nếu  không kiểm  soát được  huyết áp | Tích cực thay  đổi lối  sống Kiểm soát YTNCTM  vài tuần <br> + <br> Dùng thuốc nếu  không kiểm  soát được  huyết áp | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay |
+| Có từ 1-2 yếu tố nguy  cơ tim  mạch (YTNCTM) | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ | Tích cực thay  đổi lối  sống Kiểm soát YTNCTM  vài tuần <br> + <br> Dùng thuốc nếu  không kiểm  soát được  huyết áp | Tích cực thay  đổi lối  sống Kiểm soát YTNCTM  vài tuần <br> + <br> Dùng thuốc nếu  không kiểm  soát được  huyết áp | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay |
+| Có $\ge 3$ YTNCTM  hoặc hội chứng  chuyển hóa  hoặc tổn thương  cơ quan đích | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Cân nhắc điều  trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Điều trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Điều trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay |
+| Có đái tháo  đường | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Điều trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Điều trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Điều trị thuốc | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay |
+| Đã có biến  cố hoặc bệnh tim  mạch hoặc có  bệnh thận mạn  tính | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay | Tích cực thay  đổi lối  sống Kiểm soát yếu  tố nguy cơ <br> + <br> Dùng thuốc ngay |
+
+**6. ĐIỀU TRỊ TĂNG HUYẾT ÁP**
+
+**6.1. Mục tiêu và nguyên tắc điều trị**
+
+– THA là bệnh mạn tính, thường huyết áp sẽ tăng dần dần theo tuổi, nên cần theo dõi đều, điều trị đúng và đủ hàng ngày, điều trị lâu dài và cần điều chỉnh liều định kỳ.
+
+– Mục tiêu điều trị là đạt “huyết áp mục tiêu” và giảm tối đa “nguy cơ tổn thương cơ quan đích” như tim, não, thận, mắt và động mạch ngoại vi nhằm ngăn ngừa các biến chứng lâu dài ở các cơ quan đích, trong đó quan trọng nhất là giảm tối đa “nguy cơ tim mạch tổng thể”, ưu tiên lựa chọn các phương thức điều trị có bằng chứng rõ giảm tối đa và lâu dài nguy cơ tim mạch tổng thể. Mục tiêu điều trị cần được cá thể hoá dựa vào lợi ích trước mắt, lợi ích lâu dài, các tác dụng phụ và đánh giá điều trị dài hạn trên cơ sở đánh giá toàn diện huyết áp, các yếu tố nguy cơ tim mạch, tổn thương cơ quan đích và các bệnh lý mạn tính kèm theo.
+
+– “Huyết áp mục tiêu” cần đạt là < 140/90mmHg và thấp hơn nữa nếu người bệnh vẫn dung nạp được. Huyết áp mục tiêu có thể thấp hơn 130/80 mmHg đối với những người có protein niệu, có đái tháo đường hoặc đã có tiền sử tai biến mạch não từ trước. Đối với người cao tuổi (đặc biệt > 80 tuổi), mức huyết áp mục tiêu có thể giữ ở mức
+
 150/90 mmHg. Tránh hạ huyết áp quá mức, tránh hạ huyết áp tâm trương < 60 mmHg ở người có bệnh mạch vành. Khi điều trị đã đạt huyết áp mục tiêu, cần tiếp tục duy trì phác đồ điều trị lâu dài kèm theo việc theo dõi chặt chẽ, định kỳ để điều chỉnh kịp thời.
 
 - Nên khởi trị huyết áp sớm, tích cực và nhanh chóng đạt huyết áp mục tiêu để giảm thiểu tổn thương cơ quan đích và hạn chế các biến cố tim mạch lâu dài. Tuy nhiên, không nên hạ huyết áp quá nhanh để tránh biến chứng thiếu máu cấp ở các cơ quan đích, trừ tình huống cấp cứu.
@@ -11538,6 +11563,38 @@ Triệu chứng tại phổi: nghèo nàn, có thể có tràn dịch màng ph�
 **Chụp cắt lớp vi tính đa dãy (MSCT) ĐM phổi**: là thăm dò cận lâm sàng quan trọng, có giá trị rất cao chẩn đoán tắc mạch phổi ở các ĐMP phân thùy và hạ phân thùy (độ nhạy, độ đặc hiệu trên 90%).
 
 **Chụp xạ hình thông khí-tưới máu phổi**: phát hiện sự bất tương hợp thông khí - tưới máu của vùng nhu mô phổi.
+
+Chụp ĐM phổi cản quang: tiêu chuẩn vàng trong chẩn đoán tắc mạch phổi, nhưng ngày càng ít được chỉ định vì có MSCT ĐM phổi.
+
+Xét nghiệm thrombophilia: bệnh nhân < 45 tuổi, huyết khối tĩnh mạch đoạn gần không có nguyên nhân cần được làm xét nghiệm đánh giá sự thiếu hụt protein C, S, antithrombin.
+
+#### 8.2.5. Chiến lược chẩn đoán tắc mạch phổi
+
+**Bảng 2.43.** Thang điểm Wells đánh giá khả năng lâm sàng bị thuyên tắc phổi
+
+| Triệu chứng và dấu hiệu | Điểm |
+| :--- | :---: |
+| Các triệu chứng và dấu hiệu lâm sàng của HKTMSCD | 3,0 |
+| Chẩn đoán khác ít có khả năng xảy ra hơn là chẩn đoán thuyên tắc phổi | 3,0 |
+| Nhịp tim trên 100 lần/phút | 1,5 |
+| Bất động hoặc phẫu thuật trong vòng 4 tuần trước | 1,5 |
+| Tiền sử HKTMSCD/thuyên tắc phổi | 1,5 |
+| Ho ra máu | 1,0 |
+| Bệnh ác tính (đang điều trị, đã điều trị trong vòng 6 tháng trước hoặc điều trị tạm thời) | 1,0 |
+
+| Khả năng lâm sàng cao | Khả năng trung bình | Khả năng thấp |
+| :---: | :---: | :---: |
+| $> 6$ | $2 - 6$ | $< 2$ |
+| Có khả năng TMP > 4 | \multicolumn{2}{c|}{Ít có khả năng TMP $\le 4$} |
+
+Thuyên tắc phổi là một cấp cứu tim mạch, tuy nhiên các dấu hiệu lâm sàng rất đa dạng và không đặc hiệu, có thể dẫn đến chẩn đoán và điều trị chậm trễ.
+
+Hiện nay, chụp MSCT động mạch phổi có vai trò quyết định trong chẩn đoán xác định tắc mạch phổi. Tuy nhiên, không phải cơ sở y tế nào cũng được trang bị máy chụp cắt lớp đa dãy, mặt khác, những bệnh nhân trong tình trạng nặng (tụt áp, sốc tim) cũng không thể thực hiện cấp cứu thăm dò này.
+
+Vì vậy, có thể căn cứ vào khả năng lâm sàng bị thuyên tắc phổi của bệnh nhân để đưa ra các quyết định chẩn đoán và điều trị kịp thời:
+
+- Bệnh nhân có khả năng lâm sàng bị tắc mạch phổi thấp hoặc trung bình, nếu xét nghiệm D - dimers âm tính, có thể loại trừ thuyên tắc phổi.
+- Bệnh nhân có khả năng lâm sàng bị thuyên tắc phổi cao, nếu kết quả siêu âm Doppler có huyết khối tĩnh mạch, có thể điều trị ngay mà không cần đợi chẩn đoán cuối cùng.
 
 - Bệnh nhân nghi ngờ thuyên tắc phổi, đang ở trong tình trạng tụt áp, sốc tim, nếu siêu âm Doppler tim có các dấu hiệu tăng gánh thất phải cấp, mà chưa thể làm MSCT động mạch phổi, có thể điều trị tiêu huyết khối ngay.
 

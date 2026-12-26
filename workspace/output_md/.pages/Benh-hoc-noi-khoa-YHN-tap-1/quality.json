@@ -1571,6 +1571,17 @@
       ],
       "checked_at": "2026-12-24T16:39:26+00:00"
     },
+    "119": {
+      "hash": "bd5d01f5b935494820183fb4488eeca18c4d27fe",
+      "len": 2200,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-25T15:49:02+00:00"
+    },
     "120": {
       "hash": "a54afe58da43f1d17a82f4e3f156944810322306",
       "len": 2053,
@@ -2065,6 +2076,24 @@
       "section": 0,
       "spell": [],
       "checked_at": "2026-12-24T17:32:52+00:00"
+    },
+    "160": {
+      "hash": "35d8a2ebad286b5cd5a288c8ece58de66bf7694b",
+      "len": 2058,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "carcinoid→carcinoma",
+        "rottman→rotten",
+        "benzopyrenes",
+        "nitrosamines→nitrosamine",
+        "silice→slice",
+        "chloro→color",
+        "hydrocarbure",
+        "amiăng"
+      ],
+      "checked_at": "2026-12-25T15:49:04+00:00"
     },
     "161": {
       "hash": "a27be186fe70bd237d6dcae55c04971593a6279c",
@@ -3808,6 +3837,15 @@
       "spell": [],
       "checked_at": "2026-12-24T17:33:34+00:00"
     },
+    "306": {
+      "hash": "bf87f50fe86cb78c152820cab9bed57e29186c5a",
+      "len": 2056,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-25T15:49:04+00:00"
+    },
     "307": {
       "hash": "2a54f92453e4736cfd6d60ff1e37c133ed6e3d2c",
       "len": 1578,
@@ -3973,6 +4011,24 @@
         "aldosteron→aldosterone"
       ],
       "checked_at": "2026-12-24T17:33:34+00:00"
+    },
+    "323": {
+      "hash": "36e3b7e184ce2d5f28162cd865108dcae7eeb64b",
+      "len": 2701,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "natri→nature",
+        "arginin→arginine",
+        "vasopressin",
+        "angiotensin",
+        "ôxy",
+        "peptid→peptic",
+        "bradykinin",
+        "prostaglandin"
+      ],
+      "checked_at": "2026-12-25T15:49:06+00:00"
     },
     "324": {
       "hash": "da32a2778b8b5820bf5c0d94b2732d4f84853b8c",
@@ -8792,61 +8848,27 @@
       ],
       "checked_at": "2026-12-24T18:59:38+00:00"
     },
-    "119": {
-      "hash": "bd5d01f5b935494820183fb4488eeca18c4d27fe",
-      "len": 2200,
-      "repeat": false,
-      "unclear": false,
-      "section": 0,
-      "spell": [
-        "oxy→ox"
-      ],
-      "checked_at": "2026-12-25T15:49:02+00:00"
-    },
-    "160": {
-      "hash": "35d8a2ebad286b5cd5a288c8ece58de66bf7694b",
-      "len": 2058,
-      "repeat": false,
-      "unclear": false,
-      "section": 0,
-      "spell": [
-        "carcinoid→carcinoma",
-        "rottman→rotten",
-        "benzopyrenes",
-        "nitrosamines→nitrosamine",
-        "silice→slice",
-        "chloro→color",
-        "hydrocarbure",
-        "amiăng"
-      ],
-      "checked_at": "2026-12-25T15:49:04+00:00"
-    },
-    "306": {
-      "hash": "bf87f50fe86cb78c152820cab9bed57e29186c5a",
-      "len": 2056,
+    "221": {
+      "hash": "c54cab7860f875e0c5d4dab4bdf333e825df4b68",
+      "len": 4322,
       "repeat": false,
       "unclear": false,
       "section": 0,
       "spell": [],
-      "checked_at": "2026-12-25T15:49:04+00:00"
+      "checked_at": "2026-12-26T14:58:01+00:00"
     },
-    "323": {
-      "hash": "36e3b7e184ce2d5f28162cd865108dcae7eeb64b",
-      "len": 2701,
+    "418": {
+      "hash": "503aad10e31cb77199144d389246831c88475eba",
+      "len": 1952,
       "repeat": false,
       "unclear": false,
       "section": 0,
       "spell": [
-        "natri→nature",
-        "arginin→arginine",
-        "vasopressin",
-        "angiotensin",
-        "ôxy",
-        "peptid→peptic",
-        "bradykinin",
-        "prostaglandin"
+        "thrombophilia",
+        "antithrombin",
+        "multicolumn"
       ],
-      "checked_at": "2026-12-25T15:49:06+00:00"
+      "checked_at": "2026-12-26T14:58:03+00:00"
     }
   }
 }

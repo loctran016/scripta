@@ -271,6 +271,7 @@
 - [ ] Trang 411 — chính tả: "hormon→hormone", "oestrogen→estrogen" <!-- hash:d7e6bcb114fd7d755ade4e698d9eaea192de081a -->
 - [ ] Trang 412 — chính tả: "antithrombin", "homocystein", "phlegmasia→phlegmatic", "dolens→dozens", "caerulea→cerulean" <!-- hash:2f62177940ee42040a5944ded5132b30f13f4a95 -->
 - [ ] Trang 416 — chính tả: "antithrombin", "homocystein" <!-- hash:2156d31d07e34617836049f99c4075ec82f6a0e5 -->
+- [ ] Trang 418 — chính tả: "thrombophilia", "antithrombin", "multicolumn" <!-- hash:503aad10e31cb77199144d389246831c88475eba -->
 - [ ] Trang 419 — chính tả: "dalteparin", "enoxaparin" <!-- hash:33ebe34eef2aeb7ca0b06c36852d29e54af4f8cb -->
 - [ ] Trang 420 — chính tả: "sintrom→sitcom", "previscan→prevision", "rivaroxaban", "apixaban", "thrombine→thrombins", "dabigatran" <!-- hash:d76a141fdf0a84cfb8fa4858e36580d317a44227 -->
 - [ ] Trang 421 — chính tả: "apixaban", "rivaroxaban", "dabigatran", "wafarin→warfarin", "dalteparin", "enoxaparin" <!-- hash:b392638d445252be2819f646bdadab735662a7fa -->
