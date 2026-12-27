@@ -2773,6 +2773,15 @@
       "spell": [],
       "checked_at": "2026-12-24T17:33:02+00:00"
     },
+    "221": {
+      "hash": "c54cab7860f875e0c5d4dab4bdf333e825df4b68",
+      "len": 4322,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-26T14:58:01+00:00"
+    },
     "222": {
       "hash": "e95fd4bcf85f35fb21abf206f4e928e512098eb5",
       "len": 2517,
@@ -5200,6 +5209,19 @@
       "section": 0,
       "spell": [],
       "checked_at": "2026-12-24T18:58:48+00:00"
+    },
+    "418": {
+      "hash": "503aad10e31cb77199144d389246831c88475eba",
+      "len": 1952,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "thrombophilia",
+        "antithrombin",
+        "multicolumn"
+      ],
+      "checked_at": "2026-12-26T14:58:03+00:00"
     },
     "419": {
       "hash": "33ebe34eef2aeb7ca0b06c36852d29e54af4f8cb",
@@ -8848,27 +8870,14 @@
       ],
       "checked_at": "2026-12-24T18:59:38+00:00"
     },
-    "221": {
-      "hash": "c54cab7860f875e0c5d4dab4bdf333e825df4b68",
-      "len": 4322,
+    "220": {
+      "hash": "eee898ac509efae26efaf10d83199c71c7d89d97",
+      "len": 1771,
       "repeat": false,
       "unclear": false,
       "section": 0,
       "spell": [],
-      "checked_at": "2026-12-26T14:58:01+00:00"
-    },
-    "418": {
-      "hash": "503aad10e31cb77199144d389246831c88475eba",
-      "len": 1952,
-      "repeat": false,
-      "unclear": false,
-      "section": 0,
-      "spell": [
-        "thrombophilia",
-        "antithrombin",
-        "multicolumn"
-      ],
-      "checked_at": "2026-12-26T14:58:03+00:00"
+      "checked_at": "2026-12-27T15:25:29+00:00"
     }
   }
 }
