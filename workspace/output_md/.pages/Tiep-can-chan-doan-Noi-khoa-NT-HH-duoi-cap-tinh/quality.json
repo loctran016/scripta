@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "settings_key": "6eb51f177da40b5c0fde8c29ef51a890642c5caacbabb222149b288d1df2bd6e",
+  "pages": {
+    "1": {
+      "hash": "362bfcdf6003d6718be6d70499f08da892c4dc8b",
+      "len": 1172,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-30T10:41:37+00:00"
+    },
+    "2": {
+      "hash": "7e4c3ecbe2c1854c5337cc04c806516be12930c3",
+      "len": 2401,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-30T10:41:37+00:00"
+    },
+    "3": {
+      "hash": "c95b5e82887ecd52a7e7207834e7d488997c6dba",
+      "len": 3144,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "pneumoniae→pneumonia",
+        "vaccin→vaccine",
+        "coronavirus"
+      ],
+      "checked_at": "2026-12-30T10:41:37+00:00"
+    },
+    "4": {
+      "hash": "1d89448d68b2d2bb4bad9a9453728db4e22ec3aa",
+      "len": 1650,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "bronchophony"
+      ],
+      "checked_at": "2026-12-30T10:41:38+00:00"
+    },
+    "5": {
+      "hash": "1a2f1b877d4494dca4ae298dec29ca11094bd83e",
+      "len": 1738,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-30T10:41:38+00:00"
+    },
+    "6": {
+      "hash": "e62fc8775111b7e462f085dd8bf66c3f5ab9292e",
+      "len": 1881,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [],
+      "checked_at": "2026-12-30T10:41:38+00:00"
+    },
+    "7": {
+      "hash": "0af84dc31c3275038236e7cb7491f0ec9067590a",
+      "len": 2509,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "lympho→lymph",
+        "transaminase",
+        "bilirubin",
+        "phosphat→phosphate",
+        "natri→nature",
+        "procalcitonin",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-30T10:41:39+00:00"
+    },
+    "8": {
+      "hash": "fa11208e6984d8f94d1a70b35c119fbdfa4fa419",
+      "len": 2217,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "pneumoniae→pneumonia",
+        "serotype→cerotype"
+      ],
+      "checked_at": "2026-12-30T10:41:39+00:00"
+    },
+    "9": {
+      "hash": "d1e8c9e2ebac64f096ad540206a59dfb5862b301",
+      "len": 2323,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "mm³"
+      ],
+      "checked_at": "2026-12-30T10:41:39+00:00"
+    },
+    "10": {
+      "hash": "b8de70186bdb7cb74c3800d2adb60431983facd8",
+      "len": 1967,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "hemolytic→hemolysin"
+      ],
+      "checked_at": "2026-12-30T10:41:40+00:00"
+    },
+    "11": {
+      "hash": "b6091d019c80b1786984b885b547922b68360bc4",
+      "len": 2029,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "mmol→mom"
+      ],
+      "checked_at": "2026-12-30T10:41:40+00:00"
+    },
+    "12": {
+      "hash": "0c4a924ef423c889e4ddf7c32c573a5070c97efb",
+      "len": 904,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "mmol→mom",
+        "hct→hit"
+      ],
+      "checked_at": "2026-12-30T10:41:40+00:00"
+    },
+    "13": {
+      "hash": "515b2d2f4cd6ca2424130c577ea30ba6a7cdd3d4",
+      "len": 1314,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "mm³"
+      ],
+      "checked_at": "2026-12-30T10:41:40+00:00"
+    },
+    "14": {
+      "hash": "1f2a08ce7d43148c85e00da924f000b623333289",
+      "len": 1815,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-30T10:41:40+00:00"
+    },
+    "15": {
+      "hash": "a4da9bf4c1a02746a3309e2da4ce0dd20d314489",
+      "len": 2415,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "pneumoniae→pneumonia",
+        "haemophilus→haemophilia",
+        "influenzae→influenza",
+        "moraxella",
+        "catarrhalis→catarrhal",
+        "legionella",
+        "spp→spy",
+        "syncytial→syncytium",
+        "mycoplasma",
+        "coronaviruses"
+      ],
+      "checked_at": "2026-12-30T10:41:43+00:00"
+    },
+    "16": {
+      "hash": "0cbb152b955be3081154362b8df4decad1d758b0",
+      "len": 2299,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "coxiella",
+        "burnetii→burnett",
+        "bacteroides→bacteroids",
+        "spp→spy",
+        "fusobacterium",
+        "peptococcus",
+        "peptostreptococcus",
+        "pneumoniae→pneumonia",
+        "influenzae→influenza",
+        "aeruginosa",
+        "catarrhalis→catarrhal",
+        "capsulatum→capsulated",
+        "cepacia"
+      ],
+      "checked_at": "2026-12-30T10:41:46+00:00"
+    },
+    "17": {
+      "hash": "7686cae5bb8d5ce9fb1f95d813d430af49912d7e",
+      "len": 2158,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "oxy→ox",
+        "influenzae→influenza",
+        "aeruginosa"
+      ],
+      "checked_at": "2026-12-30T10:41:46+00:00"
+    },
+    "18": {
+      "hash": "6f6d9ea4801fea51ec2aabf820c3a0eb972a999e",
+      "len": 1140,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "haemophilus→haemophilia",
+        "influenzae→influenza",
+        "pneumoniae→pneumonia",
+        "pseudomonas",
+        "aeruginosa"
+      ],
+      "checked_at": "2026-12-30T10:41:47+00:00"
+    },
+    "19": {
+      "hash": "e4c948646edd1863db63271d7dd8165ab778d325",
+      "len": 1207,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "haemophilus→haemophilia",
+        "influenzae→influenza",
+        "legionella",
+        "pneumophila",
+        "pneumocystis",
+        "jiroverci",
+        "catarrhalis→catarrhal",
+        "mmol→mom"
+      ],
+      "checked_at": "2026-12-30T10:41:48+00:00"
+    },
+    "20": {
+      "hash": "9794d6cfa16fd5bfc14b2f2af3e0272c4e1bb296",
+      "len": 1415,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "corticoid→cricoid",
+        "oxy→ox"
+      ],
+      "checked_at": "2026-12-30T10:41:48+00:00"
+    },
+    "21": {
+      "hash": "2292ecd0210db08dcc0ea2dc1b3b482a962ed1b5",
+      "len": 1965,
+      "repeat": false,
+      "unclear": false,
+      "section": 0,
+      "spell": [
+        "antoni→antonio",
+        "acquyred→acquired",
+        "clin→coin",
+        "feldman→headman",
+        "actiologies→angiologies",
+        "schluger→scaliger",
+        "koppaka",
+        "woodhead→wooded"
+      ],
+      "checked_at": "2026-12-30T10:41:49+00:00"
+    }
+  }
+}
