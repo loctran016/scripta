@@ -170,13 +170,17 @@ def test_continue_prompt_accepts_yes_and_no(monkeypatch, tmp_path, answer, expec
     monkeypatch.setattr(pipeline, "_resume_batch", lambda *args: _resume_outcome())
     monkeypatch.setattr(pipeline, "_can_prompt_continue", lambda: True)
     prompts = []
-    monkeypatch.setattr("builtins.input", lambda prompt="": prompts.append(prompt) or answer)
+    monkeypatch.setattr(
+        pipeline.questionary, "confirm",
+        lambda prompt, **kwargs: prompts.append((prompt, kwargs)) or
+        SimpleNamespace(ask=lambda: expected),
+    )
 
     assert pipeline._sync_pending_batches(
         SimpleNamespace(yes=False), _settings(), can_continue=True,
         out_root=tmp_path / "workspace" / "ket_qua" / "giai_de") is expected
-    assert prompts == ["Đề: a.PDF | Sách: không rõ | Process: đã đồng bộ hết batch. "
-                       "Bạn có muốn tiếp tục xử lý các đề đã chọn [Y/n]: "]
+    assert prompts == [("Đề: a.PDF | Sách: không rõ | Tiến trình: đã đồng bộ hết batch. "
+                        "Bạn có muốn tiếp tục xử lý các đề đã chọn?", {"default": True})]
 
 
 def test_batch_report_keeps_successes_and_errors(tmp_path, monkeypatch):

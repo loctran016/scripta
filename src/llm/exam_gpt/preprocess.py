@@ -20,6 +20,9 @@ from pathlib import Path
 from typing import Any, Optional
 
 import pymupdf as fitz
+import questionary
+from rich.panel import Panel
+from rich.text import Text
 from src.core import common, ui
 from src.core.ai_client import classify_gemini_error, extract_clean_json, parse_list
 from src.core.pdf_utils import PDFError, inspect_pdf, open_pdf, split_pdf_chunks
@@ -1065,15 +1068,86 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
 
 _MANUAL_REVIEW_VERSION = 1
 _MANUAL_REVIEW_FILE = "manual_review.json"
-_MANUAL_REVIEW_HELP = (
-    "Kiểm tra/sửa từng câu: giữ nguyên id; sửa q_num, stem, options (mỗi phần tử dạng 'A. nội dung'), "
-    "raw_key (A-D hoặc null), hint_group (1-6 hoặc null). Lưu rồi thoát để tiếp tục."
-)
+_RAW_RESULT_FILE = "raw_result.json"
+_MANUAL_REVIEW_HELP = {
+    "muc_dich": "Sửa lỗi OCR bằng cách đối chiếu PDF gốc. TUYỆT ĐỐI không bịa dữ liệu.",
+    "nguyen_tac": [
+        "Giữ nguyên id, không thêm/xoá phần tử trong 'questions'",
+        "Không bịa: nếu không đọc được từ PDF → để placeholder, KHÔNG đoán",
+        "Nếu không chắc raw_key → null",
+        "Nếu không chắc hint_group → giữ nguyên giá trị hiện tại",
+        "Chỉ sửa các field: q_num, stem, options, raw_key, hint_group, student_note",
+        "Chỉ sửa 'questions'. KHÔNG sửa 'meta', '_internal', 'fingerprint'",
+    ],
+    "loi_thuong_gap": [
+        {"loai": "dinh_chu", "vi_du": "'vềchu chuyển' → 'về chu chuyển'",
+         "cach_sua": "Chèn khoảng trắng giữa 2 từ bị dính"},
+        {"loai": "lech_dong_vao_stem", "vi_du": "stem chứa 'Thời gian diễn ra kéo dài (10 năm)' vốn là option A",
+         "cach_sua": "Tách về đúng option, đối chiếu PDF để xác định"},
+        {"loai": "option_trong", "vi_du": "'C.' không có nội dung",
+         "cach_sua": "Điền từ PDF; nếu PDF cũng trống → giữ 'C. [không đọc được]'"},
+        {"loai": "option_trung", "vi_du": "2 option cùng nội dung",
+         "cach_sua": "GIỮ nguyên cả 2 (không tự xoá), để người dùng quyết định"},
+        {"loai": "so_sai_ocr", "vi_du": "'25 tuổi' → '2 tuổi' do OCR",
+         "cach_sua": "Đối chiếu PDF, sửa lại đúng"},
+        {"loai": "ky_tu_nham", "vi_du": "l↔1, O↔0, rn↔m, dấu tiếng Việt sai/thiếu",
+         "cach_sua": "Đối chiếu PDF"},
+        {"loai": "noi_dung_cau_khac_lan_vao", "vi_du": "stem bị nối thêm nội dung của câu kế tiếp",
+         "cach_sua": "Cắt bỏ phần không thuộc câu này"},
+    ],
+    "quy_tac_field": {
+        "id": "string. KHÔNG đổi. Dùng để map kết quả chấm sau này.",
+        "q_num": "string số nguyên ≥ 1, KHÔNG được null. Nếu không xác định → giữ giá trị hiện tại.",
+        "stem": "string tiếng Việt có dấu. Không chứa prefix A/B/C/D. Không chứa nội dung option.",
+        "options": "array[string]. Mỗi phần tử đúng 'A. nội dung' (chữ in hoa + '. ' + nội dung). "
+                   "Thứ tự A→D. Loại bỏ khoảng trắng thừa.",
+        "raw_key": "'A'|'B'|'C'|'D' hoặc null (đề không công bố đáp án). "
+                   "Chỉ 1 ký tự in hoa đơn lẻ, không dấu chấm.",
+        "hint_group": "int 1..6 hoặc null. Không tự bịa nhóm nếu đề không có.",
+        "student_note": "string, có thể rỗng",
+    },
+    "quy_trinh": [
+        "Đọc toàn bộ 'questions' và PDF",
+        "Sửa từng câu theo 'loi_thuong_gap' + 'quy_tac_field'",
+        "Tự kiểm 5 điều trước khi trả: id unique; q_num ≥ 1 và là số; options đúng prefix A-D; "
+        "raw_key ∈ {A,B,C,D,null}; hint_group ∈ {1..6,null}",
+        "Trả lại JSON, KHÔNG kèm giải thích ngoài JSON",
+    ],
+    "vi_du_dung": {
+        "id": "Q1_1",
+        "q_num": "1",
+        "stem": "Nội dung câu hỏi đã được đối chiếu với PDF gốc",
+        "options": [
+            "A. [nội dung phương án A đã đối chiếu]",
+            "B. [nội dung phương án B đã đối chiếu]",
+            "C. [nội dung phương án C đã đối chiếu]",
+            "D. [nội dung phương án D đã đối chiếu]",
+        ],
+        "raw_key": None,
+        "hint_group": None,
+        "student_note": "",
+    },
+    "vi_du_sai": [
+        "options: ['Ảnh hưởng...', ...] → thiếu prefix 'A. '",
+        "options: ['A. A. ...'] → lặp prefix",
+        "raw_key: 'A.' → có dấu chấm, không hợp lệ",
+        "stem chứa 'Thời gian diễn ra kéo dài (10 năm)' → nội dung option lẫn vào stem",
+    ],
+}
+
+_INTERNAL_DEFAULTS = {
+    "has_image": False,
+    "image_path": None,
+    "bucket": "direct_recall",
+    "page_idx": 0,
+    "start_page_idx": 0,
+    "end_page_idx": 0,
+    "page_has_img": False,
+}
 
 
-def _manual_cache_path(pdf_path: Path, source_hash: str) -> Path:
-  return (common.ROOT_DIR / ".cache" / "exam_gpt" / common.make_file_key(pdf_path)
-          / source_hash / _MANUAL_REVIEW_FILE)
+def _manual_cache_path(pdf_path: Path, source_hash: str | None = None) -> Path:
+  return common.ROOT_DIR / ".cache" / "exam_gpt" / common.make_file_key(pdf_path) / _MANUAL_REVIEW_FILE
 
 
 def _manual_fingerprint(questions: list[QuestionItem], source_hash: str) -> str:
@@ -1087,13 +1161,285 @@ def _manual_row(q: QuestionItem) -> dict[str, Any]:
           "raw_key": q.raw_key, "hint_group": q.hint_group, "student_note": q.student_note}
 
 
-def _write_manual_file(path: Path, fingerprint: str, questions: list[QuestionItem]) -> None:
-  previous = path.read_bytes() if path.is_file() else None
-  write_json(path, {"_huong_dan": _MANUAL_REVIEW_HELP, "fingerprint": fingerprint,
-                    "questions": [_manual_row(q) for q in questions]},
-             reason="lưu câu hỏi để kiểm tra tay")
-  if previous is not None and previous != path.read_bytes():
-    path.with_name(path.name + ".bak").write_bytes(previous)
+def _manual_internal(q: QuestionItem) -> dict[str, Any]:
+  return {name: getattr(q, name) for name in _INTERNAL_DEFAULTS}
+
+
+def _utc_now() -> str:
+  return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _write_manual_file(path: Path, fingerprint: str, questions: list[QuestionItem], *,
+                       source_hash: str = "", model_used: str = DEFAULT_REVIEW_MODEL,
+                       created_at: str | None = None) -> None:
+  now = _utc_now()
+  rows = [_manual_row(q) for q in questions]
+  write_json(path, {
+      "_huong_dan": _MANUAL_REVIEW_HELP,
+      "meta": {
+          "created_at": created_at or now,
+          "last_updated_at": now,
+          "source_hash": source_hash,
+          "question_count": len(rows),
+          "model_used": model_used,
+      },
+      "questions": rows,
+      "_internal": {q.id: _manual_internal(q) for q in questions},
+      "fingerprint": fingerprint,
+  }, reason="lưu câu hỏi để kiểm tra thủ công")
+
+
+def _write_raw_result(path: Path, questions: list[QuestionItem], source_hash: str,
+                      model: str) -> None:
+  write_json(path, {
+      "_note": "File này là SNAPSHOT kết quả pipeline (AI review). CHỈ DÙNG ĐỂ SO SÁNH. "
+               "Không được đọc/sửa bởi pipeline. Muốn chỉnh sửa, hãy sửa manual_review.json.",
+      "meta": {
+          "generated_at": _utc_now(),
+          "source_hash": source_hash,
+          "model": model,
+          "question_count": len(questions),
+      },
+      "questions": [_manual_row(q) for q in questions],
+  }, reason="lưu snapshot kết quả rà soát để so sánh")
+
+
+def _manual_rows_errors(questions: list[QuestionItem],
+                        rows: Any, *, check_missing: bool = True) -> list[str]:
+  errors: list[str] = []
+  if not isinstance(rows, list):
+    return ["questions: phải là danh sách"]
+  by_id = {q.id: q for q in questions}
+  seen: set[str] = set()
+  for index, row in enumerate(rows, start=1):
+    if not isinstance(row, dict):
+      errors.append(f"mục {index}: phải là object JSON")
+      continue
+    qid = row.get("id")
+    if not isinstance(qid, str) or qid not in by_id:
+      errors.append(f"mục {index}, id: không khớp câu hỏi nào ({qid!r})")
+      continue
+    if qid in seen:
+      errors.append(f"{qid}, id: bị lặp")
+      continue
+    seen.add(qid)
+    original = by_id[qid]
+    for name in ("q_num", "stem", "options", "raw_key", "hint_group", "student_note"):
+      if name not in row:
+        errors.append(f"{qid}, {name}: thiếu field bắt buộc")
+    q_num = row.get("q_num")
+    if not isinstance(q_num, str) or not q_num.isdigit() or int(q_num) < 1:
+      errors.append(f"{qid}, q_num: phải là chuỗi số nguyên từ 1 trở lên")
+    stem = row.get("stem")
+    if not isinstance(stem, str) or not stem.strip():
+      errors.append(f"{qid}, stem: không được để trống")
+    options = row.get("options")
+    if not isinstance(options, list) or (not options and not original.has_image):
+      errors.append(f"{qid}, options: phải là danh sách không rỗng")
+    elif len(options) > 4:
+      errors.append(f"{qid}, options: tối đa 4 phương án A-D")
+    elif isinstance(options, list):
+      for opt_index, option in enumerate(options):
+        expected = chr(ord("A") + opt_index)
+        if not isinstance(option, str) or not re.match(rf"^{expected}\.\s+\S", option):
+          errors.append(f"{qid}, options[{opt_index}]: phải bắt đầu bằng '{expected}. ' và có nội dung")
+    raw_key = row.get("raw_key")
+    if raw_key is not None and (not isinstance(raw_key, str) or raw_key not in {"A", "B", "C", "D"}):
+      errors.append(f"{qid}, raw_key: phải là A-D hoặc null (nhận {raw_key!r})")
+    hint_group = row.get("hint_group")
+    if hint_group is not None and (type(hint_group) is not int or hint_group not in range(1, 7)):
+      errors.append(f"{qid}, hint_group: phải là số nguyên 1-6 hoặc null")
+    if not isinstance(row.get("student_note"), str):
+      errors.append(f"{qid}, student_note: phải là chuỗi")
+  if check_missing:
+    for q in questions:
+      if q.id not in seen:
+        errors.append(f"{q.id}, id: thiếu câu hỏi trong questions")
+  return errors
+
+
+def _manual_payload_errors(payload: Any) -> list[str]:
+  if not isinstance(payload, dict):
+    return ["tệp: nội dung gốc phải là object JSON"]
+  errors: list[str] = []
+  if not isinstance(payload.get("_huong_dan"), dict):
+    errors.append("_huong_dan: phải là object hướng dẫn mới")
+  if not isinstance(payload.get("meta"), dict):
+    errors.append("meta: phải là object")
+  else:
+    meta = payload["meta"]
+    for name in ("created_at", "last_updated_at", "source_hash", "model_used"):
+      if not isinstance(meta.get(name), str):
+        errors.append(f"meta.{name}: phải là chuỗi")
+    if type(meta.get("question_count")) is not int or meta["question_count"] < 0:
+      errors.append("meta.question_count: phải là số nguyên không âm")
+    elif isinstance(payload.get("questions"), list) and meta["question_count"] != len(payload["questions"]):
+      errors.append("meta.question_count: không khớp số phần tử trong questions")
+  if not isinstance(payload.get("fingerprint"), str) or not payload["fingerprint"]:
+    errors.append("fingerprint: phải là chuỗi không rỗng")
+  if not isinstance(payload.get("questions"), list):
+    errors.append("questions: phải là danh sách")
+    return errors
+  if not payload["questions"]:
+    errors.append("questions: danh sách không được rỗng")
+  internal = payload.get("_internal", {})
+  if not isinstance(internal, dict):
+    errors.append("_internal: phải là object; xoá field lỗi hoặc tạo lại file")
+    internal = {}
+  if "_internal" not in payload:
+    errors.append("_internal: thiếu; các câu sẽ dùng metadata mặc định")
+  seen: set[str] = set()
+  for index, row in enumerate(payload["questions"], start=1):
+    if not isinstance(row, dict):
+      errors.append(f"mục {index}: phải là object JSON")
+      continue
+    qid = row.get("id")
+    if not isinstance(qid, str) or not qid:
+      errors.append(f"mục {index}, id: phải là chuỗi không rỗng")
+      continue
+    if qid in seen:
+      errors.append(f"{qid}, id: bị lặp")
+    seen.add(qid)
+    item_internal = internal.get(qid, {})
+    if qid in internal and not isinstance(item_internal, dict):
+      errors.append(f"{qid}, _internal: phải là object")
+    elif isinstance(item_internal, dict):
+      for name, value in item_internal.items():
+        if name not in _INTERNAL_DEFAULTS:
+          continue
+        if name in {"has_image", "page_has_img"}:
+          valid = type(value) is bool
+        elif name == "image_path":
+          valid = value is None or isinstance(value, str)
+        elif name == "bucket":
+          valid = isinstance(value, str) and bool(value.strip())
+        else:
+          valid = type(value) is int and value >= 0
+        if not valid:
+          errors.append(f"{qid}, _internal.{name}: giá trị không hợp lệ ({value!r})")
+  rows = payload["questions"]
+  valid_rows = [row for row in rows if isinstance(row, dict) and isinstance(row.get("id"), str)]
+  for row in valid_rows:
+    qid = row["id"]
+    item_internal = internal.get(qid) if isinstance(internal.get(qid), dict) else {}
+    has_image = item_internal.get("has_image", False) is True
+    errors.extend(_manual_rows_errors(
+        [replace(_manual_base(row, item_internal), has_image=has_image)], [row],
+        check_missing=False))
+  return errors
+
+
+def _manual_base(row: dict[str, Any], internal: dict[str, Any]) -> QuestionItem:
+  values = dict(_INTERNAL_DEFAULTS)
+  for key, value in internal.items():
+    if key in values:
+      values[key] = value
+  return QuestionItem(
+      id=str(row.get("id", "")),
+      q_num=row.get("q_num") if isinstance(row.get("q_num"), str) else "",
+      stem=row.get("stem") if isinstance(row.get("stem"), str) else "",
+      options=row.get("options") if isinstance(row.get("options"), list) else [],
+      raw_key=row.get("raw_key"),
+      hint_group=row.get("hint_group"),
+      student_note=row.get("student_note") if isinstance(row.get("student_note"), str) else "",
+      **values,
+  )
+
+
+def _manual_payload_questions(payload: dict[str, Any]) -> list[QuestionItem]:
+  internal = payload.get("_internal")
+  internal = internal if isinstance(internal, dict) else {}
+  result: list[QuestionItem] = []
+  for row in payload["questions"]:
+    qid = row["id"]
+    saved = internal.get(qid)
+    if not isinstance(saved, dict):
+      ui.console.print(f"[yellow]Cảnh báo:[/] {qid}, _internal: thiếu metadata; dùng giá trị mặc định.")
+      saved = {}
+    values = dict(_INTERNAL_DEFAULTS)
+    for key, value in saved.items():
+      if key in values:
+        values[key] = value
+    for name, default in _INTERNAL_DEFAULTS.items():
+      if name not in saved:
+        ui.console.print(f"[yellow]Cảnh báo:[/] {qid}, _internal.{name} thiếu; dùng {default!r}.")
+    result.append(QuestionItem(
+        id=row["id"], q_num=row["q_num"], stem=row["stem"], options=row["options"],
+        raw_key=row["raw_key"], hint_group=row["hint_group"], student_note=row["student_note"],
+        **values, reviewed=True,
+    ))
+  return result
+
+
+def _read_manual_payload(path: Path) -> dict[str, Any]:
+  try:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+  except (OSError, json.JSONDecodeError) as exc:
+    raise ValueError([f"tệp: không đọc được JSON ({exc})"]) from exc
+  errors = _manual_payload_errors(payload)
+  # Missing internal fields are recoverable, and intentionally use safe defaults.
+  errors = [error for error in errors if not error.endswith("_internal: thiếu; các câu sẽ dùng metadata mặc định")]
+  if errors:
+    raise ValueError(errors)
+  return payload
+
+
+def _print_manual_errors(errors: list[str], *, invalid_old: bool = False) -> None:
+  title = "File manual_review.json cũ bị lỗi" if invalid_old else "Cần sửa manual_review.json"
+  shown = errors[:10]
+  lines = ["Không thể dùng lại file:"]
+  lines.extend(f"  • {error}" for error in shown)
+  if len(errors) > 10:
+    lines.append(f"  … và {len(errors) - 10} lỗi khác")
+  lines.append("")
+  lines.append("Cần tạo mới hoặc sửa các trường được nêu để tiếp tục.")
+  ui.console.print(Panel(Text("\n".join(lines)), title=title, border_style="red"))
+
+
+def _manual_overview(path: Path, payload: dict[str, Any]) -> None:
+  meta = payload.get("meta", {})
+  timestamp = meta.get("last_updated_at") or meta.get("created_at") or ""
+  try:
+    parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    display_time = parsed.astimezone().strftime("%d/%m/%y %H:%M")
+  except (ValueError, AttributeError):
+    display_time = "không rõ"
+  lines = [
+      f"File cũ tồn tại:\n  {path}",
+      f"Sửa lần cuối: {display_time}",
+      f"Số câu: {meta.get('question_count', len(payload.get('questions', [])))}",
+      "",
+      "manual_review.json chứa câu hỏi đã trích xuất và kiểm tra thủ công.",
+      "Có thể dùng lại để bỏ qua OCR (nhận dạng chữ từ ảnh) và AI review (rà soát tự động).",
+  ]
+  ui.console.print(Panel(Text("\n".join(lines)), title="Kiểm tra thủ công", border_style="cyan"))
+
+
+def _manual_questionary_confirm(message: str, default: bool = True) -> bool:
+  answer = questionary.confirm(message, default=default).ask()
+  if answer is None:
+    raise ValueError("Đã huỷ thao tác kiểm tra thủ công.")
+  return bool(answer)
+
+
+def _backup_manual_file(path: Path) -> Path:
+  timestamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+  backup = path.with_name(f"manual_review.before.{timestamp}.json")
+  suffix = 1
+  while backup.exists():
+    backup = path.with_name(f"manual_review.before.{timestamp}-{suffix:02d}.json")
+    suffix += 1
+  os.replace(path, backup)
+  ui.console.print(f"backup: {backup}")
+  return backup
+
+
+def _reuse_manual_file(path: Path) -> list[QuestionItem]:
+  payload = _read_manual_payload(path)
+  questions = _manual_payload_questions(payload)
+  mark_duplicate_options(questions)
+  ui.console.print(f"Đã dùng lại {len(questions)} câu hỏi từ {path}. Bỏ qua OCR và AI review.")
+  return questions
 
 
 def _read_manual_rows(path: Path) -> list[dict[str, Any]]:
@@ -1107,54 +1453,32 @@ def _read_manual_rows(path: Path) -> list[dict[str, Any]]:
 def _apply_manual_rows(questions: list[QuestionItem],
                        rows: list[dict[str, Any]]) -> list[QuestionItem]:
   by_id = {q.id: q for q in questions}
+  errors = _manual_rows_errors(questions, rows)
+  if errors:
+    raise ValueError("; ".join(errors))
   edited: dict[str, QuestionItem] = {}
-  for index, row in enumerate(rows, start=1):
-    if not isinstance(row, dict):
-      raise ValueError(f"mục {index} không phải object JSON")
+  for row in rows:
     qid = row.get("id")
-    if not isinstance(qid, str) or qid not in by_id:
-      raise ValueError(f"mục {index} có id lạ: {qid!r}")
-    if qid in edited:
-      raise ValueError(f"id {qid} bị lặp")
     original = by_id[qid]
     stem = row.get("stem")
-    if not isinstance(stem, str) or not stem.strip():
-      raise ValueError(f"{qid}: stem rỗng")
     options = row.get("options")
-    if not isinstance(options, list) or (not options and not original.has_image):
-      raise ValueError(f"{qid}: options phải là danh sách không rỗng")
-    for option in options:
-      if not isinstance(option, str) or not re.match(r"^\s*[A-D]\s*[.)]\s*\S", option, re.I):
-        raise ValueError(f"{qid}: phương án không đúng dạng 'A. nội dung': {option!r}")
     raw_key = row.get("raw_key")
-    if raw_key is not None:
-      if not isinstance(raw_key, str) or raw_key.strip().upper()[:1] not in {"A", "B", "C", "D"}:
-        raise ValueError(f"{qid}: raw_key phải là A-D hoặc null")
-      raw_key = raw_key.strip().upper()[:1]
     hint_group = row.get("hint_group")
-    if hint_group is not None and (type(hint_group) is not int or hint_group not in range(1, 7)):
-      raise ValueError(f"{qid}: hint_group phải là 1-6 hoặc null")
-    student_note = row.get("student_note", original.student_note)
-    if not isinstance(student_note, str):
-      raise ValueError(f"{qid}: student_note phải là chuỗi")
-    q_num = row.get("q_num", original.q_num)
-    if not isinstance(q_num, str) or not q_num.strip():
-      q_num = original.q_num
+    student_note = row.get("student_note")
+    q_num = row.get("q_num")
     edited[qid] = replace(
         original, q_num=_normalize_nfc(q_num).strip(),
         stem=_normalize_nfc(stem).strip(),
         options=[_normalize_nfc(option).strip() for option in options], raw_key=raw_key,
         student_note=_normalize_nfc(student_note), hint_group=hint_group,
         colored_fragments=[], colored_opt_idx=[], reviewed=True)
-  missing = [q.id for q in questions if q.id not in edited]
-  if missing:
-    raise ValueError(f"thiếu câu: {', '.join(missing[:5])}{'…' if len(missing) > 5 else ''}")
   return [edited[q.id] for q in questions]
 
 
 def open_manual_review(file_path: str | Path) -> bool:
   path = Path(file_path)
-  builtins.print(f"[Kiểm tra tay] Tệp cần kiểm tra: {path.name}")
+  ui.console.rule("Kiểm tra thủ công")
+  ui.console.print(f"Mở {path.name} để sửa nội dung câu hỏi đã trích xuất từ PDF.")
   log_diagnostic(common.make_file_key(path), "preprocess",
                  event="manual_review_open", path=str(path))
 
@@ -1200,19 +1524,20 @@ def open_manual_review(file_path: str | Path) -> bool:
       pass
 
   relative_path = os.path.relpath(file_path, os.getcwd())
-  builtins.print(f"[Kiểm tra tay] Không mở được tự động. Đường dẫn tương đối: {relative_path}")
-  builtins.print(f"[Kiểm tra tay] Tên tệp: {path.name}")
+  ui.console.print(f"Không mở được editor tự động. Đường dẫn: {relative_path}")
   return False
 
 
 def _open_editor(path: Path) -> None:
   open_manual_review(path)
-  ui.ask("Nhấn Enter sau khi kiểm tra xong: ")
+  if questionary.text("Lưu file trong editor rồi nhấn Enter để tiếp tục.").ask() is None:
+    raise ValueError("Đã huỷ thao tác kiểm tra thủ công.")
 
 
 def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path, *,
                             source_hash: str | None = None, enabled: bool = True,
-                            force: bool = False) -> list[QuestionItem]:
+                            force: bool = False, model_used: str = DEFAULT_REVIEW_MODEL,
+                            raw_result_written: bool = False) -> list[QuestionItem]:
   """Cho người dùng kiểm tra/sửa câu hỏi sau rà soát bằng micro-editor.
 
   Bản sửa được lưu theo fingerprint của bản đã rà soát; lần chạy sau dùng lại
@@ -1226,49 +1551,99 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
   fingerprint = _manual_fingerprint(questions, source_hash)
   if not force and cache_path.is_file():
     try:
-      payload = json.loads(cache_path.read_text(encoding="utf-8"))
-      rows = payload.get("questions") if isinstance(payload, dict) else None
-      if isinstance(payload, dict) and payload.get("fingerprint") == fingerprint and isinstance(rows, list):
-        edited = _apply_manual_rows(questions, rows)
+      payload = _read_manual_payload(cache_path)
+      if payload.get("fingerprint") == fingerprint:
+        edited = _apply_manual_rows(questions, payload["questions"])
         mark_duplicate_options(edited)
-        builtins.print(f"[Kiểm tra tay] Dùng bản đã sửa trước đó: {cache_path.name}")
+        ui.console.print(f"Đã dùng lại bản kiểm tra thủ công: {cache_path}")
         return edited
     except (OSError, ValueError, TypeError) as exc:
-      print(f"[Kiểm tra tay] File đã lưu không đọc được ({exc}); sẽ tạo lại.")
+      details = exc.args[0] if exc.args and isinstance(exc.args[0], list) else [str(exc)]
+      _print_manual_errors(details, invalid_old=True)
   if not enabled:
     log_diagnostic(common.make_file_key(cache_path), "preprocess",
                    event="manual_review_skipped", path=str(cache_path))
-    builtins.print("[Kiểm tra tay] Bỏ qua kiểm tra thủ công (cần chạy tương tác, không dùng --yes); "
-                   f"tệp sẽ tạo khi chạy tương tác: {cache_path.name}")
     return questions
-  _write_manual_file(cache_path, fingerprint, questions)
+  _print_manual_intro()
+  if not raw_result_written:
+    _write_raw_result(cache_path.with_name(_RAW_RESULT_FILE), questions, source_hash, model_used)
+  created_at = _utc_now()
+  _write_manual_file(cache_path, fingerprint, questions, source_hash=source_hash,
+                     model_used=model_used, created_at=created_at)
   for attempt in range(3):
     _open_editor(cache_path)
     if not cache_path.is_file():
-      print("[Kiểm tra tay] File bị xoá; tạo lại bản trước khi sửa.")
-      _write_manual_file(cache_path, fingerprint, questions)
+      ui.console.print("[yellow]File manual_review.json đã bị xoá; tạo lại file ban đầu.[/]")
+      _write_manual_file(cache_path, fingerprint, questions, source_hash=source_hash,
+                         model_used=model_used, created_at=created_at)
       continue
     try:
       rows = _read_manual_rows(cache_path)
       edited = _apply_manual_rows(questions, rows)
     except (OSError, ValueError, TypeError) as exc:
-      print(f"[Kiểm tra tay] File chưa hợp lệ: {exc}")
+      details = exc.args[0].split("; ") if isinstance(exc, ValueError) and exc.args else [str(exc)]
+      _print_manual_errors(details)
       if attempt + 1 >= 3:
         raise ValueError(
-            f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path.name}") from exc
-      ui.ask("Nhấn Enter để mở lại và sửa: ")
+            f"manual_review.json không hợp lệ sau 3 lần thử: {cache_path}") from exc
+      if questionary.text("Sửa các lỗi được liệt kê, lưu file rồi nhấn Enter để thử lại.").ask() is None:
+        raise ValueError("Đã huỷ thao tác kiểm tra thủ công.") from exc
       continue
     mark_duplicate_options(edited)
-    _write_manual_file(cache_path, fingerprint, edited)
-    builtins.print(f"[Kiểm tra tay] Đã lưu bản kiểm tra: {cache_path.name}")
+    _write_manual_file(cache_path, fingerprint, edited, source_hash=source_hash,
+                       model_used=model_used, created_at=created_at)
+    ui.console.print(f"Đã lưu các chỉnh sửa: {cache_path}")
     return edited
-  raise ValueError(f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path.name}")
+  raise ValueError(f"manual_review.json không hợp lệ sau 3 lần thử: {cache_path}")
+
+
+def _print_manual_intro() -> None:
+  ui.console.print(Panel(Text(
+      "manual_review.json là file chứa danh sách câu hỏi đã trích xuất từ PDF.\n"
+      "Bạn có thể mở file bằng Zed, VS Code hoặc editor khác để:\n"
+      "  • Sửa lỗi OCR (chữ dính, số sai, phương án trùng, ...)\n"
+      "  • Điền raw_key (đáp án) nếu đề có công bố\n"
+      "  • Gán hint_group (nhóm gợi ý) nếu đề phân nhóm\n"
+      "Sau khi sửa, lưu file và quay lại terminal để pipeline tiếp tục.\n"
+      "File này sẽ được tái sử dụng ở các lần chạy sau."),
+      title="Kiểm tra thủ công (manual review)", border_style="cyan"))
+
+
+def _load_existing_manual(pdf_path: Path, *, enabled: bool, force: bool) -> list[QuestionItem] | None:
+  path = _manual_cache_path(pdf_path)
+  if not path.is_file():
+    return None
+  interactive = enabled
+  try:
+    payload = _read_manual_payload(path)
+  except ValueError as exc:
+    details = exc.args[0] if exc.args and isinstance(exc.args[0], list) else [str(exc)]
+    _print_manual_errors(details, invalid_old=True)
+    if interactive:
+      if not _manual_questionary_confirm("File cũ bị lỗi. Tạo mới lại?", default=True):
+        raise ValueError("Người dùng huỷ vì file cũ lỗi") from exc
+    else:
+      ui.console.print("Cảnh báo: file lỗi được giữ nguyên; pipeline chạy tiếp nhưng không ghi đè file này.")
+    return None
+  if interactive:
+    _manual_overview(path, payload)
+    if not force and _manual_questionary_confirm("Dùng lại manual_review.json cũ?", default=True):
+      return _reuse_manual_file(path)
+    _backup_manual_file(path)
+    return None
+  if not force:
+    return _reuse_manual_file(path)
+  return None
 
 
 def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,
                    ocr_done: bool = False, allow_ocr: bool = True,
                    review_model: str | None = None, review_fallback_model: str | None = None,
                    metrics: dict | None = None, manual_review: bool = False) -> list[QuestionItem]:
+  pdf_path = Path(pdf_path)
+  existing = _load_existing_manual(pdf_path, enabled=manual_review, force=force)
+  if existing is not None:
+    return existing
   source = Path(pdf_path) if ocr_done or not allow_ocr else ensure_ocr(pdf_path)
   source_hash = _pdf_digest(source)
   file_key = common.make_file_key(source)
@@ -1280,9 +1655,19 @@ def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool 
                                            model=review_model, fallback=review_fallback_model,
                                            metrics=metrics, file_key=file_key)
     mark_duplicate_options(questions)
-  if questions and ai_review:
-    questions = manual_review_questions(questions, source, source_hash=source_hash,
-                                        enabled=manual_review, force=force)
+  if questions and manual_review:
+    model = review_model or (DEFAULT_REVIEW_MODEL if ai_review else "không chạy AI")
+    cache_path = _manual_cache_path(pdf_path)
+    fingerprint = _manual_fingerprint(questions, source_hash)
+    _write_raw_result(cache_path.with_name(_RAW_RESULT_FILE), questions, source_hash, model)
+    ui.console.rule("Kiểm tra thủ công")
+    ui.console.print(f"Đã tạo file câu hỏi và snapshot để so sánh trong {cache_path.parent}:")
+    ui.console.print("  manual_review.json: file cần xem và có thể chỉnh sửa")
+    ui.console.print("  raw_result.json: snapshot kết quả ban đầu, chỉ dùng để so sánh")
+    ui.console.print("Mẹo: mở cả hai file trong Zed để đối chiếu.")
+    questions = manual_review_questions(
+        questions, source, source_hash=source_hash, enabled=True, force=True,
+        model_used=model, raw_result_written=True)
   return questions
 
 

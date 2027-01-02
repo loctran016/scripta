@@ -8,27 +8,30 @@ from src.llm.exam_gpt import __main__ as dispatcher
 from src.llm.exam_gpt import cli, config
 
 
-def test_formula_mode_defaults_to_prompted_all(monkeypatch):
+def test_formula_mode_uses_questionary_select(monkeypatch):
     monkeypatch.setattr(cli.sys, "stdin", SimpleNamespace(isatty=lambda: True))
     monkeypatch.setattr(cli.sys, "stdout", SimpleNamespace(isatty=lambda: True))
-    messages = []
-    monkeypatch.setattr(cli, "print", lambda *args, **kwargs: messages.append(" ".join(map(str, args))))
-    answers = iter(["invalid", "2"])
-    prompts = []
-    monkeypatch.setattr(cli.ui, "ask", lambda prompt: prompts.append(prompt) or next(answers))
+    monkeypatch.setattr(cli, "print", lambda *args, **kwargs: None)
+    selections = []
+    monkeypatch.setattr(
+        cli.questionary, "select",
+        lambda message, **kwargs: selections.append((message, kwargs)) or
+        SimpleNamespace(ask=lambda: "2"),
+    )
     args = SimpleNamespace(formula_mode=None, yes=False)
 
     cli._resolve_formula_mode(args)
 
     assert args.formula_mode == "all"
-    assert prompts == ["Chọn chế độ [1/2/3] (Enter=2): "] * 2
-    assert any("Lựa chọn không hợp lệ" in message for message in messages)
+    assert len(selections) == 1
+    assert selections[0][0] == "Chọn chế độ formula_work:"
+    assert [choice.value for choice in selections[0][1]["choices"]] == ["1", "2", "3"]
 
 
 @pytest.mark.parametrize("yes", [True, False])
 def test_formula_mode_noninteractive_and_explicit(monkeypatch, yes):
     monkeypatch.setattr(cli.sys, "stdin", SimpleNamespace(isatty=lambda: False))
-    monkeypatch.setattr(cli.ui, "ask", lambda *_: pytest.fail("không được hỏi"))
+    monkeypatch.setattr(cli.questionary, "select", lambda *_a, **_k: pytest.fail("không được hỏi"))
     args = SimpleNamespace(formula_mode=None, yes=yes)
     cli._resolve_formula_mode(args)
     assert args.formula_mode == "all"

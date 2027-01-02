@@ -639,7 +639,7 @@ def test_manual_review_rejects_invalid_file_after_three_tries(monkeypatch, tmp_p
     import json
 
     monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
-    monkeypatch.setattr(p.ui, "ask", lambda *_: "")
+    monkeypatch.setattr(p.questionary, "text", lambda *_: SimpleNamespace(ask=lambda: ""))
     pdf = tmp_path / "exam.pdf"
     pdf.write_bytes(b"pdf")
     q = _question()
@@ -685,3 +685,115 @@ def test_manual_review_stops_after_three_deletions(monkeypatch, tmp_path):
     monkeypatch.setattr(p, "_open_editor", remove)
     with pytest.raises(ValueError, match="không hợp lệ sau 3 lần thử"):
         p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
+
+
+def test_manual_review_path_is_not_scoped_by_pdf_hash(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    assert p._manual_cache_path(pdf, "source-hash") == (
+        tmp_path / ".cache" / "exam_gpt" / p.common.make_file_key(pdf) / "manual_review.json"
+    )
+
+
+def test_preprocess_reuses_valid_manual_file_before_ocr(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question(has_image=True, image_path="image.png", bucket="clinical",
+                  page_idx=2, start_page_idx=1, end_page_idx=3, page_has_img=True)
+    manual_path = p._manual_cache_path(pdf)
+    p._write_manual_file(manual_path, "fingerprint", [q], source_hash="hash")
+    monkeypatch.setattr(p, "ensure_ocr", lambda *_: pytest.fail("reuse must skip OCR"))
+    monkeypatch.setattr(p, "_pdf_digest", lambda *_: pytest.fail("reuse must skip hashing"))
+
+    result = p.preprocess_pdf(pdf, manual_review=False)
+
+    assert result[0].stem == q.stem
+    assert result[0].has_image and result[0].image_path == "image.png"
+    assert (result[0].bucket, result[0].page_idx, result[0].start_page_idx,
+            result[0].end_page_idx, result[0].page_has_img) == (
+                "clinical", 2, 1, 3, True)
+
+
+def test_invalid_manual_file_is_not_backed_up_when_user_creates_new(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    path = p._manual_cache_path(pdf)
+    p._write_manual_file(path, "fingerprint", [_question()], source_hash="hash")
+    payload = __import__("json").loads(path.read_text(encoding="utf-8"))
+    payload["questions"][0]["raw_key"] = "E"
+    path.write_text(__import__("json").dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(p.questionary, "confirm", lambda *a, **kw: SimpleNamespace(ask=lambda: True))
+
+    assert p._load_existing_manual(pdf, enabled=True, force=False) is None
+    assert path.exists()
+    assert not list(path.parent.glob("manual_review.before.*.json"))
+
+
+def test_interactive_manual_reuse_and_timestamped_backup(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    path = p._manual_cache_path(pdf)
+    p._write_manual_file(path, "fingerprint", [_question()], source_hash="hash")
+
+    monkeypatch.setattr(p.questionary, "confirm", lambda *a, **kw: SimpleNamespace(ask=lambda: True))
+    assert p._load_existing_manual(pdf, enabled=True, force=False)[0].id == "Q1"
+    assert path.exists()
+
+    monkeypatch.setattr(p.questionary, "confirm", lambda *a, **kw: SimpleNamespace(ask=lambda: False))
+    assert p._load_existing_manual(pdf, enabled=True, force=False) is None
+    assert not path.exists()
+    backups = list(path.parent.glob("manual_review.before.*.json"))
+    assert len(backups) == 1
+
+
+def test_noninteractive_invalid_manual_is_preserved(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    path = p._manual_cache_path(pdf)
+    p._write_manual_file(path, "fingerprint", [_question()], source_hash="hash")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["questions"][0]["raw_key"] = "E"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    original = path.read_bytes()
+    monkeypatch.setattr(p, "_pdf_digest", lambda _: "hash")
+    monkeypatch.setattr(p, "open_pdf", lambda _: nullcontext(object()))
+    monkeypatch.setattr(p, "_extract_clean_lines", lambda _: [])
+    monkeypatch.setattr(p, "parse_questions", lambda *args, **kwargs: [])
+
+    assert p.preprocess_pdf(pdf, ai_review=False, allow_ocr=False, manual_review=False) == []
+    assert path.read_bytes() == original
+
+
+def test_manual_review_writes_full_metadata_and_raw_snapshot(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question()
+    monkeypatch.setattr(p, "_pdf_digest", lambda _: "sha")
+    monkeypatch.setattr(p, "open_pdf", lambda _: nullcontext(object()))
+    monkeypatch.setattr(p, "_extract_clean_lines", lambda _: [])
+    monkeypatch.setattr(p, "parse_questions", lambda *args, **kwargs: [q])
+    monkeypatch.setattr(p, "_open_editor", lambda _: None)
+
+    result = p.preprocess_pdf(pdf, ai_review=False, allow_ocr=False, manual_review=True)
+
+    path = p._manual_cache_path(pdf)
+    manual = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(path.with_name("raw_result.json").read_text(encoding="utf-8"))
+    assert result[0].stem == q.stem
+    assert isinstance(manual["_huong_dan"], dict)
+    assert set(manual["_huong_dan"]) == {
+        "muc_dich", "nguyen_tac", "loi_thuong_gap", "quy_tac_field",
+        "quy_trinh", "vi_du_dung", "vi_du_sai",
+    }
+    assert manual["meta"]["source_hash"] == "sha"
+    assert manual["_internal"][q.id]["bucket"] == q.bucket
+    assert raw["questions"] == manual["questions"]

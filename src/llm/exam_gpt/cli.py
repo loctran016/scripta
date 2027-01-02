@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from math import ceil
 
+import questionary
 from src.core import common, ui
 from src.llm.exam_logging import log_print as print
 from .config import load_settings
@@ -27,14 +28,19 @@ def _resolve_formula_mode(args: argparse.Namespace) -> None:
     print("  [2] Toàn bộ câu hỏi (mặc định)")
     print("  [3] Tắt formula_work")
     while True:
-        choice = ui.ask("Chọn chế độ [1/2/3] (Enter=2): ")
-        if not choice:
-            args.formula_mode = "all"
-            return
-        if choice in choices:
-            args.formula_mode = choices[choice]
-            return
-        print("Lựa chọn không hợp lệ; vui lòng nhập 1, 2 hoặc 3.")
+        choice = questionary.select(
+            "Chọn chế độ formula_work:",
+            choices=[
+                questionary.Choice("Chỉ câu tính toán", value="1"),
+                questionary.Choice("Toàn bộ câu hỏi (mặc định)", value="2"),
+                questionary.Choice("Tắt formula_work", value="3"),
+            ],
+            default="2",
+        ).ask()
+        if choice is None:
+            raise ValueError("Đã huỷ chọn chế độ formula_work.")
+        args.formula_mode = choices[choice]
+        return
 
 
 def _parser() -> argparse.ArgumentParser:

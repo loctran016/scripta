@@ -12,6 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+import questionary
 from openai import OpenAI, OpenAIError
 from src.core import common, ui
 from src.core.pdf_utils import open_pdf
@@ -481,10 +482,12 @@ def _can_prompt_continue() -> bool:
 
 
 def _ask_continue_sync(exam: str, books: str, process: str) -> bool:
-    prompt = (f"Đề: {exam} | Sách: {books} | Process: {process}. "
-              "Bạn có muốn tiếp tục xử lý các đề đã chọn [Y/n]: ")
-    answer = ui.ask(prompt).casefold()
-    return answer not in {"n", "no", "không", "khong"}
+    prompt = (f"Đề: {exam} | Sách: {books} | Tiến trình: {process}. "
+              "Bạn có muốn tiếp tục xử lý các đề đã chọn?")
+    answer = questionary.confirm(prompt, default=True).ask()
+    if answer is None:
+        raise ValueError("Đã huỷ đồng bộ các đề.")
+    return bool(answer)
 
 
 def _sync_pending_batches(args: Any, settings: Settings, *, can_continue: bool,

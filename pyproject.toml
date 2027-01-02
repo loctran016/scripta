@@ -16,6 +16,7 @@ dependencies = [
     "openai>=3.58.0",
     "google-genai>=3.6.1",
     "rich>=15.0.0",
+    "questionary",
 ]
 
 [tool.pytest.ini_options]
