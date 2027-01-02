@@ -1,12 +1,13 @@
 """Sao chép và điều chỉnh parser, validator rà soát đề độc lập với legacy."""
 from __future__ import annotations
 
+import builtins
 import difflib
 import hashlib
 import json
 import os
+import platform
 import re
-import shlex
 import shutil
 import subprocess
 import tempfile
@@ -1151,20 +1152,61 @@ def _apply_manual_rows(questions: list[QuestionItem],
   return [edited[q.id] for q in questions]
 
 
-def _open_editor(path: Path) -> None:
-  micro = shutil.which("micro")
-  editor = micro or os.getenv("VISUAL") or os.getenv("EDITOR")
-  if editor:
-    command = [micro, str(path)] if micro else [*shlex.split(editor), str(path)]
+def open_manual_review(file_path: str | Path) -> bool:
+  path = Path(file_path)
+  builtins.print(f"[Kiểm tra tay] Tệp cần kiểm tra: {path.name}")
+  log_diagnostic(common.make_file_key(path), "preprocess",
+                 event="manual_review_open", path=str(path))
+
+  try:
+    process = subprocess.Popen(["zed", str(path)])
+    return_code = process.poll()
+    if return_code is None or return_code == 0:
+      return True
+  except Exception:
+    pass
+
+  system = platform.system()
+  is_windows = system == "Windows"
+  is_wsl = "microsoft" in platform.release().lower()
+  is_linux = system == "Linux" and not is_wsl
+  is_macos = system == "Darwin"
+  parent = str(path.parent)
+  command: list[str] | None = None
+
+  if is_windows or is_wsl:
+    if is_wsl:
+      try:
+        converted = subprocess.run(
+            ["wslpath", "-w", parent], capture_output=True, text=True,
+            timeout=5, check=False)
+        if converted.returncode == 0 and converted.stdout.strip():
+          parent = converted.stdout.strip()
+      except Exception:
+        pass
+    command = ["explorer.exe", parent]
+  elif is_linux:
+    if os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+      command = ["xdg-open", parent]
+  elif is_macos:
+    command = ["open", parent]
+
+  if command is not None:
     try:
-      subprocess.run(command, check=False)
-      return
-    except OSError as exc:
-      print(f"[Kiểm tra tay] Không mở được {command[0]}: {exc}")
-  else:
-    print("[Kiểm tra tay] Chưa tìm thấy micro hoặc $EDITOR.")
-  print(f"[Kiểm tra tay] Hãy mở và sửa file: {path} "
-        "(micro: https://micro-editor.github.io/)")
+      result = subprocess.run(command, timeout=5, check=False)
+      if result.returncode == 0:
+        return True
+    except Exception:
+      pass
+
+  relative_path = os.path.relpath(file_path, os.getcwd())
+  builtins.print(f"[Kiểm tra tay] Không mở được tự động. Đường dẫn tương đối: {relative_path}")
+  builtins.print(f"[Kiểm tra tay] Tên tệp: {path.name}")
+  return False
+
+
+def _open_editor(path: Path) -> None:
+  open_manual_review(path)
   ui.ask("Nhấn Enter sau khi kiểm tra xong: ")
 
 
@@ -1189,13 +1231,15 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
       if isinstance(payload, dict) and payload.get("fingerprint") == fingerprint and isinstance(rows, list):
         edited = _apply_manual_rows(questions, rows)
         mark_duplicate_options(edited)
-        print(f"[Kiểm tra tay] Dùng bản đã sửa trước đó: {cache_path}")
+        builtins.print(f"[Kiểm tra tay] Dùng bản đã sửa trước đó: {cache_path.name}")
         return edited
     except (OSError, ValueError, TypeError) as exc:
       print(f"[Kiểm tra tay] File đã lưu không đọc được ({exc}); sẽ tạo lại.")
   if not enabled:
-    print(f"[Kiểm tra tay] Bỏ qua kiểm tra thủ công (cần chạy tương tác, không dùng --yes); "
-          f"file sẽ tạo khi chạy tương tác: {cache_path}")
+    log_diagnostic(common.make_file_key(cache_path), "preprocess",
+                   event="manual_review_skipped", path=str(cache_path))
+    builtins.print("[Kiểm tra tay] Bỏ qua kiểm tra thủ công (cần chạy tương tác, không dùng --yes); "
+                   f"tệp sẽ tạo khi chạy tương tác: {cache_path.name}")
     return questions
   _write_manual_file(cache_path, fingerprint, questions)
   for attempt in range(3):
@@ -1210,14 +1254,15 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
     except (OSError, ValueError, TypeError) as exc:
       print(f"[Kiểm tra tay] File chưa hợp lệ: {exc}")
       if attempt + 1 >= 3:
-        raise ValueError(f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path}") from exc
+        raise ValueError(
+            f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path.name}") from exc
       ui.ask("Nhấn Enter để mở lại và sửa: ")
       continue
     mark_duplicate_options(edited)
     _write_manual_file(cache_path, fingerprint, edited)
-    print(f"[Kiểm tra tay] Đã lưu bản kiểm tra: {cache_path}")
+    builtins.print(f"[Kiểm tra tay] Đã lưu bản kiểm tra: {cache_path.name}")
     return edited
-  raise ValueError(f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path}")
+  raise ValueError(f"File kiểm tra tay không hợp lệ sau 3 lần thử: {cache_path.name}")
 
 
 def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool = False,

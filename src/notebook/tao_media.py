@@ -324,7 +324,7 @@ async def main():
             await asyncio.sleep(random.uniform(*delay))
 
     if args.obsidian:
-        hub = common.update_hub(root, common.get_book(args.book))
+        hub = common.update_hub(common.get_out_root(args.out_root), common.get_book(args.book))
         if hub:
             print(f"Note mục lục Obsidian: {hub}")
     print("\n==== TỔNG KẾT ====")

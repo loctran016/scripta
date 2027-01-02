@@ -216,7 +216,7 @@ async def main():
                 return
             await asyncio.sleep(random.uniform(*delay))
 
-    common.finish_obsidian(args, root)
+    common.finish_obsidian(args, common.get_out_root(args.out_root))
     print("\n==== TỔNG KẾT ====")
     print(f"Xong: {len(done)} | Bỏ qua: {len(skipped)} | Không tìm thấy: {len(not_found)} | Lỗi: {len(failed)}")
     for label, lst in (("Không tìm thấy trong nguồn", not_found), ("Lỗi", failed)):

@@ -486,6 +486,146 @@ def test_manual_review_saves_edits_and_reuses_them(monkeypatch, tmp_path):
     assert len(opened) == 2
 
 
+def test_open_manual_review_prefers_zed_and_logs_full_path(monkeypatch, tmp_path, capsys):
+    path = tmp_path / "folder with spaces" / "review file.json"
+    calls = []
+    monkeypatch.setattr(
+        p.subprocess, "Popen",
+        lambda args: calls.append(args) or SimpleNamespace(poll=lambda: None),
+    )
+    diagnostics = []
+    monkeypatch.setattr(
+        p, "log_diagnostic",
+        lambda file_key, module, **fields: diagnostics.append((file_key, module, fields)))
+
+    assert p.open_manual_review(path)
+
+    assert calls == [["zed", str(path)]]
+    assert diagnostics[0][2]["path"] == str(path)
+    output = capsys.readouterr().out
+    assert "review file.json" in output
+    assert str(path) not in output
+
+
+@pytest.mark.parametrize(
+    ("system", "release", "expected_command"),
+    [
+        ("Windows", "", "explorer.exe"),
+        ("Darwin", "", "open"),
+        ("Linux", "", "xdg-open"),
+    ],
+)
+def test_open_manual_review_uses_native_file_manager(
+    monkeypatch, tmp_path, system, release, expected_command,
+):
+    path = tmp_path / "folder with spaces" / "review file.json"
+    monkeypatch.setattr(p.subprocess, "Popen", lambda *_: (_ for _ in ()).throw(OSError()))
+    monkeypatch.setattr(p.platform, "system", lambda: system)
+    monkeypatch.setattr(p.platform, "release", lambda: release)
+    monkeypatch.setenv("DISPLAY", ":0")
+    calls = []
+    monkeypatch.setattr(
+        p.subprocess, "run",
+        lambda args, **kwargs: calls.append((args, kwargs)) or SimpleNamespace(returncode=0),
+    )
+    monkeypatch.setattr(p, "log_diagnostic", lambda *_args, **_kwargs: None)
+
+    assert p.open_manual_review(path)
+
+    assert calls == [
+        ([expected_command, str(path.parent)], {"timeout": 5, "check": False})
+    ]
+
+
+def test_open_manual_review_converts_wsl_path_and_falls_back_if_conversion_fails(
+    monkeypatch, tmp_path,
+):
+    path = tmp_path / "folder with spaces" / "review file.json"
+    monkeypatch.setattr(p.subprocess, "Popen", lambda *_: (_ for _ in ()).throw(OSError()))
+    monkeypatch.setattr(p.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(p.platform, "release", lambda: "5.15.90-microsoft-standard-WSL2")
+    monkeypatch.setattr(p, "log_diagnostic", lambda *_args, **_kwargs: None)
+    calls = []
+
+    def run(args, **kwargs):
+        calls.append((args, kwargs))
+        if args[0] == "wslpath":
+            return SimpleNamespace(returncode=0, stdout="C:\\folder with spaces\n")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(p.subprocess, "run", run)
+    assert p.open_manual_review(path)
+    assert calls[0][0] == ["wslpath", "-w", str(path.parent)]
+    assert calls[1][0] == ["explorer.exe", "C:\\folder with spaces"]
+    assert calls[1][1]["timeout"] == 5
+
+    calls.clear()
+
+    def failed_conversion(args, **kwargs):
+        calls.append((args, kwargs))
+        if args[0] == "wslpath":
+            return SimpleNamespace(returncode=1, stdout="")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(p.subprocess, "run", failed_conversion)
+    assert p.open_manual_review(path)
+    assert calls[1][0] == ["explorer.exe", str(path.parent)]
+
+
+def test_open_manual_review_skips_headless_linux_and_prints_relative_path(
+    monkeypatch, tmp_path, capsys,
+):
+    path = tmp_path / "folder with spaces" / "review file.json"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(p.subprocess, "Popen", lambda *_: (_ for _ in ()).throw(FileNotFoundError()))
+    monkeypatch.setattr(p.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(p.platform, "release", lambda: "linux")
+    monkeypatch.delenv("DISPLAY", raising=False)
+    monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
+    run_calls = []
+    monkeypatch.setattr(p.subprocess, "run", lambda *args, **kwargs: run_calls.append(args))
+    monkeypatch.setattr(p, "log_diagnostic", lambda *_args, **_kwargs: None)
+
+    assert not p.open_manual_review(path)
+
+    assert not run_calls
+    output = capsys.readouterr().out
+    assert p.os.path.relpath(path, p.os.getcwd()) in output
+    assert "review file.json" in output
+    assert str(path) not in output
+
+
+def test_open_manual_review_falls_back_after_file_manager_error(monkeypatch, tmp_path):
+    path = tmp_path / "exam.pdf"
+    monkeypatch.setattr(p.subprocess, "Popen", lambda *_: (_ for _ in ()).throw(OSError()))
+    monkeypatch.setattr(p.platform, "system", lambda: "Windows")
+    monkeypatch.setattr(p.platform, "release", lambda: "")
+    monkeypatch.setattr(
+        p.subprocess, "run",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(p.subprocess.TimeoutExpired("explorer.exe", 5)),
+    )
+    monkeypatch.setattr(p, "log_diagnostic", lambda *_args, **_kwargs: None)
+
+    assert not p.open_manual_review(path)
+
+
+def test_open_manual_review_falls_back_when_zed_exits_unsuccessfully(monkeypatch, tmp_path):
+    path = tmp_path / "exam.pdf"
+    monkeypatch.setattr(
+        p.subprocess, "Popen", lambda *_: SimpleNamespace(poll=lambda: 1))
+    monkeypatch.setattr(p.platform, "system", lambda: "Windows")
+    monkeypatch.setattr(p.platform, "release", lambda: "")
+    calls = []
+    monkeypatch.setattr(
+        p.subprocess, "run",
+        lambda args, **kwargs: calls.append(args) or SimpleNamespace(returncode=0),
+    )
+    monkeypatch.setattr(p, "log_diagnostic", lambda *_args, **_kwargs: None)
+
+    assert p.open_manual_review(path)
+    assert calls == [["explorer.exe", str(path.parent)]]
+
+
 def test_manual_review_skips_without_interaction(monkeypatch, tmp_path):
     monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
     pdf = tmp_path / "exam.pdf"

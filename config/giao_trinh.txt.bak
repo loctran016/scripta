@@ -1,16 +1,44 @@
-# GIÁO TRÌNH: danh sách chương và bài của sách, dùng chung cho mọi chức năng.
-# - Dòng "## Tên chương" (hoặc "# Chương 1 ...", "# Phần II ...") là tên chương/phần, dùng để nhóm bài trong Obsidian.
-# - Các dòng khác bắt đầu bằng # là chú thích. Mỗi dòng còn lại là MỘT BÀI, tên đúng như mục lục sách.
-# - Sau tên bài có thể thêm, cách nhau bằng dấu | (thứ tự nào cũng được):
-#     lưu ý riêng bằng chữ thường; cờ tomtat / khongtomtat / cauhoi / khongcauhoi (cho chức năng giảng bài);
-#     tùy chọn key=value: tn= tl= kho= (câu hỏi), style= orientation= ... (video, infographic).
-# - Mỗi chức năng đọc file riêng của nó trước (giang_bai.txt, cau_hoi.txt, mindmaps.txt, infographics.txt, videos.txt);
-#   file riêng chưa có bài nào thì dùng danh sách chung này.
-# - Mẹo: trong menu chọn "Kiểm tra sách" để NotebookLM tự đọc mục lục rồi ghi vào file này.
+# Mục lục đọc tự động từ NotebookLM ngày 12/12/2026 03:36
+# Dòng '## ...' là tên chương/phần (nhóm bài trong Obsidian). Mỗi dòng còn lại là một bài.
+# Có thể thêm sau tên bài: | lưu ý riêng | tn=15 | style=whiteboard ... hoặc xóa bài không cần.
 
-## CHƯƠNG 1: GIỚI THIỆU VỀ KHOA HỌC DINH DƯỠNG
-Bài 1. Dinh dưỡng và sức khỏe
-Liên hệ thực tế 1: Dinh dưỡng lâm sàng, định nghĩa, đào tạo, lịch sử | tóm gọn, không cần giảng sâu | khongcauhoi
+## Chương 1. Tiêu hóa [tr. 1]
+Bài 1. Loét dạ dày - tá tràng
+Bài 2. Tiêu chảy
+Bài 3. Táo bón
 
-## CHƯƠNG 2: CÁC DƯỠNG CHẤT TRONG DINH DƯỠNG
-Bài 2. Carbohydrate, lipid, protid | giảng kỹ phần chuyển hóa và so sánh các nhóm chất
+## Chương 2. Tim mạch [tr. 87]
+Bài 4. Tăng huyết áp
+Bài 5. Rối loạn chuyển hóa lipid máu
+Bài 6. Suy tim mạn tính
+Bài 7. Hội chứng mạch vành cấp
+
+## Chương 3. Huyết học [tr. 237]
+Bài 8. Thiếu máu
+Bài 9. Huyết khối tĩnh mạch
+
+## Chương 4. Hô hấp [tr. 293]
+Bài 10. Hen phế quản
+Bài 11. Bệnh phổi tắc nghẽn mạn tính (COPD)
+
+## Chương 5. Thần kinh - tâm thần [tr. 345]
+Bài 12. Alzheimer
+Bài 13. Parkinson
+Bài 14. Trầm cảm
+Bài 15. Mất ngủ
+Bài 16. Động kinh
+
+## Chương 6. Nội tiết [tr. 467]
+Bài 17. Đái tháo đường
+Bài 18. Rối loạn tuyến giáp và tuyến cận giáp
+Bài 19. Sử dụng thuốc trong ngừa thai
+
+## Chương 7. Xương khớp [tr. 569]
+Bài 20. Thoái hóa khớp
+Bài 21. Loãng xương
+Bài 22. Bệnh gout và tăng acid uric máu
+
+## Chương 8. Nhiễm trùng [tr. 645]
+Bài 23. Viêm phổi
+Bài 24. Nhiễm trùng đường tiểu
+Bài 25. Lao

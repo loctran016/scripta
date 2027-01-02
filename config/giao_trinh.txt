@@ -1,30 +1,30 @@
-# Mục lục đọc tự động từ NotebookLM ngày 25/11/2026 05:35
+# Mục lục đọc tự động từ NotebookLM ngày 18/12/2026 00:05
 # Dòng '## ...' là tên chương/phần (nhóm bài trong Obsidian). Mỗi dòng còn lại là một bài.
 # Có thể thêm sau tên bài: | lưu ý riêng | tn=15 | style=whiteboard ... hoặc xóa bài không cần.
 
-## PHẦN I: BÀI CHÍNH
-BÀI 1: VIÊM RUỘT THỪA CẤP
-BÀI 2: THỦNG Ổ LOÉT DẠ DÀY TÁ TRÀNG
-BÀI 3: HỘI CHỨNG Ứ ĐỌNG DẠ DÀY - HẸP MÔN VỊ
-BÀI 4: TẮC RUỘT CƠ HỌC
-BÀI 5: CHẤN THƯƠNG GAN
-BÀI 6: CHẤN THƯƠNG LÁCH
-BÀI 7: UNG THƯ THỰC QUẢN
-BÀI 8: CO THẮT TÂM VỊ
-BÀI 9: UNG THƯ DẠ DÀY
-BÀI 10: UNG THƯ ĐẠI TRÀNG
-BÀI 11: UNG THƯ TRỰC TRÀNG
-BÀI 12: VIÊM TÚI THỪA ĐẠI TRÀNG
-BÀI 13: SỎI ĐƯỜNG MẬT CHÍNH
-BÀI 14: SỎI TÚI MẬT
-BÀI 15: UNG THƯ QUANH BÓNG VATER
-BÀI 16: UNG THƯ TẾ BÀO GAN
-BÀI 17: THOÁT VỊ BẸN ĐÙI
-BÀI 18: ÁP XE CẠNH HẬU MÔN
-BÀI 19: RÒ HẬU MÔN
-BÀI 20: BỆNH TRĨ
-
-## PHẦN II: BÀI ĐỌC THÊM
-BÀI 21: VIÊM TỤY MẠN – SỎI TỤY
-BÀI 22: BỆNH ĐA POLYP ỐNG TIÊU HÓA
-BÀI 23: U MÔ ĐỆM ĐƯỜNG TIÊU HÓA
+1. Chuyển hóa xương
+2. Chuyển hóa sụn khớp
+3. Dây chằng: cơ sinh học và chức năng
+4. Dây chằng: tổn thương và sự phục hồi
+5. Tiếp cận chấn thương cơ quan vận động
+6. Tiếp cận đau khớp không do chấn thương
+7. Tiếp cận bệnh nhân trưởng thành đau nhiều khớp
+8. Tiếp cận đau cổ không do chấn thương
+9. Tiếp cận đau lưng không do chấn thương
+10. Đại cương gãy xương
+11. Biến chứng chấn thương cơ quan vận động
+12. Lành xương và các phương pháp điều trị gãy xương
+13. Các rối loạn lành xương
+14. Gãy xương hở
+15. Đại cương trật khớp
+16. Gãy xương trẻ em
+17. Vết thương bàn tay
+18. Viêm xương tủy xương
+19. Nhiễm trùng khớp
+20. Nhiễm trùng mô mềm
+21. Hướng dẫn thực hành lâm sàng chẩn đoán và điều trị nhiễm trùng da và mô mềm
+22. Viêm xương khớp nguyên phát
+23. Bệnh lý gân
+24. Đại cương phục hồi chức năng
+25. Đại cương một số phương pháp vật lý liệu thông dụng
+26. Kỹ thuật lượng giá chức năng cơ vận
