@@ -14,6 +14,8 @@ from typing import Any
 
 import questionary
 from openai import OpenAI, OpenAIError
+from rich.panel import Panel
+from rich.text import Text
 from src.core import common, ui
 from src.core.pdf_utils import open_pdf
 from src.core.quality_check import slugify_vi
@@ -94,7 +96,7 @@ def _previous(path: Path, questions: list, exam_id: str) -> tuple[set[str], dict
         used.add(unique)
         if unique not in rows:
             raise ValueError("Đề đã thay đổi số câu; không thể chỉ chạy lại câu lỗi.")
-        if rows[unique].get("status") == "error" and not q.has_image:
+        if q.has_image or q.image_error or rows[unique].get("status") == "error":
             failures.add(q.id)
         else:
             preserved[unique] = rows[unique]
@@ -118,6 +120,39 @@ def _error(group: int, message: str) -> dict[str, Any]:
     return {"group_id": group, "answer": None, "status": "error", "hint": None,
             "formula_work": None, "explanation": message, "textbook_excerpt": None,
             "note_ref": "Không có trích dẫn từ sách"}
+
+
+def _image_skip_result(q: Any, group: int) -> dict[str, Any]:
+    if q.image_path:
+        guidance = (
+            "Câu này cần hình ảnh, chưa được giải tự động. Vui lòng giải tay hoặc nhờ AI "
+            f"giải với tài liệu hình ảnh học đính kèm. Ảnh trang PDF chứa câu này: {q.image_path} "
+            "(chứa cả trang — bạn tự crop vùng ảnh minh họa)."
+        )
+    else:
+        guidance = (
+            "Câu này cần hình ảnh, chưa được giải tự động. Không tạo được ảnh trang PDF; "
+            "hãy kiểm tra PDF và page_idx trong manual_review.json."
+        )
+    return {"group_id": group, "answer": None, "status": "error", "hint": None,
+            "formula_work": None, "explanation": None, "textbook_excerpt": None,
+            "note_ref": "Câu có hình, chưa được giải tự động",
+            "_huong_dan": guidance, "image_path": q.image_path}
+
+
+def _print_image_skip_panel(questions: list, file_key: str) -> None:
+    image_questions = [q for q in questions if q.has_image or q.image_error]
+    if not image_questions:
+        return
+    text = Text(f"Đã bỏ qua {len(image_questions)} câu để bạn tự giải tay:\n\n")
+    for q in image_questions:
+        filename = Path(q.image_path).name if q.image_path else "KHÔNG TẠO ĐƯỢC ẢNH"
+        line = f"  • {q.id:<7} (trang {q.page_idx + 1})  ảnh: {filename}"
+        text.append(line + "\n", style="red" if q.image_error or not q.image_path else None)
+    text.append(f"\nĐường dẫn đầy đủ: .cache/exam_gpt/images/{file_key}/\n")
+    text.append("Kết quả giải đề đã ghi các câu này với answer=null.")
+    ui.console.print(Panel(text, title="Câu có hình ảnh — KHÔNG giải tự động",
+                           border_style="yellow"))
 
 
 def _can_prompt_for_sync() -> bool:
@@ -214,6 +249,8 @@ def _format_summary(questions: list, results: dict[str, dict], metrics: dict) ->
     warnings = metrics.get("warning_questions", 0) + sum(
         1 for row in results.values() if row.get("status") == "conflict")
     lines = ["", "TỔNG KẾT CHẨN ĐOÁN",
+             f"Tổng: {total} câu | {max(0, total - metrics.get('image_unprocessed', 0))} giải tự động | "
+             f"{metrics.get('image_unprocessed', 0)} câu hình (bỏ qua, cần giải tay)",
              f"Tổng câu: {total} | PASS: {passed} | WARNING: {warnings} | "
              f"ERROR: {errors} | câu hình chưa xử lý: {metrics.get('image_unprocessed', 0)}",
              f"Batch request: {metrics.get('batch_requests', 0)} | PASS: {metrics.get('batch_pass', 0)} | "
@@ -577,6 +614,8 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                                    metrics=metrics, manual_review=manual_review)
         if not questions:
             raise ValueError("Không tìm thấy câu hỏi trong đề.")
+        image_questions = [q for q in questions if q.has_image or q.image_error]
+        metrics["image_unprocessed"] = len(image_questions)
         stores = ensure_stores(client, selected, settings.chunk_size, settings.chunk_overlap)
         save_selection(source, stores)
         _warn_duplicates(out_root / subject / "bank.json", pdf.stem, questions)
@@ -618,13 +657,14 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
                 continue
             group, kind, _, _ = classify_question(q, settings.long_stem_words, settings.long_option_words,
                                                    file_key=file_key)
-            if kind == "image":
-                results[q.id] = _error(group, "Câu có hình: vui lòng tự giải.")
-                metrics["image_unprocessed"] += 1
-                print(f"{q.id}: câu có hình, cần tự giải.")
+            if q.has_image or q.image_error:
+                results[q.id] = _image_skip_result(q, 8)
+                state = "không tạo được ảnh" if q.image_error or not q.image_path else "cần tự giải"
+                print(f"{q.id}: câu có hình, {state}.")
                 log_diagnostic(file_key, "pipeline", event="image_not_processed", question_id=q.id,
-                              group_id=group, code="IMAGE_NOT_PROCESSED",
-                              action="ghi lỗi, người dùng tự giải; không tính là đã giải")
+                              group_id=8, code="IMAGE_NOT_PROCESSED",
+                              image_error=q.image_error, image_path=q.image_path,
+                              action="ghi answer=null, không tìm kiếm/không gửi model; người dùng tự giải")
                 continue
             if len(_labels(q)) < 2:
                 results[q.id] = _error(
@@ -697,6 +737,7 @@ def _run_file(pdf: Path, source: Path, out_root: Path, args: Any, settings: Sett
             results.update(solve_sync(client, requests, settings, args.formula_mode, stores, metrics=metrics, file_key=file_key))
         for item in items:
             results.setdefault(item.question.id, error_result(item, "Không có kết quả cho câu này."))
+        _print_image_skip_panel(questions, file_key)
         path = _export_exam(pdf, out_root, subject, label, questions, results, preserved=preserved,
                             allow_slug_label=_allows_slug_label(pdf, args.subject))
         reviewed = [(q.id, results[q.id]) for q in questions if q.id in results and

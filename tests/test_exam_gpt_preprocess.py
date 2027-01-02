@@ -1,6 +1,7 @@
 import unicodedata
 from contextlib import nullcontext
 from types import SimpleNamespace
+from types import SimpleNamespace
 
 import pytest
 
@@ -49,6 +50,23 @@ def test_validator_rejects_invented_numbers_and_options():
     for changed in (["A. thuốc thần kỳ", "B. insulin"], ["A. aspirin 123 mg", "B. insulin"]):
         clean, _ = p._validate_review_items(q, [{"q_num": "1", "stem": q.stem, "options": changed}])
         assert clean is None
+
+
+def test_review_can_correct_image_flag_and_split_questions_inherit_it():
+    q = _question(has_image=True)
+    item = {"q_num": q.q_num, "stem": q.stem, "options": q.options,
+            "student_note": q.student_note, "group_id": q.hint_group, "has_image": False}
+    clean, reason = p._validate_review_items(q, [item])
+    assert clean is not None, reason
+    assert p._build_reviewed(q, clean)[0].has_image is False
+
+    split_items = [
+        {"q_num": "1", "stem": q.stem, "options": q.options,
+         "student_note": "", "group_id": q.hint_group, "has_image": True},
+        {"q_num": "2", "stem": q.stem, "options": q.options,
+         "student_note": "", "group_id": q.hint_group, "has_image": True},
+    ]
+    assert [item.has_image for item in p._build_reviewed(q, split_items)] == [True, True]
 
 
 def test_validator_rejects_extra_words_in_long_stem():
@@ -473,11 +491,15 @@ def test_manual_review_saves_edits_and_reuses_them(monkeypatch, tmp_path):
         opened.append(1)
         payload = json.loads(path.read_text(encoding="utf-8"))
         payload["questions"][0]["stem"] = "Bệnh nhân cần chọn thuốc (đã sửa)"
+        payload["_internal"]["Q1"]["has_image"] = True
+        payload["_internal"]["Q1"]["page_idx"] = 2
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
     monkeypatch.setattr(p, "_open_editor", edit)
     first = p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
     assert first[0].stem == "Bệnh nhân cần chọn thuốc (đã sửa)"
+    assert first[0].has_image
+    assert first[0].page_idx == 2
     assert len(opened) == 1
     second = p.manual_review_questions([q], pdf, source_hash="h", enabled=True)
     assert second[0].stem == first[0].stem
@@ -706,10 +728,30 @@ def test_preprocess_reuses_valid_manual_file_before_ocr(monkeypatch, tmp_path):
     monkeypatch.setattr(p, "ensure_ocr", lambda *_: pytest.fail("reuse must skip OCR"))
     monkeypatch.setattr(p, "_pdf_digest", lambda *_: pytest.fail("reuse must skip hashing"))
 
+    class Pixmap:
+        def tobytes(self, _format):
+            return b"page-png"
+
+        def save(self, path):
+            p.Path(path).write_bytes(b"page-png")
+
+    class Doc:
+        def __len__(self):
+            return 4
+
+        def __getitem__(self, _index):
+            return SimpleNamespace(get_pixmap=lambda dpi: Pixmap())
+
+    monkeypatch.setattr(p, "DEFAULT_IMG_DIR", tmp_path / ".cache" / "exam_gpt" / "images")
+    monkeypatch.setattr(p, "open_pdf", lambda _: nullcontext(Doc()))
     result = p.preprocess_pdf(pdf, manual_review=False)
 
     assert result[0].stem == q.stem
-    assert result[0].has_image and result[0].image_path == "image.png"
+    file_key = p.common.make_file_key(pdf)
+    assert result[0].has_image
+    assert result[0].image_path == (
+        f".cache/exam_gpt/images/{file_key}/{file_key}_Q1_p3.png"
+    )
     assert (result[0].bucket, result[0].page_idx, result[0].start_page_idx,
             result[0].end_page_idx, result[0].page_has_img) == (
                 "clinical", 2, 1, 3, True)
@@ -792,8 +834,95 @@ def test_manual_review_writes_full_metadata_and_raw_snapshot(monkeypatch, tmp_pa
     assert isinstance(manual["_huong_dan"], dict)
     assert set(manual["_huong_dan"]) == {
         "muc_dich", "nguyen_tac", "loi_thuong_gap", "quy_tac_field",
-        "quy_trinh", "vi_du_dung", "vi_du_sai",
+        "hinh_anh", "quy_trinh", "vi_du_dung", "vi_du_sai",
     }
+    assert manual["_huong_dan"]["quy_tac_field"]["has_image"]
+    assert "file_key" in manual["_huong_dan"]["hinh_anh"]["quy_uoc_ten_file"]
     assert manual["meta"]["source_hash"] == "sha"
     assert manual["_internal"][q.id]["bucket"] == q.bucket
     assert raw["questions"] == manual["questions"]
+
+
+def test_final_image_snapshots_are_unique_for_questions_on_same_page(monkeypatch, tmp_path):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+
+    class Pixmap:
+        def tobytes(self, _format):
+            return b"same-page"
+
+        def save(self, path):
+            p.Path(path).write_bytes(b"same-page")
+
+    class Doc:
+        def __len__(self):
+            return 2
+
+        def __getitem__(self, index):
+            return SimpleNamespace(get_pixmap=lambda dpi: Pixmap())
+
+    questions = [_question(id=qid, has_image=True, page_idx=1) for qid in ("Q4_4", "Q5_5")]
+    key = "exam.pdf__12345678"
+    image_dir = tmp_path / ".cache" / "exam_gpt" / "images" / key
+    p._render_final_question_images(questions, Doc(), image_dir, key)
+
+    assert [p.Path(q.image_path).name for q in questions] == [
+        f"{key}_Q4_4_p2.png", f"{key}_Q5_5_p2.png",
+    ]
+    assert all((tmp_path / q.image_path).read_bytes() == b"same-page" for q in questions)
+    assert all(not q.image_error for q in questions)
+
+
+def test_final_image_generation_failure_sets_error_and_null_path(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    q = _question(has_image=True, page_idx=9)
+
+    class Doc:
+        def __len__(self):
+            return 2
+
+    p._render_final_question_images([q], Doc(), tmp_path / "images", "exam__hash")
+
+    assert q.image_path is None and q.image_error
+    assert "[ERROR]" in capsys.readouterr().out
+
+
+def test_has_image_false_retains_old_image_and_clears_path(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    stale = tmp_path / ".cache" / "old.png"
+    stale.parent.mkdir(parents=True)
+    stale.write_bytes(b"keep")
+    q = _question(has_image=False, image_path=stale.relative_to(tmp_path).as_posix())
+
+    p._render_final_question_images([q], None, tmp_path / "images", "exam__hash")
+
+    assert q.image_path is None and not q.image_error
+    assert stale.read_bytes() == b"keep"
+    assert "không tự xoá" in capsys.readouterr().out
+
+
+def test_manual_false_flag_keeps_old_image_but_persists_null_path(monkeypatch, tmp_path, capsys):
+    import json
+
+    monkeypatch.setattr(p.common, "ROOT_DIR", tmp_path)
+    pdf = tmp_path / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    q = _question(has_image=True, page_idx=0)
+    image = tmp_path / ".cache" / "exam_gpt" / "images" / "old.png"
+    image.parent.mkdir(parents=True)
+    image.write_bytes(b"cropped-or-original")
+    q.image_path = image.relative_to(tmp_path).as_posix()
+    manual_path = p._manual_cache_path(pdf)
+    p._write_manual_file(manual_path, "fingerprint", [q], source_hash="hash")
+    payload = json.loads(manual_path.read_text(encoding="utf-8"))
+    payload["_internal"][q.id]["has_image"] = False
+    manual_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(p, "ensure_ocr", lambda *_: pytest.fail("reuse must skip OCR"))
+    monkeypatch.setattr(p, "_pdf_digest", lambda *_: pytest.fail("reuse must skip hashing"))
+
+    result = p.preprocess_pdf(pdf, manual_review=False)
+
+    saved = json.loads(manual_path.read_text(encoding="utf-8"))
+    assert result[0].image_path is None and not result[0].has_image
+    assert image.read_bytes() == b"cropped-or-original"
+    assert saved["_internal"][q.id]["image_path"] is None
+    assert "không tự xoá" in capsys.readouterr().out

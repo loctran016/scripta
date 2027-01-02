@@ -98,6 +98,7 @@ class QuestionItem:
   hint_group: Optional[int] = None
   has_image: bool = False
   image_path: Optional[str] = None
+  image_error: bool = False
   bucket: str = "direct_recall"
   page_idx: int = 0
   start_page_idx: int = 0
@@ -111,14 +112,17 @@ class QuestionItem:
 
 
 def save_page_snapshot(
-    doc: fitz.Document, page_idx: int, out_dir: str | Path, q_id: str
+    doc: fitz.Document, page_idx: int, out_dir: str | Path, q_id: str,
+    file_key: str | None = None,
 ) -> str:
   """Render ảnh trang PDF cho câu hỏi có hình ảnh (image_pipeline)."""
   out_path = Path(out_dir)
   out_path.mkdir(parents=True, exist_ok=True)
-  img_file = out_path / f"{q_id}_p{page_idx + 1}.png"
-  if not img_file.exists():
-    pix = doc[page_idx].get_pixmap(dpi=150)
+  prefix = f"{file_key}_" if file_key else ""
+  img_file = out_path / f"{prefix}{q_id}_p{page_idx + 1}.png"
+  pix = doc[page_idx].get_pixmap(dpi=150)
+  image_bytes = pix.tobytes("png")
+  if not img_file.exists() or img_file.read_bytes() != image_bytes:
     pix.save(str(img_file))
   return str(img_file)
 
@@ -175,7 +179,7 @@ def _finalize_question(
     img_out_dir: str | Path,
     shared_img_map: dict[str, int],
 ) -> None:
-  """Chốt nhận diện hình ảnh trên toàn bộ stem đã ghép đủ và xuất ảnh trang PDF."""
+  """Chốt nhận diện heuristic hình ảnh trên toàn bộ stem đã ghép đủ."""
   q.stem = clean_exam_text(re.sub(r"\s+", " ", q.stem).strip())
   q.options = [clean_exam_text(re.sub(r"\s+", " ", opt).strip()) for opt in q.options]
   q.student_note = clean_exam_text(q.student_note)
@@ -187,8 +191,6 @@ def _finalize_question(
   elif q.page_has_img and IMAGE_HINT_RE.search(q.stem):
     q.has_image = True
 
-  if q.has_image and doc is not None and not q.image_path:
-    q.image_path = save_page_snapshot(doc, q.page_idx, img_out_dir, q.id)
 
 
 def parse_questions(
@@ -300,7 +302,7 @@ def parse_questions(
 
 
 # ---------------------------------------------------------------------------
-REVIEW_PROMPT_VERSION = "exam-gpt-review-v2"
+REVIEW_PROMPT_VERSION = "exam-gpt-review-v3"
 REVIEW_RETRY_DELAYS = (5.0, 15.0, 45.0)
 REVIEW_MIN_SIMILARITY = 0.6
 EMPTY_ANSWER_TEXT = "đáp án trống"
@@ -593,12 +595,16 @@ def _validate_review_items(
     group_id = it.get("group_id")
     if group_id is not None and (type(group_id) is not int or group_id not in range(1, 7)):
       return None, "group_id phải thuộc 1..6 hoặc null"
+    has_image = it.get("has_image", q.has_image)
+    if type(has_image) is not bool:
+      return None, "has_image phải là boolean"
     clean.append({
         "q_num": q_num,
         "stem": stem,
         "options": opts,
         "student_note": _tidy(it.get("student_note")),
         "group_id": group_id,
+        "has_image": has_image,
     })
 
   nums = [c["q_num"] for c in clean]
@@ -679,10 +685,9 @@ def _build_reviewed(
       key = _infer_key(it["options"], old_colored) if old_colored else (
           q.raw_key if q.raw_key in [o[0] for o in it["options"]] else None
       )
-      keep_image = q.has_image
     else:
       key = _infer_key(it["options"], old_colored)
-      keep_image = q.has_image and bool(IMAGE_HINT_RE.search(it["stem"]))
+    keep_image = it.get("has_image", q.has_image)
     result.append(replace(
         q,
         id=q.id if k == 0 else f"{q.id}_s{k + 1}",
@@ -694,6 +699,7 @@ def _build_reviewed(
         raw_key=key,
         has_image=keep_image,
         image_path=q.image_path if keep_image else None,
+        image_error=q.image_error if keep_image else False,
         colored_fragments=[],
         colored_opt_idx=[],
         reviewed=True,
@@ -859,7 +865,7 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
   nums = [int(q.q_num) if q.q_num.isdigit() else None for q in chunk]
   payload = [{"source_id": q.id, "q_num": q.q_num, "stem": q.stem, "options": q.options,
               "student_note": q.student_note, "colored_fragments": q.colored_fragments,
-              "hint_group": q.hint_group,
+              "hint_group": q.hint_group, "has_image": q.has_image,
               "anomalies": _detect_anomalies(q, nums[i - 1] if i else None,
                                              nums[i + 1] if i + 1 < len(nums) else None)}
              for i, q in enumerate(chunk)]
@@ -933,7 +939,8 @@ def _review_one_chunk(chunk: list[QuestionItem], files: list[tuple[bytes, str]],
           result.append(q)
           continue
         try:
-          result.extend(_build_reviewed(q, clean))
+          reviewed_items = _build_reviewed(q, clean)
+          result.extend(reviewed_items)
           accepted += 1
           if successful_ids is not None:
             successful_ids.add(q.id)
@@ -1063,10 +1070,22 @@ def review_questions_with_ai(questions: list[QuestionItem], doc: fitz.Document, 
   if metrics is not None:
     metrics["review_input_tokens"] = metrics.get("review_input_tokens", 0) + (_REVIEW_USAGE["input"] - usage_base["input"])
     metrics["review_output_tokens"] = metrics.get("review_output_tokens", 0) + (_REVIEW_USAGE["output"] - usage_base["output"])
+  for original in questions:
+    reviewed_items = [item for item in result
+                      if item.id == original.id or item.id.startswith(f"{original.id}_s")]
+    changed = [item for item in reviewed_items if item.has_image != original.has_image]
+    if changed:
+      print("[Gemini] Đề xuất cập nhật cờ hình ảnh sau khi đối chiếu PDF: "
+            + "; ".join(f"{item.id}: has_image {original.has_image} → {item.has_image}"
+                        for item in changed))
+      log_diagnostic(file_key, "preprocess", event="image_flag_review",
+                     question_id=original.id, before=original.has_image,
+                     after=[item.has_image for item in reviewed_items],
+                     action="cập nhật has_image theo rà soát PDF; xác nhận thủ công")
   return result
 
 
-_MANUAL_REVIEW_VERSION = 1
+_MANUAL_REVIEW_VERSION = 2
 _MANUAL_REVIEW_FILE = "manual_review.json"
 _RAW_RESULT_FILE = "raw_result.json"
 _MANUAL_REVIEW_HELP = {
@@ -1077,7 +1096,7 @@ _MANUAL_REVIEW_HELP = {
         "Nếu không chắc raw_key → null",
         "Nếu không chắc hint_group → giữ nguyên giá trị hiện tại",
         "Chỉ sửa các field: q_num, stem, options, raw_key, hint_group, student_note",
-        "Chỉ sửa 'questions'. KHÔNG sửa 'meta', '_internal', 'fingerprint'",
+        "Chỉ sửa 'questions' và _internal.<id>.has_image / page_idx. KHÔNG sửa 'meta', các field _internal khác, 'fingerprint'",
     ],
     "loi_thuong_gap": [
         {"loai": "dinh_chu", "vi_du": "'vềchu chuyển' → 'về chu chuyển'",
@@ -1105,6 +1124,42 @@ _MANUAL_REVIEW_HELP = {
                    "Chỉ 1 ký tự in hoa đơn lẻ, không dấu chấm.",
         "hint_group": "int 1..6 hoặc null. Không tự bịa nhóm nếu đề không có.",
         "student_note": "string, có thể rỗng",
+        "has_image": "boolean trong _internal, KHÔNG nằm trong questions. Mặc định lấy từ heuristic. Người dùng có thể sửa trực tiếp trong _internal. Quy tắc xác định: xem mục hinh_anh.",
+    },
+    "hinh_anh": {
+        "ban_chat": "has_image trong _internal là GỢI Ý từ heuristic dò từ khóa (CT, X-quang, siêu âm, hình, mũi tên, biểu đồ, ...). KHÔNG chính xác tuyệt đối. Heuristic có thể dương tính giả (câu nhắc tên xét nghiệm nhưng không hỏi hình) và âm tính giả (câu yêu cầu quan sát hình nhưng dùng từ khác).",
+        "quy_tac_xac_dinh": "Đối chiếu PDF gốc. has_image=true khi và chỉ khi: (a) câu yêu cầu người làm quan sát/đọc/phân tích một hình ảnh, biểu đồ, sơ đồ, ảnh scan, ảnh mô học, ảnh lâm sàng; VÀ (b) PDF thực sự có hình minh họa cho câu đó. Chỉ nhắc tên xét nghiệm/hình ảnh trong bệnh sử mà không hỏi về hình → has_image=false.",
+        "loi_thuong_gap": [
+            {
+                "loai": "duong_tinh_gia",
+                "vi_du": "Stem: 'Bệnh nhân được chụp CT sọ não, phát hiện xuất huyết. Chẩn đoán?' — có chữ CT nhưng câu hỏi về chẩn đoán lâm sàng, PDF không kèm ảnh",
+                "cach_sua": "has_image=false",
+            },
+            {
+                "loai": "am_tinh_gia",
+                "vi_du": "Stem: 'Quan sát tiêu bản mô học sau, xác định loại sụn' — heuristic không match nếu không có từ khóa nhưng PDF có ảnh",
+                "cach_sua": "has_image=true",
+            },
+            {
+                "loai": "hinh_chung",
+                "vi_du": "PDF ghi 'Hình chung câu 102, 103:' ở đầu trang, cả 2 câu đều dùng chung 1 hình → cả 2 has_image=true",
+                "cach_sua": "Gán has_image=true cho MỌI câu trong danh sách",
+            },
+        ],
+        "quy_tac_cho_nguoi_dung": "Người dùng PHẢI tự kiểm lại has_image cho từng câu sau khi AI review xong. Đây là field quyết định câu có được giải tự động hay không, nên sai sẽ ảnh hưởng trực tiếp kết quả cuối.",
+        "vi_du_dung": {
+            "stem": "Quan sát hình ảnh X-quang phổi bên dưới. Xác định dấu hiệu bất thường.",
+            "has_image": True,
+            "ly_do": "Câu yêu cầu quan sát hình, PDF có ảnh minh họa",
+        },
+        "vi_du_sai": [
+            {
+                "stem": "Bệnh nhân được chụp CT sọ não, phát hiện xuất huyết. Chẩn đoán?",
+                "has_image": True,
+                "ly_do_sai": "Chỉ nhắc CT trong bệnh sử, không yêu cầu quan sát hình, PDF không có ảnh cho câu này",
+            },
+        ],
+        "quy_uoc_ten_file": "Ảnh full-page lưu tại .cache/exam_gpt/images/{file_key}/{file_key}_{q_id}_p{page_idx+1}.png; image_path là đường dẫn tương đối từ repo root.",
     },
     "quy_trinh": [
         "Đọc toàn bộ 'questions' và PDF",
@@ -1138,6 +1193,7 @@ _MANUAL_REVIEW_HELP = {
 _INTERNAL_DEFAULTS = {
     "has_image": False,
     "image_path": None,
+    "image_error": False,
     "bucket": "direct_recall",
     "page_idx": 0,
     "start_page_idx": 0,
@@ -1307,7 +1363,7 @@ def _manual_payload_errors(payload: Any) -> list[str]:
       for name, value in item_internal.items():
         if name not in _INTERNAL_DEFAULTS:
           continue
-        if name in {"has_image", "page_has_img"}:
+        if name in {"has_image", "page_has_img", "image_error"}:
           valid = type(value) is bool
         elif name == "image_path":
           valid = value is None or isinstance(value, str)
@@ -1442,16 +1498,10 @@ def _reuse_manual_file(path: Path) -> list[QuestionItem]:
   return questions
 
 
-def _read_manual_rows(path: Path) -> list[dict[str, Any]]:
-  payload = json.loads(path.read_text(encoding="utf-8"))
-  rows = payload.get("questions") if isinstance(payload, dict) else None
-  if not isinstance(rows, list):
-    raise ValueError("file không có danh sách questions")
-  return rows
-
-
 def _apply_manual_rows(questions: list[QuestionItem],
-                       rows: list[dict[str, Any]]) -> list[QuestionItem]:
+                       rows: list[dict[str, Any]],
+                       internal: dict[str, Any] | None = None) -> list[QuestionItem]:
+  internal = internal or {}
   by_id = {q.id: q for q in questions}
   errors = _manual_rows_errors(questions, rows)
   if errors:
@@ -1466,12 +1516,16 @@ def _apply_manual_rows(questions: list[QuestionItem],
     hint_group = row.get("hint_group")
     student_note = row.get("student_note")
     q_num = row.get("q_num")
+    saved_internal = internal.get(qid)
+    updates = ({name: value for name, value in saved_internal.items()
+                if name in _INTERNAL_DEFAULTS}
+               if isinstance(saved_internal, dict) else {})
     edited[qid] = replace(
         original, q_num=_normalize_nfc(q_num).strip(),
         stem=_normalize_nfc(stem).strip(),
         options=[_normalize_nfc(option).strip() for option in options], raw_key=raw_key,
         student_note=_normalize_nfc(student_note), hint_group=hint_group,
-        colored_fragments=[], colored_opt_idx=[], reviewed=True)
+        colored_fragments=[], colored_opt_idx=[], reviewed=True, **updates)
   return [edited[q.id] for q in questions]
 
 
@@ -1553,7 +1607,7 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
     try:
       payload = _read_manual_payload(cache_path)
       if payload.get("fingerprint") == fingerprint:
-        edited = _apply_manual_rows(questions, payload["questions"])
+        edited = _apply_manual_rows(questions, payload["questions"], payload.get("_internal"))
         mark_duplicate_options(edited)
         ui.console.print(f"Đã dùng lại bản kiểm tra thủ công: {cache_path}")
         return edited
@@ -1578,10 +1632,13 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
                          model_used=model_used, created_at=created_at)
       continue
     try:
-      rows = _read_manual_rows(cache_path)
-      edited = _apply_manual_rows(questions, rows)
+      payload = _read_manual_payload(cache_path)
+      edited = _apply_manual_rows(questions, payload["questions"], payload.get("_internal"))
     except (OSError, ValueError, TypeError) as exc:
-      details = exc.args[0].split("; ") if isinstance(exc, ValueError) and exc.args else [str(exc)]
+      details = (exc.args[0] if isinstance(exc, ValueError) and exc.args
+                 and isinstance(exc.args[0], list)
+                 else exc.args[0].split("; ") if isinstance(exc, ValueError) and exc.args
+                 else [str(exc)])
       _print_manual_errors(details)
       if attempt + 1 >= 3:
         raise ValueError(
@@ -1597,6 +1654,59 @@ def manual_review_questions(questions: list[QuestionItem], pdf_path: str | Path,
   raise ValueError(f"manual_review.json không hợp lệ sau 3 lần thử: {cache_path}")
 
 
+def _render_final_question_images(questions: list[QuestionItem], doc: fitz.Document | None,
+                                  img_out_dir: Path, file_key: str) -> None:
+  for q in questions:
+    if not q.has_image:
+      if q.image_path:
+        print(f"[Cảnh báo] {q.id}: has_image=false; giữ nguyên ảnh cũ, không tự xoá.")
+        log_diagnostic(file_key, "preprocess", event="stale_image_retained",
+                       question_id=q.id, image_path=q.image_path,
+                       action="giữ file ảnh cũ, đặt image_path=null")
+      q.image_path = None
+      q.image_error = False
+      continue
+    try:
+      if doc is None:
+        raise PDFError("Không mở được PDF để tạo ảnh trang.")
+      if q.page_idx < 0 or q.page_idx >= len(doc):
+        raise IndexError(f"page_idx={q.page_idx} ngoài phạm vi PDF có {len(doc)} trang")
+      path = Path(save_page_snapshot(doc, q.page_idx, img_out_dir, q.id, file_key))
+      q.image_path = path.resolve().relative_to(common.ROOT_DIR.resolve()).as_posix()
+      q.image_error = False
+    except (IndexError, OSError, PDFError, RuntimeError, ValueError) as exc:
+      q.image_path = None
+      q.image_error = True
+      print(f"[ERROR] {q.id}: không tạo được ảnh trang PDF: {exc}")
+      log_diagnostic(file_key, "preprocess", event="image_snapshot_error",
+                     question_id=q.id, page_idx=q.page_idx, code="IMAGE_SNAPSHOT_ERROR",
+                     reason=str(exc), severity="ERROR",
+                     action="đặt image_path=null và bỏ qua giải tự động")
+
+
+def _persist_manual_image_metadata(pdf_path: Path, questions: list[QuestionItem]) -> None:
+  path = _manual_cache_path(pdf_path)
+  if not path.is_file():
+    return
+  try:
+    payload = _read_manual_payload(path)
+  except (OSError, ValueError) as exc:
+    print(f"[Cảnh báo] Không cập nhật được metadata ảnh trong manual_review.json: {exc}")
+    return
+  internal = payload.get("_internal")
+  if not isinstance(internal, dict):
+    raise ValueError("manual_review.json có _internal không hợp lệ; không thể lưu image_path.")
+  for q in questions:
+    item = internal.get(q.id)
+    if not isinstance(item, dict):
+      continue
+    item.update(
+        has_image=q.has_image, image_path=q.image_path, image_error=q.image_error,
+        page_idx=q.page_idx, start_page_idx=q.start_page_idx, end_page_idx=q.end_page_idx,
+        page_has_img=q.page_has_img, bucket=q.bucket)
+  write_json(path, payload, reason="cập nhật đường dẫn ảnh sau kiểm tra thủ công")
+
+
 def _print_manual_intro() -> None:
   ui.console.print(Panel(Text(
       "manual_review.json là file chứa danh sách câu hỏi đã trích xuất từ PDF.\n"
@@ -1604,6 +1714,7 @@ def _print_manual_intro() -> None:
       "  • Sửa lỗi OCR (chữ dính, số sai, phương án trùng, ...)\n"
       "  • Điền raw_key (đáp án) nếu đề có công bố\n"
       "  • Gán hint_group (nhóm gợi ý) nếu đề phân nhóm\n"
+      "  • Kiểm tra has_image trong _internal và sửa theo PDF gốc\n"
       "Sau khi sửa, lưu file và quay lại terminal để pipeline tiếp tục.\n"
       "File này sẽ được tái sử dụng ở các lần chạy sau."),
       title="Kiểm tra thủ công (manual review)", border_style="cyan"))
@@ -1643,31 +1754,45 @@ def preprocess_pdf(pdf_path: str | Path, *, ai_review: bool = True, force: bool 
   pdf_path = Path(pdf_path)
   existing = _load_existing_manual(pdf_path, enabled=manual_review, force=force)
   if existing is not None:
-    return existing
-  source = Path(pdf_path) if ocr_done or not allow_ocr else ensure_ocr(pdf_path)
-  source_hash = _pdf_digest(source)
-  file_key = common.make_file_key(source)
-  with open_pdf(source) as doc:
-    questions = parse_questions(_extract_clean_lines(doc), doc=doc,
-                                img_out_dir=DEFAULT_IMG_DIR / file_key)
-    if questions and ai_review:
-      questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash,
-                                           model=review_model, fallback=review_fallback_model,
-                                           metrics=metrics, file_key=file_key)
-    mark_duplicate_options(questions)
-  if questions and manual_review:
-    model = review_model or (DEFAULT_REVIEW_MODEL if ai_review else "không chạy AI")
-    cache_path = _manual_cache_path(pdf_path)
-    fingerprint = _manual_fingerprint(questions, source_hash)
-    _write_raw_result(cache_path.with_name(_RAW_RESULT_FILE), questions, source_hash, model)
-    ui.console.rule("Kiểm tra thủ công")
-    ui.console.print(f"Đã tạo file câu hỏi và snapshot để so sánh trong {cache_path.parent}:")
-    ui.console.print("  manual_review.json: file cần xem và có thể chỉnh sửa")
-    ui.console.print("  raw_result.json: snapshot kết quả ban đầu, chỉ dùng để so sánh")
-    ui.console.print("Mẹo: mở cả hai file trong Zed để đối chiếu.")
-    questions = manual_review_questions(
-        questions, source, source_hash=source_hash, enabled=True, force=True,
-        model_used=model, raw_result_written=True)
+    questions = existing
+    source = pdf_path
+  else:
+    source = Path(pdf_path) if ocr_done or not allow_ocr else ensure_ocr(pdf_path)
+    source_hash = _pdf_digest(source)
+    with open_pdf(source) as doc:
+      questions = parse_questions(_extract_clean_lines(doc), doc=doc,
+                                  img_out_dir=DEFAULT_IMG_DIR / common.make_file_key(pdf_path))
+      if questions and ai_review:
+        questions = review_questions_with_ai(questions, doc, source, force=force, source_hash=source_hash,
+                                             model=review_model, fallback=review_fallback_model,
+                                             metrics=metrics, file_key=common.make_file_key(pdf_path))
+      mark_duplicate_options(questions)
+    if questions and manual_review:
+      model = review_model or (DEFAULT_REVIEW_MODEL if ai_review else "không chạy AI")
+      cache_path = _manual_cache_path(pdf_path)
+      fingerprint = _manual_fingerprint(questions, source_hash)
+      _write_raw_result(cache_path.with_name(_RAW_RESULT_FILE), questions, source_hash, model)
+      ui.console.rule("Kiểm tra thủ công")
+      ui.console.print(f"Đã tạo file câu hỏi và snapshot để so sánh trong {cache_path.parent}:")
+      ui.console.print("  manual_review.json: file cần xem và có thể chỉnh sửa")
+      ui.console.print("  raw_result.json: snapshot kết quả ban đầu, chỉ dùng để so sánh")
+      ui.console.print("Mẹo: mở cả hai file trong Zed để đối chiếu.")
+      questions = manual_review_questions(
+          questions, source, source_hash=source_hash, enabled=True, force=True,
+          model_used=model, raw_result_written=True)
+
+  file_key = common.make_file_key(pdf_path)
+  image_dir = DEFAULT_IMG_DIR / file_key
+  if any(q.has_image for q in questions):
+    try:
+      with open_pdf(source) as doc:
+        _render_final_question_images(questions, doc, image_dir, file_key)
+    except (OSError, PDFError, RuntimeError, ValueError) as exc:
+      print(f"[ERROR] Không mở được PDF để tạo ảnh: {exc}")
+      _render_final_question_images(questions, None, image_dir, file_key)
+  else:
+    _render_final_question_images(questions, None, image_dir, file_key)
+  _persist_manual_image_metadata(pdf_path, questions)
   return questions
 
 

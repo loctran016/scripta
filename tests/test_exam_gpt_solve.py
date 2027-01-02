@@ -316,7 +316,7 @@ def test_export_golden_keys_status_manifest_and_backup(context):
     path = export._export_exam(root / "Y22-90.pdf", out, "tim-mach", "Tim mạch", [q1.question, q2.question], results)
     data = json.loads(path.read_text(encoding="utf-8"))
     assert list(data) == ["exam_id", "cohort", "subject", "subject_label", "title", "default_time_sec", "question_count", "questions"]
-    assert list(data["questions"][0]) == ["id", "exam_id", "cohort", "num", "group_id", "group_name", "stem", "options", "answer", "status", "legacy_key", "student_note", "hint", "formula_work", "explanation", "textbook_excerpt", "note_ref", "image"]
+    assert list(data["questions"][0]) == ["id", "exam_id", "cohort", "num", "group_id", "group_name", "stem", "options", "answer", "status", "legacy_key", "student_note", "hint", "formula_work", "explanation", "textbook_excerpt", "note_ref", "image", "_huong_dan", "image_path"]
     assert [q["status"] for q in data["questions"]] == ["verified", "conflict"]
     manifest = json.loads((out / "exams-manifest.json").read_text(encoding="utf-8"))
     assert manifest["subjects"][0]["exams"][0]["needs_review"] == ["Y22-90_Q2"]
@@ -578,14 +578,87 @@ def test_pending_book_selection_does_not_rewrite_unchanged_config(context):
     assert config_path.read_text(encoding="utf-8") == before
 
 
-def test_retry_failed_preserves_image_error_without_retry(context):
+def test_retry_failed_replaces_old_image_answers_with_manual_review_result(context):
     root, _, _ = context
     path = root / "previous.json"
-    path.write_text(json.dumps({"questions": [{"id": "exam_Q1", "status": "error"}]}), encoding="utf-8")
+    path.write_text(json.dumps({"questions": [{"id": "exam_Q1", "status": "verified", "answer": "A"}]}),
+                    encoding="utf-8")
     image = QuestionItem(id="Q1", q_num="1", stem="Câu hỏi hình", has_image=True)
     failures, preserved = pipeline._previous(path, [image], "exam")
-    assert failures == set()
-    assert preserved == {"exam_Q1": {"id": "exam_Q1", "status": "error"}}
+    assert failures == {"Q1"}
+    assert preserved == {}
+
+
+def test_pipeline_never_searches_or_solves_image_questions(monkeypatch, context, capsys):
+    root, book, settings = context
+    pdf = root / "exam.pdf"
+    pdf.write_bytes(b"pdf")
+    image = QuestionItem(id="Q7_7", q_num="7", stem="Quan sát tiêu bản", has_image=True,
+                         image_path=".cache/exam_gpt/images/exam__hash/exam__hash_Q7_7_p2.png",
+                         page_idx=1)
+    failed_image = QuestionItem(id="Q8_8", q_num="8", stem="Đọc sơ đồ", image_error=True,
+                                page_idx=2)
+    regular = _item("Q8", path=book.path)
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setattr(pipeline, "save_pending_selection", lambda *_: None)
+    monkeypatch.setattr(pipeline, "ensure_ocr", lambda path: path)
+    monkeypatch.setattr(pipeline, "_subject", lambda *_: ("tim-mach", "Tim mạch"))
+    monkeypatch.setattr(pipeline, "preprocess_pdf",
+                        lambda *_args, **_kwargs: [image, failed_image, regular.question])
+    monkeypatch.setattr(pipeline, "ensure_stores", lambda *_: [book])
+    monkeypatch.setattr(pipeline, "save_selection", lambda *_: None)
+    monkeypatch.setattr(pipeline, "_warn_duplicates", lambda *_: None)
+    monkeypatch.setattr(pipeline, "log_event", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(pipeline, "log_diagnostic", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(pipeline, "log_prompt", lambda text: captured.setdefault("summary", text))
+    monkeypatch.setattr(pipeline, "load_result", lambda *_: None)
+    searched = []
+    monkeypatch.setattr(
+        pipeline, "search_grouped_questions",
+        lambda _client, questions, *_args, **_kwargs:
+            searched.extend(q.id for q, _, _ in questions) or {regular.question.id: []})
+    solved = []
+    monkeypatch.setattr(
+        pipeline, "solve_sync",
+        lambda _client, requests, *_args, **_kwargs:
+            solved.extend(item.question.id for req in requests for item in req.questions)
+            or {regular.question.id: {"group_id": 4, "answer": "A", "status": "ai_only",
+                                      "textbook_excerpt": "quote"}})
+    captured = {}
+    class Logger:
+        def __init__(self, *_): pass
+        def write(self, *_args, **_kwargs): pass
+        def finish(self, *_args): pass
+
+    monkeypatch.setattr(pipeline, "ExamFileLogger", Logger)
+    monkeypatch.setattr(pipeline, "_export_exam",
+                        lambda _pdf, _out, _subject, _label, _questions, results, **_kwargs:
+                            captured.update(results=results) or root / "exam.json")
+    args = SimpleNamespace(subject="Tim mạch", no_ai_review=True, dry_run=False, yes=True,
+                           force=False, retry_failed=False, mode="sync", formula_mode="calc_only",
+                           book=[str(book.path)])
+
+    pipeline._run_file(pdf, pdf, root / "output", args, settings, object(), [book.path])
+
+    assert searched == ["Q8"] and solved == ["Q8"]
+    image_result = captured["results"]["Q7_7"]
+    assert image_result["answer"] is None and image_result["explanation"] is None
+    assert image_result["image_path"] == image.image_path
+    assert image.image_path in image_result["_huong_dan"]
+    failed_result = captured["results"]["Q8_8"]
+    assert failed_result["answer"] is None and failed_result["image_path"] is None
+    assert "Không tạo được ảnh" in failed_result["_huong_dan"]
+    output = capsys.readouterr().out
+    assert "Câu có hình ảnh — KHÔNG giải tự động" in output
+    assert "exam__hash_Q7_7_p2.png" in output
+    assert "KHÔNG TẠO ĐƯỢC ẢNH" in output
+    assert "Tổng: 3 câu | 1 giải tự động | 2 câu hình" in captured["summary"]
+
+
+def test_summary_reports_all_questions_as_automatically_solved_without_images():
+    summary = pipeline._format_summary([QuestionItem(id=f"Q{i}", q_num=str(i), stem="Câu hỏi")
+                                        for i in range(50)], {}, {"image_unprocessed": 0})
+    assert "Tổng: 50 câu | 50 giải tự động | 0 câu hình" in summary
 
 
 def test_sync_error_is_not_cached(context):

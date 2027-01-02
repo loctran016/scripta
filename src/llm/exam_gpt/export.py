@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.core import common
 from src.core.quality_check import clean_exam_strings, normalize_nfc
 from src.llm.exam_logging import log_print as print
 from .preprocess import QuestionItem
@@ -21,7 +22,8 @@ _EXAM_REQUIRED = {"exam_id", "cohort", "subject", "subject_label", "title",
                   "default_time_sec", "question_count", "questions"}
 _QUESTION_REQUIRED = {"id", "exam_id", "cohort", "num", "group_id", "group_name",
                       "stem", "options", "answer", "status", "legacy_key", "student_note",
-                      "hint", "formula_work", "explanation", "textbook_excerpt", "note_ref", "image"}
+                      "hint", "formula_work", "explanation", "textbook_excerpt", "note_ref",
+                      "image", "_huong_dan", "image_path"}
 
 
 def _read(path: Path, default: Any) -> Any:
@@ -80,6 +82,8 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
         image = None
         if q.image_path:
             source = Path(q.image_path)
+            if not source.is_absolute():
+                source = common.ROOT_DIR / source
             if not source.is_file():
                 raise ValueError(f"Không tìm thấy ảnh của câu {q.id}")
             image = f"assets/{exam_id}_{source.name}"
@@ -92,7 +96,8 @@ def _export_exam(pdf_path: Path, out_root: Path, subject: str, subject_label: st
                          "student_note": q.student_note or None, "hint": result.get("hint"),
                          "formula_work": result.get("formula_work"), "explanation": result.get("explanation"),
                          "textbook_excerpt": result.get("textbook_excerpt"), "note_ref": result.get("note_ref"),
-                         "image": image})
+                         "image": image, "_huong_dan": result.get("_huong_dan"),
+                         "image_path": q.image_path})
     payload = normalize_nfc(clean_exam_strings({"exam_id": exam_id, "cohort": cohort, "subject": subject,
               "subject_label": subject_label, "title": exam_id, "default_time_sec": 3600,
               "question_count": len(exported)}))

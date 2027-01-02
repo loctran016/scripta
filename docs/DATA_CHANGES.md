@@ -104,3 +104,4 @@
 20261208T051810352607Z | /home/loctran016/docmint/.cache/exam_gpt/search/23f6fa5dce5fdd95c9fbc79a59d2381bb15b836acbd976c1ceec9ebc3d6e7b2b.json | ghi JSON nguyên tử | lưu kết quả truy xuất sách | không có bản gốc
 20261209T150259414839Z | /home/loctran016/docmint/workspace/ket_qua/giai_de/batch_reports/workspace_de_thi_Dinh dưỡng__Y22-90.PDF__68d6242e.json | ghi JSON nguyên tử | lưu báo cáo batch gồm kết quả đạt và lỗi | không có bản gốc
 20270102T060755263255Z | /home/loctran016/docmint/workspace/de_thi/Cơ Xương Khớp/.vectorstore.json | ghi JSON nguyên tử | lưu tạm sách vừa xác nhận | không có bản gốc
+20270102T085617694928492Z | /home/loctran016/docmint/.cache/exam_gpt/images/exam.pdf__53ce60a3/exam.pdf__53ce60a3_Q1_p3.png | xóa ảnh test sau khi sao lưu | dọn ảnh 8 byte do test tạo nhầm; được người dùng đồng ý | /home/loctran016/.copilot/session-state/bc4f02db-d5b8-44a5-9afa-be4c740319d3/files/exam-gpt-test-artifact-original.png
